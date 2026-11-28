@@ -1458,7 +1458,6 @@ html[data-font-fallback='true'] .pilot-theme {
 .material-app-body {
     display: flex;
     width: 100%;
-    min-height: calc(100svh - 4rem);
 }
 
 .material-app-body [data-slot='sidebar'][data-side] > .fixed {
@@ -2064,17 +2063,6 @@ html.dark:has(.reference-style) [data-sidebar='sidebar'][data-mobile='true'] {
         display: none;
     }
 
-    .reference-style .material-app-bar {
-        width: calc(100% - var(--sidebar-width));
-        margin-left: var(--sidebar-width);
-    }
-
-    .reference-style:has([data-slot='sidebar'][data-state='collapsed'])
-        .material-app-bar {
-        width: calc(100% - var(--sidebar-width-icon));
-        margin-left: var(--sidebar-width-icon);
-    }
-
     .reference-style .material-app-brand {
         display: none;
     }
@@ -2644,4 +2632,41 @@ html.dark:has(.reference-style)
  */
 .landing [data-test='stock-offer'] .min-w-0 > p {
     font-variant-numeric: tabular-nums;
+}
+
+/* 005 T48: the sidebar precedes the app bar in the shell markup (D25), so the app bar and the content share a column. */
+.material-app-column {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+}
+
+.material-app-column > [data-slot='sidebar-inset'] {
+    min-height: calc(100svh - 4rem);
+    flex: 1 0 auto;
+}
+
+/* At 768 px the sidebar is the mobile sheet although the 48rem rules apply: the app bar keeps its offset there. */
+@media (min-width: 48rem) {
+    .reference-style:not(:has([data-slot='sidebar'][data-state]))
+        .material-app-bar {
+        width: calc(100% - var(--sidebar-width));
+        margin-left: var(--sidebar-width);
+    }
+}
+
+/* A trail taller than the trigger (200 % text) must start beside it, or Tab reads its first crumb too late.
+   Above 48rem only: at 768 px the offset app bar wraps its trail at any text size and already reads in order. */
+@media (width > 48rem) {
+    .reference-style .material-app-bar [data-sidebar='trigger'] {
+        align-self: flex-start;
+    }
+
+    .reference-style .reference-app-bar-trail {
+        display: flex;
+        min-height: 2.75rem;
+        flex-direction: column;
+        justify-content: center;
+    }
 }

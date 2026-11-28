@@ -62,21 +62,23 @@ const pageBreadcrumbs = computed(() => [
         <a class="material-skip-link" href="#main-content">
             {{ trans('Skip to content') }}
         </a>
-        <AppSidebarHeader :breadcrumbs="pageBreadcrumbs" />
         <div class="material-app-body">
             <AppSidebar />
-            <AppContent variant="sidebar" class="min-w-0 overflow-x-clip">
-                <div
-                    id="main-content"
-                    class="material-app-content"
-                    tabindex="-1"
-                >
-                    <div class="material-page-trail reference-mobile-trail">
-                        <Breadcrumbs :breadcrumbs="pageBreadcrumbs" />
+            <div class="material-app-column">
+                <AppSidebarHeader :breadcrumbs="pageBreadcrumbs" />
+                <AppContent variant="sidebar" class="min-w-0 overflow-x-clip">
+                    <div
+                        id="main-content"
+                        class="material-app-content"
+                        tabindex="-1"
+                    >
+                        <div class="material-page-trail reference-mobile-trail">
+                            <Breadcrumbs :breadcrumbs="pageBreadcrumbs" />
+                        </div>
+                        <slot />
                     </div>
-                    <slot />
-                </div>
-            </AppContent>
+                </AppContent>
+            </div>
         </div>
         <Toaster />
     </AppShell>

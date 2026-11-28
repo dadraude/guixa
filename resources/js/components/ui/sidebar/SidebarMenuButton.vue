@@ -24,7 +24,8 @@ const delegatedProps = reactiveOmit(props, "tooltip")
 </script>
 
 <template>
-  <SidebarMenuButtonChild v-if="!tooltip" v-bind="{ ...delegatedProps, ...$attrs }">
+  <!-- No tooltip layer in the mobile sheet: it would take the Escape that closes the sheet. -->
+  <SidebarMenuButtonChild v-if="!tooltip || isMobile" v-bind="{ ...delegatedProps, ...$attrs }">
     <slot />
   </SidebarMenuButtonChild>
 
@@ -37,7 +38,7 @@ const delegatedProps = reactiveOmit(props, "tooltip")
     <TooltipContent
       side="right"
       align="center"
-      :hidden="state !== 'collapsed' || isMobile"
+      :hidden="state !== 'collapsed'"
     >
       <template v-if="typeof tooltip === 'string'">
         {{ tooltip }}

@@ -57,6 +57,15 @@ function toggleSection(title: string) {
     openSections.value = next;
 }
 
+// `true` marks the active entry while the page is one below it.
+function ariaCurrent(item: NavItem): 'page' | 'true' | undefined {
+    if (isCurrentUrl(item.href)) {
+        return 'page';
+    }
+
+    return props.currentItem === item ? 'true' : undefined;
+}
+
 function isOpen(title: string): boolean {
     return openSections.value.has(title);
 }
@@ -89,11 +98,7 @@ function sectionId(title: string): string {
                         >
                             <Link
                                 :href="section.items[0].href"
-                                :aria-current="
-                                    isCurrentUrl(section.items[0].href)
-                                        ? 'page'
-                                        : undefined
-                                "
+                                :aria-current="ariaCurrent(section.items[0])"
                             >
                                 <component
                                     :is="section.icon"
@@ -149,11 +154,7 @@ function sectionId(title: string): string {
                                 >
                                     <Link
                                         :href="item.href"
-                                        :aria-current="
-                                            isCurrentUrl(item.href)
-                                                ? 'page'
-                                                : undefined
-                                        "
+                                        :aria-current="ariaCurrent(item)"
                                     >
                                         <component
                                             :is="item.icon"

@@ -968,7 +968,7 @@
                                     {
                                         "selector": "[data-mobile=\"true\"] a[data-active=\"true\"]",
                                         "attributes": {
-                                            "aria-current": "page"
+                                            "aria-current": "true"
                                         }
                                     },
                                     {
