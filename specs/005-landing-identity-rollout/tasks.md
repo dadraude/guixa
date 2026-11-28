@@ -1337,7 +1337,7 @@ PHP guards for C5: `tests/Feature/Dashboard/DashboardTest.php` (*path to confirm
     for T38, the `DashboardTest`/`ErrorPagesTest` paths, the `AcceptInvitation` component-name assertion, and the case estimates
     (C1 90–120, C2 110–140, C3 45–60, C4 95–120, C5 50–70; `run.mjs plan` decides). No test, build or command was run.
 16. **No tracker mapping yet.** Tickets for T17–T45 are not published; publication is a separate user decision after this breakdown is accepted.
-17. **C3 rework (2026-11-28).** T47–T50 and the plan decisions D24–D28 follow the user's answers in `history/2026-11-28T22-04-31.455Z-no-task-80354764-d414-4dfb-8b45-2fd8278c29da.md`; T47–T50 have no tracker issue yet.
+17. **C3 rework (2026-11-28).** T47–T50 and the plan decisions D24–D28 follow the user's answers in `history/2026-11-28T22-04-31.455Z-no-task-80354764-d414-4dfb-8b45-2fd8278c29da.md`; T47–T50 are published as DRA-334 to DRA-337.
 
 ## Linear mapping — slice 1
 
@@ -1385,7 +1385,7 @@ Published 2026-11-16 ([record](linear-publication.md#slices-3-7-checkpoint-c1-fi
 
 ## Linear mapping — slices 3-7, checkpoints C2 to C5
 
-Published 2026-11-17 ([record](linear-publication.md#slices-3-7-checkpoints-c2-to-c5)). Parents: DRA-296 (C2), DRA-297 (C3), DRA-298 (C4), DRA-299 (C5); none has a task ID or label. T46 (DRA-333, parent DRA-297) was published 2026-11-25 ([record](linear-publication.md#t46-c3-measurement-task)).
+Published 2026-11-17 ([record](linear-publication.md#slices-3-7-checkpoints-c2-to-c5)). Parents: DRA-296 (C2), DRA-297 (C3), DRA-298 (C4), DRA-299 (C5); none has a task ID or label. T46 (DRA-333, parent DRA-297) was published 2026-11-25 ([record](linear-publication.md#t46-c3-measurement-task)). T47–T50 (DRA-334 to DRA-337, parent DRA-297) were published 2026-11-28 ([record](linear-publication.md#t47-to-t50-c3-rework)).
 
 | Task | Issue   | Task | Issue   |
 | ---- | ------- | ---- | ------- |
@@ -1400,4 +1400,6 @@ Published 2026-11-17 ([record](linear-publication.md#slices-3-7-checkpoints-c2-t
 | T32  | DRA-308 | T43  | DRA-319 |
 | T33  | DRA-309 | T44  | DRA-320 |
 | T34  | DRA-311 | T45  | DRA-321 |
-| T46  | DRA-333 |      |         |
+| T46  | DRA-333 | T47  | DRA-334 |
+| T48  | DRA-335 | T49  | DRA-336 |
+| T50  | DRA-337 |      |         |
