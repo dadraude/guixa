@@ -991,8 +991,8 @@ page content (tracer, T47), keyboard order and navigation sheet (T48), shell con
 | Record dividers | `var(--input)` through CSS scoped to the C3 page roots (D24) |
 | Figures and stock alignment | Tabular figures by scoped CSS; from 40rem the stock badge sits before the quantity |
 | Basket state text | Reuse the existing "Nothing to collect" translation; no new key |
-| Reading order | Sidebar before app bar in the DOM, shell boxes unchanged (D25) |
-| Navigation sheet | No tooltip wrapper on a mobile sidebar (cause is a hypothesis until the failing spec) |
+| Reading order | Sidebar before app bar in the DOM, visible shell boxes unchanged; above 48rem the trigger stays beside a tall breadcrumb trail (D25; `history/2026-11-28T23-45-23.656Z-DRA-335-86fbb10e-7443-4adb-a091-b231356aa2e7.md`, `history/2026-11-28T23-45-04.717Z-DRA-335-8f934367-043a-4217-841b-8df72d1fbd8d.md`) |
+| Navigation sheet | No tooltip wrapper on a mobile sidebar (cause confirmed by the T48 spec) |
 | Current entry | `aria-current` `page` on the exact entry, `true` on the active entry of a child page (D28) |
 | Skip link | Focus ring drawn inside the link's own fill, under `.landing` (runner reading unverified) |
 | Account button | Compact by an app-bar container query, accessible name kept (D27) |
