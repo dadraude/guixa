@@ -12,7 +12,7 @@ of the plan and spec only (worktree `origin/main`).
 
 **Checkpoint C2 (T24–T30): approved (2026-11-22).** T30 (DRA-306) recorded the C2 acceptance and asked the user for visual approval of the nine C2 pages and their overlays in light and dark (Q&A `history/2026-11-20T18-10-46.715Z-DRA-306-0e4e1132-8fe4-4c97-a9fe-bdeeb42d8012.md`; multi-role case left open in Deviation `history/2026-11-20T18-07-42.179Z-DRA-306-680247b1-c5dc-4677-92e6-5fd01d7c1bbb.md`; variant-off decision in Deviation `history/2026-11-20T18-07-42.128Z-DRA-306-f00cf996-da33-4bfc-849f-3bdd7a509bd3.md`). The user approved C2 with no page or mode named for correction (Q&A `history/2026-11-22T22-08-22.798Z-DRA-306-f02f624c-0841-49ac-b6d5-e9e4806f03e6.md`). C3 (T31) may start (S30).
 
-**Checkpoint C3 (T31–T33, T46): open, awaiting approval.** T33 (DRA-309) recorded the C3 acceptance and asks the user for visual approval of the four C3 pages, the statement select popup and the overlays the pages open (account menu, mobile sheet, tooltips and toasts) in light and dark. The current state (verdicts, remainders, owners, condition scope and approval question) is Q&A `history/2026-11-25T06-34-04.046Z-DRA-309-9c2b2c1e-8bc7-46c4-b6ca-051389aade5c.md`, which replaces those statements of the earlier T33 entries, as amended by Q&A `history/2026-11-25T09-04-59.519Z-DRA-309-2d9accad-6d1c-47bd-9179-5901233e58a7.md` (scope of the open-ended gap, approval question and R21 remainder). Measurements are in Q&A `history/2026-11-24T23-17-16.266Z-DRA-309-983aa583-dc16-4ddf-a07a-499c26e60e2a.md` (diff argument as restated in Deviation `history/2026-11-25T06-25-35.636Z-DRA-309-6ab30c5d-69aa-4009-9f45-63db8babbc67.md`), unmeasured items in Deviation `history/2026-11-24T23-16-50.258Z-DRA-309-c745d845-2df1-4882-b8fa-f2bcb17e9e00.md`, and the demo seeder read in Deviation `history/2026-11-24T23-16-50.353Z-DRA-309-42c1ef9c-0265-4296-92e6-d5321f9e1867.md`, corrected in Deviation `history/2026-11-25T06-25-35.581Z-DRA-309-7898130f-286f-4c19-b3fd-35fb3ac7f5a2.md`. By the user's decision (for the R5, R6 and R9 items it named) and the record's reading of R20 (for the other unmeasured R5–R9 items), visual approval alone does not complete C3: it stays open until a new C3 task measures those items or the user accepts the gap (OQ5); that task is T46 (DRA-333), published with the user's approval (Q&A `history/2026-11-25T15-21-22.908Z-DRA-333-77966f54-61f2-48d1-876c-5b4d190be88a.md`). No approval is recorded; C4 (T34) does not start until C3 is complete (R20, S30), and approval alone does not satisfy T34's "C3 approved" dependency. T46 has since measured its inventory: 61 items met and 20 failed (Change `history/2026-11-26T02-49-40.600Z-DRA-333-a9236007-0145-4ff9-8e57-51337008ee01.md`). C3 stays open: the failed items need the user's decision on their rework (OQ5), and the visual approval is still not recorded.
+**Checkpoint C3 (T31–T33, T46): open, awaiting approval.** T33 (DRA-309) recorded the C3 acceptance and asks the user for visual approval of the four C3 pages, the statement select popup and the overlays the pages open (account menu, mobile sheet, tooltips and toasts) in light and dark. The current state (verdicts, remainders, owners, condition scope and approval question) is Q&A `history/2026-11-25T06-34-04.046Z-DRA-309-9c2b2c1e-8bc7-46c4-b6ca-051389aade5c.md`, which replaces those statements of the earlier T33 entries, as amended by Q&A `history/2026-11-25T09-04-59.519Z-DRA-309-2d9accad-6d1c-47bd-9179-5901233e58a7.md` (scope of the open-ended gap, approval question and R21 remainder). Measurements are in Q&A `history/2026-11-24T23-17-16.266Z-DRA-309-983aa583-dc16-4ddf-a07a-499c26e60e2a.md` (diff argument as restated in Deviation `history/2026-11-25T06-25-35.636Z-DRA-309-6ab30c5d-69aa-4009-9f45-63db8babbc67.md`), unmeasured items in Deviation `history/2026-11-24T23-16-50.258Z-DRA-309-c745d845-2df1-4882-b8fa-f2bcb17e9e00.md`, and the demo seeder read in Deviation `history/2026-11-24T23-16-50.353Z-DRA-309-42c1ef9c-0265-4296-92e6-d5321f9e1867.md`, corrected in Deviation `history/2026-11-25T06-25-35.581Z-DRA-309-7898130f-286f-4c19-b3fd-35fb3ac7f5a2.md`. By the user's decision (for the R5, R6 and R9 items it named) and the record's reading of R20 (for the other unmeasured R5–R9 items), visual approval alone does not complete C3: it stays open until a new C3 task measures those items or the user accepts the gap (OQ5); that task is T46 (DRA-333), published with the user's approval (Q&A `history/2026-11-25T15-21-22.908Z-DRA-333-77966f54-61f2-48d1-876c-5b4d190be88a.md`). No approval is recorded; C4 (T34) does not start until C3 is complete (R20, S30), and approval alone does not satisfy T34's "C3 approved" dependency. T46 has since measured its inventory: 61 items met and 20 failed (Change `history/2026-11-26T02-49-40.600Z-DRA-333-a9236007-0145-4ff9-8e57-51337008ee01.md`). C3 stays open: the failed items need the user's decision on their rework (OQ5), and the visual approval is still not recorded. The user decided on 2026-11-28 to rework all 20 failed items inside C3 (OQ5, Q&A `history/2026-11-28T22-04-31.455Z-no-task-80354764-d414-4dfb-8b45-2fd8278c29da.md`): T47, T48 and T49, closed by T50, whose approval request replaces T33's. C3 stays open; no approval is recorded; C4 (T34) does not start.
 
 ## Architecture and safe sequence
 
@@ -38,7 +38,7 @@ unless a correction is needed. The reversible switch is again the `landingPages`
 
 **Slices 3-7 (Rest of the application, T17–T45).** Source: [accepted spec](spec.md) "Slice 3-7" R20–R30/S19–S30 and the accepted slice 3-7 plan in
 [plan.md](plan.md) (D12–D23). Five checkpoints in strict order, each ending in a closure task that asks the user for approval before the next opens (R20):
-C1 Finance and reception (T17–T23), C2 Manager administration (T24–T30), C3 Wallet and member (T31–T33), C4 Sign-in and settings (T34–T39), C5 Dashboard,
+C1 Finance and reception (T17–T23), C2 Manager administration (T24–T30), C3 Wallet and member (T31–T33, T46–T50), C4 Sign-in and settings (T34–T39), C5 Dashboard,
 errors and promotion (T40–T45). The first task of each checkpoint is its tracer (fixture, shared change, first admission): T17 also owns the select popup (D12),
 T34 the auth shell variant (D15). T44 is the last step: the global promotion that removes the older opt-in, reversible as one change.
 
@@ -119,7 +119,11 @@ No Linear column: tickets are not published. "After" lists genuine prerequisites
 | T32 | <a id="t32"></a>[Show the member baskets and the stock list in the landing identity](#t32-show-the-member-baskets-and-the-stock-list-in-the-landing-identity) | R21, R22, R25, R26 (`Stock/Index` spec) for `Member/Baskets/{Index,Show}`, `Stock/Index`; S23 | T31 |
 | T33 | <a id="t33"></a>[Record checkpoint C3 acceptance and request visual approval](#t33-record-checkpoint-c3-acceptance-and-request-visual-approval) | R20, R27, R30 for C3; S23, S26, S27, S30 for C3 | T31, T32 |
 | T46 | <a id="t46"></a>[Measure the unmeasured C3 conditions](#t46-measure-the-unmeasured-c3-conditions) | R5–R9, R22 for the C3 pages and overlays; R20, R27; S27 for C3 | T33 |
-| T34 | <a id="t34"></a>[Show the auth shell and the sign-in cards in the landing identity](#t34-show-the-auth-shell-and-the-sign-in-cards-in-the-landing-identity) | R21–R23, R25, R26 (`Login`, `ForgotPassword`, `ResetPassword`, `AuthSimpleLayout` specs); S24 start; S26 start | T33 approved, T46 |
+| T47 | <a id="t47"></a>[Make the C3 page content meet divider contrast, figures and state text](#t47-make-the-c3-page-content-meet-divider-contrast-figures-and-state-text) | R5, R7, R9, R22 rework of ST-4, ST-12, BI-3, BI-8, BI-10, BS-3, BS-11, SK-1, SK-4; S27 for these | T46 |
+| T48 | <a id="t48"></a>[Follow reading order and close the navigation sheet on the C3 pages](#t48-follow-reading-order-and-close-the-navigation-sheet-on-the-c3-pages) | R6, R9 rework of ST-7, BI-5, BS-6, SK-5, MS-5, MS-6; R23, R30 for the shell change; S26, S27 for these | T46 |
+| T49 | <a id="t49"></a>[Fix the shell controls and overlays the C3 pages open](#t49-fix-the-shell-controls-and-overlays-the-c3-pages-open) | R5, R7, R8 rework of SH-2, SH-5, SP-4, AM-2, AM-7; R23, R30 for the shell change; S26, S27 for these | T48 |
+| T50 | <a id="t50"></a>[Record the C3 rework and request visual approval](#t50-record-the-c3-rework-and-request-visual-approval) | R20, R27, R30 for C3; S23, S26, S27, S30 for C3 | T47, T48, T49 |
+| T34 | <a id="t34"></a>[Show the auth shell and the sign-in cards in the landing identity](#t34-show-the-auth-shell-and-the-sign-in-cards-in-the-landing-identity) | R21–R23, R25, R26 (`Login`, `ForgotPassword`, `ResetPassword`, `AuthSimpleLayout` specs); S24 start; S26 start | T50 approved, T46 |
 | T35 | <a id="t35"></a>[Show verification, confirmation, two-factor challenge and invitation in the landing identity](#t35-show-verification-confirmation-two-factor-challenge-and-invitation-in-the-landing-identity) | R21, R22, R25, R26 (four specs) for `VerifyEmail`, `ConfirmPassword`, `TwoFactorChallenge`, `AcceptInvitation`; S24 | T34 |
 | T36 | <a id="t36"></a>[Show the profile, appearance and delete-account dialog in the landing identity](#t36-show-the-profile-appearance-and-delete-account-dialog-in-the-landing-identity) | R21, R22, R25, R26 (`Profile`, `Appearance` specs) for `settings/{Profile,Appearance}`, `DeleteUser`; S25 | T34 |
 | T37 | <a id="t37"></a>[Show security, two-factor setup and passkeys in the landing identity](#t37-show-security-two-factor-setup-and-passkeys-in-the-landing-identity) | R21, R22, R25, R26 (`Security` spec) for `settings/Security`, `TwoFactorSetupModal`, `ManagePasskeys`, `PasskeyRegister`; S24 two-factor; S25 | T34 |
@@ -168,7 +172,7 @@ merges); `lib/pilotTheme.spec.ts`, `composables/usePilotTheme.spec.ts` and `layo
 `layouts/AuthLayout.vue` and `layouts/auth/AuthSimpleLayout.vue` (T34 only until T44); the slice 1 and 2 fixtures and manifests that cite probe
 pages (T21, T24, T27, T28 only, D14); `DemoSeeder.php` + its test (T22, T29, T38, serialized; each after the cycles). Safe parallel sets after each
 tracer: C1 {T18, T19, T20, T21}; C2 {T25, T26, T27, T28}; C4 {T35, T36, T37}; C5 {T40, T41, T42, T43}. Seeder tasks run in parallel with everything
-in their checkpoint. T44 runs alone.
+in their checkpoint. T44 runs alone. C3 rework (contention, not dependencies): `resources/css/app.css` (one sub-block per task T47–T49), `resources/js/fixtures/rest-c3-landing*` (T47–T49: serialize merges; the later one re-runs the earlier one's cases), `plan.md` and `tasks.md`.
 
 ## Coverage and conservation
 
@@ -227,29 +231,29 @@ the Dashboard links to these pages, first paint, favicon and global promotion ar
 
 | Ref | Owner(s) and what each completes |
 | --- | --- |
-| R20 | One closure task per checkpoint: T23 (C1), T30 (C2), T33 (C3), T39 (C4), T45 (C5); each asks for approval and never records it. |
+| R20 | One closure task per checkpoint: T23 (C1), T30 (C2), T33 (C3), T39 (C4), T45 (C5); each asks for approval and never records it. T50 closes the C3 rework. |
 | R21 | One page group each: C1 T17–T21; C2 T24–T28; C3 T31, T32; C4 T34–T37; C5 T40; closure tasks re-confirm on the integrated base. |
-| R22 | Each page task for its pages and compositions (contrast, 44 px, tabular figures, state text, no overflow). |
-| R23 | T17 (select), T21 and T28 (`MovementHistory`, last probe), T27 (`NativeDialog`), T34 (auth shell), T36 (settings layout); each closure task reads the probe table. |
+| R22 | Each page task for its pages and compositions (contrast, 44 px, tabular figures, state text, no overflow). C3 rework: T47, T49. |
+| R23 | T17 (select), T21 and T28 (`MovementHistory`, last probe), T27 (`NativeDialog`), T34 (auth shell), T36 (settings layout); each closure task reads the probe table. C3 shell corrections: T48, T49. |
 | R24 | T17 owns the select; reused by T20, T24–T28, T31 (no select edit after T17). |
 | R25 | Each page task (presentation-only diff, PHP guards unchanged); T31 multi-role, T36 appearance preference. |
 | R26 | Specs by page: T17 (`SelectContent`), T18, T20, T21, T24, T25, T26, T27, T28, T32, T34, T35, T36, T37, T42; existing specs stay green in every task. |
-| R27 | Seeder: T22 (C1, if a gap), T29 (C2), T38 (C4); C3 states by the read in T33. Acceptance records: every closure task. |
+| R27 | Seeder: T22 (C1, if a gap), T29 (C2), T38 (C4); C3 states by the read in T33. Acceptance records: every closure task. C3 rework record: T50. |
 | R28 | T40 (dashboard), T41 (error page, first paint, tab icons), T42 (transition). |
 | R29 | T43 (orphans), T44 (promotion and inventory). |
-| R30 | Every closure task re-runs slice 1 and 2 manifests; T44 re-measures after the promotion. |
+| R30 | Every closure task re-runs slice 1 and 2 manifests; T44 re-measures after the promotion. C3 rework: T48–T50. |
 | S19 | Split by C1 page: T17, T18, T19, T20, T21; complete when T21 merges; T23 confirms. |
 | S20 | T17 (select, keyboard and touch); T20 (second user). |
 | S21 | Split by C2 page: T24–T28; complete when the last merges; T30 confirms. |
 | S22 | Overlays: total dialog T17; holder removal T24; settlement T25; cycle dialogs T27; stock edit T28. |
-| S23 | T31, T32; T33 confirms. |
+| S23 | T31, T32; T33 confirms. T50 confirms after the rework. |
 | S24 | Split: sign-in cards T34; other auth pages T35; two-factor T37; full after hydration T42. |
 | S25 | T36, T37; T39 confirms. |
-| S26 | Probes from T17 on (T21, T24, T27, T28, T34, T36); each closure task checks the next-checkpoint probe pages. |
+| S26 | Probes from T17 on (T21, T24, T27, T28, T34, T36); each closure task checks the next-checkpoint probe pages. C3 rework probes: T48, T49. |
 | S27 | Each page task measures its pages; each closure task aggregates. |
 | S28 | T40, T41, T42; T45 confirms. |
 | S29 | T43 start; T44 complete; T45 confirms. |
-| S30 | Each closure task (T23, T30, T33, T39, T45); approval is the user's decision. |
+| S30 | Each closure task (T23, T30, T33, T39, T45); approval is the user's decision. T50 asks again for C3. |
 
 Every R20–R30 and S19–S30 has an owner. No criterion is deferred. Mail templates, new dashboard capability (004), new pages,
 routes and copy remain outside.
@@ -757,7 +761,7 @@ fixture, manifest, spec and line reference below is *(planned)* and *unverified*
 
 **Conventions for T17–T45.** The "Execution and evidence contract" applies unchanged, with these readings:
 
-- "Page task" means T17–T21, T24–T28, T31–T32, T34–T37 and T40–T42. Each admits its pages by the seven-point contract
+- "Page task" means T17–T21, T24–T28, T31–T32, T34–T37 and T40–T42 (the C3 rework tasks T47–T49 follow its evidence rules and admit no page). Each admits its pages by the seven-point contract
   (plan, "Contract for admitting a page (reuse)"): exact-name `landingPages` row; `pilotPages` membership (T24 adds
   `Manage/Roles/Index`, T32 adds `Member/Baskets/{Index,Show}` to **both** sets, Correction 6, D23); page measured before the
   row merges; `lib/pilotTheme.spec.ts`, `composables/usePilotTheme.spec.ts` and `layout-rules.spec.ts` rows; controls
@@ -771,7 +775,7 @@ fixture, manifest, spec and line reference below is *(planned)* and *unverified*
 - Sub-blocks in `resources/css/app.css`: `/* 005 T17 … */` and so on, one per task.
 - Re-run the OQ8 inventory (`rg` over `resources/js/pages/**` and the overlay components, D19) at the start of each checkpoint's
   tracer and record a page not in the plan's table as a Deviation before admitting anything.
-- **Closure tasks** (T23, T30, T33, T39, T45) write no code unless a correction is found (then a Deviation and, if non-trivial,
+- **Closure tasks** (T23, T30, T33, T39, T45, T50) write no code unless a correction is found (then a Deviation and, if non-trivial,
   a new task). They run the checkpoint manifests and the slice 1 and slice 2 manifests on the integrated base SHA (R30), list R5–R9 as
   measured text per page, and ask the user for one approval of the checkpoint in light and dark (D22). Approval is logged only after
   the user's decision, as a Q&A naming the evidence. Until then the status is "awaiting approval" and the next checkpoint does not start.
@@ -998,7 +1002,9 @@ PHP guards for C2: `tests/Feature/Manage/RolesPageTest.php`, `tests/Feature/Memb
 - **Acceptance record.** C2 record; verdict "pending approval".
 - **Status.** Awaiting approval. Record (R20, R27, R30; S21, S22, S26, S27, S30; R28, R29 have no C2 allocation; per-page R5–R9 text, manifest counts 187 + 122 + 260 + 144, Vitest 550, multi-role tracked case open (Deviation), Pest guards and `DemoSeederTest` green) is in the Q&A cited in the status line at the top; the DRA-300 task deviation is decided there (no variant-off fixture state, Deviation cited at the top); verdict pending approval, remainder owner: the user's decision, then T31.
 
-## Checkpoint C3 — Wallet and member (T31–T33)
+## Checkpoint C3 — Wallet and member (T31–T33, T46–T50)
+
+Rework frontier: T47 and T48 (T46 is Done). T49 after T48; T50 after all three.
 
 PHP guards for C3: `tests/Feature/Wallet/WalletPagesTest.php`, `tests/Feature/Stock/StockDiscoveryTest.php`, `tests/Feature/Sales/MemberBasketReadTest.php`,
 `tests/Feature/Http/RolePermissionMatrixTest.php`. Probe pages still old-theme: `settings/Profile`, `auth/Login`, `Dashboard`.
@@ -1056,6 +1062,83 @@ PHP guards for C3: `tests/Feature/Wallet/WalletPagesTest.php`, `tests/Feature/St
 - **Acceptance record.** One result per listed item; remainder: failed items (rework task) and the visual approval (user).
 - **Status.** Measured; results in Change `history/2026-11-26T02-49-40.600Z-DRA-333-a9236007-0145-4ff9-8e57-51337008ee01.md`, against the inventory `history/2026-11-25T21-48-40.639Z-DRA-333-9c5a4406-67be-4574-acbb-9ff29de4f41c.md`, with deviations `history/2026-11-26T02-49-40.558Z-DRA-333-6038344c-cea5-4d03-b99a-8e6be7d8343c.md` and `history/2026-11-26T03-27-50.352Z-DRA-333-77212287-c94c-4fbe-bbcf-40bd0f9d3822.md` (measurement changes after trial runs and the added proof; no verdict change), corrected after review round 1 by `history/2026-11-26T04-19-05.882Z-DRA-333-9530b7be-79af-4083-a218-a6cb71dce9f2.md` (sidebar brand indicator, G-1, added readings; no verdict change) and after review round 2 by `history/2026-11-26T10-46-59.512Z-DRA-333-e6fcbd89-4b5f-4b39-b673-98cdac531b7f.md` (ring points fail closed, the 375 px skip link reading of SH-2 unmeasured, lower AM-4 and TO-5 focus ratios; no verdict change) and `history/2026-11-26T16-57-39.385Z-DRA-333-38428945-8094-4ee2-b01a-bcf2bbc8c0aa.md` (points under paint from outside a box unproven; no verdict or value change), the SH-2 answer `history/2026-11-26T22-11-48.651Z-DRA-333-e6eb44b6-6e0b-46dc-bd7d-10539b619ec7.md` (stands as failed; its 375 px skip link readings stay unmeasured, in the rework remainder), the round 3 answers `history/2026-11-26T23-50-02.234Z-DRA-333-7ffd771c-20f5-407f-9628-3f1811f7e302.md` (one extra fix and review; the outer side of a focus outline decides) and the corrections after review round 3 `history/2026-11-26T23-50-02.342Z-DRA-333-15ba6293-6000-4b9a-ac1b-19923346283f.md` (inner-side figures of six buttons not graded; no verdict or reading change), the round 4 answer `history/2026-11-27T07-26-49.785Z-DRA-333-fc690353-24ba-4e74-adad-373c2a18a799.md` (ST-2 stays met on the border of the 375 px fields) and the round 4 limits `history/2026-11-27T07-26-49.867Z-DRA-333-1db12f16-def6-4da9-b7b3-f11f70f5c444.md` (translucent ring over a shadow only under it, the control border, and the C3 field figures; documentation only), with the R9 reading `history/2026-11-25T21-53-44.857Z-DRA-333-a81e5f11-feb8-4b16-bb5e-c50e86730877.md`. 81 items, 61 met and 20 failed: ST-4, ST-7, ST-12, BI-3, BI-5, BI-8, BI-10, BS-3, BS-6, BS-11, SK-1, SK-4, SK-5, SH-2, SH-5, SP-4, AM-2, AM-7, MS-5, MS-6. R5–R7, R9 and S27 partly met on C3 (R8: the cancelled state is met); R20 pending (C3 open). The `--pilot-warning` to ochre mapping is a latent R9 remainder. Demo seeder: no change. Remainder: the failed items (rework task, user) and the visual approval (user).
 
+### T47 Make the C3 page content meet divider contrast, figures and state text
+
+- **Outcome.** On `Wallet/Statement`, `Member/Baskets/Index`, `Member/Baskets/Show` and `Stock/Index`, record dividers reach 3:1, dates and quantities use tabular figures, stock quantities end together and the "nothing to collect" basket reads its translated label. Tracer of the C3 rework.
+- **Requirements/scenarios.** R5, R7, R9, R22; R25 (cents, data and calculations unchanged); S27 for the nine items ST-4, ST-12, BI-3, BI-8, BI-10, BS-3, BS-11, SK-1, SK-4. Remainder: T48, T49; closure T50.
+- **Plan sections.** C3 rework (D24); R22; Test plan.
+- **Files/surfaces reserved.** `resources/css/app.css` (sub-block `/* 005 T47 … */`), `resources/js/pages/Member/Baskets/Index.vue`, `resources/js/pages/Member/Baskets/Index.spec.ts`, `resources/js/fixtures/rest-c3-landing*`, `specs/005-landing-identity-rollout/plan.md`, `specs/005-landing-identity-rollout/tasks.md`, new files in `specs/005-landing-identity-rollout/history/`.
+- **Dependencies.** T46 integrated: its inventory and manifests are the failing checks.
+- **Done when.**
+  - `Index.spec.ts` fails first: a `nothing_to_collect` row reads the existing "Nothing to collect" translation; no key is added to `lang/`.
+  - At 375 and 1280 px in light and dark and 1024 px at 200 % text, every statement, basket list, basket detail and stock divider named by the items measures 3:1 or more.
+  - Every date, quantity and author-and-date line named by ST-12, BI-10 and BS-11 computes `tabular-nums`; amounts stay end aligned; `quantity-edge` is `start` or `end`, never `mixed`.
+  - The C3 manifests show no failure line for these nine items; remaining failures are only those owned by T48 and T49 and the shell sheet cases (listed in the handoff). Wallet, member and shared manifests stay green.
+  - Scope proof: computed divider colour and `font-variant-numeric` on `Finance/Baskets/{Index,Show}` and one `MovementHistory` page are equal at base and head; `settings/Profile` unchanged.
+  - `WalletPagesTest.php`, `StockDiscoveryTest.php`, `MemberBasketReadTest.php`, `RolePermissionMatrixTest.php`, `layout-rules.spec.ts` green unchanged; demo seeder: no change.
+- **First checkpoint.** Run the conditions manifest at base, record the statement divider at 375 px light (1.24), add the scoped rule, re-measure 3:1 or more with the Finance basket divider unchanged.
+- **Size.** Medium: about 120 to 220 authored lines (medium confidence).
+- **Limits.** No change to shared component markup, to `ui/*`, to the shell or to overlays; no selector that reaches a C1, C2, slice 1 or slice 2 page; no date format change (the ISO instants on the basket detail stay).
+- **Acceptance record.** One result per item with measured value; R5, R7, R9, R22 partly (these items); remainder T48, T49, T50.
+
+### T48 Follow reading order and close the navigation sheet on the C3 pages
+
+- **Outcome.** On a signed-in page, Tab reads the sidebar, then the app bar, then the content; one Escape closes the mobile sheet from any entry and returns focus to its trigger; the active entry is exposed as current, also on a page below it.
+- **Requirements/scenarios.** R6, R9, R22; R23, R25, R30 for the shared change; S26, S27 for the six items ST-7, BI-5, BS-6, SK-5, MS-5, MS-6. Remainder: closure T50.
+- **Plan sections.** C3 rework (D25, D26); Visual evidence plan.
+- **Files/surfaces reserved.** `resources/js/layouts/app/AppSidebarLayout.vue`, `resources/js/layouts/app/AppSidebarLayout.spec.ts` (new), `resources/js/components/AppSidebar.vue`, `resources/js/components/AppSidebarHeader.vue`, `resources/js/components/NavMain.vue`, `resources/js/components/NavMain.spec.ts` (new), `resources/js/components/ui/sidebar/SidebarMenuButton.vue`, `resources/js/components/ui/sidebar/SidebarMenuButton.spec.ts` (new), `resources/css/app.css` (sub-block `/* 005 T48 … */` and the shell layout rules it replaces), `resources/js/layout-rules.spec.ts`, `resources/js/lib/pilotTheme.spec.ts`, `resources/js/composables/usePilotTheme.spec.ts`, `resources/js/fixtures/rest-c3-landing*`, `specs/005-landing-identity-rollout/plan.md`, `specs/005-landing-identity-rollout/tasks.md`, new files in `specs/005-landing-identity-rollout/history/`.
+- **Dependencies.** T46 integrated: its inventory and manifests are the failing checks.
+- **Done when.**
+  - Three specs fail first: the sidebar markup precedes the app bar; on a mobile sidebar one Escape with focus on an entry that has a tooltip closes the sheet; `aria-current` is `page` on the exact entry, `true` on the active entry of a child page and absent elsewhere.
+  - The C3 manifests show no Tab-order, Escape or `aria-current` failure at their dimensions, including the breadcrumb pair at 1024 px and 200 % text; the MS-6 expectation for the child page changes to `true` with a Deviation.
+  - The two `sheet-open` cases that report an entry scrolled out of view pass under a measurement that judges each entry scrolled into view, with a Deviation and no product change for them.
+  - Shell geometry is unchanged except the named breadcrumb row: bounding boxes of sidebar, app bar, content and every shell control match base at 375, 768, 1024 and 1280 px, expanded and collapsed, within 1 px.
+  - Collapsed-sidebar tooltips still appear on keyboard focus and close on Escape at 768 px or more.
+  - Computed colours and fonts on `settings/Profile`, `auth/Login` and `Dashboard` equal base (S26); the `catalogue-landing-*`, `producer-landing-*`, `rest-c1-landing-*`, `rest-c2-landing-*`, `landing` and `landing-orders` manifests pass on head (R30).
+  - Vitest, type check and the C3 PHP guards green; demo seeder: no change.
+- **First checkpoint.** Failing DOM-order spec, then the statement page at 1280 px: brand reached right after the skip link, with unchanged boxes.
+- **Size.** Medium: about 200 to 350 authored lines (low confidence on the shell layout rules). If it passes about 400, split the sheet and current-entry items (MS-5, MS-6) from the order items.
+- **Limits.** No navigation entry, route, label or colour change; no `tabindex` reordering; no fix of overlay or control presentation (T49).
+- **Acceptance record.** One result per item; behaviour changes listed as Deviations (R25); remainder T49, T50.
+
+### T49 Fix the shell controls and overlays the C3 pages open
+
+- **Outcome.** On the C3 pages the skip link focus is visible against any surface, the account button holds its content at phone width and 200 % text, the keyboard-active receipt option and the account menu separators reach 3:1, and a long name and email read in full.
+- **Requirements/scenarios.** R5, R6, R7, R8, R22; R23, R25, R30 for the shared change; S26, S27 for the five items SH-2, SH-5, SP-4, AM-2, AM-7. Remainder: closure T50.
+- **Plan sections.** C3 rework (D24, D26, D27); Visual evidence plan.
+- **Files/surfaces reserved.** `resources/css/app.css` (sub-block `/* 005 T49 … */`), `resources/js/components/NavUser.vue`, `resources/js/components/NavUser.spec.ts` (new), `resources/js/fixtures/rest-c3-landing*`, `specs/005-landing-identity-rollout/plan.md`, `specs/005-landing-identity-rollout/tasks.md`, new files in `specs/005-landing-identity-rollout/history/`.
+- **Dependencies.** T48 integrated: it fixes the shell order and the app bar row these measurements are taken on.
+- **Done when.**
+  - `NavUser.spec.ts` fails first: the account button's accessible name is the user's name when the visible name is hidden.
+  - The skip link indicator measures 3:1 or more at 375, 1024 and 1280 px in light and dark, sidebar expanded and collapsed; the 16 readings at 375 px left unmeasured by T46 end as measured, never assumed passed.
+  - The account button has no escaping or clipped content at 375 px and 1024 px at 200 % text, stays 44 x 44 px or more, and shows name and chevron at 1280 px as before.
+  - The highlighted receipt option reaches 3:1 against the popup with text at 4.5:1 and its check icon at 3:1; both menu separators reach 3:1; a long name and email show unclipped at 375 px.
+  - Overlay and shell manifests show no failure for these items; together with T48 the six C3 manifests have no failing or unverified case that is not owned by T47.
+  - Computed colours, fonts and sizes on `settings/Profile`, `auth/Login`, `Dashboard` and on a `selects.visual.json` old-theme popup equal base (S26); a before and after table lists every changed computed value on one slice 1, one slice 2, one C1 and one C2 page, and the slice 1, slice 2, C1 and C2 manifests pass (R30).
+  - Vitest, type check, `layout-rules.spec.ts` green; demo seeder: no change.
+- **First checkpoint.** Run the shell manifest at base, record the account button failure at 375 px light, then pass it with the name still exposed to assistive technology.
+- **Size.** Medium: about 150 to 300 authored lines (medium confidence).
+- **Limits.** All look changes under `.landing`; no token value change; no `ui/select` or `ui/dropdown-menu` markup change; select popups other than the statement's unchanged; no inner-halo or field-border rework.
+- **Acceptance record.** One result per item; the changed computed values on earlier approved pages, as the list T50 puts to the user (OQ6); remainder T50.
+
+### T50 Record the C3 rework and request visual approval
+
+- **Outcome.** One C3 acceptance record on the integrated rework and one new request for visual approval that names this evidence.
+- **Requirements/scenarios.** R20, R27, R30; S23, S26, S27, S30 for C3 (OQ5, OQ6).
+- **Plan sections.** R20, R27, R30; C3 rework; Visual evidence plan (C3 row).
+- **Files/surfaces reserved.** `specs/005-landing-identity-rollout/tasks.md`, new files in `specs/005-landing-identity-rollout/history/`.
+- **Dependencies.** T47, T48, T49 integrated.
+- **Done when.**
+  - On one base SHA, all six C3 manifests run and pass `verify`; all 81 inventory items are listed as met, with none failed or unmeasured, or the record names each exception and C3 stays open.
+  - R30: slice 1, slice 2, C1 and C2 manifests pass; `settings/Profile`, `auth/Login` and `Dashboard` unchanged (S26); the S23 member journey and multi-role cases pass.
+  - Full Vitest, the C3 PHP guards and `DemoSeederTest.php` green; seeder: no change.
+  - A Q&A asks the user for visual approval of the four C3 pages, the statement select popup and the overlays in light and dark, replacing the T33 request, and asks separately for re-approval of each earlier approved page element whose computed colour, font or size changed, listed (OQ6). Parts 6b, 7b, 8, 9, 10 and O and the latent remainders are stated with the effect the T33 record gives them.
+  - `tasks.md` C3 status updated; approval requested, never recorded by the task; T34 stays blocked.
+- **First checkpoint.** Run the six C3 manifests on the base SHA.
+- **Size.** Small: documentation and evidence only.
+- **Limits.** No product, fixture or manifest change (a failure found here is a new C3 task, OQ5); no C4 work.
+- **Acceptance record.** C3 record; verdict "pending approval".
+
 ## Checkpoint C4 — Sign-in and settings (T34–T39)
 
 PHP guards for C4: `tests/Feature/Auth/*`, `tests/Feature/Settings/SecurityTest.php`, `tests/Feature/Settings/ProfileUpdateTest.php`,
@@ -1068,7 +1151,7 @@ name is *to confirm in T35*). Run unchanged; no test change to sign-in, two-fact
 - **Requirements/scenarios.** R21–R23, R25, R26 (`Login.spec.ts`, `ForgotPassword.spec.ts`, `ResetPassword.spec.ts`, `AuthSimpleLayout.spec.ts`); S24 start; S26 start. Remainder: T35–T37; closure T39.
 - **Plan sections.** Architecture overview (auth shell gap); D15; R22 (sign-in cards); R23; Test plan; Visual evidence plan incl. first checkpoint C4.
 - **Files/surfaces reserved.** `layouts/AuthLayout.vue` and `layouts/auth/AuthSimpleLayout.vue` (variant prop, provide, class on the `.material-auth` root, `usePilotVariantClass` for portalled overlays; empty string when absent), `lib/pilotTheme.ts` (three rows), `app.css` `/* 005 T34 … */`, admission specs, new `layouts/auth/AuthSimpleLayout.spec.ts`, three page specs, `rest-c4-landing.html`, `rest-c4-landing-visual.ts`, `rest-c4-landing-shared.visual.json`, `rest-c4-landing-signin.visual.json`.
-- **Dependencies.** C3 approved (T33 approval entry) and complete (R20, OQ5); T46 integrated.
+- **Dependencies.** C3 approved by the approval entry that answers T50's request, which replaces the T33 request (R20, OQ5), and C3 complete; T46 integrated (measurement of the items R20 names). T47 to T50 are integrated before that approval. The selector sees only that T50 is Done; the approval entry stays a manual gate.
 - **Done when.**
   - OQ8 inventory re-run recorded. First checkpoint: `auth/Login` at 375 px light measures the card background and primary at the global look (record), then landing after the shell variant, with `settings/Profile` unchanged.
   - `AuthSimpleLayout.spec.ts` fails first: the carrier is present only when the variant is provided, unchanged otherwise.
@@ -1254,6 +1337,7 @@ PHP guards for C5: `tests/Feature/Dashboard/DashboardTest.php` (*path to confirm
     for T38, the `DashboardTest`/`ErrorPagesTest` paths, the `AcceptInvitation` component-name assertion, and the case estimates
     (C1 90–120, C2 110–140, C3 45–60, C4 95–120, C5 50–70; `run.mjs plan` decides). No test, build or command was run.
 16. **No tracker mapping yet.** Tickets for T17–T45 are not published; publication is a separate user decision after this breakdown is accepted.
+17. **C3 rework (2026-11-28).** T47–T50 and the plan decisions D24–D28 follow the user's answers in `history/2026-11-28T22-04-31.455Z-no-task-80354764-d414-4dfb-8b45-2fd8278c29da.md`; T47–T50 have no tracker issue yet.
 
 ## Linear mapping — slice 1
 
