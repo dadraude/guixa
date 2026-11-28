@@ -112,3 +112,18 @@ The duplicate search from the C1 publication (no slices 3-7 issues) covered this
 | T46 | [DRA-333](https://linear.app/draude/issue/DRA-333) | DRA-297 (C3) | DRA-311 (T34) |
 
 A search found no matching issue before creation. Read-back of title, parent, status, labels and relations matched: it blocks DRA-311 and has no blocker or contextual link. No pending operation.
+
+## T47 to T50 (C3 rework)
+
+**Published 2026-11-28 after the user approved the batch (Q&A `history/2026-11-28T22-09-51.287Z-no-task-0d5897b3-3219-4ea8-8d0b-b5dbe60ebab8.md`).** Same workspace, team and project. Parent: DRA-297 (C3). Backlog, unassigned, with no labels, cycle, milestone, due date or priority. Publication does not authorize implementation.
+
+| Task | Published issue | Blocked by |
+| --- | --- | --- |
+| T47 | [DRA-334](https://linear.app/draude/issue/DRA-334) | DRA-333 (T46) |
+| T48 | [DRA-335](https://linear.app/draude/issue/DRA-335) | DRA-333 (T46) |
+| T49 | [DRA-336](https://linear.app/draude/issue/DRA-336) | DRA-335 |
+| T50 | [DRA-337](https://linear.app/draude/issue/DRA-337) | DRA-334, DRA-335, DRA-336 |
+
+DRA-337 also blocks DRA-311 (T34), which keeps its blockers DRA-333 and DRA-309; its "Depends on" line now names the approval entry that answers T50's request. The DRA-297 description now links the current tasks for T46 to T50.
+
+Listings before publication showed no matching open issue and no issue created in the three days before it. Read-back of parent, status, labels and relations of DRA-334 to DRA-337 and of the DRA-311 relations matched. DRA-336 states that the R23 wording question is open before it starts. No pending operation.
