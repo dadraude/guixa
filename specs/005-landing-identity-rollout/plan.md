@@ -904,8 +904,8 @@ colour never the only signal), no overflow at 375 px and 1024 px/200 %. Composit
 | C2 | producer table, settings form | tables at 375 px; `Manage/Settings` select and invalid/server-error states |
 | C2 | cycle list/detail and dialogs | `CycleCreateDialog` (select + dialog), `CycleManageDialog`; busy/disabled actions |
 | C2 | role groups, holder removal | `RoleGroup` empty group ("role with no holder"); destructive removal not styled primary (S22) |
-| C3 | wallet statement | amounts to the cent, running balance, tabular; multi-role access (R25) |
-| C3 | stock list, member baskets | sent/unsent basket as text; empty and long names |
+| C3 | wallet statement | amounts to the cent, running balance, tabular; multi-role access (R25); rework: record dividers 3:1, dates and author lines tabular |
+| C3 | stock list, member baskets | sent/unsent basket as text; empty and long names; rework: translated basket state, quantities and author lines tabular, sold-out quantity aligned, dividers 3:1 |
 | C4 | sign-in/recovery cards, invitation | `AuthSimpleLayout` card on the landing paper background; server-error and invalid forms |
 | C4 | profile, security, appearance, dialogs | two-factor setup modal (QR, codes), passkey add/remove, delete-account dialog by keyboard |
 | C5 | dashboard, transition, error page | dashboard cards keep 004 capability; error page is static HTML, measured by fetching the rendered view |
@@ -916,6 +916,10 @@ Every CSS change is under `.landing`. A component whose template must change (th
 added only when the variant is active (empty string otherwise, as `usePilotVariantClass` does), so old-theme output is byte-identical.
 The check for each task: computed colours and fonts of the probe page (table above) before and after on the integrated base.
 The probe set shrinks to none at C5 (promotion); R30 re-measures one slice 1 and one slice 2 page after any shared-component change.
+
+C3 rework (D25, D26): shell corrections reach earlier approved landing pages through the landing scope, handled as OQ6 states (Deviation, R30 re-measurement, user
+re-approval of changed computed values). Pages not yet migrated keep computed colours and fonts; keyboard and semantic corrections reach them and are probed.
+The wording of R23 in `spec.md` is not changed; whether it needs to name this case is open (Q&A `history/2026-11-28T22-04-31.455Z-no-task-80354764-d414-4dfb-8b45-2fd8278c29da.md`).
 
 ### R24 — The select takes the identity (S20)
 
@@ -976,6 +980,25 @@ Evidence: computed colours and fonts of one page per checkpoint before and after
 
 Slice 1 and 2 pages keep their evidence. Each checkpoint's closure re-runs the slice 1 and slice 2 manifests (`catalogue-landing-*`, `producer-landing-*`) on the integrated base after any shared-component change (select, auth shell, `ui/*`, `MovementHistory`), citing the result. The existing `reference-*`, `dra-*` manifests stay manual-only and unrun (precedent, slice 2 risks).
 
+### C3 rework (OQ5)
+
+T46 measured 81 C3 items: 61 met, 20 failed (Change `history/2026-11-26T02-49-40.600Z-DRA-333-a9236007-0145-4ff9-8e57-51337008ee01.md`). The user decided to
+rework all 20 inside C3 (Q&A `history/2026-11-28T22-04-31.455Z-no-task-80354764-d414-4dfb-8b45-2fd8278c29da.md`). Three slices split by what they can disturb, then a closure:
+page content (tracer, T47), keyboard order and navigation sheet (T48), shell controls and overlays (T49), closure (T50).
+
+| Matter | Design |
+| --- | --- |
+| Record dividers | `var(--input)` through CSS scoped to the C3 page roots (D24) |
+| Figures and stock alignment | Tabular figures by scoped CSS; from 40rem the stock badge sits before the quantity |
+| Basket state text | Reuse the existing "Nothing to collect" translation; no new key |
+| Reading order | Sidebar before app bar in the DOM, shell boxes unchanged (D25) |
+| Navigation sheet | No tooltip wrapper on a mobile sidebar (cause is a hypothesis until the failing spec) |
+| Current entry | `aria-current` `page` on the exact entry, `true` on the active entry of a child page (D28) |
+| Skip link | Focus ring drawn inside the link's own fill, under `.landing` (runner reading unverified) |
+| Account button | Compact by an app-bar container query, accessible name kept (D27) |
+| Account menu and statement popup | Separators and long text under `.landing`; highlighted receipt option filled |
+| Two `sheet-open` cases outside the 20 | T48 judges each entry scrolled into view; a Deviation, no product change |
+
 ## Test plan, slice 3-7 (TDD per scenario)
 
 One failing check per rule or scenario before the minimum change. Behaviour does not change, so the executable specs are Vitest
@@ -998,6 +1021,9 @@ the Pest suites listed under "PHP coverage" above, run once per task whose page 
 | R15/S24 auth shell variant | `AuthSimpleLayout` carries `landing` only when the variant is provided; unchanged otherwise | `layouts/auth/AuthSimpleLayout.spec.ts` *(planned)* |
 | R29/S29 inventory | script: no page resolves old-theme; mail excluded; orphans absent | `resources/js/layout-rules.spec.ts` or a new inventory spec *(planned, D19)* |
 | R28/S28 error page | the view renders for 403/404/500 with the landing literals and no `<img>`/`<svg>` illustration | `tests/Feature/ErrorPagesTest.php` *(planned; confirm none exists)* |
+| C3 rework order and sheet | sidebar markup precedes the app bar; one Escape closes the mobile sheet; `aria-current` values | `layouts/app/AppSidebarLayout.spec.ts`, `components/NavMain.spec.ts`, `components/ui/sidebar/SidebarMenuButton.spec.ts` *(planned)* |
+| C3 rework account button | accessible name kept when the visible name is hidden | `components/NavUser.spec.ts` *(planned)* |
+| C3 rework basket state | a `nothing_to_collect` row reads its translation | `pages/Member/Baskets/Index.spec.ts` |
 | R25 guards | no new test; Pest suites above re-run; handoff states "no PHP behaviour changed" | existing |
 | R27 seeder | new states asserted | `tests/Feature/Database/DemoSeederTest.php` |
 
@@ -1020,6 +1046,8 @@ extraction (D9 stands; revisit at the fifth copy, which this is: see D13). Runs 
 | C3 | 4 pages = 16 | 3 compositions = 6 | wallet empty/negative, long lines, sent/unsent basket, empty stock ≈ 12 | select on statement ≈ 4 | multi-role navigation (member, manager, finance), probes ≈ 10 | ≈ 45-60 |
 | C4 | 10 pages = 40 | 6 compositions = 12 | invalid/server-error forms, busy, 2FA setup, passkey list, delete dialog ≈ 24 | dialogs by keyboard ≈ 10 | system appearance, reduced motion, auth→app navigation ≈ 12 | ≈ 95-120 |
 | C5 | dashboard 4 + 3 error statuses × 2 appearances = 10 | 2 = 4 | per role dashboard ≈ 8 | none | first paint on `/`, `/login`, `/dashboard`, before/after promotion on one page per checkpoint (8), mobile menu navigation, icons ≈ 24 | ≈ 50-70 |
+
+C3 actual matrix: six manifests (106 earlier cases plus 146, 64 and 110 from T46), above the estimate in the C3 row. The rework adds probes to them, not a new family.
 
 **Assertions (per page, as slices 1 and 2):** `.reference-style.landing` count 1 on app pages (auth shell: its `landing` carrier, D15); `.pilot-theme:not(.landing)` count 0 on migrated pages; `.welcome-page` count 0 off Welcome;
 `#main-content h1:not(.sr-only)` size per composition (24 px under `pilot-t44-page`, else `pilot-title-compact`, D6 precedent); contrast on H1, muted, error, buttons, badges, field border, select popup item and highlight; 44 px
@@ -1065,6 +1093,9 @@ Names are fixed so reruns stay idempotent (the seeder is guarded by the demo tra
 | Orphan list changes during the slice | OQ8 | D19: re-run `rg` at each checkpoint start and at C5 |
 | Seeder additions change dashboard counts | `DemoSeederTest.php` (slice 2 note) | create after cycles; run the whole file |
 | Behaviour regression on money/auth | R25 | presentation-only diff review; Pest suites unchanged and listed per task |
+| The C3 shell reorder moves layout | header precedes sidebar in `AppSidebarLayout.vue` | bounding boxes compared at four widths, expanded and collapsed |
+| Causes fixed only on C3 remain on C1 and C2 | shared dividers, figures, popup highlight | recorded as a latent remainder in T50 (D24) |
+| C3 `verify` passes only after the whole rework | failed cases live in the new manifests | T50 runs the six manifests on the integrated base |
 | Mail templates touched by the inventory | `views/mail/*.blade.php` | excluded (Correction 5); non-goal |
 
 ## Decisions the plan proposes (to confirm)
@@ -1085,6 +1116,14 @@ Numbering continues from slice 2 (D6-D11).
 - **D22 — Approval granularity.** Recommendation: closure task per checkpoint presents the per-page measurement as text and asks one approval for the whole checkpoint in light and dark (R20 text); a page the user rejects is reworked inside the checkpoint (OQ5).
 - **D23 — `Member/Baskets/*` and `Manage/Roles/Index` admission.** Recommendation: add each name to both sets in its page task (Correction 6); no separate "bring to green first" step, since the intermediate look is the global look the page has today.
 
+- **D24 — Reach of the C3 content and popup fixes.** Decided: C3 only; the same causes on C1 and C2 pages are a latent remainder. Rejected: all landing pages now.
+- **D25 — Shell reading order.** Decided: sidebar, app bar, content in the DOM on every signed-in page. Rejected: keep the DOM and re-grade the order.
+- **D26 — Shared shell fixes.** Decided: one fix on every landing page, with a listed re-approval request in T50 (OQ6). Rejected: scope by C3 page name.
+- **D27 — Account button when space is short.** Decided: avatar only, name kept as accessible name. Rejected: wrap or abbreviate the name.
+- **D28 — Current-entry semantics.** Decided: `page` on the exact entry, `true` on the active entry of a child page, no visible change. Rejected: `page` for both; a visible mark.
+
+D24–D28 were decided by the user on 2026-11-28 (Q&A `history/2026-11-28T22-04-31.455Z-no-task-80354764-d414-4dfb-8b45-2fd8278c29da.md`).
+
 ## Ordering and dependencies
 
 Strict checkpoint order C1 → C2 → C3 → C4 → C5; each closure task needs every task of its checkpoint merged and the previous checkpoint's approval (R20).
@@ -1096,7 +1135,8 @@ C1:  C1-tracer ──► C1-list, C1-baskets-form, C1-finance-stock, C1-receptio
      C1-seeder (if needed) ───────────────────────────────────────────────────────────┘
 C2:  C2-tracer ──► C2-households, C2-producers-settings, C2-cycles, C2-stock-history ──► C2-closure
      C2-seeder ─────────────────────────────────────────────────────────────────────────┘
-C3:  C3-wallet ──► C3-member-pages ──► C3-closure         (wallet first: multi-role, select reuse)
+C3:  C3-wallet ──► C3-member-pages ──► C3-closure ──► C3-measurement (T46)   (wallet first: multi-role, select reuse)
+     T46 ──► {T47, T48 ──► T49} ──► T50 ──► (approval) ──► C4
 C4:  C4-tracer (auth shell + sign-in) ──► C4-auth-flows, C4-profile, C4-security ──► C4-closure
      C4-seeder ───────────────────────────────────────────────────────────────────────┘
 C5:  C5-dashboard, C5-orphans (independent) ──► C5-promotion ──► C5-closure
@@ -1130,6 +1170,10 @@ Names are proposals. IDs continue after T16 in `tasks.md` only after plan accept
 | `c3-wallet-statement-all-audiences` | C3 | R21, R22, R24, R25 (multi-role, cents); S23 | Tracer: fixture `rest-c3`; multi-role navigation |
 | `c3-member-baskets-and-stock-list` | C3 | R21, R22, R26 (`Stock/Index` spec); S23 | Needs the fixture; admits `Member/Baskets/*` to both sets (D23) |
 | `c3-acceptance-and-visual-approval` | C3 | R20, R27, R30; S23, S26, S27, S30 | All C3 tasks merged; seeder: handoff states "no change" if verified |
+| `c3-rework-page-content` (tracer) | C3 | R5, R7, R9, R22; S27 | After the C3 measurement |
+| `c3-rework-keyboard-and-sheet` | C3 | R6, R9, R23, R25, R30; S26, S27 | After the C3 measurement |
+| `c3-rework-shell-and-overlays` | C3 | R5, R7, R8, R23, R30; S26, S27 | Needs the shell order fixed |
+| `c3-rework-closure` | C3 | R20, R27, R30; S23, S26, S27, S30 | All rework tasks merged |
 | `c4-auth-shell-and-sign-in-cards`* | C4 | R21, R22, R23, R26 (`Login`, `ForgotPassword`, `ResetPassword` specs); S24, S26 | Tracer: variant plumbing for `AuthLayout` (D15), fixture `rest-c4`, three pages |
 | `c4-verification-confirmation-invitation` | C4 | R21, R22, R25, R26 (four specs); S24 | Needs the auth shell; `VerifyEmail`, `ConfirmPassword`, `TwoFactorChallenge`, `AcceptInvitation` |
 | `c4-profile-appearance-delete-account` | C4 | R21, R22, R25, R26 (`Profile`, `Appearance` specs); S25 | Needs the fixture; `DeleteUser` dialog |
