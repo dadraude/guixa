@@ -308,8 +308,8 @@ Fortify provider. Verified against `main` at 1ea9af88: 56 page files, 20 already
 | C5 Closure | Everyone | `Dashboard`, `Welcome` and its transition to sign-in and the app, `resources/views/errors/minimal.blade.php`, the first-paint background and the tab icons in `resources/views/app.blade.php`, the global theme, the removal of the older green opt-in and of the orphan layouts |
 
 Shared components used by pages of several checkpoints (`ui/button`, `ui/input`, `ui/label`, `ui/badge`, `Heading`, `InputError`, `StatusIndicator`,
-`ActiveSwitch`, `NativeDialog`, `MovementHistory`, `ui/dialog`, the toast, the shell menus, sheet and tooltips) change only under the landing rules; the pages that still use
-them outside the landing page set keep their current look until their checkpoint (R2, R23).
+`ActiveSwitch`, `NativeDialog`, `MovementHistory`, `ui/dialog`, the toast, the shell menus, sheet and tooltips) change only under the landing rules, apart from the shell
+corrections R23 names; the pages that still use them outside the landing page set keep their current look until their checkpoint (R2, R23).
 
 ### Requirements of slice 3-7
 
@@ -332,7 +332,14 @@ them outside the landing page set keep their current look until their checkpoint
   basket, an unpaid and a settled balance, a deactivated account or household, a role with no holder.
 - **R23 — Shared components change page-scoped until C5.** A change to a component used by pages outside the checkpoint is made through the landing
   scope, so that those pages keep their computed colours and fonts (R2). The check compares computed styles on a page of another checkpoint before and after.
-  Slice 1 and 2 pages keep their identity (regression, R30).
+  Slice 1 and 2 pages keep their identity (regression, R30). Three shell corrections that C3's R6 and R9 items require apply to every page in the
+  signed-in app shell, outside the landing scope too (`resources/js/app.ts` gives that shell to every page except `Welcome` and `auth/*`, so
+  `auth/VerifyEmail` and `auth/ConfirmPassword` get none): the sidebar precedes the app bar in the markup, with the shell layout rules that replace
+  those this order removes, so where the desktop sidebar shows, Tab reads the skip link, the sidebar, the app bar and the content; the navigation's
+  entries and section toggle buttons have no tooltip on a mobile sidebar, so one Escape closes it and focus returns to its trigger; and
+  `aria-current` is `page` on the entry of the current page and `true` on the entry the sidebar marks active for another page, one below it or one
+  attached to it (`alsoActiveOn`). Pages outside the checkpoint keep their computed colours and fonts; in that shell their unpainted boxes and the
+  app bar's computed margin differ.
 - **R24 — The select takes the identity.** The first checkpoint that uses a select (C1: `Finance/Baskets/Create`, `Receptions/Show`, `pickup/StockLines`, `pickup/ReturnLines` and `reception/AddAllocationForm`) owns
   theming `ui/select`, including its popup, which renders outside the page. Later checkpoints (C2, C3) reuse it. The popup shows the landing identity on a landing
   page and its current look on an old-theme page, in both appearances; keyboard selection, focus return and the options shown are unchanged.
@@ -340,7 +347,9 @@ them outside the landing page set keep their current look until their checkpoint
   totals (001 wallet and finance rules) are the same to the cent; validate, distribute and receive actions have the same effects; role assignment and removal (003) behave as before; a multi-role
   account sees a page in the landing identity only when that page is migrated, whichever role reached it (`Wallet/Statement` for a member, a manager or finance); sign-in,
   invitation, recovery, verification, password confirmation, two-factor and passkey flows, their destinations after success and the light, dark and system preference are unchanged.
-  Visual corrections that the work uncovers are allowed and recorded as a Deviation.
+  Visual corrections that the work uncovers are allowed and recorded as a Deviation. So are the three shell corrections R23 names, although they
+  change keyboard and assistive-technology behaviour and not only presentation. They keep what R10 lists, keyboard access under 003 R16 included:
+  the same controls stay reachable by keyboard, in a new Tab order.
 - **R26 — Tests stay green; gaps get coverage.** The existing PHP and Vitest tests of each checkpoint pass unchanged in meaning (R11). The pages without a page spec today
   (C1 `Finance/Baskets/Create`, `Finance/Stock/Movements`, `Receptions/Index`; C2 `Manage/Households/{Index,Show}`, `Manage/Producers/Index`, `Manage/Roles/Index` and `Manage/Settings`; C3 `Stock/Index`; every C4 page; C5 `Welcome`) get regression coverage for what the scenarios of their
   checkpoint observe (title, one primary action, error display) before they are declared done.
