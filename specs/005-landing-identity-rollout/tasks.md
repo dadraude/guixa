@@ -1080,7 +1080,7 @@ PHP guards for C3: `tests/Feature/Wallet/WalletPagesTest.php`, `tests/Feature/St
 - **Size.** Medium: about 120 to 220 authored lines (medium confidence).
 - **Limits.** No change to shared component markup, to `ui/*`, to the shell or to overlays; no selector that reaches a C1, C2, slice 1 or slice 2 page; no date format change (the ISO instants on the basket detail stay).
 - **Acceptance record.** One result per item with measured value; R5, R7, R9, R22 partly (these items); remainder T48, T49, T50.
-- **Status.** Done; per-item values in Change `history/2026-11-29T09-24-26.338Z-DRA-334-1520c56c-f094-422a-8506-e6240311831b.md`: ST-4, ST-12, BI-3, BI-8, BI-10, BS-3, BS-11, SK-1, SK-4 met (dividers 4.10 or more, tabular figures, stock quantities end together, translated state text). Remainder: T48, T49 (SH-2, SH-5 remain in the conditions manifest), T50. Demo seeder: no change.
+- **Status.** Done; per-item values in Change `history/2026-11-29T09-24-26.338Z-DRA-334-1520c56c-f094-422a-8506-e6240311831b.md`: ST-4, ST-12, BI-3, BI-8, BI-10, BS-3, BS-11, SK-1, SK-4 met (dividers 4.10 or more, tabular figures, stock quantities end together, translated state text). Remainder: T49 (SH-2, SH-5 in the conditions manifest; AM-2, AM-7, SP-4 in the overlays manifest), T50. Demo seeder: no change.
 
 ### T48 Follow reading order and close the navigation sheet on the C3 pages
 
