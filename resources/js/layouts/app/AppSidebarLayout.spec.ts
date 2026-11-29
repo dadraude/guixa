@@ -23,9 +23,8 @@ vi.mock('@inertiajs/vue3', () => ({
                 ),
     }),
     usePage: () => ({
-        component: 'Wallet/Statement',
         url: '/wallet',
-        props: { sidebarOpen: true, auth: { areas: [{ role: 'member' }] } },
+        props: { sidebarOpen: true, roleAreas: [{ role: 'member' }] },
     }),
 }));
 
@@ -68,5 +67,11 @@ describe('signed-in shell', () => {
 
         expect(regions).toEqual(['skip link', 'sidebar', 'app bar', 'content']);
         expect(controls[1]?.getAttribute('aria-label')).toBe('Guixa');
+        // The member's own entry proves the sidebar rendered the account this order is read for.
+        expect(
+            controls
+                .filter((control) => regionOf(control) === 'sidebar')
+                .map((control) => control.getAttribute('href')),
+        ).toContain('/wallet');
     });
 });

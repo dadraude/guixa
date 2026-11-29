@@ -10,7 +10,7 @@ import {
 import { installTranslations } from '@/lib/i18n';
 import NavMain from './NavMain.vue';
 
-const inertia = vi.hoisted(() => ({ page: { url: '/', props: {} } }));
+const inertia = vi.hoisted(() => ({ page: { url: '/' } }));
 
 vi.mock('@inertiajs/vue3', async () => {
     const { defineComponent, h, reactive } = await import('vue');

@@ -2659,14 +2659,7 @@ html.dark:has(.reference-style)
 /* A trail taller than the trigger (200 % text) must start beside it, or Tab reads its first crumb too late.
    Above 48rem only: at 768 px the offset app bar wraps its trail at any text size and already reads in order. */
 @media (width > 48rem) {
-    .reference-style .material-app-bar [data-sidebar='trigger'] {
+    .landing .material-app-bar [data-sidebar='trigger'] {
         align-self: flex-start;
-    }
-
-    .reference-style .reference-app-bar-trail {
-        display: flex;
-        min-height: 2.75rem;
-        flex-direction: column;
-        justify-content: center;
     }
 }
