@@ -67,6 +67,25 @@ describe('member basket list', () => {
         expect(html).not.toContain('/finance/');
     });
 
+    it('reads a nothing_to_collect basket by its translated label, not the raw status (BI-8, R9, S27)', async () => {
+        const html = await render([
+            {
+                id: 'basket-one',
+                householdName: 'La Figuera',
+                state: 'validated',
+                status: 'nothing_to_collect',
+                totalCents: 0,
+                createdAt: '2026-10-30 10:00',
+                validatedAt: null,
+                pendingCollection: false,
+            },
+        ]);
+        expect(html).toMatch(
+            /data-test="status-nothing_to_collect"[^>]*>.*Res per recollir/s,
+        );
+        expect(html).not.toMatch(/>\s*nothing_to_collect\s*</);
+    });
+
     it('translates the empty state without creating an action', async () => {
         const html = await render([]);
         expect(html).toContain('Encara no hi ha cap cistella.');

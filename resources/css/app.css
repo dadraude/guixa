@@ -2663,3 +2663,92 @@ html.dark:has(.reference-style)
         align-self: flex-start;
     }
 }
+
+/* 005 T47 */
+/*
+ * C3 page content (D24): record dividers read 3:1 against their surface through the field-border token, only where a C3
+ * page draws them. `--material-divider` (12 % of the text colour) stays the divider of every other page. The wallet
+ * statement is the one table without `data-test` (the movement history and notices carry one), so it limits the rule to
+ * itself; its rows are cards below 52rem and table rows above, and both lines take the colour here.
+ */
+.landing .pilot-wallet-table:not([data-test]) tbody tr {
+    border-color: var(--input);
+}
+
+.landing .pilot-wallet-table:not([data-test]) tbody tr:not(:last-child) td {
+    border-bottom-color: var(--input);
+}
+
+.landing .pilot-wallet-table:not([data-test]) tbody td:first-child {
+    font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Member basket list and detail (Member/Baskets/{Index,Show}), limited to the member page root: the Finance baskets carry
+ * the same `basket-list`, line and history components under `pilot-manager-page` and keep their own dividers and figures.
+ * The detail page is the only member page with `basket-balance`, so it anchors the rules of its components. The dates
+ * and quantities of the lines and histories inherit tabular figures from their section; amounts already carry them.
+ */
+.landing
+    .pilot-layout-page:not(.pilot-manager-page)
+    [data-test='basket-list']
+    > li
+    + li {
+    border-top-color: var(--input);
+}
+
+.landing
+    .pilot-layout-page:not(.pilot-manager-page)
+    [data-test='basket-list']
+    .pilot-list-row-body
+    > span {
+    font-variant-numeric: tabular-nums;
+}
+
+.landing
+    .pilot-layout-page:not(.pilot-manager-page):has(
+        [data-test='basket-balance']
+    )
+    :is(
+        [data-test='weekly-lines'],
+        [data-test='stock-lines'],
+        [data-test='return-lines'],
+        [data-test='basket-correction-history'],
+        [data-test='collection-history']
+    )
+    li
+    + li {
+    border-top-color: var(--input);
+}
+
+.landing
+    .pilot-layout-page:not(.pilot-manager-page):has(
+        [data-test='basket-balance']
+    )
+    :is(
+        [data-test='weekly-lines'],
+        [data-test='stock-lines'],
+        [data-test='return-lines'],
+        [data-test='basket-adjustments'],
+        [data-test='collection-panel']
+    ) {
+    font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Stock list (Stock/Index): `stock-offer` exists on this page only. Its dividers take the field-border token, and from
+ * 40rem the sold-out badge sits before the quantity, so every quantity ends on the same edge (below 40rem the row is one
+ * column and every quantity starts on the same edge).
+ */
+.landing .divide-y > [data-test='stock-offer']:not(:last-child) {
+    border-bottom-color: var(--input);
+}
+
+@media (min-width: 40rem) {
+    .landing
+        [data-test='stock-offer']
+        > div:last-child
+        > [data-test='stock-sold-out'] {
+        order: -1;
+    }
+}

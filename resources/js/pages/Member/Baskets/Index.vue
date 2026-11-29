@@ -11,6 +11,7 @@ import { formatEventDateTime } from '@/lib/locale';
 defineProps<{ baskets: App.Http.BasketSummaryRow[]; pending: boolean }>();
 const statusLabels: Record<string, string> = {
     draft: trans('In preparation'),
+    nothing_to_collect: trans('Nothing to collect'),
     reversed: trans('Goods fully reversed'),
     validated: trans('Pending collection'),
     collected: trans('Collected'),
