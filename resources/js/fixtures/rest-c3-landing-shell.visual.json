@@ -1858,7 +1858,12 @@
                                         "selector": "[data-mobile=\"true\"]",
                                         "count": 1
                                     }
-                                ]
+                                ],
+                                "layout": {
+                                    "root": "body",
+                                    "panels": "[data-mobile=\"true\"]",
+                                    "content": "[data-mobile=\"true\"] .reference-sidebar-brand, [data-mobile=\"true\"] .reference-sidebar-brand span, [data-mobile=\"true\"] .reference-sidebar-brand svg"
+                                }
                             },
                             {
                                 "press": "Tab",
@@ -1868,7 +1873,12 @@
                                         "count": 1,
                                         "text": "Inici"
                                     }
-                                ]
+                                ],
+                                "layout": {
+                                    "root": "body",
+                                    "panels": "[data-mobile=\"true\"]",
+                                    "content": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus span, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus svg"
+                                }
                             },
                             {
                                 "press": "Tab",
@@ -1878,7 +1888,12 @@
                                         "count": 1,
                                         "text": "Comandes i moneder"
                                     }
-                                ]
+                                ],
+                                "layout": {
+                                    "root": "body",
+                                    "panels": "[data-mobile=\"true\"]",
+                                    "content": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus span, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus svg"
+                                }
                             },
                             {
                                 "press": "Enter",
@@ -1899,7 +1914,12 @@
                                         "count": 1,
                                         "text": "Comandes"
                                     }
-                                ]
+                                ],
+                                "layout": {
+                                    "root": "body",
+                                    "panels": "[data-mobile=\"true\"]",
+                                    "content": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus span, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus svg"
+                                }
                             },
                             {
                                 "press": "Tab",
@@ -1909,7 +1929,12 @@
                                         "count": 1,
                                         "text": "Les meves cistelles"
                                     }
-                                ]
+                                ],
+                                "layout": {
+                                    "root": "body",
+                                    "panels": "[data-mobile=\"true\"]",
+                                    "content": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus span, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus svg"
+                                }
                             },
                             {
                                 "press": "Tab",
@@ -1919,7 +1944,12 @@
                                         "count": 1,
                                         "text": "Catàleg d’estoc"
                                     }
-                                ]
+                                ],
+                                "layout": {
+                                    "root": "body",
+                                    "panels": "[data-mobile=\"true\"]",
+                                    "content": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus span, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus svg"
+                                }
                             },
                             {
                                 "press": "Tab",
@@ -1929,7 +1959,12 @@
                                         "count": 1,
                                         "text": "Moneder"
                                     }
-                                ]
+                                ],
+                                "layout": {
+                                    "root": "body",
+                                    "panels": "[data-mobile=\"true\"]",
+                                    "content": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus span, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus svg"
+                                }
                             },
                             {
                                 "press": "Tab",
@@ -1939,7 +1974,12 @@
                                         "count": 1,
                                         "text": "Cooperativa"
                                     }
-                                ]
+                                ],
+                                "layout": {
+                                    "root": "body",
+                                    "panels": "[data-mobile=\"true\"]",
+                                    "content": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus span, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus svg"
+                                }
                             },
                             {
                                 "press": "Tab",
@@ -1949,7 +1989,12 @@
                                         "count": 1,
                                         "text": "Cicles"
                                     }
-                                ]
+                                ],
+                                "layout": {
+                                    "root": "body",
+                                    "panels": "[data-mobile=\"true\"]",
+                                    "content": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus span, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus svg"
+                                }
                             },
                             {
                                 "press": "Tab",
@@ -1959,7 +2004,12 @@
                                         "count": 1,
                                         "text": "Recepcions"
                                     }
-                                ]
+                                ],
+                                "layout": {
+                                    "root": "body",
+                                    "panels": "[data-mobile=\"true\"]",
+                                    "content": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus span, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus svg"
+                                }
                             },
                             {
                                 "press": "Tab",
@@ -1969,7 +2019,12 @@
                                         "count": 1,
                                         "text": "Unitats de convivència"
                                     }
-                                ]
+                                ],
+                                "layout": {
+                                    "root": "body",
+                                    "panels": "[data-mobile=\"true\"]",
+                                    "content": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus span, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus svg"
+                                }
                             },
                             {
                                 "press": "Tab",
@@ -1979,7 +2034,12 @@
                                         "count": 1,
                                         "text": "Cistelles"
                                     }
-                                ]
+                                ],
+                                "layout": {
+                                    "root": "body",
+                                    "panels": "[data-mobile=\"true\"]",
+                                    "content": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus span, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus svg"
+                                }
                             },
                             {
                                 "press": "Tab",
@@ -1989,7 +2049,12 @@
                                         "count": 1,
                                         "text": "Catàleg i estoc"
                                     }
-                                ]
+                                ],
+                                "layout": {
+                                    "root": "body",
+                                    "panels": "[data-mobile=\"true\"]",
+                                    "content": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus span, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus svg"
+                                }
                             },
                             {
                                 "press": "Enter",
@@ -2010,7 +2075,12 @@
                                         "count": 1,
                                         "text": "Productors"
                                     }
-                                ]
+                                ],
+                                "layout": {
+                                    "root": "body",
+                                    "panels": "[data-mobile=\"true\"]",
+                                    "content": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus span, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus svg"
+                                }
                             },
                             {
                                 "press": "Tab",
@@ -2020,7 +2090,12 @@
                                         "count": 1,
                                         "text": "Estoc"
                                     }
-                                ]
+                                ],
+                                "layout": {
+                                    "root": "body",
+                                    "panels": "[data-mobile=\"true\"]",
+                                    "content": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus span, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus svg"
+                                }
                             },
                             {
                                 "press": "Tab",
@@ -2030,7 +2105,12 @@
                                         "count": 1,
                                         "text": "Envasos retornables"
                                     }
-                                ]
+                                ],
+                                "layout": {
+                                    "root": "body",
+                                    "panels": "[data-mobile=\"true\"]",
+                                    "content": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus span, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus svg"
+                                }
                             },
                             {
                                 "press": "Tab",
@@ -2040,7 +2120,12 @@
                                         "count": 1,
                                         "text": "Administració"
                                     }
-                                ]
+                                ],
+                                "layout": {
+                                    "root": "body",
+                                    "panels": "[data-mobile=\"true\"]",
+                                    "content": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus span, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus svg"
+                                }
                             },
                             {
                                 "press": "Enter",
@@ -2061,7 +2146,12 @@
                                         "count": 1,
                                         "text": "Comptes"
                                     }
-                                ]
+                                ],
+                                "layout": {
+                                    "root": "body",
+                                    "panels": "[data-mobile=\"true\"]",
+                                    "content": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus span, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus svg"
+                                }
                             },
                             {
                                 "press": "Tab",
@@ -2071,7 +2161,12 @@
                                         "count": 1,
                                         "text": "Rols"
                                     }
-                                ]
+                                ],
+                                "layout": {
+                                    "root": "body",
+                                    "panels": "[data-mobile=\"true\"]",
+                                    "content": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus span, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus svg"
+                                }
                             },
                             {
                                 "press": "Tab",
@@ -2090,7 +2185,7 @@
                                 "layout": {
                                     "root": "body",
                                     "panels": "[data-mobile=\"true\"]",
-                                    "content": "[data-mobile=\"true\"] :is(.reference-sidebar-brand,[data-sidebar=\"menu-button\"]), [data-mobile=\"true\"] :is(.reference-sidebar-brand,[data-sidebar=\"menu-button\"]) span, [data-mobile=\"true\"] :is(.reference-sidebar-brand,[data-sidebar=\"menu-button\"]) svg"
+                                    "content": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus span, [data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus svg"
                                 }
                             }
                         ]

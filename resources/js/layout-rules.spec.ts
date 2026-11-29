@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vite-plus/test';
 
 // Files already migrated to the plan's layout rules (plan.md "Layout rules").
@@ -194,5 +195,38 @@ describe('layout rules static check', () => {
         expect(offGridClasses(sources[`/resources/js/${file}`])).toEqual(
             retainedT46Spacing[file] ?? [],
         );
+    });
+});
+
+// 005 T48 may leave outside .landing only what replaces a shell rule the reordered markup removed.
+// Read from disk: the test runner replaces imported stylesheets with an empty string.
+const appCss = readFileSync('resources/css/app.css', 'utf8');
+
+const shellReplacementSelectors = [
+    '.material-app-column',
+    ".material-app-column > [data-slot='sidebar-inset']",
+    ".reference-style:not(:has([data-slot='sidebar'][data-state])) .material-app-bar",
+];
+
+function selectorsOfSubBlock(css: string, task: string): string[] {
+    const start = css.indexOf(`/* 005 ${task}`);
+    if (start < 0) return [];
+    const next = css.indexOf('/* 005 T', start + 1);
+    return css
+        .slice(start, next < 0 ? undefined : next)
+        .replace(/\/\*[\s\S]*?\*\//g, '')
+        .split(/[{}]/)
+        .filter((_, index, parts) => index < parts.length - 1)
+        .map((part) => part.split(';').at(-1)!.replace(/\s+/g, ' ').trim())
+        .filter((part) => part !== '' && !part.startsWith('@'))
+        .flatMap((part) => part.split(',').map((selector) => selector.trim()));
+}
+
+describe('shell rule scope', () => {
+    it('keeps the 005 T48 rules under .landing, apart from the replaced shell rules', () => {
+        const unscoped = selectorsOfSubBlock(appCss, 'T48').filter(
+            (selector) => !selector.startsWith('.landing '),
+        );
+        expect(unscoped).toEqual(shellReplacementSelectors);
     });
 });
