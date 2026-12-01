@@ -1118,7 +1118,7 @@ PHP guards for C3: `tests/Feature/Wallet/WalletPagesTest.php`, `tests/Feature/St
   - Overlay and shell manifests show no failure for these items; together with T48 the six C3 manifests have no failing or unverified case that is not owned by T47.
   - Computed colours, fonts and sizes on `settings/Profile`, `auth/Login`, `Dashboard` and on a `selects.visual.json` old-theme popup equal base (S26); a before and after table lists every changed computed value on one slice 1, one slice 2, one C1 and one C2 page, and the slice 1, slice 2, C1 and C2 manifests pass (R30).
   - Vitest, type check, `layout-rules.spec.ts` green; demo seeder: no change.
-- **First checkpoint.** Run the shell manifest at base, record the account button failure at 375 px light, then pass it with the name still exposed to assistive technology.
+- **First checkpoint.** Run the conditions manifest at base, record the account button failure at 375 px light, then pass it with the name still exposed to assistive technology (manifest corrected: `history/2026-12-01T12-52-58.558Z-DRA-336-a93b558f-b689-448f-bd5f-424bb7becf39.md`).
 - **Size.** Medium: about 150 to 300 authored lines (medium confidence).
 - **Limits.** All look changes under `.landing`; no token value change; no `ui/select` or `ui/dropdown-menu` markup change; select popups other than the statement's unchanged; no inner-halo or field-border rework.
 - **Acceptance record.** One result per item; the changed computed values on earlier approved pages, as the list T50 puts to the user (OQ6); remainder T50.

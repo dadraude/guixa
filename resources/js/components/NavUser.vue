@@ -14,9 +14,15 @@ import {
 } from '@/components/ui/sidebar';
 import UserInfo from '@/components/UserInfo.vue';
 import UserMenuContent from '@/components/UserMenuContent.vue';
+import { usePilotVariantClass } from '@/composables/usePilotTheme';
 
 const page = usePage();
 const user = computed(() => page.props.auth.user);
+const pilotVariant = usePilotVariantClass();
+// Only a landing app bar shows the avatar alone, whose initials name nobody; other pages keep their markup.
+const accountLabel = computed(() =>
+    pilotVariant.value === 'landing' ? user.value.name : undefined,
+);
 </script>
 
 <template>
@@ -25,6 +31,7 @@ const user = computed(() => page.props.auth.user);
             <DropdownMenu>
                 <DropdownMenuTrigger as-child>
                     <SidebarMenuButton
+                        :aria-label="accountLabel"
                         size="lg"
                         class="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
                         data-test="sidebar-menu-button"

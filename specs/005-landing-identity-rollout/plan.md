@@ -919,7 +919,7 @@ The probe set shrinks to none at C5 (promotion); R30 re-measures one slice 1 and
 
 C3 rework (D25, D26): shell corrections reach earlier approved landing pages through the landing scope, handled as OQ6 states (Deviation, R30 re-measurement, user
 re-approval of changed computed values). Pages not yet migrated keep computed colours and fonts; keyboard and semantic corrections reach them and are probed.
-The wording of R23 in `spec.md` is not changed; whether it needs to name this case is open (Q&A `history/2026-11-28T22-04-31.455Z-no-task-80354764-d414-4dfb-8b45-2fd8278c29da.md`).
+On 2026-12-01 the user decided that R23 names this case (Q&A `history/2026-12-01T12-52-58.521Z-DRA-336-d196331e-a47c-4d0a-9cdc-7bf7b5141424.md`); `spec.md` takes that wording in a spec-sync change after T49 is published.
 
 ### R24 — The select takes the identity (S20)
 
@@ -994,8 +994,8 @@ page content (tracer, T47), keyboard order and navigation sheet (T48), shell con
 | Reading order | Sidebar before app bar in the DOM, visible shell boxes unchanged; above 48rem on landing pages the trigger stays beside a tall breadcrumb trail (D25, D26; `history/2026-11-28T23-45-23.656Z-DRA-335-86fbb10e-7443-4adb-a091-b231356aa2e7.md`, `history/2026-11-29T00-41-22.758Z-DRA-335-22d7a16d-d1f7-46ca-8551-f5e8cf7bcef6.md`) |
 | Navigation sheet | No tooltip wrapper on a mobile sidebar (cause confirmed by the T48 spec) |
 | Current entry | `aria-current` `page` on the exact entry, `true` on the active entry of a child page (D28) |
-| Skip link | Focus ring drawn inside the link's own fill, under `.landing` (runner reading unverified) |
-| Account button | Compact by an app-bar container query, accessible name kept (D27) |
+| Skip link | Focus ring drawn inside the link's own fill, under `.landing` |
+| Account button | Avatar only below 28rem of app bar content (container query); accessible name set with the landing variant (D27; `history/2026-12-01T12-52-58.558Z-DRA-336-a93b558f-b689-448f-bd5f-424bb7becf39.md`) |
 | Account menu and statement popup | Separators and long text under `.landing`; highlighted receipt option filled |
 | Two `sheet-open` cases outside the 20 | T48 judges each entry scrolled into view; a Deviation, no product change |
 

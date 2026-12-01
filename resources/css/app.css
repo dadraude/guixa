@@ -2752,3 +2752,72 @@ html.dark:has(.reference-style)
         order: -1;
     }
 }
+
+/* 005 T49 */
+/*
+ * Account button (D27): the room it has is the app bar's, which a viewport breakpoint does not tell, since the sidebar
+ * takes part of the viewport and enlarged text takes part of the rest. Measured: the name is cut at 26rem of app bar
+ * content with 200 % text, and 768 px at 100 %, where it fits, leaves 29rem. Below 28rem it shows the avatar only.
+ */
+.landing .material-app-bar {
+    container: material-app-bar / inline-size;
+}
+
+@container material-app-bar (width < 28rem) {
+    .landing .material-app-bar-user {
+        width: 3rem;
+    }
+
+    .landing .material-app-bar-user [data-sidebar='menu-button'] > .grid,
+    .landing
+        .material-app-bar-user
+        [data-sidebar='menu-button']
+        > svg:last-child {
+        display: none;
+    }
+}
+
+@container material-app-bar (width >= 28rem) {
+    .landing .material-app-bar-user {
+        width: 12rem;
+    }
+}
+
+/*
+ * Skip link (D26): the fixed link lies over the app bar or the sidebar, so its ring is drawn inside its own fill, which
+ * decides the contrast on every surface.
+ */
+.landing .material-skip-link:focus-visible {
+    outline: 2px solid var(--primary-foreground);
+    outline-offset: -4px;
+}
+
+/* Account menu (D26), told apart from other menus by its sign-out entry: separators at 3:1, name and email in full. */
+.landing[data-slot='dropdown-menu-content']:has([data-test='logout-button'])
+    [data-slot='dropdown-menu-separator'] {
+    background: var(--input);
+}
+
+.landing[data-slot='dropdown-menu-content']:has([data-test='logout-button'])
+    [data-slot='dropdown-menu-label']
+    .grid {
+    min-width: 0;
+}
+
+.landing[data-slot='dropdown-menu-content']:has([data-test='logout-button'])
+    [data-slot='dropdown-menu-label']
+    .truncate {
+    overflow: visible;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* Statement receipt popup only (D24): the highlighted option takes the primary pair, 3:1 against the popup. */
+.landing.wallet-receipt-menu [data-slot='select-item']:focus,
+.landing.wallet-receipt-menu [data-slot='select-item']:focus svg {
+    color: var(--primary-foreground);
+}
+
+.landing.wallet-receipt-menu [data-slot='select-item']:focus {
+    background: var(--primary);
+}
