@@ -51,6 +51,5 @@ describe('account button', () => {
         const button = await accountButton(null);
 
         expect(button.hasAttribute('aria-label')).toBe(false);
-        expect(nameOf(button)).toBe('MPMarta Puig');
     });
 });

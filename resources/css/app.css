@@ -2755,17 +2755,31 @@ html.dark:has(.reference-style)
 
 /* 005 T49 */
 /*
- * Account button (D27): the room it has is the app bar's, which a viewport breakpoint does not tell, since the sidebar
- * takes part of the viewport and enlarged text takes part of the rest. Measured: the name is cut at 26rem of app bar
- * content with 200 % text, and 768 px at 100 %, where it fits, leaves 29rem. Below 28rem it shows the avatar only.
+ * Account button (D27): avatar only where the name does not fit. A viewport breakpoint does not tell that, since the
+ * sidebar and enlarged text take their part, and neither does the app bar alone, since each page's breadcrumb trail
+ * takes another. So the box flexes as it did from 48rem of viewport and decides by the width it is left with: 5rem of
+ * padding, avatar, gaps and chevron, plus the 4.52rem a name as short as "Maria Soler" takes whole.
  */
 .landing .material-app-bar {
     container: material-app-bar / inline-size;
 }
 
-@container material-app-bar (width < 28rem) {
+.landing .material-app-bar-user {
+    width: 12rem;
+    min-width: 3rem;
+    container: material-app-bar-user / inline-size;
+}
+
+/* Under this no page leaves room for a name, so the box gives its width back to the rest of the app bar. */
+@container material-app-bar (width < 21.5rem) {
     .landing .material-app-bar-user {
         width: 3rem;
+    }
+}
+
+@container material-app-bar-user (width < 9.52rem) {
+    .landing .material-app-bar-user [data-sidebar='menu-button'] {
+        justify-content: flex-end;
     }
 
     .landing .material-app-bar-user [data-sidebar='menu-button'] > .grid,
@@ -2774,12 +2788,6 @@ html.dark:has(.reference-style)
         [data-sidebar='menu-button']
         > svg:last-child {
         display: none;
-    }
-}
-
-@container material-app-bar (width >= 28rem) {
-    .landing .material-app-bar-user {
-        width: 12rem;
     }
 }
 

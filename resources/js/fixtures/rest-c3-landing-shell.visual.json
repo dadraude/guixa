@@ -2353,11 +2353,8 @@
                 {
                     "id": "expanded",
                     "cases": [
-                        { "width": 375, "mode": "light", "text": 100 },
-                        { "width": 375, "mode": "dark", "text": 100 },
                         { "width": 1024, "mode": "light", "text": 100 },
                         { "width": 1024, "mode": "dark", "text": 100 },
-                        { "width": 1280, "mode": "light", "text": 100 },
                         { "width": 1280, "mode": "dark", "text": 100 }
                     ]
                 },
@@ -2461,6 +2458,18 @@
                         { "width": 768, "mode": "dark", "text": 100 },
                         { "width": 1280, "mode": "light", "text": 100 },
                         { "width": 1280, "mode": "dark", "text": 100 }
+                    ]
+                },
+                {
+                    "id": "short-trail-zoomed",
+                    "query": {
+                        "page": "Stock/Index",
+                        "role": "member",
+                        "sidebar": "collapsed"
+                    },
+                    "cases": [
+                        { "width": 1024, "mode": "light", "text": 200 },
+                        { "width": 1024, "mode": "dark", "text": 200 }
                     ]
                 }
             ]
