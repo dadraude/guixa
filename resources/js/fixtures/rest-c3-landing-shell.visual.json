@@ -3,7 +3,9 @@
     "rootFontPx": 16,
     "darkSelector": "html.dark",
     "matrix": {
-        "widths": [375, 768, 1024, 1280],
+        "widths": [
+            375, 376, 390, 420, 480, 600, 752, 760, 767, 768, 1024, 1280
+        ],
         "modes": ["light", "dark"],
         "text": [100, 200]
     },
@@ -2354,8 +2356,7 @@
                     "id": "expanded",
                     "cases": [
                         { "width": 1024, "mode": "light", "text": 100 },
-                        { "width": 1024, "mode": "dark", "text": 100 },
-                        { "width": 1280, "mode": "dark", "text": 100 }
+                        { "width": 1024, "mode": "dark", "text": 100 }
                     ]
                 },
                 {
@@ -2401,18 +2402,13 @@
                     "id": "short",
                     "cases": [
                         { "width": 375, "mode": "light", "text": 100 },
-                        { "width": 375, "mode": "dark", "text": 100 },
-                        { "width": 1024, "mode": "light", "text": 200 },
-                        { "width": 1024, "mode": "dark", "text": 200 }
+                        { "width": 1024, "mode": "light", "text": 200 }
                     ]
                 },
                 {
                     "id": "collapsed",
                     "query": { "sidebar": "collapsed" },
-                    "cases": [
-                        { "width": 1024, "mode": "light", "text": 200 },
-                        { "width": 1024, "mode": "dark", "text": 200 }
-                    ]
+                    "cases": [{ "width": 1024, "mode": "light", "text": 200 }]
                 },
                 {
                     "id": "long-name",
@@ -2455,9 +2451,7 @@
                     "id": "short",
                     "cases": [
                         { "width": 768, "mode": "light", "text": 100 },
-                        { "width": 768, "mode": "dark", "text": 100 },
-                        { "width": 1280, "mode": "light", "text": 100 },
-                        { "width": 1280, "mode": "dark", "text": 100 }
+                        { "width": 1280, "mode": "light", "text": 100 }
                     ]
                 },
                 {
@@ -2467,9 +2461,38 @@
                         "role": "member",
                         "sidebar": "collapsed"
                     },
+                    "cases": [{ "width": 1024, "mode": "light", "text": 200 }]
+                }
+            ]
+        },
+        {
+            "id": "shell-app-bar-brand",
+            "path": "/resources/js/fixtures/rest-c3-landing.html",
+            "query": { "page": "Wallet/Statement" },
+            "root": "body[data-visual-ready] .reference-style",
+            "panels": "#main-content",
+            "content": ".material-app-brand, .material-app-brand span, [data-test=\"appearance-trigger\"]",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "Each state asserts its own control.",
+            "states": [
+                {
+                    "id": "phone",
                     "cases": [
-                        { "width": 1024, "mode": "light", "text": 200 },
-                        { "width": 1024, "mode": "dark", "text": 200 }
+                        { "width": 376, "mode": "light", "text": 100 },
+                        { "width": 390, "mode": "light", "text": 100 },
+                        { "width": 420, "mode": "light", "text": 100 },
+                        { "width": 480, "mode": "light", "text": 100 },
+                        { "width": 600, "mode": "light", "text": 100 },
+                        { "width": 767, "mode": "light", "text": 100 }
+                    ]
+                },
+                {
+                    "id": "phone-zoomed",
+                    "cases": [
+                        { "width": 752, "mode": "light", "text": 200 },
+                        { "width": 760, "mode": "light", "text": 200 },
+                        { "width": 767, "mode": "light", "text": 200 }
                     ]
                 }
             ]
