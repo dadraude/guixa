@@ -2774,13 +2774,20 @@ html.dark:has(.reference-style)
  * The groups of the app bar share its width, and the account box shrinking must not push either over the other.
  * Below 48rem the leading group is the trigger and the brand (9.325rem), which "Guixa" must not leave: it keeps its
  * width where it fits beside the trailing group's least, 2.75rem of appearance button, 0.5rem and the 3rem box, and the
- * 1rem between them, 16.6rem.
+ * 1rem between them, 16.6rem. From 48rem the trailing group keeps that least, 6.25rem, so the trail takes what is left
+ * and the breadcrumb does not run under the appearance button when text is enlarged.
  */
 @media (width < 48rem) {
     @container material-app-bar (width >= 16.6rem) {
         .landing .material-app-bar > :first-child {
             flex: none;
         }
+    }
+}
+
+@media (width >= 48rem) {
+    .landing .material-app-bar > :last-child {
+        min-width: 6.25rem;
     }
 }
 

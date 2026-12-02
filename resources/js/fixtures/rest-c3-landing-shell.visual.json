@@ -2486,6 +2486,34 @@
                     "cases": [{ "width": 752, "mode": "light", "text": 200 }]
                 }
             ]
+        },
+        {
+            "id": "shell-app-bar-trailing",
+            "path": "/resources/js/fixtures/rest-c3-landing.html",
+            "query": { "page": "Wallet/Statement" },
+            "root": "body[data-visual-ready] .reference-style",
+            "panels": "#main-content",
+            "content": "[data-test=\"appearance-trigger\"]",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "Layout only.",
+            "states": [
+                {
+                    "id": "zoomed",
+                    "cases": [
+                        { "width": 768, "mode": "light", "text": 200 },
+                        { "width": 1024, "mode": "light", "text": 200 }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[data-test=\"material-app-bar\"] > :last-child",
+                                "minWidth": 192
+                            }
+                        ]
+                    }
+                }
+            ]
         }
     ]
 }
