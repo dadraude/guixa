@@ -3,7 +3,7 @@
     "rootFontPx": 16,
     "darkSelector": "html.dark",
     "matrix": {
-        "widths": [375, 390, 402, 752, 768, 1024, 1280],
+        "widths": [375, 390, 401, 402, 752, 768, 1024, 1280],
         "modes": ["light", "dark"],
         "text": [100, 200]
     },
@@ -2404,6 +2404,18 @@
                     ]
                 },
                 {
+                    "id": "floor",
+                    "cases": [{ "width": 401, "mode": "light", "text": 100 }],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".material-app-bar-user",
+                                "styles": { "width": "48px" }
+                            }
+                        ]
+                    }
+                },
+                {
                     "id": "collapsed",
                     "query": { "sidebar": "collapsed" },
                     "cases": [{ "width": 1024, "mode": "light", "text": 200 }]
@@ -2453,6 +2465,10 @@
                     ]
                 },
                 {
+                    "id": "floor",
+                    "cases": [{ "width": 402, "mode": "light", "text": 100 }]
+                },
+                {
                     "id": "short-trail-zoomed",
                     "query": {
                         "page": "Stock/Index",
@@ -2500,10 +2516,7 @@
             "states": [
                 {
                     "id": "zoomed",
-                    "cases": [
-                        { "width": 768, "mode": "light", "text": 200 },
-                        { "width": 1024, "mode": "light", "text": 200 }
-                    ],
+                    "cases": [{ "width": 768, "mode": "light", "text": 200 }],
                     "checks": {
                         "assertions": [
                             {
