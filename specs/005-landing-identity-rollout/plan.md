@@ -995,7 +995,7 @@ page content (tracer, T47), keyboard order and navigation sheet (T48), shell con
 | Navigation sheet | No tooltip wrapper on a mobile sidebar (cause confirmed by the T48 spec) |
 | Current entry | `aria-current` `page` on the exact entry, `true` on the active entry of a child page (D28) |
 | Skip link | Focus ring drawn inside the link's own fill, under `.landing` |
-| Account button | Avatar only where the name does not fit (container queries on the account box, floor on the app bar); accessible name set with the landing variant (D27; `history/2026-12-01T15-24-41.406Z-DRA-336-343e68a4-2dac-4f50-bf68-34b94a3f15df.md`) |
+| Account button | Avatar only where the name does not fit (container queries on the account box, floor of 23.1rem on the app bar); accessible name set with the landing variant (D27; `history/2026-12-01T15-24-41.406Z-DRA-336-343e68a4-2dac-4f50-bf68-34b94a3f15df.md`, whose 21.5rem floor and widths are superseded by `history/2026-12-02T18-13-03.694Z-DRA-336-835b0ea3-cce5-4578-9243-aa7aca406bd8.md` and `history/2026-12-02T22-43-12.277Z-DRA-336-fbe4d1fd-797b-4668-8713-887ef7ca7c32.md`). App bar groups: the leading group is `flex: none` below 48rem and the trailing group keeps `min-width: 6.25rem` from 48rem, so the brand and the appearance button stay clear of the account box and the trail |
 | Account menu and statement popup | Separators and long text under `.landing`; highlighted receipt option filled |
 | Two `sheet-open` cases outside the 20 | T48 judges each entry scrolled into view; a Deviation, no product change |
 
