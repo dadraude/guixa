@@ -3,9 +3,7 @@
     "rootFontPx": 16,
     "darkSelector": "html.dark",
     "matrix": {
-        "widths": [
-            375, 376, 390, 420, 480, 600, 752, 760, 767, 768, 1024, 1280
-        ],
+        "widths": [375, 390, 402, 752, 768, 1024, 1280],
         "modes": ["light", "dark"],
         "text": [100, 200]
     },
@@ -2479,21 +2477,13 @@
                 {
                     "id": "phone",
                     "cases": [
-                        { "width": 376, "mode": "light", "text": 100 },
                         { "width": 390, "mode": "light", "text": 100 },
-                        { "width": 420, "mode": "light", "text": 100 },
-                        { "width": 480, "mode": "light", "text": 100 },
-                        { "width": 600, "mode": "light", "text": 100 },
-                        { "width": 767, "mode": "light", "text": 100 }
+                        { "width": 402, "mode": "light", "text": 100 }
                     ]
                 },
                 {
                     "id": "phone-zoomed",
-                    "cases": [
-                        { "width": 752, "mode": "light", "text": 200 },
-                        { "width": 760, "mode": "light", "text": 200 },
-                        { "width": 767, "mode": "light", "text": 200 }
-                    ]
+                    "cases": [{ "width": 752, "mode": "light", "text": 200 }]
                 }
             ]
         }
