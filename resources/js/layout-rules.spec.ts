@@ -229,4 +229,15 @@ describe('shell rule scope', () => {
         );
         expect(unscoped).toEqual(shellReplacementSelectors);
     });
+
+    it('keeps every 005 T49 rule under .landing', () => {
+        const selectors = selectorsOfSubBlock(appCss, 'T49');
+
+        expect(selectors).not.toEqual([]);
+        expect(
+            selectors.filter(
+                (selector) => !/^(\.dark )?\.landing[ .[]/.test(selector),
+            ),
+        ).toEqual([]);
+    });
 });

@@ -3,7 +3,7 @@
     "rootFontPx": 16,
     "darkSelector": "html.dark",
     "matrix": {
-        "widths": [375, 1024, 1280],
+        "widths": [375, 390, 401, 402, 752, 768, 1024, 1280],
         "modes": ["light", "dark"],
         "text": [100, 200]
     },
@@ -2319,6 +2319,209 @@
                                     "panels": "[data-mobile=\"true\"]",
                                     "content": "[data-mobile=\"true\"] :is(.reference-sidebar-brand,[data-sidebar=\"menu-button\"]), [data-mobile=\"true\"] :is(.reference-sidebar-brand,[data-sidebar=\"menu-button\"]) span, [data-mobile=\"true\"] :is(.reference-sidebar-brand,[data-sidebar=\"menu-button\"]) svg"
                                 }
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "shell-skip-link",
+            "path": "/resources/js/fixtures/rest-c3-landing.html",
+            "query": { "page": "Wallet/Statement" },
+            "root": "body[data-visual-ready] .reference-style",
+            "panels": "#main-content",
+            "content": ".material-skip-link",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "Each state asserts its own control.",
+            "keys": [
+                {
+                    "tabTo": ".material-skip-link",
+                    "assertions": [
+                        {
+                            "selector": ".material-skip-link:focus-visible",
+                            "count": 1,
+                            "focusContrast": 3,
+                            "contrast": 4.5,
+                            "minHeight": 44
+                        }
+                    ]
+                }
+            ],
+            "states": [
+                {
+                    "id": "expanded",
+                    "cases": [
+                        { "width": 1024, "mode": "light", "text": 100 },
+                        { "width": 1024, "mode": "dark", "text": 100 }
+                    ]
+                },
+                {
+                    "id": "collapsed",
+                    "query": { "sidebar": "collapsed" },
+                    "cases": [
+                        { "width": 1024, "mode": "light", "text": 100 },
+                        { "width": 1024, "mode": "dark", "text": 100 },
+                        { "width": 1280, "mode": "light", "text": 100 },
+                        { "width": 1280, "mode": "dark", "text": 100 }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "shell-account-compact",
+            "path": "/resources/js/fixtures/rest-c3-landing.html",
+            "query": { "page": "Wallet/Statement" },
+            "root": "body[data-visual-ready] .reference-style",
+            "panels": "#main-content",
+            "content": "[data-test=\"sidebar-menu-button\"]",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "Each state asserts its own control.",
+            "assertions": [
+                {
+                    "selector": "[data-test=\"sidebar-menu-button\"][aria-label]",
+                    "count": 1,
+                    "minWidth": 44,
+                    "minHeight": 44
+                },
+                {
+                    "selector": "[data-test=\"sidebar-menu-button\"] > .grid",
+                    "styles": { "display": "none" }
+                },
+                {
+                    "selector": "[data-test=\"sidebar-menu-button\"] > svg:last-child",
+                    "styles": { "display": "none" }
+                }
+            ],
+            "states": [
+                {
+                    "id": "short",
+                    "cases": [
+                        { "width": 375, "mode": "light", "text": 100 },
+                        { "width": 1024, "mode": "light", "text": 200 }
+                    ]
+                },
+                {
+                    "id": "floor",
+                    "cases": [{ "width": 401, "mode": "light", "text": 100 }],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".material-app-bar-user",
+                                "styles": { "width": "48px" }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "collapsed",
+                    "query": { "sidebar": "collapsed" },
+                    "cases": [{ "width": 1024, "mode": "light", "text": 200 }]
+                },
+                {
+                    "id": "long-name",
+                    "query": { "user": "long" },
+                    "cases": [
+                        { "width": 375, "mode": "light", "text": 100 },
+                        { "width": 1024, "mode": "dark", "text": 200 }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "shell-account-full",
+            "path": "/resources/js/fixtures/rest-c3-landing.html",
+            "query": { "page": "Wallet/Statement" },
+            "root": "body[data-visual-ready] .reference-style",
+            "panels": "#main-content",
+            "content": "[data-test=\"sidebar-menu-button\"], [data-test=\"sidebar-menu-button\"] .truncate",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "Each state asserts its own control.",
+            "assertions": [
+                {
+                    "selector": "[data-test=\"sidebar-menu-button\"][aria-label]",
+                    "count": 1,
+                    "minWidth": 44,
+                    "minHeight": 44
+                },
+                {
+                    "selector": "[data-test=\"sidebar-menu-button\"] > .grid",
+                    "styles": { "display": "grid" }
+                },
+                {
+                    "selector": "[data-test=\"sidebar-menu-button\"] > svg:last-child",
+                    "styles": { "display": "block" }
+                }
+            ],
+            "states": [
+                {
+                    "id": "short",
+                    "cases": [
+                        { "width": 768, "mode": "light", "text": 100 },
+                        { "width": 1280, "mode": "light", "text": 100 }
+                    ]
+                },
+                {
+                    "id": "floor",
+                    "cases": [{ "width": 402, "mode": "light", "text": 100 }]
+                },
+                {
+                    "id": "short-trail-zoomed",
+                    "query": {
+                        "page": "Stock/Index",
+                        "role": "member",
+                        "sidebar": "collapsed"
+                    },
+                    "cases": [{ "width": 1024, "mode": "light", "text": 200 }]
+                }
+            ]
+        },
+        {
+            "id": "shell-app-bar-brand",
+            "path": "/resources/js/fixtures/rest-c3-landing.html",
+            "query": { "page": "Wallet/Statement" },
+            "root": "body[data-visual-ready] .reference-style",
+            "panels": "#main-content",
+            "content": ".material-app-brand, .material-app-brand span, [data-test=\"appearance-trigger\"]",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "Each state asserts its own control.",
+            "states": [
+                {
+                    "id": "phone",
+                    "cases": [
+                        { "width": 390, "mode": "light", "text": 100 },
+                        { "width": 402, "mode": "light", "text": 100 }
+                    ]
+                },
+                {
+                    "id": "phone-zoomed",
+                    "cases": [{ "width": 752, "mode": "light", "text": 200 }]
+                }
+            ]
+        },
+        {
+            "id": "shell-app-bar-trailing",
+            "path": "/resources/js/fixtures/rest-c3-landing.html",
+            "query": { "page": "Wallet/Statement" },
+            "root": "body[data-visual-ready] .reference-style",
+            "panels": "#main-content",
+            "content": "[data-test=\"appearance-trigger\"]",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "Layout only.",
+            "states": [
+                {
+                    "id": "zoomed",
+                    "cases": [{ "width": 768, "mode": "light", "text": 200 }],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[data-test=\"material-app-bar\"] > :last-child",
+                                "minWidth": 192
                             }
                         ]
                     }

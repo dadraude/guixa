@@ -2752,3 +2752,105 @@ html.dark:has(.reference-style)
         order: -1;
     }
 }
+
+/* 005 T49 */
+/*
+ * Account button (D27): avatar only where the name does not fit. A viewport breakpoint does not tell that, since the
+ * sidebar and enlarged text take their part, and neither does the app bar alone, since each page's breadcrumb trail
+ * takes another. So the box flexes as it did from 48rem of viewport and decides by the width it is left with: 5rem of
+ * padding, avatar, gaps and chevron, plus the 4.52rem a name as short as "Maria Soler" takes whole.
+ */
+.landing .material-app-bar {
+    container: material-app-bar / inline-size;
+}
+
+.landing .material-app-bar-user {
+    width: 12rem;
+    min-width: 3rem;
+    container: material-app-bar-user / inline-size;
+}
+
+/*
+ * The groups of the app bar share its width, and the account box shrinking must not push either over the other.
+ * Below 48rem the leading group is the trigger and the brand (9.325rem), which "Guixa" must not leave: it keeps its
+ * width where it fits beside the trailing group's least, 2.75rem of appearance button, 0.5rem and the 3rem box, and the
+ * 1rem between them, 16.6rem. From 48rem the trailing group keeps that least, 6.25rem, so the trail takes what is left
+ * and the breadcrumb does not run under the appearance button when text is enlarged.
+ */
+@media (width < 48rem) {
+    @container material-app-bar (width >= 16.6rem) {
+        .landing .material-app-bar > :first-child {
+            flex: none;
+        }
+    }
+}
+
+@media (width >= 48rem) {
+    .landing .material-app-bar > :last-child {
+        min-width: 6.25rem;
+    }
+}
+
+/*
+ * Under this no page leaves room for a name, so the box gives its width back to the rest of the app bar. It is the
+ * 9.52rem the box needs, plus the 13.58rem the other children take: 9.325rem and 1rem for the leading group and its gap,
+ * 2.75rem and 0.5rem for the appearance button and its gap.
+ */
+@container material-app-bar (width < 23.1rem) {
+    .landing .material-app-bar-user {
+        width: 3rem;
+    }
+}
+
+@container material-app-bar-user (width < 9.52rem) {
+    .landing .material-app-bar-user [data-sidebar='menu-button'] {
+        justify-content: flex-end;
+    }
+
+    .landing .material-app-bar-user [data-sidebar='menu-button'] > .grid,
+    .landing
+        .material-app-bar-user
+        [data-sidebar='menu-button']
+        > svg:last-child {
+        display: none;
+    }
+}
+
+/*
+ * Skip link (D26): the fixed link lies over the app bar or the sidebar, so its ring is drawn inside its own fill, which
+ * decides the contrast on every surface.
+ */
+.landing .material-skip-link:focus-visible {
+    outline: 2px solid var(--primary-foreground);
+    outline-offset: -4px;
+}
+
+/* Account menu (D26), told apart from other menus by its sign-out entry: separators at 3:1, name and email in full. */
+.landing[data-slot='dropdown-menu-content']:has([data-test='logout-button'])
+    [data-slot='dropdown-menu-separator'] {
+    background: var(--input);
+}
+
+.landing[data-slot='dropdown-menu-content']:has([data-test='logout-button'])
+    [data-slot='dropdown-menu-label']
+    .grid {
+    min-width: 0;
+}
+
+.landing[data-slot='dropdown-menu-content']:has([data-test='logout-button'])
+    [data-slot='dropdown-menu-label']
+    .truncate {
+    overflow: visible;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* Statement receipt popup only (D24): the highlighted option takes the primary pair, 3:1 against the popup. */
+.landing.wallet-receipt-menu [data-slot='select-item']:focus,
+.landing.wallet-receipt-menu [data-slot='select-item']:focus svg {
+    color: var(--primary-foreground);
+}
+
+.landing.wallet-receipt-menu [data-slot='select-item']:focus {
+    background: var(--primary);
+}
