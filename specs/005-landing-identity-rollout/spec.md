@@ -332,7 +332,7 @@ corrections R23 names; the pages that still use them outside the landing page se
   basket, an unpaid and a settled balance, a deactivated account or household, a role with no holder.
 - **R23 — Shared components change page-scoped until C5.** A change to a component used by pages outside the checkpoint is made through the landing
   scope, so that those pages keep their computed colours and fonts (R2). The check compares computed styles on a page of another checkpoint before and after.
-  Slice 1 and 2 pages keep their identity (regression, R30). Three shell corrections that C3's R6 and R9 items require apply to every page in the
+  Slice 1 and 2 pages keep their identity (regression, R30). The shared shell fix for the skip link, the account button and the account menu is made once for all landing pages through the landing scope, and it changes computed values on already approved C1 and C2 pages; under OQ6 that is a Deviation with a new measurement and the user's re-approval of those pages. Three shell corrections that C3's R6 and R9 items require apply to every page in the
   signed-in app shell, outside the landing scope too (`resources/js/app.ts` gives that shell to every page except `Welcome` and `auth/*`, so
   `auth/VerifyEmail` and `auth/ConfirmPassword` get none): the sidebar precedes the app bar in the markup, with the shell layout rules that replace
   those this order removes, so where the desktop sidebar shows, Tab reads the skip link, the sidebar, the app bar and the content; the navigation's
