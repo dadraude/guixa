@@ -919,7 +919,7 @@ The probe set shrinks to none at C5 (promotion); R30 re-measures one slice 1 and
 
 C3 rework (D25, D26): shell corrections reach earlier approved landing pages through the landing scope, handled as OQ6 states (Deviation, R30 re-measurement, user
 re-approval of changed computed values). Pages not yet migrated keep computed colours and fonts; keyboard and semantic corrections reach them and are probed.
-On 2026-12-01 the user decided that R23 names this case (Q&A `history/2026-12-01T12-52-58.521Z-DRA-336-d196331e-a47c-4d0a-9cdc-7bf7b5141424.md`); `spec.md` takes that wording in a spec-sync change after T49 is published.
+On 2026-12-01 the user decided that R23 names this case (Q&A `history/2026-12-01T12-52-58.521Z-DRA-336-d196331e-a47c-4d0a-9cdc-7bf7b5141424.md`); `spec.md` R23 takes that wording in the T49 spec-sync change (Change `history/2026-12-03T00-15-57.286Z-no-task-eb025a0c-710a-4f95-85f0-dee25f5651da.md`).
 
 ### R24 — The select takes the identity (S20)
 
