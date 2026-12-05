@@ -402,8 +402,11 @@ describe('pilot theme layout and portal', () => {
             wrapper.element.querySelector(selector);
         const has = (selector: string) =>
             find(selector)?.classList.contains('landing');
-        for (const selector of Object.values(targets))
-            expect(find(selector), selector).not.toBeNull();
+        // Some content is loaded asynchronously (reka-ui tooltips).
+        await vi.waitFor(() => {
+            for (const selector of Object.values(targets))
+                expect(find(selector), selector).not.toBeNull();
+        });
 
         for (const component of [
             'Orders/Other',
