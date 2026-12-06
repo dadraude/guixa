@@ -1,7 +1,7 @@
 ---
 name: grill-with-docs
 description: A relentless interview to sharpen a La Guixa plan or design, which also records glossary terms, Q&A history and ADRs as we go.
-argument-hint: "NNN-feature or topic (optional)"
+argument-hint: 'NNN-feature or topic (optional)'
 disable-model-invocation: true
 ---
 

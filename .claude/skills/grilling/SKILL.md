@@ -29,11 +29,11 @@ Never ask the user for a fact you can look up (files, code, browser behaviour, d
 - **HOW** (architecture, data shape, storage): it lands in the plan.
 - Inside a feature, log every answered question as its own **Q&A** history entry: the question, the options offered, the user's words verbatim and the decision.
 
-  ```sh
-  node .agent-workflow/scripts/history.mjs add NNN-feature 'Q&A' < body.md
-  ```
+    ```sh
+    node .agent-workflow/scripts/history.mjs add NNN-feature 'Q&A' < body.md
+    ```
 
-  Follow [specs/README.md](../../../specs/README.md#history) for the entry format.
+    Follow [specs/README.md](../../../specs/README.md#history) for the entry format.
 
 ## Done
 
