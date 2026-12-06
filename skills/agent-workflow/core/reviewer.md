@@ -46,7 +46,8 @@ Check the whole diff for:
   per locale; assertions that cannot fail; duplicated setup, fixtures or fakes; an existing test the new
   cases subsume left in place; a `test_size` above 3:1 with no contract that needs it. Never ask to remove
   a test whose deletion leaves a requirement, scenario or red-proof unproven.
-- Standards: project's architecture, layering, names, ports and readability conventions.
+- Standards: project's architecture, layering, names, ports and readability conventions. A deliberate,
+  non-obvious choice without a comment giving its reason is a `fix`.
 - Responsibility: an addition that gives a class a second responsibility is a `fix` naming the class it
   belongs in. A class past about 500 lines is a signal to check against its `class_size` line, not a
   defect; never ask to restructure code the diff does not change.

@@ -56,6 +56,10 @@ yarn-error.log
 !/.claude/skills/to-tickets/
 !/.claude/skills/spec-readiness/
 !/.claude/skills/weekly-batch/
+!/.claude/skills/grilling/
+!/.claude/skills/domain-modeling/
+!/.claude/skills/grill-with-docs/
+!/.claude/skills/implement-preflight/
 /.claude/skills/implement-session/*
 !/.claude/skills/implement-session/SKILL.md
 !/.claude/skills/implement-session/scheduling.md
