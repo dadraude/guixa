@@ -82,7 +82,7 @@ Codex pins each tier in `.codex/agents/agent-workflow-<tier>.toml` (efforts: low
 | -------- | ---------------------------------------------------- | ----------- | ------------- |
 | Light    | Discovery, Local check runner, Publisher/CI observer | `haiku`     | `gpt-6-luna`  |
 | Standard | Implementer, Preparation                             | `sonnet`    | `gpt-6-sol`   |
-| Strong   | Reviewer, Retrospective                              | `opus`      | `gpt-6-astra` |
+| Strong   | Reviewer                                             | `opus`      | `gpt-6-astra` |
 
 Reviewer B, when required, is the Reviewer role on the alternate review model so it differs from A:
 `sonnet` in Claude Code, `gpt-6-sol` in Codex (an explicit `model` override on the Strong agent).
