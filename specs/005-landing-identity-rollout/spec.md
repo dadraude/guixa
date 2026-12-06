@@ -285,7 +285,7 @@ invariants) and R12 apply to every page below. "Catalogue" in those requirements
 Accepting this section authorizes no plan, tasks, tickets or implementation.
 
 After this slice every screen a person can reach, for every role and for visitors who are not signed in, shows the landing identity in light and
-dark, behaves as before, and the app reads as one cooperative product.
+dark, behaves as before apart from the keyboard corrections R25 names, and the app reads as one cooperative product.
 
 ### Language of slice 3-7
 
@@ -351,7 +351,10 @@ corrections R23 names; the pages that still use them outside the landing page se
   invitation, recovery, verification, password confirmation, two-factor and passkey flows, their destinations after success and the light, dark and system preference are unchanged.
   Visual corrections that the work uncovers are allowed and recorded as a Deviation. So are the three shell corrections R23 names, although they
   change keyboard and assistive-technology behaviour and not only presentation. They keep what R10 lists, keyboard access under 003 R16 included:
-  the same controls stay reachable by keyboard, in a new Tab order.
+  the same controls stay reachable by keyboard, in a new Tab order. So is the sign-in keyboard correction that R6 requires (user decision,
+  2026-12-06): `auth/Login` no longer forces a Tab order, so Tab follows its reading order, and the show or hide control of a password field is
+  a keyboard stop on every page and dialog that has one. It keeps what R10 lists and changes no flow or destination; every control reachable by
+  keyboard before stays reachable.
 - **R26 — Tests stay green; gaps get coverage.** The existing PHP and Vitest tests of each checkpoint pass unchanged in meaning (R11). The pages without a page spec today
   (C1 `Finance/Baskets/Create`, `Finance/Stock/Movements`, `Receptions/Index`; C2 `Manage/Households/{Index,Show}`, `Manage/Producers/Index`, `Manage/Roles/Index` and `Manage/Settings`; C3 `Stock/Index`; every C4 page; C5 `Welcome`) get regression coverage for what the scenarios of their
   checkpoint observe (title, one primary action, error display) before they are declared done.
@@ -379,7 +382,7 @@ corrections R23 names; the pages that still use them outside the landing page se
 
 **S23 — Member journey (R21, R22, R25).** Given a household member, when it goes from Orders to a basket, its detail, the wallet statement and stock in turn, then the whole journey shows one identity and the statement balance and lines are unchanged. Given a Manager or Finance account opening a household's wallet statement, then the page shows the same identity.
 
-**S24 — Sign-in to app (R21, R25, R28).** Given a visitor, when it goes from the public landing to sign-in, recovery, an invitation, verification and, after signing in, to the app, then every page shows the landing identity with no flash of another palette, and the destination after sign-in is unchanged. Given an account with two-factor, when it signs in and confirms a password for a sensitive action, then the challenge and confirmation look the same as the rest and work as before.
+**S24 — Sign-in to app (R21, R25, R28).** Given a visitor, when it goes from the public landing to sign-in, recovery, an invitation, verification and, after signing in, to the app, then every page shows the landing identity with no flash of another palette, and the destination after sign-in is unchanged. Given an account with two-factor, when it signs in and confirms a password for a sensitive action, then the challenge and confirmation look the same as the rest and work as before, except that the show or hide control of a password field is also a keyboard stop (R25).
 
 **S25 — Account settings and security overlays (R21, R22, R25).** Given a signed-in account, when it edits its profile, changes its appearance (light, dark, system), sets up two-factor, adds and removes a passkey and opens delete-account, then each page and dialog shows the landing identity, errors appear after their field, Escape closes dialogs with no request, and the saved values, messages and the chosen appearance are the same as before.
 
@@ -428,6 +431,7 @@ templates (Laravel defaults, decided 2026-11-13); new copy beyond what a visual 
 | Approval does not block the next checkpoint; no separate re-approval | Q&A 2026-12-06 | R20, R23, R29, S29, S30, OQ5, OQ6 |
 | Older green opt-in removed at C5, revert as the way back | Q&A 2026-11-16 | R29, S29 |
 | Money, access and security flows unchanged | 001 wallet and finance rules, 003 R14, R16 | R25, S19, S23-S25 |
+| Sign-in Tab order follows reading order; password show or hide reachable by keyboard | Q&A 2026-12-06 ([`3b150971`](history/2026-12-06T21-13-25.113Z-DRA-311-3b150971-877b-443f-847b-0a1cef836b34.md)) | R6, R25, S24 |
 | Dashboard behaviour stays with 004 | 004 spec, discovery non-goals | R28, S28 |
 
 ## Open questions

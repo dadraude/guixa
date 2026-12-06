@@ -914,6 +914,8 @@ colour never the only signal), no overflow at 375 px and 1024 px/200 %. Composit
 
 Every CSS change is under `.landing`. A component whose template must change (the select popup, the auth shell) gets a class
 added only when the variant is active (empty string otherwise, as `usePilotVariantClass` does), so old-theme output is byte-identical.
+One exception is behaviour, not look: the sign-in keyboard correction (R25) makes the `PasswordInput` toggle a Tab stop also on pages and
+dialogs not yet in the landing look (`auth/ConfirmPassword`, `auth/AcceptInvitation`, `settings/Security`, the `DeleteUser` dialog).
 The check for each task: computed colours and fonts of the probe page (table above) before and after on the integrated base.
 The probe set shrinks to none at C5 (promotion); R30 re-measures one slice 1 and one slice 2 page after any shared-component change.
 
@@ -935,7 +937,10 @@ cases, they do not edit the select.
 
 ### R25 — Behaviour, access and money unchanged (S19, S21, S23-S25)
 
-Presentation only; no PHP, route, prop, validation, translation or calculation edit. Guards: the Pest suites named above run
+Presentation only, apart from the keyboard corrections R25 names: the three shell corrections (D25, D26) and the sign-in correction of
+2026-12-06 (`auth/Login` forces no Tab order and the `PasswordInput` toggle is a Tab stop), proven by `PasswordInput.spec.ts`, `Login.spec.ts`
+and the Tab walk of `rest-c4-landing-signin`. No PHP, route, Inertia prop, validation, translation or calculation edit (the unused `tabindex`
+component prop of `TextLink` is removed). Guards: the Pest suites named above run
 unchanged per task (their ordering names the assertions of money and access). Multi-role navigation (`Wallet/Statement` reached by
 a member, a manager, finance): the variant derives from the page name, so by construction; one navigation case per checkpoint
 measures it. For C4: no test change to sign-in/two-factor/passkey/destinations; the Pest `Auth/*` and `Settings/*` run unchanged; the
