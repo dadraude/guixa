@@ -1118,7 +1118,7 @@ Numbering continues from slice 2 (D6-D11).
 
 - **D24 — Reach of the C3 content and popup fixes.** Decided: C3 only; the same causes on C1 and C2 pages are a latent remainder. Rejected: all landing pages now.
 - **D25 — Shell reading order.** Decided: sidebar, app bar, content in the DOM on every signed-in page. Rejected: keep the DOM and re-grade the order.
-- **D26 — Shared shell fixes.** Decided: one fix on every landing page, with a listed re-approval request in T50 (OQ6). Rejected: scope by C3 page name.
+- **D26 — Shared shell fixes.** Decided: one fix on every landing page, with a listed re-approval request in T50 (OQ6), trimmed on 2026-12-06 to a list for information covered by the C3 approval. Rejected: scope by C3 page name.
 - **D27 — Account button when space is short.** Decided: avatar only, name kept as accessible name. Rejected: wrap or abbreviate the name.
 - **D28 — Current-entry semantics.** Decided: `page` on the exact entry, `true` on the active entry of a child page, no visible change. Rejected: `page` for both; a visible mark.
 
@@ -1180,7 +1180,7 @@ Names are proposals. IDs continue after T16 in `tasks.md` only after plan accept
 | `c4-security-two-factor-passkeys`* | C4 | R21, R22, R25, R26 (`Security` spec); S24 (two-factor), S25 | Needs the fixture; `TwoFactorSetupModal`, `ManagePasskeys`, `PasskeyRegister` |
 | `c4-demo-seeder-two-factor` | C4 | R27; supports S25 | Independent (D21) |
 | `c4-acceptance-and-visual-approval` | C4 | R20, R27, R30; S24, S25, S26, S27, S30 | All C4 tasks merged; S24 measured after hydration (OQ7) |
-| `c5-dashboard-landing` | C5 | R21, R28, R22; S28 | Needs C4 approved; fixture `rest-c5` |
+| `c5-dashboard-landing` | C5 | R21, R28, R22; S28 | Needs C4 measured (T39 integrated); fixture `rest-c5` |
 | `c5-error-page-first-paint-tab-icons` | C5 | R28; S28 | Independent of the dashboard; D16, D17, OQ4 |
 | `c5-welcome-transition-coverage` | C5 | R26 (`Welcome` spec), R28; S24 (full), S28 | Independent; D18 |
 | `c5-remove-orphan-layouts` | C5 | R29; S29 | Independent; re-verify with `rg` |
