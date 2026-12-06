@@ -2,7 +2,7 @@
 
 Applies the retrospective proposals that reached the threshold in one PR. The rules for choosing and
 recording proposals live in
-[retrospective.md](../../skills/agent-workflow/core/retrospective.md#propose); this reference only
+[retrospective.md](../../skills/agent-workflow/core/retrospective.md#choose-and-record-improvements); this reference only
 orders the work. Run it in its own session, never inside an `implement-*` session, and stop after the PR.
 
 ## 1. Collect

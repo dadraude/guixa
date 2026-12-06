@@ -1,6 +1,8 @@
 # Coordinate compatible tasks
 
-Use the selected runtime adapter and [project profile](../../../.agent-workflow/profile.md). Read [scheduling](scheduling.md)
+Use the selected runtime adapter and [project profile](../../../.agent-workflow/profile.md). Load only these,
+this sequence and [preflight](preflight.md) at the start; load [the task pipeline](task.md) once a task is admitted,
+and leave the implementer, reviewer and lessons briefs to the workers that receive them. Read [scheduling](scheduling.md)
 once discovery returns a dependency-ready candidate; cleanup and discovery need only this file. These rules are shared by every runtime; one coordinator owns a feature across
 all sessions and runtimes. An in-session table is not a cross-process lock.
 
@@ -91,6 +93,11 @@ resume that worker for corrections instead of dispatching a new implementer.
 Return one table: task, outcome (pending-ci/ci-failed/ci-passed/stopped/waiting-integration), PR, spec-sync PR (or `none`), review rounds, deviations, retained
 worktree, reserved surfaces and predecessor PRs. Include pending checks, unresolved decisions and observed stage durations from the retained task record.
 Report missing historical timings explicitly; preserve holds and deferred ownership across sessions.
-For each stopped or CI-failed task, run a [retrospective](retrospective.md) and link it; report every
+Deduplicate the [lessons](retrospective.md) of stopped or CI-failed tasks and link them; report every
 open question and default decision under **Outstanding decisions**.
+Write the same report to `<worktree-root>/.implement/status.md`, replacing the previous one, with the session
+end time in UTC and the user's actions first (PRs to merge, parked questions with the answer the session
+would take, failed preflight checks with their fix lines). It is a convenience, never evidence: a new
+session reconciles from the tracker, Git and PRs. In chat give a short summary with PRs, blockers and
+the status-file path.
 A PR is not an integrated task. Do not mark missing proof as passed.

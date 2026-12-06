@@ -1,27 +1,15 @@
-# Implementation retrospective
+# Task lessons
 
-Find what would let the next run find information faster, avoid repeated work and catch errors earlier.
-Product-code review stays with independent review.
+A stopped or CI-failed task gets three lines from its implementer, written into `retrospective.md` next
+to the task handoff from the evidence already in its artifacts (owner record, findings files, focused-check
+and CI results). No separate worker, no reruns, no new analysis; a clean `ci-passed` task records
+`retrospective: none`.
 
-Run it only for a task that stopped or whose CI failed; a clean `ci-passed` task records
-`retrospective: none`. Keep it a short pass over existing artifacts, not another implementation or review.
+1. **What happened:** the stop or CI failure, with the artifact or finding that shows it.
+2. **What would have caught it earlier:** the cheapest check, pointer or brief change, or `nothing obvious`.
+3. **Proposal:** at most one change to an existing instruction or check, marked `proposed` or `deferred`.
 
-## Delegate
-
-Dispatch a fresh Retrospective worker, separate from the task's implementer and reviewers. Supply this
-brief, the task and PR identities, fixed HEAD/base and bounded artifact paths (owner record, findings
-files, focused-check and CI results, relevant worker reports). It reads them and returns a digest: the
-outcome, evidence gaps and at most three ranked proposals. It edits nothing, launches nothing and reruns
-no validation. The coordinator saves the digest as `retrospective.md` next to the task handoff and links
-it from the session report. Without delegation, record the retrospective as pending; do not self-analyze.
-
-## Inspect
-
-Account for what was delivered and what remains; correction attempts and review rounds; the largest
-avoidable delay or repeated work (late contract discovery, broad context, fragile fixtures, redundant
-checks, scope conflicts, stale evidence); defects first caught in review or CI and the earlier, focused
-check that could have caught them; and what worked. Cite the artifact behind each conclusion and mark
-hypotheses as such. A clean run can end with no proposal.
+The session report deduplicates the lessons and counts how many tasks show the same problem.
 
 | Session evidence                                  | Candidate improvement                                                |
 | ------------------------------------------------- | -------------------------------------------------------------------- |
@@ -31,7 +19,7 @@ hypotheses as such. A clean run can end with no proposal.
 | A handoff or tool call cost more than it returned | A narrower query, output or context pack                             |
 | Instructions repeat defaults or no longer matter  | Prune or clarify the authoritative instruction                       |
 
-## Propose
+## Choose and record improvements
 
 Each proposal names its category, the observed problem and evidence, the smallest change, the affected
 instruction or tool, and the signal the next applicable task will show. A proposal must amend or replace

@@ -152,7 +152,7 @@ Preserve the worktree and changes. Post the exact blocker/question on the issue 
 profile's stopped status. A failed
 status update is pending, not a reason to retry publication. Keep the task reservation and report status,
 HEAD/base, checks/review rounds, remote outcomes and the exact decision or missing capability needed.
-A stopped or CI-failed task gets a [retrospective](retrospective.md).
+The implementer writes the [task lessons](retrospective.md) of a stopped or CI-failed task.
 
 ## Correction budgets and recovery
 
