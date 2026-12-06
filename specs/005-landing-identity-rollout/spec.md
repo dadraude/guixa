@@ -314,11 +314,13 @@ corrections R23 names; the pages that still use them outside the landing page se
 ### Requirements of slice 3-7
 
 - **R20 — Checkpoints, order and gate.** The checkpoints run in the order C1, C2, C3, C4, C5. A checkpoint is complete only when its acceptance
-  record shows R5 to R9 for its pages as measured text (R12) and the user records visual approval of those pages in light and dark; the next
-  checkpoint does not start before that approval. Each approval is a Q&A that names the evidence it covered. The approval of one checkpoint is
+  record shows R5 to R9 for its pages as measured text (R12) and the user records visual approval of those pages in light and dark. The next
+  checkpoint starts once the previous checkpoint's acceptance record shows R5 to R9 met; it does not wait for that approval, which the user
+  gives when convenient (user decision, 2026-12-06). The global promotion (R29) does not start before C1 to C4 are approved. Each approval is a
+  Q&A that names the evidence it covered. The approval of one checkpoint is
   never inferred from another's. For C3 only (user decision, 2026-11-25): visual approval alone does not complete the checkpoint while these
   are unmeasured: 3:1 contrast on field borders and focus ring (R5), some target sizes and tab order (R6) and the danger, success and
-  warning colour roles (R9). C3 stays open and C4 does not start until a new C3 task measures them or the user records acceptance of that
+  warning colour roles (R9). C3 stays open until a new C3 task measures them or the user records acceptance of that
   gap; that acceptance stands in for their measured text in this completion condition only.
 - **R21 — Every page of a checkpoint in the landing page set.** Each page in the checkpoint's table meets R1 to R4 for its audience: shell and
   content, the dialogs, sheets, dropdowns, tooltips and toasts it opens, in light and dark. A page enters `landingPages` only in its checkpoint; no role, prefix
@@ -332,7 +334,7 @@ corrections R23 names; the pages that still use them outside the landing page se
   basket, an unpaid and a settled balance, a deactivated account or household, a role with no holder.
 - **R23 — Shared components change page-scoped until C5.** A change to a component used by pages outside the checkpoint is made through the landing
   scope, so that those pages keep their computed colours and fonts (R2). The check compares computed styles on a page of another checkpoint before and after.
-  Slice 1 and 2 pages keep their identity (regression, R30). The shared shell fix for the skip link, the account button and the account menu is made once for all landing pages through the landing scope, and it changes computed values on already approved C1 and C2 pages; under OQ6 that is a Deviation with a new measurement and the user's re-approval of those pages. Three shell corrections that C3's R6 and R9 items require apply to every page in the
+  Slice 1 and 2 pages keep their identity (regression, R30). The shared shell fix for the skip link, the account button and the account menu is made once for all landing pages through the landing scope, and it changes computed values on already approved C1 and C2 pages; under OQ6 that is a Deviation with a new measurement, listed in the checkpoint's approval request for information and covered by that approval. Three shell corrections that C3's R6 and R9 items require apply to every page in the
   signed-in app shell, outside the landing scope too (`resources/js/app.ts` gives that shell to every page except `Welcome` and `auth/*`, so
   `auth/VerifyEmail` and `auth/ConfirmPassword` get none): the sidebar precedes the app bar in the markup, with the shell layout rules that replace
   those this order removes, so where the desktop sidebar shows, Tab reads the skip link, the sidebar, the app bar and the content; the navigation's
@@ -358,7 +360,7 @@ corrections R23 names; the pages that still use them outside the landing page se
 - **R28 — Dashboard, welcome, errors and tab icons: presentation only.** In C5 the dashboard keeps the capability and behaviour owned by 004 and gets only the
   landing identity. The transition from the public landing to sign-in and to the app, and from error pages back, shows no flash of another palette (the first-paint background in light and dark follows the landing). The error page uses landing palette and type only,
   with no illustration (R4). The tab icons follow the landing identity; no new asset is required when the existing icons already do.
-- **R29 — Global promotion and removal of the older opt-in.** In C5, once every page is migrated and approved, the landing values become the application's theme, the older green opt-in `pilotPages` and the
+- **R29 — Global promotion and removal of the older opt-in.** In C5, once every page is migrated and C1 to C4 are approved (R20), the landing values become the application's theme, the older green opt-in `pilotPages` and the
   page-by-page `landingPages` boundary are removed, and the orphan layouts and components with no importer (`layouts/app/AppHeaderLayout`, `layouts/auth/{AuthCardLayout,AuthSplitLayout}`, `components/AppHeader.vue`) are deleted. The way back is reverting C5's
   PR. An inventory shows no old-theme page; the rendered look of every page of C1 to C4 and of slices 1 and 2 is unchanged by the promotion (computed colours and fonts before and after).
 - **R30 — Earlier scope kept.** R1 to R19 and S1 to S18 stay accepted and their pages keep their evidence; each checkpoint's record cites the shared-invariant regression on the integrated base (R5 to R9 re-measured on at least one page of slices 1 and 2 after any shared-component change).
@@ -387,9 +389,9 @@ corrections R23 names; the pages that still use them outside the landing page se
 
 **S28 — Dashboard, errors and tab icons (R28).** Given any account, when it opens the dashboard, an unknown URL, a forbidden page and a server-error page, then they show the landing identity with no illustration, the dashboard offers what 004 gives and no more, and the tab icon matches the landing identity in light and dark.
 
-**S29 — Closure and promotion (R29, R30).** Given every checkpoint approved, when the global theme is promoted and the older opt-in removed, then an inventory lists no old-theme page, the computed colours and fonts of one page of each of C1 to C4 and of slices 1 and 2 are the same before and after, a page reached after Inertia navigation with the mobile menu open keeps the identity in both appearances, and the orphan layouts no longer exist. Reverting C5 restores the page-by-page boundary.
+**S29 — Closure and promotion (R29, R30).** Given every page migrated and C1 to C4 approved, when the global theme is promoted and the older opt-in removed, then an inventory lists no old-theme page, the computed colours and fonts of one page of each of C1 to C4 and of slices 1 and 2 are the same before and after, a page reached after Inertia navigation with the mobile menu open keeps the identity in both appearances, and the orphan layouts no longer exist. Reverting C5 restores the page-by-page boundary.
 
-**S30 — Checkpoint approval gate (R20).** Given the measurement record of a checkpoint, when the user has not recorded visual approval of its pages, then the checkpoint is not complete and the next one does not start. When the user approves, the approval is logged in history with the evidence it covered. Given C5, when the user approves, then the feature acceptance review of the whole initiative may run.
+**S30 — Checkpoint approval gate (R20).** Given the measurement record of a checkpoint showing R5 to R9 met, when the user has not recorded visual approval of its pages, then the checkpoint is not complete, the next one may start, and the global promotion does not start while any of C1 to C4 lacks approval. When the user approves, the approval is logged in history with the evidence it covered. Given C5, when the user approves, then the feature acceptance review of the whole initiative may run.
 
 ## Non-goals
 
@@ -423,16 +425,17 @@ templates (Laravel defaults, decided 2026-11-13); new copy beyond what a visual 
 | Visual approval before moving on | discovery decision 3; T84/T85 precedent | R12, S12 |
 | Remaining slices as one slice, five checkpoints, one PR per task | Q&A 2026-11-16, [discovery](discovery.md) "Selected slice: 3–7" | Slice 3-7, R20 |
 | Visual approval at each checkpoint | Q&A 2026-11-16 | R20, S30 |
+| Approval does not block the next checkpoint; no separate re-approval | Q&A 2026-12-06 | R20, R23, R29, S29, S30, OQ5, OQ6 |
 | Older green opt-in removed at C5, revert as the way back | Q&A 2026-11-16 | R29, S29 |
 | Money, access and security flows unchanged | 001 wallet and finance rules, 003 R14, R16 | R25, S19, S23-S25 |
 | Dashboard behaviour stays with 004 | 004 spec, discovery non-goals | R28, S28 |
 
 ## Open questions
 
-None open. Answered 2026-11-16 (see history):
+None open. Answered 2026-11-16, OQ5 and OQ6 amended 2026-12-06 (see history):
 
-- **OQ5 — A checkpoint is rejected or the approval does not come (R20, S30).** The checkpoint stays open; its rework is tasks in the same checkpoint with the same evidence rules; later checkpoints stay blocked; a new approval Q&A names the new evidence. For C3 (2026-11-25), the unmeasured items R20 names keep it open until a new C3 task measures them or the user records acceptance of that gap, with the effect R20 gives it.
-- **OQ6 — A later change touches an approved checkpoint's page (R20, R23, R30, S30).** The fix goes in the current checkpoint's PR with a Deviation and R30 re-measures the affected pages. The earlier approval stands unless a computed colour, font or size of the approved page changes; then the user re-approves that page only.
+- **OQ5 — A checkpoint is rejected or the approval does not come (R20, S30).** The checkpoint stays open; its rework is tasks in the same checkpoint with the same evidence rules; later checkpoints continue (2026-12-06), the promotion waits for the approval, and a rework of a shared component re-measures the later checkpoints' pages under R30; a new approval Q&A names the new evidence. For C3 (2026-11-25), the unmeasured items R20 names keep it open until a new C3 task measures them or the user records acceptance of that gap, with the effect R20 gives it.
+- **OQ6 — A later change touches an approved checkpoint's page (R20, R23, R30, S30).** The fix goes in the current checkpoint's PR with a Deviation and R30 re-measures the affected pages. The earlier approval stands. When a computed colour, font or size of the approved page changes, the change is listed for information in the current checkpoint's approval request and that approval covers it; there is no separate re-approval (2026-12-06; until then the user re-approved that page only).
 - **OQ7 — Flash on first paint before C5 (R28, S24).** Accepted until C5, as in slices 1 and 2; S24 is measured at C4 for navigation after hydration and fully at C5.
 - **OQ8 — Source of the "no old-theme page" inventory (R29, S29).** `resources/js/pages/**`, `resources/views/**` and the overlay components listed in Scope; a page added during the slice joins the checkpoint of its audience, and the plan re-verifies the list at each checkpoint start.
 - **OQ4 — Tab icons in C5 (R28, S28).** Recolour `favicon.svg`, `favicon.ico` and `apple-touch-icon.png` to the landing palette and link all three in `app.blade.php`; no new icon design.
