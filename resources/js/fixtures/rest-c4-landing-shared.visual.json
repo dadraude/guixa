@@ -1,0 +1,349 @@
+{
+    "baseUrl": "http://127.0.0.1:5311",
+    "rootFontPx": 16,
+    "darkSelector": "html.dark",
+    "matrix": {
+        "widths": [375, 1024, 1280],
+        "modes": ["light", "dark", "system-light", "system-dark"],
+        "text": [100, 200]
+    },
+    "views": [
+        {
+            "id": "profile-unchanged",
+            "path": "/resources/js/fixtures/rest-c4-landing.html",
+            "query": {
+                "page": "settings/Profile"
+            },
+            "root": ".reference-style",
+            "panels": ".pilot-panel",
+            "fonts": ["16px Nunito Variable"],
+            "content": ".reference-style h1:not(.sr-only)",
+            "focus": [],
+            "noFocusReason": "Identity probe: only colours, fonts and the carrier are recorded.",
+            "states": [
+                {
+                    "id": "light",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".landing",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-landing": "false",
+                                    "data-ev-font": "\"Nunito Variable\", ui-sans-serif, system-ui, sans-serif",
+                                    "data-ev-primary": "rgb(36, 107, 87)",
+                                    "data-ev-background": "rgb(248, 247, 244)"
+                                }
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-card": "rgb(255, 255, 255)",
+                                    "data-ev-action": "rgb(36, 107, 87)"
+                                }
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "dark",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".landing",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-landing": "false",
+                                    "data-ev-font": "\"Nunito Variable\", ui-sans-serif, system-ui, sans-serif",
+                                    "data-ev-primary": "rgb(167, 215, 193)",
+                                    "data-ev-background": "rgb(27, 30, 28)"
+                                }
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-card": "rgb(37, 42, 39)",
+                                    "data-ev-action": "rgb(167, 215, 193)"
+                                }
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "dashboard-unchanged",
+            "path": "/resources/js/fixtures/rest-c4-landing.html",
+            "query": {
+                "page": "Dashboard"
+            },
+            "root": ".reference-style",
+            "panels": "#main-content",
+            "fonts": ["16px Nunito Variable"],
+            "content": ".reference-style h1:not(.sr-only)",
+            "focus": [],
+            "noFocusReason": "Identity probe: only colours, fonts and the carrier are recorded.",
+            "states": [
+                {
+                    "id": "light",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".landing",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-landing": "false",
+                                    "data-ev-font": "\"Nunito Variable\", ui-sans-serif, system-ui, sans-serif",
+                                    "data-ev-primary": "rgb(36, 107, 87)",
+                                    "data-ev-background": "rgb(248, 247, 244)"
+                                }
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "welcome-unchanged",
+            "path": "/resources/js/fixtures/rest-c4-landing.html",
+            "query": {
+                "page": "Welcome"
+            },
+            "root": ".welcome-page",
+            "panels": ".welcome-page",
+            "fonts": ["16px Nunito Variable"],
+            "content": ".welcome-page h1:not(.sr-only)",
+            "focus": [],
+            "noFocusReason": "Identity probe: only colours, fonts and the carrier are recorded.",
+            "states": [
+                {
+                    "id": "light",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".landing",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-landing": "false",
+                                    "data-ev-font": "\"Nunito Variable\", ui-sans-serif, system-ui, sans-serif",
+                                    "data-ev-primary": "rgb(36, 107, 87)",
+                                    "data-ev-background": "rgb(248, 247, 244)"
+                                }
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "verify-email-no-variant",
+            "path": "/resources/js/fixtures/rest-c4-landing.html",
+            "query": {
+                "page": "auth/VerifyEmail"
+            },
+            "root": ".material-auth",
+            "panels": ".pilot-panel",
+            "fonts": ["16px Nunito Variable"],
+            "content": ".material-auth h1:not(.sr-only)",
+            "focus": [],
+            "noFocusReason": "Identity probe: only colours, fonts and the carrier are recorded.",
+            "states": [
+                {
+                    "id": "light",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".landing",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-landing": "false",
+                                    "data-ev-font": "\"Nunito Variable\", ui-sans-serif, system-ui, sans-serif",
+                                    "data-ev-primary": "rgb(36, 107, 87)",
+                                    "data-ev-background": "rgb(248, 247, 244)"
+                                }
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-card": "rgb(255, 255, 255)"
+                                }
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "login-to-dashboard",
+            "path": "/resources/js/fixtures/rest-c4-landing.html",
+            "query": {
+                "page": "auth/Login"
+            },
+            "root": ".reference-style",
+            "panels": "#main-content",
+            "fonts": ["16px Nunito Variable"],
+            "content": ".reference-style h1:not(.sr-only)",
+            "focus": [],
+            "noFocusReason": "Identity probe: only colours, fonts and the carrier are recorded.",
+            "states": [
+                {
+                    "id": "system-light",
+                    "query": {
+                        "state": "navigate"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-requests": "post /login",
+                                    "data-ev-before-landing": "true",
+                                    "data-ev-landing": "false",
+                                    "data-ev-before-primary": "rgb(40, 101, 133)",
+                                    "data-ev-before-background": "rgb(250, 241, 220)",
+                                    "data-ev-before-card": "rgb(255, 250, 240)",
+                                    "data-ev-before-action": "rgb(40, 101, 133)",
+                                    "data-ev-primary": "rgb(36, 107, 87)",
+                                    "data-ev-background": "rgb(248, 247, 244)"
+                                }
+                            },
+                            {
+                                "selector": ".landing",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content h1",
+                                "text": "Inici"
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "system-light",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "system-dark",
+                    "query": {
+                        "state": "navigate"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-requests": "post /login",
+                                    "data-ev-before-landing": "true",
+                                    "data-ev-landing": "false",
+                                    "data-ev-before-primary": "rgb(143, 197, 223)",
+                                    "data-ev-before-background": "rgb(28, 32, 31)",
+                                    "data-ev-before-card": "rgb(36, 42, 41)",
+                                    "data-ev-before-action": "rgb(143, 197, 223)",
+                                    "data-ev-primary": "rgb(167, 215, 193)",
+                                    "data-ev-background": "rgb(27, 30, 28)"
+                                }
+                            },
+                            {
+                                "selector": ".landing",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content h1",
+                                "text": "Inici"
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "system-dark",
+                            "text": 100
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

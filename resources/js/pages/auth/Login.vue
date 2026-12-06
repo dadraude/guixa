@@ -53,7 +53,6 @@ defineProps<{
                     name="email"
                     required
                     v-focus
-                    :tabindex="1"
                     autocomplete="email"
                     placeholder="email@example.com"
                 />
@@ -69,7 +68,6 @@ defineProps<{
                         v-if="canResetPassword"
                         :href="request()"
                         class="text-sm"
-                        :tabindex="5"
                     >
                         {{ trans('Forgot your password?') }}
                     </TextLink>
@@ -78,7 +76,6 @@ defineProps<{
                     id="password"
                     name="password"
                     required
-                    :tabindex="2"
                     autocomplete="current-password"
                     :placeholder="trans('Password')"
                 />
@@ -90,7 +87,7 @@ defineProps<{
                     for="remember"
                     class="flex min-h-11 items-center space-x-3"
                 >
-                    <Checkbox id="remember" name="remember" :tabindex="3" />
+                    <Checkbox id="remember" name="remember" />
                     <span>{{ trans('Remember me') }}</span>
                 </Label>
             </div>
@@ -98,7 +95,6 @@ defineProps<{
             <Button
                 type="submit"
                 class="mt-4 w-full"
-                :tabindex="4"
                 :disabled="processing"
                 data-test="login-button"
             >

@@ -3,7 +3,11 @@ import { Link } from '@inertiajs/vue3';
 import { trans } from 'laravel-vue-i18n';
 import { toRef } from 'vue';
 import AppLogoIcon from '@/components/AppLogoIcon.vue';
-import { providePilotTheme } from '@/composables/usePilotTheme';
+import {
+    providePilotTheme,
+    providePilotVariant,
+} from '@/composables/usePilotTheme';
+import type { PilotVariant } from '@/lib/pilotTheme';
 import { home } from '@/routes';
 
 const props = withDefaults(
@@ -11,16 +15,21 @@ const props = withDefaults(
         title?: string;
         description?: string;
         pilotTheme?: boolean;
+        pilotVariant?: PilotVariant | null;
     }>(),
-    { pilotTheme: false },
+    { pilotTheme: false, pilotVariant: null },
 );
 providePilotTheme(toRef(props, 'pilotTheme'));
+providePilotVariant(toRef(props, 'pilotVariant'));
 </script>
 
 <template>
     <div
         class="material-auth reference-style-auth flex min-h-svh flex-col items-center justify-center gap-6 bg-background p-4 sm:p-6 md:p-10"
-        :class="pilotTheme ? 'pilot-theme text-foreground' : ''"
+        :class="[
+            pilotTheme ? 'pilot-theme text-foreground' : '',
+            pilotVariant ?? '',
+        ]"
     >
         <div class="pilot-auth w-full max-w-sm">
             <div class="flex flex-col gap-8">
