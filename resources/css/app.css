@@ -2854,3 +2854,12 @@ html.dark:has(.reference-style)
 .landing.wallet-receipt-menu [data-slot='select-item']:focus {
     background: var(--primary);
 }
+
+/* 005 T34 */
+/*
+ * Sign-in card: the line that separates passkey from email sign-in is the one item the landing tokens leave under 3:1
+ * (1.38 light, 2.05 dark with the decorative border), so it takes the field border colour (R5).
+ */
+.landing .pilot-auth [data-slot='separator'] {
+    background-color: var(--input);
+}

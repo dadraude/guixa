@@ -96,6 +96,9 @@ const landingPages = new Set([
     'Member/Baskets/Index',
     'Member/Baskets/Show',
     'Stock/Index',
+    'auth/Login',
+    'auth/ForgotPassword',
+    'auth/ResetPassword',
 ]);
 
 export function pilotVariantFor(pageName: string): PilotVariant | null {

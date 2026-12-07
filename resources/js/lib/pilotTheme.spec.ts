@@ -38,10 +38,18 @@ vi.mock('@/layouts/auth/AuthSimpleLayout.vue', async () => {
     const { defineComponent, h } = await import('vue');
     return {
         default: defineComponent({
-            props: { pilotTheme: Boolean, title: String, description: String },
+            props: {
+                pilotTheme: Boolean,
+                pilotVariant: String,
+                title: String,
+                description: String,
+            },
             setup(props) {
                 return () =>
-                    h('div', { 'data-auth-pilot': String(props.pilotTheme) });
+                    h('div', {
+                        'data-auth-pilot': String(props.pilotTheme),
+                        'data-auth-variant': String(props.pilotVariant ?? ''),
+                    });
             },
         }),
     };
@@ -61,6 +69,25 @@ describe('pilot theme page selection', () => {
         page.component = 'Welcome';
         await nextTick();
         expect(flag()).toBe('false');
+        wrapper.unmount();
+        page.component = 'Orders/Index';
+    });
+
+    it('passes the variant through the actual AuthLayout only on admitted pages', async () => {
+        const page = usePage();
+        page.component = 'auth/Login';
+        const wrapper = mount(AuthLayout);
+        const variant = () =>
+            wrapper.get('[data-auth-variant]').attributes('data-auth-variant');
+        expect(variant()).toBe('landing');
+        for (const component of ['auth/ForgotPassword', 'auth/ResetPassword']) {
+            page.component = component;
+            await nextTick();
+            expect(variant(), component).toBe('landing');
+        }
+        page.component = 'auth/TwoFactorChallenge';
+        await nextTick();
+        expect(variant()).toBe('');
         wrapper.unmount();
         page.component = 'Orders/Index';
     });
@@ -268,6 +295,14 @@ describe('landing variant admission', () => {
         ['Finance/Stock/Movements', 'landing'],
         ['Wallet/Statement', 'landing'],
         ['Wallet/Statement/Extra', null],
+        ['auth/Login', 'landing'],
+        ['auth/Login/Extra', null],
+        ['auth/ForgotPassword', 'landing'],
+        ['auth/ForgotPassword/Extra', null],
+        ['auth/ResetPassword', 'landing'],
+        ['auth/ResetPassword/Extra', null],
+        ['auth/TwoFactorChallenge', null],
+        ['settings/Profile', null],
         ['Welcome', null],
     ])('%s -> %s', (page, expected) => {
         expect(pilotVariantFor(page)).toBe(expected);

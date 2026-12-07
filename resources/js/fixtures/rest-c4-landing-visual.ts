@@ -1,0 +1,283 @@
+import '@/../css/app.css';
+import '../../../public/theme-colors.css';
+import { createInertiaApp, http } from '@inertiajs/vue3';
+import type { DefineComponent } from 'vue';
+import AppLayout from '@/layouts/AppLayout.vue';
+import AuthLayout from '@/layouts/AuthLayout.vue';
+import SettingsLayout from '@/layouts/settings/Layout.vue';
+import { initializeTheme } from '@/composables/useAppearance';
+import { installTranslations } from '@/lib/i18n';
+
+/*
+ * Deterministic review fixture for checkpoint C4 (spec 005, slices 3-7): the auth shell, sign-in cards and settings.
+ * Only the HTTP client is mocked: the real Inertia router, layouts, pages and portals run. It proves presentation, never
+ * persistence or authorization. Each C4 task adds its pages and states here.
+ */
+const query = new URLSearchParams(window.location.search);
+const fixtureUrl = window.location.href;
+const pageName = query.get('page') ?? 'auth/Login';
+const state = query.get('state') ?? 'default';
+const components = import.meta.glob('../pages/**/*.vue', {
+    eager: true,
+}) as Record<string, { default: DefineComponent }>;
+if (!components[`../pages/${pageName}.vue`]) {
+    throw new Error(`Unknown visual page: ${pageName}`);
+}
+
+const mode = query.get('mode');
+localStorage.setItem(
+    'appearance',
+    mode === 'light' || mode === 'dark' ? mode : 'system',
+);
+initializeTheme();
+document.documentElement.style.fontSize =
+    query.get('text') === '200' ? '32px' : '16px';
+
+const account = {
+    id: 'account-1',
+    name: 'Maria Soler',
+    email: 'maria@example.test',
+    avatar: '',
+    email_verified_at: '2026-10-01T12:00:00Z',
+    created_at: '2026-10-01T12:00:00Z',
+    updated_at: '2026-10-01T12:00:00Z',
+};
+// `status` is the message a controller flashes back to the sign-in and recovery cards.
+const status =
+    state === 'status'
+        ? 'T’hem enviat per correu l’enllaç per restablir la contrasenya.'
+        : undefined;
+const pageProps: Record<string, Record<string, unknown>> = {
+    'auth/Login': { canResetPassword: true, status },
+    'auth/ForgotPassword': { status },
+    'auth/ResetPassword': {
+        token: 'visual-token',
+        email: account.email,
+        passwordRules: 'minlength:12',
+    },
+    'auth/VerifyEmail': {},
+    'settings/Profile': { verificationLinkSent: false },
+    Dashboard: {
+        roles: ['member'],
+        isManager: false,
+        isMember: true,
+        attention: [],
+        opportunities: [],
+        lastUpdatedAt: '2026-12-01T10:00:00Z',
+        can: { showCaughtUp: true, showNoContext: false },
+        areaShortcuts: [],
+    },
+    Welcome: {},
+};
+const urls: Record<string, string> = {
+    'auth/Login': '/login',
+    'auth/ForgotPassword': '/forgot-password',
+    'auth/ResetPassword': '/reset-password/visual-token',
+    'auth/VerifyEmail': '/email/verify',
+    'settings/Profile': '/settings/profile',
+    Dashboard: '/dashboard',
+    Welcome: '/',
+};
+const buildPage = (name: string) => {
+    const guest = name.startsWith('auth/') || name === 'Welcome';
+    return {
+        component: name,
+        url: urls[name] ?? '/',
+        version: 'rest-c4-landing',
+        props: {
+            name: 'Guixa',
+            locale: 'ca',
+            errors: {},
+            auth: {
+                user: guest ? null : account,
+                roles: guest ? [] : ['member'],
+            },
+            roleAreas: guest
+                ? []
+                : [{ role: 'member', label: 'Llar', href: '/orders' }],
+            sidebarOpen: true,
+            ...pageProps[name],
+        },
+    };
+};
+const page = buildPage(pageName);
+
+// What the server answers to a refused submit: field validation (`invalid`) or its own refusal (`server-error`).
+const invalidErrors: Record<string, Record<string, string>> = {
+    'auth/Login': {
+        email: 'El camp adreça electrònica ha de ser una adreça vàlida.',
+        password: 'El camp contrasenya és obligatori.',
+    },
+    'auth/ForgotPassword': {
+        email: 'El camp adreça electrònica ha de ser una adreça vàlida.',
+    },
+    'auth/ResetPassword': {
+        password: 'El camp contrasenya ha de tenir almenys 12 caràcters.',
+        password_confirmation:
+            'La confirmació de la contrasenya no coincideix.',
+    },
+};
+const serverErrors: Record<string, Record<string, string>> = {
+    'auth/Login': {
+        email: 'Aquestes credencials no coincideixen amb els nostres registres.',
+    },
+    'auth/ForgotPassword': {
+        email: 'Si us plau, espera uns segons abans de tornar-ho a provar.',
+    },
+    'auth/ResetPassword': {
+        email: 'Aquest testimoni de restabliment de contrasenya no és vàlid.',
+    },
+};
+
+// Request spy: the requests the real router sends, so busy, error and navigation states are proven to come from them.
+const requests: string[] = [];
+http.setClient({
+    request: async (config: { url: string; method?: string }) => {
+        const url = new URL(config.url, window.location.origin);
+        const method = (config.method ?? 'get').toLowerCase();
+        requests.push(`${method} ${url.pathname}`);
+        document.body.dataset.evRequests = requests.join(',');
+        const reply = (body: Record<string, unknown>) => ({
+            status: 200,
+            data: JSON.stringify(body),
+            headers: { 'x-inertia': 'true' },
+        });
+        // Busy: the request never answers, so the page stays in `processing`.
+        if (state === 'busy') return new Promise(() => {});
+        // Signing in lands on the dashboard, as the server redirects.
+        if (state === 'navigate') return reply(buildPage('Dashboard'));
+        const errors = (state === 'invalid' ? invalidErrors : serverErrors)[
+            pageName
+        ];
+        return reply({ ...page, props: { ...page.props, errors } });
+    },
+});
+
+const initialPage = document.createElement('script');
+initialPage.type = 'application/json';
+initialPage.dataset.page = 'app';
+initialPage.textContent = JSON.stringify(page);
+document.body.append(initialPage);
+
+const sleep = (ms: number) =>
+    new Promise((resolve) => window.setTimeout(resolve, ms));
+const set = (key: string, value: string) =>
+    document.body.setAttribute(`data-ev-${key}`, value);
+// Colour transitions must finish before a value is recorded.
+const settle = async () => {
+    await sleep(50);
+    for (let attempt = 0; attempt < 40; attempt++) {
+        const running = document.getAnimations().filter(
+            (animation) =>
+                animation.playState === 'running' &&
+                // The busy spinner never finishes.
+                Number.isFinite(animation.effect?.getComputedTiming().endTime),
+        );
+        if (running.length === 0) return;
+        await Promise.allSettled(
+            running.map((animation) => animation.finished),
+        );
+        await sleep(25);
+    }
+};
+
+// The identity a page shows: what its tokens resolve to inside the shell, and what its card and primary action paint.
+const primaryAction =
+    '[data-test="login-button"],[data-test="email-password-reset-link-button"],[data-test="reset-password-button"],[data-test="update-profile-button"]';
+const paint = (
+    selector: string,
+    property: 'backgroundColor' | 'fontFamily',
+) => {
+    const element = document.querySelector<HTMLElement>(selector);
+    return element ? getComputedStyle(element)[property] : 'none';
+};
+const recordIdentity = (prefix = '') => {
+    const shell =
+        document.querySelector<HTMLElement>('.material-auth, #main-content') ??
+        document.querySelector<HTMLElement>('#app > *')!;
+    const probe = document.createElement('span');
+    probe.style.color = 'var(--primary)';
+    probe.style.backgroundColor = 'var(--background)';
+    shell.append(probe);
+    const resolved = getComputedStyle(probe);
+    set(`${prefix}primary`, resolved.color);
+    set(`${prefix}background`, resolved.backgroundColor);
+    probe.remove();
+    set(`${prefix}card`, paint('.pilot-panel', 'backgroundColor'));
+    set(`${prefix}action`, paint(primaryAction, 'backgroundColor'));
+    set(`${prefix}font`, getComputedStyle(shell).fontFamily);
+    set(`${prefix}landing`, String(!!document.querySelector('.landing')));
+};
+
+const waitFor = async <T>(find: () => T | null | undefined): Promise<T> => {
+    for (let attempt = 0; attempt < 120; attempt++) {
+        const found = find();
+        if (found) return found;
+        await sleep(25);
+    }
+    throw new Error(`Visual target missing in state ${state}`);
+};
+// Fills the card as a user would and presses its primary action.
+const submit = async () => {
+    for (const input of document.querySelectorAll<HTMLInputElement>(
+        '.material-auth input:is([type="email"],[type="password"]):not([readonly])',
+    )) {
+        input.value =
+            input.type === 'email' ? account.email : 'contrasenya-llarga';
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    (await waitFor(() =>
+        document.querySelector<HTMLButtonElement>(primaryAction),
+    ))!.click();
+};
+const runSubmit = async () => {
+    await submit();
+    await waitFor(() =>
+        document.querySelector(
+            state === 'busy'
+                ? `:is(${primaryAction}):disabled`
+                : '.material-auth p.text-destructive',
+        ),
+    );
+};
+// S24 start: sign-in (landing) -> the dashboard, which keeps its own look until its checkpoint.
+const runNavigation = async () => {
+    recordIdentity('before-');
+    await submit();
+    await waitFor(() => document.querySelector('#main-content h1'));
+};
+
+void createInertiaApp({
+    resolve: (name) => components[`../pages/${name}.vue`].default,
+    layout: (name) => {
+        if (name === 'Welcome') return null;
+        if (name.startsWith('auth/')) return AuthLayout;
+        if (name.startsWith('settings/')) return [AppLayout, SettingsLayout];
+        return AppLayout;
+    },
+    withApp: (app, { page: initial }) => {
+        installTranslations(app, initial.props.locale);
+        app.directive('focus', {
+            mounted: (element: HTMLElement, shouldFocus) => {
+                if (shouldFocus.value !== false) element.focus();
+            },
+        });
+    },
+    progress: false,
+}).then(async () => {
+    await settle();
+    try {
+        if (['invalid', 'server-error', 'busy'].includes(state))
+            await runSubmit();
+        if (state === 'navigate') await runNavigation();
+    } catch (error) {
+        set('error', String(error));
+    }
+    await settle();
+    recordIdentity();
+    document.body.dataset.visualReady = state;
+    const restore = () =>
+        window.history.replaceState(window.history.state, '', fixtureUrl);
+    restore();
+    window.setTimeout(restore, 100);
+});
