@@ -39,7 +39,7 @@
                                 "selector": "body",
                                 "attributes": {
                                     "data-ev-error": null,
-                                    "data-ev-nav-requests": "get /settings/profile,get /wallet",
+                                    "data-ev-nav-requests": "get /dashboard,get /wallet",
                                     "data-ev-s1-shell-landing": "true",
                                     "data-ev-s1-primary": "rgb(40, 101, 133)",
                                     "data-ev-s2-shell-landing": "false",
@@ -155,7 +155,7 @@
                                 "selector": "body",
                                 "attributes": {
                                     "data-ev-error": null,
-                                    "data-ev-nav-requests": "get /settings/profile,get /finance/households/household-1/wallet",
+                                    "data-ev-nav-requests": "get /dashboard,get /finance/households/household-1/wallet",
                                     "data-ev-s1-shell-landing": "true",
                                     "data-ev-s1-primary": "rgb(40, 101, 133)",
                                     "data-ev-s2-shell-landing": "false",
@@ -209,7 +209,7 @@
                                 "selector": "body",
                                 "attributes": {
                                     "data-ev-error": null,
-                                    "data-ev-nav-requests": "get /settings/profile,get /finance/households/household-1/wallet",
+                                    "data-ev-nav-requests": "get /dashboard,get /finance/households/household-1/wallet",
                                     "data-ev-s1-shell-landing": "true",
                                     "data-ev-s1-primary": "rgb(40, 101, 133)",
                                     "data-ev-s2-shell-landing": "false",
@@ -263,7 +263,7 @@
                                 "selector": "body",
                                 "attributes": {
                                     "data-ev-error": null,
-                                    "data-ev-nav-requests": "get /settings/profile,get /finance/households/household-1/wallet",
+                                    "data-ev-nav-requests": "get /dashboard,get /finance/households/household-1/wallet",
                                     "data-ev-s1-shell-landing": "true",
                                     "data-ev-s1-primary": "rgb(40, 101, 133)",
                                     "data-ev-s2-shell-landing": "false",
@@ -287,15 +287,15 @@
             ]
         },
         {
-            "id": "profile-control",
+            "id": "dashboard-control",
             "path": "/resources/js/fixtures/rest-c3-landing.html",
             "query": {
-                "page": "settings/Profile",
+                "page": "Dashboard",
                 "role": "manager"
             },
             "root": ".reference-style",
             "panels": "#main-content",
-            "content": "#main-content h2,#main-content label",
+            "content": "#main-content h1",
             "fonts": ["16px Nunito Variable"],
             "focus": [],
             "noFocusReason": "Unmigrated control page: only the absence of landing and its token values are checked.",

@@ -247,8 +247,17 @@ const pageProps: Record<string, Record<string, unknown>> = {
         },
         history: movementHistory,
     },
-    // Unmigrated control page (settings/Profile stays old-theme until C4).
-    'settings/Profile': { verificationLinkSent: false },
+    // Unmigrated control page (Dashboard stays old-theme until C5).
+    Dashboard: {
+        roles: ['member'],
+        isManager: false,
+        isMember: true,
+        attention: [],
+        opportunities: [],
+        lastUpdatedAt: '2026-12-01T10:00:00Z',
+        can: { showCaughtUp: true, showNoContext: false },
+        areaShortcuts: [],
+    },
     Welcome: {},
 };
 const areas = [
@@ -262,7 +271,7 @@ const urls: Record<string, string> = {
     'Producer/Cutoff': '/producer/cutoff',
     'Producer/CycleSummary': '/producer/cycles/cycle-1',
     'Producer/Stock/Movements': '/producer/stock/stock-1/movements',
-    'settings/Profile': '/settings/profile',
+    Dashboard: '/dashboard',
     Welcome: '/',
 };
 const page = {
@@ -309,7 +318,7 @@ const cutoffStates = ['cutoff-invalid', 'cutoff-busy'];
 // Cycle summary availability toggle (spec 005 T13): the PUT the real router sends for a not-sent cycle.
 const availabilityRequests: string[] = [];
 const pagesByPath: Record<string, string> = {
-    '/settings/profile': 'settings/Profile',
+    '/dashboard': 'Dashboard',
     '/producer/products': 'Producer/Products/Index',
 };
 http.setClient({
@@ -946,11 +955,11 @@ void createInertiaApp({
     progress: false,
 }).then(async () => {
     if (state === 'nav-sheet' || state === 'nav-menu') {
-        // S17 first states: Producer products (landing) -> Profile settings (unmigrated) -> products again.
+        // S17 first states: Producer products (landing) -> Dashboard (unmigrated) -> products again.
         const open = state === 'nav-sheet' ? openSheet : openMenu;
         await open();
         await snapshot('s1');
-        await visit('/settings/profile', 'Configuració del perfil');
+        await visit('/dashboard', 'Inici');
         await open();
         await snapshot('s2');
         await visit('/producer/products', 'Productes');

@@ -532,8 +532,17 @@ const pageProps: Record<string, Record<string, unknown>> = {
     'Manage/Households/Show': householdShowProps(),
     'Manage/Roles/Index': { groups: roleGroups() },
     'Manage/Accounts/Index': { accounts: accountRows(), households },
-    // Unmigrated control page (settings/Profile stays old-theme until C4).
-    'settings/Profile': { verificationLinkSent: false },
+    // Unmigrated control page (Dashboard stays old-theme until C5).
+    Dashboard: {
+        roles: ['member'],
+        isManager: false,
+        isMember: true,
+        attention: [],
+        opportunities: [],
+        lastUpdatedAt: '2026-12-01T10:00:00Z',
+        can: { showCaughtUp: true, showNoContext: false },
+        areaShortcuts: [],
+    },
 };
 const urls: Record<string, string> = {
     'Manage/Roles/Index': '/manage/roles',
@@ -546,7 +555,7 @@ const urls: Record<string, string> = {
     'Manage/Cycles/Show': '/manage/cycles/cycle-1',
     'Manage/Stock/Index': '/manage/stock',
     'Manage/Stock/Movements': '/manage/stock/stock-1/movements',
-    'settings/Profile': '/settings/profile',
+    Dashboard: '/dashboard',
 };
 const shared = {
     name: 'Guixa',
@@ -1049,10 +1058,10 @@ const snapshot = async (label: string) => {
     set(`${label}-sheet-landing`, String(sheet.classList.contains('landing')));
     set(`${label}-sheet-bg`, getComputedStyle(sheet).backgroundColor);
 };
-// S26 start: Roles (landing) -> Profile settings (unmigrated, keeps its own look) -> Roles again, sheet open each time.
+// S26 start: Roles (landing) -> Dashboard (unmigrated, keeps its own look) -> Roles again, sheet open each time.
 const runNavSheet = async () => {
     await snapshot('s1');
-    await visit('/settings/profile', 'Configuració del perfil');
+    await visit('/dashboard', 'Inici');
     await snapshot('s2');
     await visit('/manage/roles', 'Rols');
     await snapshot('s3');
