@@ -1,9 +1,10 @@
 import '@/../css/app.css';
 import '../../../public/theme-colors.css';
 import { createInertiaApp, http } from '@inertiajs/vue3';
-import type { DefineComponent } from 'vue';
+import { defineComponent, h, type DefineComponent } from 'vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import AuthLayout from '@/layouts/AuthLayout.vue';
+import AuthSimpleLayout from '@/layouts/auth/AuthSimpleLayout.vue';
 import SettingsLayout from '@/layouts/settings/Layout.vue';
 import { initializeTheme } from '@/composables/useAppearance';
 import { installTranslations } from '@/lib/i18n';
@@ -55,7 +56,13 @@ const pageProps: Record<string, Record<string, unknown>> = {
         email: account.email,
         passwordRules: 'minlength:12',
     },
-    'auth/VerifyEmail': {},
+    'auth/VerifyEmail': { verificationLinkSent: state === 'status' },
+    'auth/ConfirmPassword': {},
+    'auth/TwoFactorChallenge': {},
+    'auth/AcceptInvitation': {
+        token: 'visual-token',
+        passwordRules: 'minlength:12',
+    },
     'settings/Profile': { verificationLinkSent: false },
     Dashboard: {
         roles: ['member'],
@@ -74,6 +81,9 @@ const urls: Record<string, string> = {
     'auth/ForgotPassword': '/forgot-password',
     'auth/ResetPassword': '/reset-password/visual-token',
     'auth/VerifyEmail': '/email/verify',
+    'auth/ConfirmPassword': '/user/confirm-password',
+    'auth/TwoFactorChallenge': '/two-factor-challenge',
+    'auth/AcceptInvitation': '/invitations/visual-token',
     'settings/Profile': '/settings/profile',
     Dashboard: '/dashboard',
     Welcome: '/',
@@ -116,6 +126,18 @@ const invalidErrors: Record<string, Record<string, string>> = {
         password_confirmation:
             'La confirmació de la contrasenya no coincideix.',
     },
+    'auth/ConfirmPassword': {
+        password: 'El camp contrasenya és obligatori.',
+    },
+    'auth/TwoFactorChallenge': {
+        code: 'El codi d’autenticació de dos factors proporcionat no era vàlid.',
+        recovery_code: 'El codi de recuperació proporcionat no era vàlid.',
+    },
+    'auth/AcceptInvitation': {
+        password: 'El camp contrasenya ha de tenir almenys 12 caràcters.',
+        password_confirmation:
+            'La confirmació de la contrasenya no coincideix.',
+    },
 };
 const serverErrors: Record<string, Record<string, string>> = {
     'auth/Login': {
@@ -126,6 +148,16 @@ const serverErrors: Record<string, Record<string, string>> = {
     },
     'auth/ResetPassword': {
         email: 'Aquest testimoni de restabliment de contrasenya no és vàlid.',
+    },
+    'auth/ConfirmPassword': {
+        password: 'La contrasenya indicada és incorrecta.',
+    },
+    'auth/TwoFactorChallenge': {
+        code: 'Massa intents. Torna-ho a provar d’aquí a uns segons.',
+    },
+    // The expired or replaced link: the domain refusal AcceptInvitation returns.
+    'auth/AcceptInvitation': {
+        domain: 'Aquest enllaç d’invitació ha caducat o ja no és vàlid. Demana’n un de nou a un gestor.',
     },
 };
 
@@ -183,7 +215,7 @@ const settle = async () => {
 
 // The identity a page shows: what its tokens resolve to inside the shell, and what its card and primary action paint.
 const primaryAction =
-    '[data-test="login-button"],[data-test="email-password-reset-link-button"],[data-test="reset-password-button"],[data-test="update-profile-button"]';
+    '[data-test="login-button"],[data-test="email-password-reset-link-button"],[data-test="reset-password-button"],[data-test="update-profile-button"],[data-test="confirm-password-button"],[data-test="accept-invitation-button"],.material-auth form button[type="submit"],.material-auth form button.bg-secondary';
 const paint = (
     selector: string,
     property: 'backgroundColor' | 'fontFamily',
@@ -217,13 +249,23 @@ const waitFor = async <T>(find: () => T | null | undefined): Promise<T> => {
     }
     throw new Error(`Visual target missing in state ${state}`);
 };
+// The two-factor card has a second form behind its "recovery code" toggle.
+const showRecoveryMode = async () => {
+    (await waitFor(() =>
+        document.querySelector<HTMLButtonElement>(
+            '.material-auth form button[type="button"]',
+        ),
+    ))!.click();
+    await waitFor(() => document.querySelector('input[name="recovery_code"]'));
+};
 // Fills the card as a user would and presses its primary action.
 const submit = async () => {
     for (const input of document.querySelectorAll<HTMLInputElement>(
-        '.material-auth input:is([type="email"],[type="password"]):not([readonly])',
+        '.material-auth input:is([type="email"],[type="password"],[name="recovery_code"],[data-slot="input-otp"]):not([readonly])',
     )) {
-        input.value =
-            input.type === 'email' ? account.email : 'contrasenya-llarga';
+        if (input.type === 'email') input.value = account.email;
+        else if (input.dataset.slot === 'input-otp') input.value = '123456';
+        else input.value = 'contrasenya-llarga';
         input.dispatchEvent(new Event('input', { bubbles: true }));
     }
     (await waitFor(() =>
@@ -247,11 +289,21 @@ const runNavigation = async () => {
     await waitFor(() => document.querySelector('#main-content h1'));
 };
 
+// `variant-off`: the auth shell as it renders without an admission row, with the pilot theme and no variant.
+const RevertedAuthLayout = defineComponent({
+    inheritAttrs: false,
+    setup:
+        (_, { attrs, slots }) =>
+        () =>
+            h(AuthSimpleLayout, { ...attrs, pilotTheme: true }, slots),
+});
+
 void createInertiaApp({
     resolve: (name) => components[`../pages/${name}.vue`].default,
     layout: (name) => {
         if (name === 'Welcome') return null;
-        if (name.startsWith('auth/')) return AuthLayout;
+        if (name.startsWith('auth/'))
+            return state === 'variant-off' ? RevertedAuthLayout : AuthLayout;
         if (name.startsWith('settings/')) return [AppLayout, SettingsLayout];
         return AppLayout;
     },
@@ -267,6 +319,7 @@ void createInertiaApp({
 }).then(async () => {
     await settle();
     try {
+        if (query.get('form') === 'recovery') await showRecoveryMode();
         if (['invalid', 'server-error', 'busy'].includes(state))
             await runSubmit();
         if (state === 'navigate') await runNavigation();
