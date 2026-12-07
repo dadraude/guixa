@@ -92,7 +92,7 @@ describe('pilot theme page selection', () => {
             await nextTick();
             expect(variant(), component).toBe('landing');
         }
-        page.component = 'settings/Security';
+        page.component = 'Dashboard';
         await nextTick();
         expect(variant()).toBe('');
         wrapper.unmount();
@@ -320,7 +320,9 @@ describe('landing variant admission', () => {
         ['settings/Profile/Extra', null],
         ['settings/Appearance', 'landing'],
         ['settings/Appearance/Extra', null],
-        ['settings/Security', null],
+        ['settings/Security', 'landing'],
+        ['settings/Security/Extra', null],
+        ['Dashboard', null],
         ['Welcome', null],
     ])('%s -> %s', (page, expected) => {
         expect(pilotVariantFor(page)).toBe(expected);

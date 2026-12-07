@@ -915,7 +915,7 @@ colour never the only signal), no overflow at 375 px and 1024 px/200 %. Composit
 Every CSS change is under `.landing`. A component whose template must change (the select popup, the auth shell) gets a class
 added only when the variant is active (empty string otherwise, as `usePilotVariantClass` does), so old-theme output is byte-identical.
 One exception is behaviour, not look: the sign-in keyboard correction (R25) makes the `PasswordInput` toggle a Tab stop also on pages and
-dialogs not yet in the landing look (`auth/ConfirmPassword`, `auth/AcceptInvitation`, `settings/Security`, the `DeleteUser` dialog).
+dialogs that were not then in the landing look (`auth/ConfirmPassword`, `auth/AcceptInvitation`, `settings/Security`, the `DeleteUser` dialog).
 The check for each task: computed colours and fonts of the probe page (table above) before and after on the integrated base.
 The probe set shrinks to none at C5 (promotion); R30 re-measures one slice 1 and one slice 2 page after any shared-component change.
 

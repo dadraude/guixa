@@ -9,7 +9,7 @@
     },
     "views": [
         {
-            "id": "security-unchanged",
+            "id": "security-variant-off",
             "path": "/resources/js/fixtures/rest-c4-landing.html",
             "query": {
                 "page": "settings/Security"
@@ -24,7 +24,7 @@
                 {
                     "id": "light",
                     "query": {
-                        "state": "default"
+                        "state": "variant-off"
                     },
                     "ready": "body[data-visual-ready]",
                     "checks": {
@@ -63,7 +63,7 @@
                 {
                     "id": "dark",
                     "query": {
-                        "state": "default"
+                        "state": "variant-off"
                     },
                     "ready": "body[data-visual-ready]",
                     "checks": {

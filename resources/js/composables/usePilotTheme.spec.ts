@@ -272,7 +272,8 @@ describe('pilot theme layout and portal', () => {
             'Finance/Baskets/Index/Extra',
             'Finance/Baskets/Show/Extra',
             'settings/Profile/Extra',
-            'settings/Security',
+            'settings/Security/Extra',
+            'Dashboard',
             'Welcome',
         ]) {
             page.component = component;
@@ -323,6 +324,7 @@ describe('pilot theme layout and portal', () => {
             'Finance/Stock/Movements',
             'settings/Profile',
             'settings/Appearance',
+            'settings/Security',
         ]) {
             page.component = component;
             await nextTick();

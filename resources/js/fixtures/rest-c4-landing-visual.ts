@@ -10,6 +10,13 @@ import SettingsLayout from '@/layouts/settings/Layout.vue';
 import { initializeTheme } from '@/composables/useAppearance';
 import { initializeFlashToast } from '@/lib/flashToast';
 import { installTranslations } from '@/lib/i18n';
+import {
+    prepareSecurity,
+    runSecurity,
+    securityErrors,
+    securityProps,
+    securityReply,
+} from './rest-c4-landing-security-visual';
 
 /*
  * Deterministic review fixture for checkpoint C4 (spec 005, slices 3-7): the auth shell, sign-in cards and settings.
@@ -74,11 +81,7 @@ const pageProps: Record<string, Record<string, unknown>> = {
         mustVerifyEmail: true,
     },
     'settings/Appearance': {},
-    'settings/Security': {
-        passwordRules: 'minlength:12',
-        canManageTwoFactor: false,
-        canManagePasskeys: false,
-    },
+    'settings/Security': securityProps(state),
     Dashboard: {
         roles: ['member'],
         isManager: false,
@@ -159,6 +162,7 @@ const invalidErrors: Record<string, Record<string, string>> = {
         name: 'El camp nom és obligatori.',
         email: 'El camp adreça electrònica ha de ser una adreça vàlida.',
     },
+    'settings/Security': securityErrors.invalid,
 };
 const serverErrors: Record<string, Record<string, string>> = {
     'auth/Login': {
@@ -179,6 +183,7 @@ const serverErrors: Record<string, Record<string, string>> = {
     'settings/Profile': {
         email: 'Aquesta adreça electrònica ja està en ús.',
     },
+    'settings/Security': securityErrors.serverError,
     // The expired or replaced link: the domain refusal AcceptInvitation returns.
     'auth/AcceptInvitation': {
         domain: 'Aquest enllaç d’invitació ha caducat o ja no és vàlid. Demana’n un de nou a un gestor.',
@@ -198,6 +203,14 @@ http.setClient({
             data: JSON.stringify(body),
             headers: { 'x-inertia': 'true' },
         });
+        if (pageName === 'settings/Security') {
+            const answer = securityReply(
+                state,
+                `${method} ${url.pathname}`,
+                page,
+            );
+            if (answer) return answer;
+        }
         // Busy: the request never answers, so the page stays in `processing`.
         if (state === 'busy' || state === 'delete-busy')
             return new Promise(() => {});
@@ -230,6 +243,7 @@ const initialPage = document.createElement('script');
 initialPage.type = 'application/json';
 initialPage.dataset.page = 'app';
 initialPage.textContent = JSON.stringify(page);
+if (pageName === 'settings/Security') prepareSecurity(state);
 document.body.append(initialPage);
 
 const sleep = (ms: number) =>
@@ -282,11 +296,12 @@ const recordIdentity = (prefix = '') => {
     set(`${prefix}landing`, String(!!document.querySelector('.landing')));
 };
 
-// The delete-account warning sits on a translucent tint the runner cannot composite, so the browser's own canvas does.
-const recordWarningContrast = () => {
-    const text = document.querySelector<HTMLElement>('.text-destructive p');
-    if (!text) return;
-    const box = text.closest<HTMLElement>('.rounded-lg')!;
+// Text on a translucent tint, which the runner cannot composite, so the browser's own canvas does.
+const tintedContrast = (
+    box: HTMLElement,
+    text: HTMLElement,
+    behind = box.closest('.pilot-panel')!,
+) => {
     const canvas = document.createElement('canvas').getContext('2d')!;
     const paintOver = (colour: string) => {
         canvas.fillStyle = colour;
@@ -302,11 +317,44 @@ const recordWarningContrast = () => {
         });
         return 0.2126 * r + 0.7152 * g + 0.0722 * b;
     };
-    paintOver(getComputedStyle(box.closest('.pilot-panel')!).backgroundColor);
+    paintOver(getComputedStyle(behind).backgroundColor);
     const tint = luminance(paintOver(getComputedStyle(box).backgroundColor));
     const ink = luminance(paintOver(getComputedStyle(text).color));
-    const ratio = (Math.max(tint, ink) + 0.05) / (Math.min(tint, ink) + 0.05);
-    set('warning-contrast', ratio.toFixed(2));
+    return (Math.max(tint, ink) + 0.05) / (Math.min(tint, ink) + 0.05);
+};
+const recordWarningContrast = () => {
+    const text = document.querySelector<HTMLElement>('.text-destructive p');
+    if (!text) return;
+    const box = text.closest<HTMLElement>('.rounded-lg')!;
+    set('warning-contrast', tintedContrast(box, text).toFixed(2));
+};
+// The weakest text of the passkey form: label, hint, error and the unfilled Cancel button.
+const recordPasskeyFormContrast = () => {
+    const form =
+        document.querySelector<HTMLInputElement>('#passkey-name')?.form;
+    if (!form) return;
+    const texts = [
+        ...form.querySelectorAll<HTMLElement>(
+            'label, p, button[type="button"]',
+        ),
+    ].filter((element) => element.textContent?.trim());
+    const weakest = Math.min(
+        ...texts.map((text) => tintedContrast(form, text)),
+    );
+    set('form-contrast', weakest >= 4.5 ? 'passes' : weakest.toFixed(2));
+};
+
+// The two-factor alert writes in a translucent ink.
+const recordAlertContrast = () => {
+    const alert = document.querySelector<HTMLElement>('[data-slot="alert"]');
+    if (!alert) return;
+    const behind = alert.closest('[role="dialog"], .pilot-panel')!;
+    const weakest = Math.min(
+        ...[...alert.querySelectorAll<HTMLElement>('div, li')].map((text) =>
+            tintedContrast(alert, text, behind),
+        ),
+    );
+    set('alert-contrast', weakest >= 4.5 ? 'passes' : weakest.toFixed(2));
 };
 
 // The runner's layout check reads the close button's screen-reader text as overflow, so the dialog records its own fit.
@@ -397,17 +445,15 @@ const runDeleteDialog = async () => {
         ),
     );
 };
+const saveButton =
+    '[data-test="update-profile-button"],[data-test="update-password-button"]';
 const savedSignal: Record<string, string> = {
-    busy: '[data-test="update-profile-button"]:disabled',
+    busy: `:is(${saveButton}):disabled`,
     saved: '[data-sonner-toast]',
 };
-// Fills nothing: the profile card is already prefilled from the account.
+// Fills nothing: the profile card is prefilled and the password card is refused as sent.
 const runSave = async () => {
-    document
-        .querySelector<HTMLButtonElement>(
-            '[data-test="update-profile-button"]',
-        )!
-        .click();
+    document.querySelector<HTMLButtonElement>(saveButton)!.click();
     await waitFor(() =>
         document.querySelector(
             savedSignal[state] ?? '.material-settings-form p.text-destructive',
@@ -468,6 +514,7 @@ void createInertiaApp({
         if (['invalid', 'server-error', 'busy', 'saved'].includes(state))
             await (settingsPage ? runSave() : runSubmit());
         if (state.startsWith('delete-')) await runDeleteDialog();
+        if (pageName === 'settings/Security') await runSecurity(state, waitFor);
         recordStoredAppearance();
         if (state === 'navigate') await runNavigation();
     } catch (error) {
@@ -476,6 +523,8 @@ void createInertiaApp({
     await settle();
     recordIdentity();
     recordWarningContrast();
+    recordPasskeyFormContrast();
+    recordAlertContrast();
     recordDialogFit();
     document.body.dataset.visualReady = state;
     const restore = () =>
