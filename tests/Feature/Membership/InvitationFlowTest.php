@@ -7,6 +7,7 @@ use Guixa\Shared\Domain\Role;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
+use Inertia\Testing\AssertableInertia;
 use Tests\Support\FrozenClock;
 
 function inviteAnna(User $manager): array
@@ -62,7 +63,9 @@ it('refuses login to an invited account even with a password reset', function ()
 it('shows the set-password page for the link', function () {
     [, $url] = inviteAnna($this->manager);
 
-    $this->get($url)->assertOk();
+    $this->get($url)
+        ->assertOk()
+        ->assertInertia(fn (AssertableInertia $page) => $page->component('auth/AcceptInvitation'));
 });
 
 it('rejects a link older than 7 days with a form error (S25)', function () {

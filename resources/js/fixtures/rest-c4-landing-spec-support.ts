@@ -6,10 +6,12 @@ import { h, type Slots } from 'vue';
 export const formState = {
     errors: {} as Record<string, string>,
     processing: false,
+    clearErrors: () => {},
 };
 export const resetFormState = () => {
     formState.errors = {};
     formState.processing = false;
+    formState.clearErrors = () => {};
 };
 
 // The Link double forwards `tabindex`, so a forced tab order on a link is visible to the specs.

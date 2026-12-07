@@ -80,12 +80,19 @@ describe('pilot theme page selection', () => {
         const variant = () =>
             wrapper.get('[data-auth-variant]').attributes('data-auth-variant');
         expect(variant()).toBe('landing');
-        for (const component of ['auth/ForgotPassword', 'auth/ResetPassword']) {
+        for (const component of [
+            'auth/ForgotPassword',
+            'auth/ResetPassword',
+            'auth/VerifyEmail',
+            'auth/ConfirmPassword',
+            'auth/TwoFactorChallenge',
+            'auth/AcceptInvitation',
+        ]) {
             page.component = component;
             await nextTick();
             expect(variant(), component).toBe('landing');
         }
-        page.component = 'auth/TwoFactorChallenge';
+        page.component = 'settings/Profile';
         await nextTick();
         expect(variant()).toBe('');
         wrapper.unmount();
@@ -301,7 +308,14 @@ describe('landing variant admission', () => {
         ['auth/ForgotPassword/Extra', null],
         ['auth/ResetPassword', 'landing'],
         ['auth/ResetPassword/Extra', null],
-        ['auth/TwoFactorChallenge', null],
+        ['auth/VerifyEmail', 'landing'],
+        ['auth/VerifyEmail/Extra', null],
+        ['auth/ConfirmPassword', 'landing'],
+        ['auth/ConfirmPassword/Extra', null],
+        ['auth/TwoFactorChallenge', 'landing'],
+        ['auth/TwoFactorChallenge/Extra', null],
+        ['auth/AcceptInvitation', 'landing'],
+        ['auth/AcceptInvitation/Extra', null],
         ['settings/Profile', null],
         ['Welcome', null],
     ])('%s -> %s', (page, expected) => {

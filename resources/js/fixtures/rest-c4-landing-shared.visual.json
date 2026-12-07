@@ -196,7 +196,7 @@
             ]
         },
         {
-            "id": "verify-email-no-variant",
+            "id": "verify-email-variant-off",
             "path": "/resources/js/fixtures/rest-c4-landing.html",
             "query": {
                 "page": "auth/VerifyEmail"
@@ -211,7 +211,7 @@
                 {
                     "id": "light",
                     "query": {
-                        "state": "default"
+                        "state": "variant-off"
                     },
                     "ready": "body[data-visual-ready]",
                     "checks": {

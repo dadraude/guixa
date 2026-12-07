@@ -2863,3 +2863,12 @@ html.dark:has(.reference-style)
 .landing .pilot-auth [data-slot='separator'] {
     background-color: var(--input);
 }
+
+/* 005 T35 */
+/*
+ * The two-factor code is one field drawn as six slots: they take the 44px height of every other auth field, so what is
+ * seen is what can be touched (R6).
+ */
+.landing .pilot-auth [data-slot='input-otp-slot'] {
+    height: 2.75rem;
+}
