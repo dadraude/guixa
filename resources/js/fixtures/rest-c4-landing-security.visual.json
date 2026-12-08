@@ -1,0 +1,3983 @@
+{
+    "baseUrl": "http://127.0.0.1:5311",
+    "rootFontPx": 16,
+    "darkSelector": "html.dark",
+    "matrix": {
+        "widths": [375, 1024, 1280],
+        "modes": ["light", "dark"],
+        "text": [100, 200]
+    },
+    "views": [
+        {
+            "id": "security",
+            "path": "/resources/js/fixtures/rest-c4-landing.html",
+            "query": {
+                "page": "settings/Security"
+            },
+            "root": ".reference-style",
+            "panels": ".pilot-panel",
+            "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content h3,#main-content p,#main-content label,#main-content a,#main-content button,#main-content input:not([type=\"hidden\"]),#main-content .font-mono > div,#main-content li",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [
+                "#current_password",
+                "#password",
+                "#password_confirmation"
+            ],
+            "states": [
+                {
+                    "id": "base-light",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(40, 101, 133)",
+                                    "data-ev-background": "rgb(250, 241, 220)",
+                                    "data-ev-card": "rgb(255, 250, 240)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,h3,p,label,a,button,span,li,div):not(form.border-border *, [data-slot=\"alert\"], [data-slot=\"alert\"] *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".material-settings-form input:not([type=\"hidden\"])",
+                                "count": 3,
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-requests": null
+                                }
+                            },
+                            {
+                                "selector": "[data-test=\"update-password-button\"]",
+                                "styles": {
+                                    "background-color": "rgb(40, 101, 133)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content button[aria-label=\"Elimina\"]",
+                                "count": 2
+                            },
+                            {
+                                "selector": "#main-content form button[type=\"submit\"]:not([data-test])",
+                                "count": 1
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "#current_password",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "#password",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "#password_confirmation",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "[data-test=\"update-password-button\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "#main-content form button[type=\"submit\"]:not([data-test])",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "#main-content button[aria-label=\"Elimina\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "#main-content button.border-input",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "codes-light",
+                    "query": {
+                        "state": "codes"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(40, 101, 133)",
+                                    "data-ev-background": "rgb(250, 241, 220)",
+                                    "data-ev-card": "rgb(255, 250, 240)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,h3,p,label,a,button,span,li,div):not(form.border-border *, [data-slot=\"alert\"], [data-slot=\"alert\"] *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".material-settings-form input:not([type=\"hidden\"])",
+                                "count": 3,
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "#main-content [data-slot=\"card\"] .font-mono",
+                                "count": 1,
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums",
+                                    "overflow-wrap": "anywhere"
+                                }
+                            },
+                            {
+                                "selector": "#main-content [data-slot=\"card\"] .font-mono > div",
+                                "count": 8
+                            },
+                            {
+                                "selector": "#main-content button.bg-destructive",
+                                "count": 1,
+                                "styles": {
+                                    "background-color": "rgb(163, 58, 47)",
+                                    "color": "rgb(255, 255, 255)"
+                                }
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "#main-content button.bg-destructive",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "[data-slot=\"card\"] button.bg-primary",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "[data-slot=\"card\"] form button",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "passkey-form-light",
+                    "query": {
+                        "state": "passkey-form"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(40, 101, 133)",
+                                    "data-ev-background": "rgb(250, 241, 220)",
+                                    "data-ev-card": "rgb(255, 250, 240)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,h3,p,label,a,button,span,li,div):not(form.border-border *, [data-slot=\"alert\"], [data-slot=\"alert\"] *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".material-settings-form input:not([type=\"hidden\"])",
+                                "count": 3,
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-requests": null
+                                }
+                            },
+                            {
+                                "selector": "#passkey-name",
+                                "count": 1,
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-form-contrast": "passes"
+                                }
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "#passkey-name",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "#main-content form button[type=\"submit\"]:not([data-test])",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "base-dark",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(143, 197, 223)",
+                                    "data-ev-background": "rgb(28, 32, 31)",
+                                    "data-ev-card": "rgb(36, 42, 41)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,h3,p,label,a,button,span,li,div):not(form.border-border *, [data-slot=\"alert\"], [data-slot=\"alert\"] *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".material-settings-form input:not([type=\"hidden\"])",
+                                "count": 3,
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-requests": null
+                                }
+                            },
+                            {
+                                "selector": "[data-test=\"update-password-button\"]",
+                                "styles": {
+                                    "background-color": "rgb(143, 197, 223)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content button[aria-label=\"Elimina\"]",
+                                "count": 2
+                            },
+                            {
+                                "selector": "#main-content form button[type=\"submit\"]:not([data-test])",
+                                "count": 1
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "#current_password",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "#password",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "#password_confirmation",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "[data-test=\"update-password-button\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "#main-content form button[type=\"submit\"]:not([data-test])",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "#main-content button[aria-label=\"Elimina\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "#main-content button.border-input",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "codes-dark",
+                    "query": {
+                        "state": "codes"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(143, 197, 223)",
+                                    "data-ev-background": "rgb(28, 32, 31)",
+                                    "data-ev-card": "rgb(36, 42, 41)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,h3,p,label,a,button,span,li,div):not(form.border-border *, [data-slot=\"alert\"], [data-slot=\"alert\"] *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".material-settings-form input:not([type=\"hidden\"])",
+                                "count": 3,
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "#main-content [data-slot=\"card\"] .font-mono",
+                                "count": 1,
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums",
+                                    "overflow-wrap": "anywhere"
+                                }
+                            },
+                            {
+                                "selector": "#main-content [data-slot=\"card\"] .font-mono > div",
+                                "count": 8
+                            },
+                            {
+                                "selector": "#main-content button.bg-destructive",
+                                "count": 1,
+                                "styles": {
+                                    "background-color": "rgb(240, 161, 153)",
+                                    "color": "rgb(43, 18, 16)"
+                                }
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "#main-content button.bg-destructive",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "[data-slot=\"card\"] button.bg-primary",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "[data-slot=\"card\"] form button",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "passkey-form-dark",
+                    "query": {
+                        "state": "passkey-form"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(143, 197, 223)",
+                                    "data-ev-background": "rgb(28, 32, 31)",
+                                    "data-ev-card": "rgb(36, 42, 41)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,h3,p,label,a,button,span,li,div):not(form.border-border *, [data-slot=\"alert\"], [data-slot=\"alert\"] *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".material-settings-form input:not([type=\"hidden\"])",
+                                "count": 3,
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-requests": null
+                                }
+                            },
+                            {
+                                "selector": "#passkey-name",
+                                "count": 1,
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-form-contrast": "passes"
+                                }
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "#passkey-name",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "#main-content form button[type=\"submit\"]:not([data-test])",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "empty-light",
+                    "query": {
+                        "state": "empty"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(40, 101, 133)",
+                                    "data-ev-background": "rgb(250, 241, 220)",
+                                    "data-ev-card": "rgb(255, 250, 240)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,h3,p,label,a,button,span,li,div):not(form.border-border *, [data-slot=\"alert\"], [data-slot=\"alert\"] *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".material-settings-form input:not([type=\"hidden\"])",
+                                "count": 3,
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-requests": null
+                                }
+                            },
+                            {
+                                "selector": "#main-content button[aria-label=\"Elimina\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content .rounded-2xl",
+                                "count": 1
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "empty-dark",
+                    "query": {
+                        "state": "empty"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(143, 197, 223)",
+                                    "data-ev-background": "rgb(28, 32, 31)",
+                                    "data-ev-card": "rgb(36, 42, 41)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,h3,p,label,a,button,span,li,div):not(form.border-border *, [data-slot=\"alert\"], [data-slot=\"alert\"] *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".material-settings-form input:not([type=\"hidden\"])",
+                                "count": 3,
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-requests": null
+                                }
+                            },
+                            {
+                                "selector": "#main-content button[aria-label=\"Elimina\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content .rounded-2xl",
+                                "count": 1
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "invalid-light",
+                    "query": {
+                        "state": "invalid"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(40, 101, 133)",
+                                    "data-ev-background": "rgb(250, 241, 220)",
+                                    "data-ev-card": "rgb(255, 250, 240)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,h3,p,label,a,button,span,li,div):not(form.border-border *, [data-slot=\"alert\"], [data-slot=\"alert\"] *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".material-settings-form input:not([type=\"hidden\"])",
+                                "count": 3,
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-requests": "post /settings/password"
+                                }
+                            },
+                            {
+                                "selector": "#main-content p.text-destructive",
+                                "count": 3,
+                                "filter": "visible"
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "invalid-dark",
+                    "query": {
+                        "state": "invalid"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(143, 197, 223)",
+                                    "data-ev-background": "rgb(28, 32, 31)",
+                                    "data-ev-card": "rgb(36, 42, 41)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,h3,p,label,a,button,span,li,div):not(form.border-border *, [data-slot=\"alert\"], [data-slot=\"alert\"] *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".material-settings-form input:not([type=\"hidden\"])",
+                                "count": 3,
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-requests": "post /settings/password"
+                                }
+                            },
+                            {
+                                "selector": "#main-content p.text-destructive",
+                                "count": 3,
+                                "filter": "visible"
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "server-error-light",
+                    "query": {
+                        "state": "server-error"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(40, 101, 133)",
+                                    "data-ev-background": "rgb(250, 241, 220)",
+                                    "data-ev-card": "rgb(255, 250, 240)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,h3,p,label,a,button,span,li,div):not(form.border-border *, [data-slot=\"alert\"], [data-slot=\"alert\"] *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".material-settings-form input:not([type=\"hidden\"])",
+                                "count": 3,
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-requests": "post /settings/password"
+                                }
+                            },
+                            {
+                                "selector": "#main-content p.text-destructive",
+                                "count": 1,
+                                "filter": "visible"
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "server-error-dark",
+                    "query": {
+                        "state": "server-error"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(143, 197, 223)",
+                                    "data-ev-background": "rgb(28, 32, 31)",
+                                    "data-ev-card": "rgb(36, 42, 41)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,h3,p,label,a,button,span,li,div):not(form.border-border *, [data-slot=\"alert\"], [data-slot=\"alert\"] *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".material-settings-form input:not([type=\"hidden\"])",
+                                "count": 3,
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-requests": "post /settings/password"
+                                }
+                            },
+                            {
+                                "selector": "#main-content p.text-destructive",
+                                "count": 1,
+                                "filter": "visible"
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "busy-light",
+                    "query": {
+                        "state": "busy"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "reducedMotion": true,
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(40, 101, 133)",
+                                    "data-ev-background": "rgb(250, 241, 220)",
+                                    "data-ev-card": "rgb(255, 250, 240)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,h3,p,label,a,button,span,li,div):not(form.border-border *, [data-slot=\"alert\"], [data-slot=\"alert\"] *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".material-settings-form input:not([type=\"hidden\"])",
+                                "count": 3,
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-requests": "post /settings/password"
+                                }
+                            },
+                            {
+                                "selector": "[data-test=\"update-password-button\"]:disabled",
+                                "count": 1
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "busy-dark",
+                    "query": {
+                        "state": "busy"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "reducedMotion": true,
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(143, 197, 223)",
+                                    "data-ev-background": "rgb(28, 32, 31)",
+                                    "data-ev-card": "rgb(36, 42, 41)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,h3,p,label,a,button,span,li,div):not(form.border-border *, [data-slot=\"alert\"], [data-slot=\"alert\"] *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".material-settings-form input:not([type=\"hidden\"])",
+                                "count": 3,
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-requests": "post /settings/password"
+                                }
+                            },
+                            {
+                                "selector": "[data-test=\"update-password-button\"]:disabled",
+                                "count": 1
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "enable-busy-light",
+                    "query": {
+                        "state": "enable-busy"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(40, 101, 133)",
+                                    "data-ev-background": "rgb(250, 241, 220)",
+                                    "data-ev-card": "rgb(255, 250, 240)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,h3,p,label,a,button,span,li,div):not(form.border-border *, [data-slot=\"alert\"], [data-slot=\"alert\"] *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".material-settings-form input:not([type=\"hidden\"])",
+                                "count": 3,
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-requests": "post /user/two-factor-authentication"
+                                }
+                            },
+                            {
+                                "selector": "#main-content form button[type=\"submit\"]:not([data-test]):disabled",
+                                "count": 1
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "enable-busy-dark",
+                    "query": {
+                        "state": "enable-busy"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(143, 197, 223)",
+                                    "data-ev-background": "rgb(28, 32, 31)",
+                                    "data-ev-card": "rgb(36, 42, 41)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,h3,p,label,a,button,span,li,div):not(form.border-border *, [data-slot=\"alert\"], [data-slot=\"alert\"] *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".material-settings-form input:not([type=\"hidden\"])",
+                                "count": 3,
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-requests": "post /user/two-factor-authentication"
+                                }
+                            },
+                            {
+                                "selector": "#main-content form button[type=\"submit\"]:not([data-test]):disabled",
+                                "count": 1
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "enabled-light",
+                    "query": {
+                        "state": "enabled"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(40, 101, 133)",
+                                    "data-ev-background": "rgb(250, 241, 220)",
+                                    "data-ev-card": "rgb(255, 250, 240)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,h3,p,label,a,button,span,li,div):not(form.border-border *, [data-slot=\"alert\"], [data-slot=\"alert\"] *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".material-settings-form input:not([type=\"hidden\"])",
+                                "count": 3,
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "#main-content button.bg-destructive",
+                                "count": 1,
+                                "styles": {
+                                    "background-color": "rgb(163, 58, 47)",
+                                    "color": "rgb(255, 255, 255)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content form button[type=\"submit\"]:not([data-test]).bg-primary",
+                                "count": 0
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "enabled-dark",
+                    "query": {
+                        "state": "enabled"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(143, 197, 223)",
+                                    "data-ev-background": "rgb(28, 32, 31)",
+                                    "data-ev-card": "rgb(36, 42, 41)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,h3,p,label,a,button,span,li,div):not(form.border-border *, [data-slot=\"alert\"], [data-slot=\"alert\"] *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".material-settings-form input:not([type=\"hidden\"])",
+                                "count": 3,
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "#main-content button.bg-destructive",
+                                "count": 1,
+                                "styles": {
+                                    "background-color": "rgb(240, 161, 153)",
+                                    "color": "rgb(43, 18, 16)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content form button[type=\"submit\"]:not([data-test]).bg-primary",
+                                "count": 0
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "disable-busy-light",
+                    "query": {
+                        "state": "disable-busy"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(40, 101, 133)",
+                                    "data-ev-background": "rgb(250, 241, 220)",
+                                    "data-ev-card": "rgb(255, 250, 240)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,h3,p,label,a,button,span,li,div):not(form.border-border *, [data-slot=\"alert\"], [data-slot=\"alert\"] *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".material-settings-form input:not([type=\"hidden\"])",
+                                "count": 3,
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "#main-content button.bg-destructive:disabled",
+                                "count": 1
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "disable-busy-dark",
+                    "query": {
+                        "state": "disable-busy"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(143, 197, 223)",
+                                    "data-ev-background": "rgb(28, 32, 31)",
+                                    "data-ev-card": "rgb(36, 42, 41)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,h3,p,label,a,button,span,li,div):not(form.border-border *, [data-slot=\"alert\"], [data-slot=\"alert\"] *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".material-settings-form input:not([type=\"hidden\"])",
+                                "count": 3,
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "#main-content button.bg-destructive:disabled",
+                                "count": 1
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "codes-busy-light",
+                    "query": {
+                        "state": "codes-busy"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(40, 101, 133)",
+                                    "data-ev-background": "rgb(250, 241, 220)",
+                                    "data-ev-card": "rgb(255, 250, 240)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,h3,p,label,a,button,span,li,div):not(form.border-border *, [data-slot=\"alert\"], [data-slot=\"alert\"] *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".material-settings-form input:not([type=\"hidden\"])",
+                                "count": 3,
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "#main-content [data-slot=\"card\"] .font-mono",
+                                "count": 1,
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums",
+                                    "overflow-wrap": "anywhere"
+                                }
+                            },
+                            {
+                                "selector": "#main-content [data-slot=\"card\"] .font-mono > div",
+                                "count": 8
+                            },
+                            {
+                                "selector": "[data-slot=\"card\"] form button:disabled",
+                                "count": 1
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "codes-busy-dark",
+                    "query": {
+                        "state": "codes-busy"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(143, 197, 223)",
+                                    "data-ev-background": "rgb(28, 32, 31)",
+                                    "data-ev-card": "rgb(36, 42, 41)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,h3,p,label,a,button,span,li,div):not(form.border-border *, [data-slot=\"alert\"], [data-slot=\"alert\"] *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".material-settings-form input:not([type=\"hidden\"])",
+                                "count": 3,
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "#main-content [data-slot=\"card\"] .font-mono",
+                                "count": 1,
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums",
+                                    "overflow-wrap": "anywhere"
+                                }
+                            },
+                            {
+                                "selector": "#main-content [data-slot=\"card\"] .font-mono > div",
+                                "count": 8
+                            },
+                            {
+                                "selector": "[data-slot=\"card\"] form button:disabled",
+                                "count": 1
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "codes-error-light",
+                    "query": {
+                        "state": "codes-error"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(40, 101, 133)",
+                                    "data-ev-background": "rgb(250, 241, 220)",
+                                    "data-ev-card": "rgb(255, 250, 240)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,h3,p,label,a,button,span,li,div):not(form.border-border *, [data-slot=\"alert\"], [data-slot=\"alert\"] *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".material-settings-form input:not([type=\"hidden\"])",
+                                "count": 3,
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "#main-content [data-slot=\"alert\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content [data-slot=\"card\"] .font-mono",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-alert-contrast": "passes"
+                                }
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "codes-error-dark",
+                    "query": {
+                        "state": "codes-error"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(143, 197, 223)",
+                                    "data-ev-background": "rgb(28, 32, 31)",
+                                    "data-ev-card": "rgb(36, 42, 41)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,h3,p,label,a,button,span,li,div):not(form.border-border *, [data-slot=\"alert\"], [data-slot=\"alert\"] *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".material-settings-form input:not([type=\"hidden\"])",
+                                "count": 3,
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "#main-content [data-slot=\"alert\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content [data-slot=\"card\"] .font-mono",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-alert-contrast": "passes"
+                                }
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "passkey-error-light",
+                    "query": {
+                        "state": "passkey-error"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(40, 101, 133)",
+                                    "data-ev-background": "rgb(250, 241, 220)",
+                                    "data-ev-card": "rgb(255, 250, 240)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,h3,p,label,a,button,span,li,div):not(form.border-border *, [data-slot=\"alert\"], [data-slot=\"alert\"] *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".material-settings-form input:not([type=\"hidden\"])",
+                                "count": 3,
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "#main-content form p.text-destructive",
+                                "count": 1,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-form-contrast": "passes"
+                                }
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "passkey-error-dark",
+                    "query": {
+                        "state": "passkey-error"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(143, 197, 223)",
+                                    "data-ev-background": "rgb(28, 32, 31)",
+                                    "data-ev-card": "rgb(36, 42, 41)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,h3,p,label,a,button,span,li,div):not(form.border-border *, [data-slot=\"alert\"], [data-slot=\"alert\"] *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".material-settings-form input:not([type=\"hidden\"])",
+                                "count": 3,
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "#main-content form p.text-destructive",
+                                "count": 1,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-form-contrast": "passes"
+                                }
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "passkey-busy-light",
+                    "query": {
+                        "state": "passkey-busy"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(40, 101, 133)",
+                                    "data-ev-background": "rgb(250, 241, 220)",
+                                    "data-ev-card": "rgb(255, 250, 240)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,h3,p,label,a,button,span,li,div):not(form.border-border *, [data-slot=\"alert\"], [data-slot=\"alert\"] *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".material-settings-form input:not([type=\"hidden\"])",
+                                "count": 3,
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "#main-content form button[type=\"submit\"]:disabled",
+                                "count": 1
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-form-contrast": "passes"
+                                }
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "passkey-busy-dark",
+                    "query": {
+                        "state": "passkey-busy"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(143, 197, 223)",
+                                    "data-ev-background": "rgb(28, 32, 31)",
+                                    "data-ev-card": "rgb(36, 42, 41)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,h3,p,label,a,button,span,li,div):not(form.border-border *, [data-slot=\"alert\"], [data-slot=\"alert\"] *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".material-settings-form input:not([type=\"hidden\"])",
+                                "count": 3,
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "#main-content form button[type=\"submit\"]:disabled",
+                                "count": 1
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-form-contrast": "passes"
+                                }
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "two-factor-dialog",
+            "path": "/resources/js/fixtures/rest-c4-landing.html",
+            "query": {
+                "page": "settings/Security"
+            },
+            "root": "[role=\"dialog\"]",
+            "panels": "[role=\"dialog\"] [data-slot=\"dialog-header\"],[role=\"dialog\"] [data-slot=\"dialog-header\"] ~ div:not(:has(> svg))",
+            "content": "[role=\"dialog\"] h2,[role=\"dialog\"] p,[role=\"dialog\"] button:not([data-slot=\"dialog-close\"]),[role=\"dialog\"] input:not([type=\"hidden\"]),[role=\"dialog\"] .pilot-separator-label,[role=\"dialog\"] [data-slot=\"input-otp-slot\"],[role=\"dialog\"] li",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "The keyboard states walk the controls by real keys.",
+            "states": [
+                {
+                    "id": "setup-light",
+                    "query": {
+                        "state": "setup"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[role=\"dialog\"].pilot-theme.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-dialog-fits": "true"
+                                }
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(h2,p,button,span,li,div)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] button.bg-primary",
+                                "count": 1,
+                                "styles": {
+                                    "background-color": "rgb(40, 101, 133)"
+                                }
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] div:has(> input[readonly])",
+                                "count": 1,
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] div:has(> input[readonly]) > button",
+                                "count": 1,
+                                "borderContrast": 3,
+                                "borderSides": ["left"]
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] input[readonly]",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] svg[viewBox=\"0 0 10 10\"]",
+                                "count": 1
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "verify-light",
+                    "query": {
+                        "state": "verify"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[role=\"dialog\"].pilot-theme.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-dialog-fits": "true"
+                                }
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(h2,p,button,span,li,div)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] [data-slot=\"input-otp-slot\"]",
+                                "count": 6,
+                                "minHeight": 44,
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] [data-slot=\"input-otp-slot\"]:first-child",
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] button[type=\"submit\"]:disabled",
+                                "count": 1
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "verify-invalid-light",
+                    "query": {
+                        "state": "verify-invalid"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[role=\"dialog\"].pilot-theme.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-dialog-fits": "true"
+                                }
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(h2,p,button,span,li,div)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] [data-slot=\"input-otp-slot\"]",
+                                "count": 6,
+                                "minHeight": 44,
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] [data-slot=\"input-otp-slot\"]:first-child",
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] p.text-destructive",
+                                "count": 1,
+                                "filter": "visible"
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "verify-busy-light",
+                    "query": {
+                        "state": "verify-busy"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "reducedMotion": true,
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[role=\"dialog\"].pilot-theme.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-dialog-fits": "true"
+                                }
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(h2,p)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] button:disabled",
+                                "count": 2
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] [data-slot=\"input-otp-slot\"]",
+                                "count": 6,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] #otp:disabled",
+                                "count": 1
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "setup-error-light",
+                    "query": {
+                        "state": "setup-error"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[role=\"dialog\"].pilot-theme.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-dialog-fits": "true"
+                                }
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(h2,p)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] [data-slot=\"alert\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] input[readonly]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-alert-contrast": "passes"
+                                }
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "setup-dark",
+                    "query": {
+                        "state": "setup"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[role=\"dialog\"].pilot-theme.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-dialog-fits": "true"
+                                }
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(h2,p,button,span,li,div)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] button.bg-primary",
+                                "count": 1,
+                                "styles": {
+                                    "background-color": "rgb(143, 197, 223)"
+                                }
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] div:has(> input[readonly])",
+                                "count": 1,
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] div:has(> input[readonly]) > button",
+                                "count": 1,
+                                "borderContrast": 3,
+                                "borderSides": ["left"]
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] input[readonly]",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] svg[viewBox=\"0 0 10 10\"]",
+                                "count": 1
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "verify-dark",
+                    "query": {
+                        "state": "verify"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[role=\"dialog\"].pilot-theme.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-dialog-fits": "true"
+                                }
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(h2,p,button,span,li,div)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] [data-slot=\"input-otp-slot\"]",
+                                "count": 6,
+                                "minHeight": 44,
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] [data-slot=\"input-otp-slot\"]:first-child",
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] button[type=\"submit\"]:disabled",
+                                "count": 1
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "verify-invalid-dark",
+                    "query": {
+                        "state": "verify-invalid"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[role=\"dialog\"].pilot-theme.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-dialog-fits": "true"
+                                }
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(h2,p,button,span,li,div)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] [data-slot=\"input-otp-slot\"]",
+                                "count": 6,
+                                "minHeight": 44,
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] [data-slot=\"input-otp-slot\"]:first-child",
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] p.text-destructive",
+                                "count": 1,
+                                "filter": "visible"
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "verify-busy-dark",
+                    "query": {
+                        "state": "verify-busy"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "reducedMotion": true,
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[role=\"dialog\"].pilot-theme.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-dialog-fits": "true"
+                                }
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(h2,p)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] button:disabled",
+                                "count": 2
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] [data-slot=\"input-otp-slot\"]",
+                                "count": 6,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] #otp:disabled",
+                                "count": 1
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "setup-error-dark",
+                    "query": {
+                        "state": "setup-error"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[role=\"dialog\"].pilot-theme.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-dialog-fits": "true"
+                                }
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(h2,p)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] [data-slot=\"alert\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] input[readonly]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-alert-contrast": "passes"
+                                }
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "passkey-removal",
+            "path": "/resources/js/fixtures/rest-c4-landing.html",
+            "query": {
+                "page": "settings/Security"
+            },
+            "root": "[role=\"dialog\"]",
+            "panels": "[role=\"dialog\"] h2,[role=\"dialog\"] [data-slot=\"dialog-footer\"]",
+            "content": "[role=\"dialog\"] h2,[role=\"dialog\"] p,[role=\"dialog\"] button:not([data-slot=\"dialog-close\"]),[role=\"dialog\"] input:not([type=\"hidden\"]),[role=\"dialog\"] .pilot-separator-label,[role=\"dialog\"] [data-slot=\"input-otp-slot\"],[role=\"dialog\"] li",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "The keyboard states walk the controls by real keys.",
+            "states": [
+                {
+                    "id": "remove-light",
+                    "query": {
+                        "state": "passkey-remove"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[role=\"dialog\"].pilot-theme.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-dialog-fits": "true"
+                                }
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(h2,p,button,span,li,div)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] [data-slot=\"dialog-footer\"] button:last-child",
+                                "count": 1,
+                                "styles": {
+                                    "background-color": "rgb(163, 58, 47)",
+                                    "color": "rgb(255, 255, 255)"
+                                }
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] button.bg-primary",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-requests": null
+                                }
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "remove-busy-light",
+                    "query": {
+                        "state": "passkey-remove-busy"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[role=\"dialog\"].pilot-theme.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-dialog-fits": "true"
+                                }
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(h2,p,button,span,li,div)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] [data-slot=\"dialog-footer\"] button:last-child:disabled",
+                                "count": 1
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-requests": "delete /user/passkeys/1"
+                                }
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "remove-dark",
+                    "query": {
+                        "state": "passkey-remove"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[role=\"dialog\"].pilot-theme.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-dialog-fits": "true"
+                                }
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(h2,p,button,span,li,div)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] [data-slot=\"dialog-footer\"] button:last-child",
+                                "count": 1,
+                                "styles": {
+                                    "background-color": "rgb(240, 161, 153)",
+                                    "color": "rgb(43, 18, 16)"
+                                }
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] button.bg-primary",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-requests": null
+                                }
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "remove-busy-dark",
+                    "query": {
+                        "state": "passkey-remove-busy"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[role=\"dialog\"].pilot-theme.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-dialog-fits": "true"
+                                }
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(h2,p,button,span,li,div)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] [data-slot=\"dialog-footer\"] button:last-child:disabled",
+                                "count": 1
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-requests": "delete /user/passkeys/1"
+                                }
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "keyboard",
+            "path": "/resources/js/fixtures/rest-c4-landing.html",
+            "query": {
+                "page": "settings/Security"
+            },
+            "root": ".reference-style",
+            "panels": ".pilot-panel",
+            "content": "#main-content h1:not(.sr-only),#main-content h2",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "The steps are the focus evidence.",
+            "states": [
+                {
+                    "id": "continue-setup-light",
+                    "query": {
+                        "state": "continue-setup"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[role=\"dialog\"]",
+                                "count": 0
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "#main-content button:has(> svg.lucide-shield-check)",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[role=\"dialog\"] button.bg-primary:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ],
+                                "layout": {
+                                    "root": "[role=\"dialog\"]",
+                                    "panels": "[role=\"dialog\"] [data-slot=\"dialog-header\"],[role=\"dialog\"] [data-slot=\"dialog-header\"] ~ div:not(:has(> svg))",
+                                    "content": "[role=\"dialog\"] button:not([data-slot=\"dialog-close\"]),[role=\"dialog\"] input:not([type=\"hidden\"])"
+                                }
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] input[readonly]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3,
+                                        "styles": {
+                                            "outline-offset": "-2px"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] div:has(> input[readonly]) > button:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3,
+                                        "styles": {
+                                            "outline-offset": "-2px"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] [data-slot=\"dialog-close\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "styles": {
+                                            "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(250, 241, 220) 0px 0px 0px 2px, rgb(168, 95, 18) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] button.bg-primary:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "ShiftTab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] [data-slot=\"dialog-close\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "styles": {
+                                            "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(250, 241, 220) 0px 0px 0px 2px, rgb(168, 95, 18) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Escape",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "#main-content button:has(> svg.lucide-shield-check):focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-requests": null
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "enable-light",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[role=\"dialog\"]",
+                                "count": 0
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "#main-content form button[type=\"submit\"]:not([data-test])",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[role=\"dialog\"] button.bg-primary:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-requests": "post /user/two-factor-authentication,get /user/two-factor-qr-code,get /user/two-factor-secret-key"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Escape",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-requests": "post /user/two-factor-authentication,get /user/two-factor-qr-code,get /user/two-factor-secret-key"
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "verify-light",
+                    "query": {
+                        "state": "verify"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[role=\"dialog\"]",
+                                "count": 1
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "[role=\"dialog\"] button[type=\"button\"]:not([data-slot=\"dialog-close\"])",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] [data-slot=\"dialog-close\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "styles": {
+                                            "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(250, 241, 220) 0px 0px 0px 2px, rgb(168, 95, 18) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] #otp:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[role=\"dialog\"] [data-slot=\"input-otp-slot\"][data-active=\"true\"]",
+                                        "count": 1,
+                                        "borderContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Escape",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-requests": "post /user/two-factor-authentication,get /user/two-factor-qr-code,get /user/two-factor-secret-key"
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "remove-light",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[role=\"dialog\"]",
+                                "count": 0
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "#main-content button[aria-label=\"Elimina\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[role=\"dialog\"] [data-slot=\"dialog-footer\"] button:first-child:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ],
+                                "layout": {
+                                    "root": "[role=\"dialog\"]",
+                                    "panels": "[role=\"dialog\"] h2,[role=\"dialog\"] [data-slot=\"dialog-footer\"] button",
+                                    "content": "[role=\"dialog\"] button:not([data-slot=\"dialog-close\"]),[role=\"dialog\"] input:not([type=\"hidden\"])"
+                                }
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] [data-slot=\"dialog-footer\"] button:last-child:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] [data-slot=\"dialog-close\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "styles": {
+                                            "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(250, 241, 220) 0px 0px 0px 2px, rgb(168, 95, 18) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] [data-slot=\"dialog-footer\"] button:first-child:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "ShiftTab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] [data-slot=\"dialog-close\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "styles": {
+                                            "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(250, 241, 220) 0px 0px 0px 2px, rgb(168, 95, 18) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Escape",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "#main-content button[aria-label=\"Elimina\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-requests": null
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "continue-setup-dark",
+                    "query": {
+                        "state": "continue-setup"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[role=\"dialog\"]",
+                                "count": 0
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "#main-content button:has(> svg.lucide-shield-check)",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[role=\"dialog\"] button.bg-primary:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "styles": {
+                                            "outline-style": "solid",
+                                            "outline-color": "rgb(241, 189, 110)"
+                                        }
+                                    }
+                                ],
+                                "layout": {
+                                    "root": "[role=\"dialog\"]",
+                                    "panels": "[role=\"dialog\"] [data-slot=\"dialog-header\"],[role=\"dialog\"] [data-slot=\"dialog-header\"] ~ div:not(:has(> svg))",
+                                    "content": "[role=\"dialog\"] button:not([data-slot=\"dialog-close\"]),[role=\"dialog\"] input:not([type=\"hidden\"])"
+                                }
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] input[readonly]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "styles": {
+                                            "outline-style": "solid",
+                                            "outline-color": "rgb(241, 189, 110)",
+                                            "outline-offset": "-2px"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] div:has(> input[readonly]) > button:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "styles": {
+                                            "outline-style": "solid",
+                                            "outline-color": "rgb(241, 189, 110)",
+                                            "outline-offset": "-2px"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] [data-slot=\"dialog-close\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "styles": {
+                                            "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(28, 32, 31) 0px 0px 0px 2px, rgb(241, 189, 110) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] button.bg-primary:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "styles": {
+                                            "outline-style": "solid",
+                                            "outline-color": "rgb(241, 189, 110)"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "ShiftTab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] [data-slot=\"dialog-close\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "styles": {
+                                            "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(28, 32, 31) 0px 0px 0px 2px, rgb(241, 189, 110) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Escape",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "#main-content button:has(> svg.lucide-shield-check):focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-requests": null
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "enable-dark",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[role=\"dialog\"]",
+                                "count": 0
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "#main-content form button[type=\"submit\"]:not([data-test])",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[role=\"dialog\"] button.bg-primary:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-requests": "post /user/two-factor-authentication,get /user/two-factor-qr-code,get /user/two-factor-secret-key"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Escape",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-requests": "post /user/two-factor-authentication,get /user/two-factor-qr-code,get /user/two-factor-secret-key"
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "verify-dark",
+                    "query": {
+                        "state": "verify"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[role=\"dialog\"]",
+                                "count": 1
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "[role=\"dialog\"] button[type=\"button\"]:not([data-slot=\"dialog-close\"])",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] [data-slot=\"dialog-close\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "styles": {
+                                            "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(28, 32, 31) 0px 0px 0px 2px, rgb(241, 189, 110) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] #otp:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[role=\"dialog\"] [data-slot=\"input-otp-slot\"][data-active=\"true\"]",
+                                        "count": 1,
+                                        "borderContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Escape",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-requests": "post /user/two-factor-authentication,get /user/two-factor-qr-code,get /user/two-factor-secret-key"
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "remove-dark",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[role=\"dialog\"]",
+                                "count": 0
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "#main-content button[aria-label=\"Elimina\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[role=\"dialog\"] [data-slot=\"dialog-footer\"] button:first-child:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ],
+                                "layout": {
+                                    "root": "[role=\"dialog\"]",
+                                    "panels": "[role=\"dialog\"] h2,[role=\"dialog\"] [data-slot=\"dialog-footer\"] button",
+                                    "content": "[role=\"dialog\"] button:not([data-slot=\"dialog-close\"]),[role=\"dialog\"] input:not([type=\"hidden\"])"
+                                }
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] [data-slot=\"dialog-footer\"] button:last-child:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] [data-slot=\"dialog-close\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "styles": {
+                                            "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(28, 32, 31) 0px 0px 0px 2px, rgb(241, 189, 110) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] [data-slot=\"dialog-footer\"] button:first-child:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "ShiftTab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] [data-slot=\"dialog-close\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "styles": {
+                                            "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(28, 32, 31) 0px 0px 0px 2px, rgb(241, 189, 110) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Escape",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "#main-content button[aria-label=\"Elimina\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-requests": null
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -102,8 +102,17 @@ const pageProps: Record<string, Record<string, unknown>> = {
         },
         preview: { totalCents: 0, amountCents: {} },
     },
-    // Unmigrated control page (settings/Profile stays old-theme until C4).
-    'settings/Profile': { verificationLinkSent: false },
+    // Unmigrated control page (Dashboard stays old-theme until C5).
+    Dashboard: {
+        roles: ['member'],
+        isManager: false,
+        isMember: true,
+        attention: [],
+        opportunities: [],
+        lastUpdatedAt: '2026-12-01T10:00:00Z',
+        can: { showCaughtUp: true, showNoContext: false },
+        areaShortcuts: [],
+    },
     Welcome: {},
 };
 const areas = [
@@ -115,7 +124,7 @@ const urls: Record<string, string> = {
     'Manage/Stock/Index': '/manage/stock',
     'Orders/Index': '/',
     'Orders/Edit': '/cycles/cycle-1/order',
-    'settings/Profile': '/settings/profile',
+    Dashboard: '/dashboard',
     Welcome: '/',
 };
 const page = {
@@ -174,7 +183,7 @@ const requestLog: string[] = [];
 const pagesByPath: Record<string, string> = {
     '/': 'Orders/Index',
     '/cycles/cycle-1/order': 'Orders/Edit',
-    '/settings/profile': 'settings/Profile',
+    '/dashboard': 'Dashboard',
     '/manage/stock': 'Manage/Stock/Index',
 };
 if (
@@ -469,7 +478,7 @@ void createInertiaApp({
         const open = state === 'nav-sheet' ? openSheet : openMenu;
         await open();
         await snapshot('s1');
-        await visit('/settings/profile', 'Configuració del perfil');
+        await visit('/dashboard', 'Inici');
         await open();
         await snapshot('s2');
         await visit('/manage/stock', 'Estoc');

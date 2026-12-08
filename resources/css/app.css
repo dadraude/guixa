@@ -2872,3 +2872,31 @@ html.dark:has(.reference-style)
 .landing .pilot-auth [data-slot='input-otp-slot'] {
     height: 2.75rem;
 }
+
+/* 005 T37 */
+/* The setup key and its copy button are one field: its boundary takes the field border colour (R5). */
+.landing.pilot-touch-dialog div:has(> input[readonly]),
+.landing.pilot-touch-dialog div:has(> input[readonly]) > button {
+    border-color: var(--input);
+}
+
+/* That field clips its content, so the focus ring is drawn inside each control to stay visible (R6). */
+.landing.pilot-touch-dialog div:has(> input[readonly]) > :focus-visible {
+    outline-offset: -2px;
+}
+
+/* The same 44px code slots as the sign-in challenge (R6). */
+.landing.pilot-touch-dialog [data-slot='input-otp-slot'] {
+    height: 2.75rem;
+}
+
+/* Codes a person reads digit by digit keep equal-width figures (R22). */
+.landing.pilot-touch-dialog :is(input[readonly], [data-slot='input-otp-slot']),
+.landing .pilot-settings [data-slot='card'] .font-mono {
+    font-variant-numeric: tabular-nums;
+}
+
+/* A recovery code is one long word: it breaks instead of overflowing its card (R22). */
+.landing .pilot-settings [data-slot='card'] .font-mono {
+    overflow-wrap: anywhere;
+}

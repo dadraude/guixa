@@ -3,11 +3,20 @@ import '../../../public/theme-colors.css';
 import { createInertiaApp, http } from '@inertiajs/vue3';
 import { defineComponent, h, type DefineComponent } from 'vue';
 import AppLayout from '@/layouts/AppLayout.vue';
+import AppSidebarLayout from '@/layouts/app/AppSidebarLayout.vue';
 import AuthLayout from '@/layouts/AuthLayout.vue';
 import AuthSimpleLayout from '@/layouts/auth/AuthSimpleLayout.vue';
 import SettingsLayout from '@/layouts/settings/Layout.vue';
 import { initializeTheme } from '@/composables/useAppearance';
+import { initializeFlashToast } from '@/lib/flashToast';
 import { installTranslations } from '@/lib/i18n';
+import {
+    prepareSecurity,
+    runSecurity,
+    securityErrors,
+    securityProps,
+    securityReply,
+} from './rest-c4-landing-security-visual';
 
 /*
  * Deterministic review fixture for checkpoint C4 (spec 005, slices 3-7): the auth shell, sign-in cards and settings.
@@ -31,6 +40,7 @@ localStorage.setItem(
     mode === 'light' || mode === 'dark' ? mode : 'system',
 );
 initializeTheme();
+initializeFlashToast();
 document.documentElement.style.fontSize =
     query.get('text') === '200' ? '32px' : '16px';
 
@@ -39,10 +49,13 @@ const account = {
     name: 'Maria Soler',
     email: 'maria@example.test',
     avatar: '',
-    email_verified_at: '2026-10-01T12:00:00Z',
+    email_verified_at: ['unverified', 'status'].includes(state)
+        ? null
+        : '2026-10-01T12:00:00Z',
     created_at: '2026-10-01T12:00:00Z',
     updated_at: '2026-10-01T12:00:00Z',
 };
+const settingsPage = pageName.startsWith('settings/');
 // `status` is the message a controller flashes back to the sign-in and recovery cards.
 const status =
     state === 'status'
@@ -63,7 +76,12 @@ const pageProps: Record<string, Record<string, unknown>> = {
         token: 'visual-token',
         passwordRules: 'minlength:12',
     },
-    'settings/Profile': { verificationLinkSent: false },
+    'settings/Profile': {
+        verificationLinkSent: state === 'status',
+        mustVerifyEmail: true,
+    },
+    'settings/Appearance': {},
+    'settings/Security': securityProps(state),
     Dashboard: {
         roles: ['member'],
         isManager: false,
@@ -85,6 +103,8 @@ const urls: Record<string, string> = {
     'auth/TwoFactorChallenge': '/two-factor-challenge',
     'auth/AcceptInvitation': '/invitations/visual-token',
     'settings/Profile': '/settings/profile',
+    'settings/Appearance': '/settings/appearance',
+    'settings/Security': '/settings/security',
     Dashboard: '/dashboard',
     Welcome: '/',
 };
@@ -138,6 +158,11 @@ const invalidErrors: Record<string, Record<string, string>> = {
         password_confirmation:
             'La confirmació de la contrasenya no coincideix.',
     },
+    'settings/Profile': {
+        name: 'El camp nom és obligatori.',
+        email: 'El camp adreça electrònica ha de ser una adreça vàlida.',
+    },
+    'settings/Security': securityErrors.invalid,
 };
 const serverErrors: Record<string, Record<string, string>> = {
     'auth/Login': {
@@ -155,6 +180,10 @@ const serverErrors: Record<string, Record<string, string>> = {
     'auth/TwoFactorChallenge': {
         code: 'Massa intents. Torna-ho a provar d’aquí a uns segons.',
     },
+    'settings/Profile': {
+        email: 'Aquesta adreça electrònica ja està en ús.',
+    },
+    'settings/Security': securityErrors.serverError,
     // The expired or replaced link: the domain refusal AcceptInvitation returns.
     'auth/AcceptInvitation': {
         domain: 'Aquest enllaç d’invitació ha caducat o ja no és vàlid. Demana’n un de nou a un gestor.',
@@ -174,10 +203,35 @@ http.setClient({
             data: JSON.stringify(body),
             headers: { 'x-inertia': 'true' },
         });
+        if (pageName === 'settings/Security') {
+            const answer = securityReply(
+                state,
+                `${method} ${url.pathname}`,
+                page,
+            );
+            if (answer) return answer;
+        }
         // Busy: the request never answers, so the page stays in `processing`.
-        if (state === 'busy') return new Promise(() => {});
+        if (state === 'busy' || state === 'delete-busy')
+            return new Promise(() => {});
+        if (state === 'delete-invalid')
+            return reply({
+                ...page,
+                props: {
+                    ...page.props,
+                    errors: { password: 'La contrasenya és incorrecta.' },
+                },
+            });
         // Signing in lands on the dashboard, as the server redirects.
         if (state === 'navigate') return reply(buildPage('Dashboard'));
+        // Saving answers with the toast the profile controller flashes.
+        if (state === 'saved')
+            return reply({
+                ...page,
+                flash: {
+                    toast: { type: 'success', message: 'Perfil actualitzat.' },
+                },
+            });
         const errors = (state === 'invalid' ? invalidErrors : serverErrors)[
             pageName
         ];
@@ -189,6 +243,7 @@ const initialPage = document.createElement('script');
 initialPage.type = 'application/json';
 initialPage.dataset.page = 'app';
 initialPage.textContent = JSON.stringify(page);
+if (pageName === 'settings/Security') prepareSecurity(state);
 document.body.append(initialPage);
 
 const sleep = (ms: number) =>
@@ -215,7 +270,7 @@ const settle = async () => {
 
 // The identity a page shows: what its tokens resolve to inside the shell, and what its card and primary action paint.
 const primaryAction =
-    '[data-test="login-button"],[data-test="email-password-reset-link-button"],[data-test="reset-password-button"],[data-test="update-profile-button"],[data-test="confirm-password-button"],[data-test="accept-invitation-button"],.material-auth form button[type="submit"],.material-auth form button.bg-secondary';
+    '[data-test="login-button"],[data-test="email-password-reset-link-button"],[data-test="reset-password-button"],[data-test="update-profile-button"],[data-test="update-password-button"],[data-test="confirm-password-button"],[data-test="accept-invitation-button"],.material-auth form button[type="submit"],.material-auth form button.bg-secondary';
 const paint = (
     selector: string,
     property: 'backgroundColor' | 'fontFamily',
@@ -239,6 +294,82 @@ const recordIdentity = (prefix = '') => {
     set(`${prefix}action`, paint(primaryAction, 'backgroundColor'));
     set(`${prefix}font`, getComputedStyle(shell).fontFamily);
     set(`${prefix}landing`, String(!!document.querySelector('.landing')));
+};
+
+// Text on a translucent tint, which the runner cannot composite, so the browser's own canvas does.
+const tintedContrast = (
+    box: HTMLElement,
+    text: HTMLElement,
+    behind = box.closest('.pilot-panel')!,
+) => {
+    const canvas = document.createElement('canvas').getContext('2d')!;
+    const paintOver = (colour: string) => {
+        canvas.fillStyle = colour;
+        canvas.fillRect(0, 0, 1, 1);
+        return [...canvas.getImageData(0, 0, 1, 1).data].slice(0, 3);
+    };
+    const luminance = (rgb: number[]) => {
+        const [r, g, b] = rgb.map((channel) => {
+            const value = channel / 255;
+            return value <= 0.04045
+                ? value / 12.92
+                : ((value + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    paintOver(getComputedStyle(behind).backgroundColor);
+    const tint = luminance(paintOver(getComputedStyle(box).backgroundColor));
+    const ink = luminance(paintOver(getComputedStyle(text).color));
+    return (Math.max(tint, ink) + 0.05) / (Math.min(tint, ink) + 0.05);
+};
+const recordWarningContrast = () => {
+    const text = document.querySelector<HTMLElement>('.text-destructive p');
+    if (!text) return;
+    const box = text.closest<HTMLElement>('.rounded-lg')!;
+    set('warning-contrast', tintedContrast(box, text).toFixed(2));
+};
+// The weakest text of the passkey form: label, hint, error and the unfilled Cancel button.
+const recordPasskeyFormContrast = () => {
+    const form =
+        document.querySelector<HTMLInputElement>('#passkey-name')?.form;
+    if (!form) return;
+    const texts = [
+        ...form.querySelectorAll<HTMLElement>(
+            'label, p, button[type="button"]',
+        ),
+    ].filter((element) => element.textContent?.trim());
+    const weakest = Math.min(
+        ...texts.map((text) => tintedContrast(form, text)),
+    );
+    set('form-contrast', weakest >= 4.5 ? 'passes' : weakest.toFixed(2));
+};
+
+// The two-factor alert writes in a translucent ink.
+const recordAlertContrast = () => {
+    const alert = document.querySelector<HTMLElement>('[data-slot="alert"]');
+    if (!alert) return;
+    const behind = alert.closest('[role="dialog"], .pilot-panel')!;
+    const weakest = Math.min(
+        ...[...alert.querySelectorAll<HTMLElement>('div, li')].map((text) =>
+            tintedContrast(alert, text, behind),
+        ),
+    );
+    set('alert-contrast', weakest >= 4.5 ? 'passes' : weakest.toFixed(2));
+};
+
+// The runner's layout check reads the close button's screen-reader text as overflow, so the dialog records its own fit.
+const recordDialogFit = () => {
+    const dialog = document.querySelector<HTMLElement>('[role="dialog"]');
+    if (!dialog) return;
+    const box = dialog.getBoundingClientRect();
+    set(
+        'dialog-fits',
+        String(
+            dialog.scrollWidth <= dialog.clientWidth + 1 &&
+                box.left >= 0 &&
+                box.right <= window.innerWidth,
+        ),
+    );
 };
 
 const waitFor = async <T>(find: () => T | null | undefined): Promise<T> => {
@@ -289,6 +420,54 @@ const runNavigation = async () => {
     await waitFor(() => document.querySelector('#main-content h1'));
 };
 
+// The delete-account dialog, opened and submitted with its own controls.
+const runDeleteDialog = async () => {
+    (await waitFor(() =>
+        document.querySelector<HTMLButtonElement>(
+            '[data-test="delete-user-button"]',
+        ),
+    ))!.click();
+    const confirm = await waitFor(() =>
+        document.querySelector<HTMLButtonElement>(
+            '[data-test="confirm-delete-user-button"]',
+        ),
+    );
+    if (state === 'delete-dialog') return;
+    const password = document.querySelector<HTMLInputElement>('#password')!;
+    password.value = 'contrasenya-llarga';
+    password.dispatchEvent(new Event('input', { bubbles: true }));
+    confirm!.click();
+    await waitFor(() =>
+        document.querySelector(
+            state === 'delete-busy'
+                ? '[data-test="confirm-delete-user-button"]:disabled'
+                : '[role="dialog"] p.text-destructive',
+        ),
+    );
+};
+const saveButton =
+    '[data-test="update-profile-button"],[data-test="update-password-button"]';
+const savedSignal: Record<string, string> = {
+    busy: `:is(${saveButton}):disabled`,
+    saved: '[data-sonner-toast]',
+};
+// Fills nothing: the profile card is prefilled and the password card is refused as sent.
+const runSave = async () => {
+    document.querySelector<HTMLButtonElement>(saveButton)!.click();
+    await waitFor(() =>
+        document.querySelector(
+            savedSignal[state] ?? '.material-settings-form p.text-destructive',
+        ),
+    );
+};
+// The stored preference, read after each key so the keyboard walk of the theme menu can assert it.
+const recordStoredAppearance = () => {
+    const record = () =>
+        set('stored', localStorage.getItem('appearance') ?? 'none');
+    record();
+    window.addEventListener('keyup', () => window.setTimeout(record), true);
+};
+
 // `variant-off`: the auth shell as it renders without an admission row, with the pilot theme and no variant.
 const RevertedAuthLayout = defineComponent({
     inheritAttrs: false,
@@ -297,6 +476,14 @@ const RevertedAuthLayout = defineComponent({
         () =>
             h(AuthSimpleLayout, { ...attrs, pilotTheme: true }, slots),
 });
+// The same for the app shell of the settings pages.
+const RevertedAppLayout = defineComponent({
+    inheritAttrs: false,
+    setup:
+        (_, { attrs, slots }) =>
+        () =>
+            h(AppSidebarLayout, { ...attrs, pilotTheme: true }, slots),
+});
 
 void createInertiaApp({
     resolve: (name) => components[`../pages/${name}.vue`].default,
@@ -304,7 +491,11 @@ void createInertiaApp({
         if (name === 'Welcome') return null;
         if (name.startsWith('auth/'))
             return state === 'variant-off' ? RevertedAuthLayout : AuthLayout;
-        if (name.startsWith('settings/')) return [AppLayout, SettingsLayout];
+        if (name.startsWith('settings/'))
+            return [
+                state === 'variant-off' ? RevertedAppLayout : AppLayout,
+                SettingsLayout,
+            ];
         return AppLayout;
     },
     withApp: (app, { page: initial }) => {
@@ -320,14 +511,21 @@ void createInertiaApp({
     await settle();
     try {
         if (query.get('form') === 'recovery') await showRecoveryMode();
-        if (['invalid', 'server-error', 'busy'].includes(state))
-            await runSubmit();
+        if (['invalid', 'server-error', 'busy', 'saved'].includes(state))
+            await (settingsPage ? runSave() : runSubmit());
+        if (state.startsWith('delete-')) await runDeleteDialog();
+        if (pageName === 'settings/Security') await runSecurity(state, waitFor);
+        recordStoredAppearance();
         if (state === 'navigate') await runNavigation();
     } catch (error) {
         set('error', String(error));
     }
     await settle();
     recordIdentity();
+    recordWarningContrast();
+    recordPasskeyFormContrast();
+    recordAlertContrast();
+    recordDialogFit();
     document.body.dataset.visualReady = state;
     const restore = () =>
         window.history.replaceState(window.history.state, '', fixtureUrl);

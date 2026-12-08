@@ -417,8 +417,17 @@ const pageProps: Record<string, Record<string, unknown>> = {
         pickupWeekday: null,
         pendingCollections: {},
     },
-    // Unmigrated control page (settings/Profile stays old-theme until C4).
-    'settings/Profile': { verificationLinkSent: false },
+    // Unmigrated control page (Dashboard stays old-theme until C5).
+    Dashboard: {
+        roles: ['member'],
+        isManager: false,
+        isMember: true,
+        attention: [],
+        opportunities: [],
+        lastUpdatedAt: '2026-12-01T10:00:00Z',
+        can: { showCaughtUp: true, showNoContext: false },
+        areaShortcuts: [],
+    },
     // --- T07 (DRA-275)
     'Manage/ReturnItems/Index': {
         items: returnItemsByState[state] ?? returnItemsByState.default,
@@ -459,7 +468,7 @@ const urls: Record<string, string> = {
     'Manage/ReturnItems/Edit': '/catalogue/return-items/item-1/edit',
     // --- end T07
     'Manage/Cycles/Index': '/manage/cycles',
-    'settings/Profile': '/settings/profile',
+    Dashboard: '/dashboard',
     Welcome: '/',
 };
 const page = {
@@ -511,7 +520,7 @@ const pagesByPath: Record<string, string> = {
         'Catalogue/Producers/Availability',
     '/catalogue/producers/producer-1/products': 'Catalogue/Producers/Products',
     '/catalogue/producers': 'Catalogue/Producers/Index',
-    '/settings/profile': 'settings/Profile',
+    '/dashboard': 'Dashboard',
 };
 const flashMessage = 'Classificació del producte actualitzada.';
 http.setClient({
@@ -1312,11 +1321,11 @@ void createInertiaApp({
     progress: false,
 }).then(async () => {
     if (state === 'nav-sheet' || state === 'nav-menu') {
-        // S8 first states: Producers (landing) -> Profile settings (unmigrated) -> Producers again.
+        // S8 first states: Producers (landing) -> Dashboard (unmigrated) -> Producers again.
         const open = state === 'nav-sheet' ? openSheet : openMenu;
         await open();
         await snapshot('s1');
-        await visit('/settings/profile', 'Configuració del perfil');
+        await visit('/dashboard', 'Inici');
         await open();
         await snapshot('s2');
         await visit('/catalogue/producers', 'Productors');
@@ -1326,7 +1335,7 @@ void createInertiaApp({
     }
     if (state === 'nav-neighbours') {
         // R2: the neighbours of Availability keep their own look. Availability (landing) -> Producers
-        // (landing, previous page) -> Products (landing, next page) -> Profile settings (unmigrated) -> Availability.
+        // (landing, previous page) -> Products (landing, next page) -> Dashboard (unmigrated) -> Availability.
         await snapshotPage('s1');
         await visit('/catalogue/producers', 'Productors');
         await snapshotPage('s2');
@@ -1335,9 +1344,8 @@ void createInertiaApp({
             'Productes de Hort de la Vall',
         );
         await snapshotPage('s3');
-        await visit('/settings/profile', 'Configuració del perfil');
-        // The unmigrated Profile page has no visible h1: its panel heading is the page's own title.
-        await snapshotPage('s4', '#main-content h2');
+        await visit('/dashboard', 'Inici');
+        await snapshotPage('s4', '#main-content h1');
         await visit(
             '/catalogue/producers/producer-1/availability',
             'Disponibilitat de Hort de la Vall',

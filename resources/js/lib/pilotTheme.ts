@@ -103,6 +103,9 @@ const landingPages = new Set([
     'auth/ConfirmPassword',
     'auth/TwoFactorChallenge',
     'auth/AcceptInvitation',
+    'settings/Profile',
+    'settings/Appearance',
+    'settings/Security',
 ]);
 
 export function pilotVariantFor(pageName: string): PilotVariant | null {

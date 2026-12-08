@@ -1,0 +1,1618 @@
+{
+    "baseUrl": "http://127.0.0.1:5311",
+    "rootFontPx": 16,
+    "darkSelector": "html.dark",
+    "matrix": {
+        "widths": [375, 1024, 1280],
+        "modes": ["light", "dark", "system-light", "system-dark"],
+        "text": [100, 200]
+    },
+    "views": [
+        {
+            "id": "profile",
+            "path": "/resources/js/fixtures/rest-c4-landing.html",
+            "query": {
+                "page": "settings/Profile"
+            },
+            "root": ".reference-style",
+            "panels": ".pilot-panel",
+            "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content label,#main-content a,#main-content button,#main-content input,#main-content .pilot-status",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [
+                "#name",
+                "#email",
+                "[data-test=\"update-profile-button\"]",
+                "[data-test=\"delete-user-button\"]"
+            ],
+            "states": [
+                {
+                    "id": "base-light",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(40, 101, 133)",
+                                    "data-ev-background": "rgb(250, 241, 220)",
+                                    "data-ev-card": "rgb(255, 250, 240)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,p,label,a,button,span,div.pilot-status):not(.border-destructive *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "[data-test=\"update-profile-button\"]",
+                                "styles": {
+                                    "background-color": "rgb(40, 101, 133)"
+                                }
+                            },
+                            {
+                                "selector": "[data-test=\"delete-user-button\"]",
+                                "styles": {
+                                    "background-color": "rgb(163, 58, 47)",
+                                    "color": "rgb(255, 255, 255)"
+                                }
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-warning-contrast": "5.39"
+                                }
+                            },
+                            {
+                                "selector": ".material-settings-form input:is(#name,#email)",
+                                "borderContrast": 3
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "#name",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "#email",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "[data-test=\"update-profile-button\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "[data-test=\"delete-user-button\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "base-dark",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(143, 197, 223)",
+                                    "data-ev-background": "rgb(28, 32, 31)",
+                                    "data-ev-card": "rgb(36, 42, 41)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,p,label,a,button,span,div.pilot-status):not(.border-destructive *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "[data-test=\"update-profile-button\"]",
+                                "styles": {
+                                    "background-color": "rgb(143, 197, 223)"
+                                }
+                            },
+                            {
+                                "selector": "[data-test=\"delete-user-button\"]",
+                                "styles": {
+                                    "background-color": "rgb(240, 161, 153)",
+                                    "color": "rgb(43, 18, 16)"
+                                }
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-warning-contrast": "5.94"
+                                }
+                            },
+                            {
+                                "selector": ".material-settings-form input:is(#name,#email)",
+                                "borderContrast": 3
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "#name",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "#email",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "[data-test=\"update-profile-button\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "[data-test=\"delete-user-button\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "unverified",
+                    "query": {
+                        "state": "unverified"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".material-settings-form p > button",
+                                "filter": "visible",
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,p,label,a,button,span,div.pilot-status):not(.border-destructive *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            }
+                        ],
+                        "focus": [],
+                        "noFocusReason": "Same controls as the base states plus the resend button, whose size and contrast are asserted."
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "link-sent",
+                    "query": {
+                        "state": "status"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".pilot-status",
+                                "filter": "visible",
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,p,label,a,button,span,div.pilot-status):not(.border-destructive *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            }
+                        ],
+                        "focus": [],
+                        "noFocusReason": "Static notice; focus is walked on the base states."
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "invalid",
+                    "query": {
+                        "state": "invalid"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".material-settings-form #name + div p.text-destructive",
+                                "filter": "visible",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".material-settings-form #email + div p.text-destructive",
+                                "filter": "visible",
+                                "count": 1
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-requests": "post /settings/profile"
+                                }
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,p,label,a,button,span,div.pilot-status):not(.border-destructive *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            }
+                        ],
+                        "focus": [],
+                        "noFocusReason": "Errors are read after their field; focus is walked on the base states."
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "server-error",
+                    "query": {
+                        "state": "server-error"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".material-settings-form #email + div p.text-destructive",
+                                "filter": "visible",
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,p,label,a,button,span,div.pilot-status):not(.border-destructive *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            }
+                        ],
+                        "focus": [],
+                        "noFocusReason": "Errors are read after their field; focus is walked on the base states."
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "saved",
+                    "query": {
+                        "state": "saved"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".toaster.landing [data-sonner-toast]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-sonner-toast] [data-title]",
+                                "text": "Perfil actualitzat."
+                            },
+                            {
+                                "selector": "[data-sonner-toast] [data-title]",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-requests": "post /settings/profile"
+                                }
+                            }
+                        ],
+                        "focus": [],
+                        "noFocusReason": "The flashed toast; focus is walked on the base states."
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "busy-reduced-motion",
+                    "query": {
+                        "state": "busy"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[data-test=\"update-profile-button\"]:disabled",
+                                "count": 1
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-requests": "post /settings/profile"
+                                }
+                            }
+                        ],
+                        "focus": [],
+                        "noFocusReason": "Busy: the submit button is disabled."
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ],
+                    "reducedMotion": true,
+                    "settled": ["#main-content h2"]
+                },
+                {
+                    "id": "system",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(40, 101, 133)",
+                                    "data-ev-background": "rgb(250, 241, 220)",
+                                    "data-ev-card": "rgb(255, 250, 240)"
+                                }
+                            }
+                        ],
+                        "focus": [],
+                        "noFocusReason": "Identity under the system preference."
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "system-light",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "system-night",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(143, 197, 223)",
+                                    "data-ev-background": "rgb(28, 32, 31)",
+                                    "data-ev-card": "rgb(36, 42, 41)"
+                                }
+                            }
+                        ],
+                        "focus": [],
+                        "noFocusReason": "Identity under the system preference."
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "system-dark",
+                            "text": 100
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "delete-account",
+            "path": "/resources/js/fixtures/rest-c4-landing.html",
+            "query": {
+                "page": "settings/Profile"
+            },
+            "root": "[role=\"dialog\"]",
+            "panels": "[role=\"dialog\"] [data-slot=\"dialog-header\"],[role=\"dialog\"] .pilot-error,[role=\"dialog\"] [data-slot=\"dialog-footer\"]",
+            "content": "[role=\"dialog\"] h2,[role=\"dialog\"] p,[role=\"dialog\"] button:not([data-slot=\"dialog-close\"]),[role=\"dialog\"] input",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "states": [
+                {
+                    "id": "open-light",
+                    "query": {
+                        "state": "delete-dialog"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[role=\"dialog\"].pilot-theme.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-dialog-fits": "true"
+                                }
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(h2,p,label,button,span)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] #password",
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "[data-test=\"confirm-delete-user-button\"]",
+                                "styles": {
+                                    "background-color": "rgb(163, 58, 47)"
+                                }
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] button.bg-primary",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-requests": null
+                                }
+                            }
+                        ],
+                        "focus": [],
+                        "noFocusReason": "The keyboard state walks the dialog by real keys."
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "open-dark",
+                    "query": {
+                        "state": "delete-dialog"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[role=\"dialog\"].pilot-theme.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-dialog-fits": "true"
+                                }
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(h2,p,label,button,span)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] #password",
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "[data-test=\"confirm-delete-user-button\"]",
+                                "styles": {
+                                    "background-color": "rgb(240, 161, 153)"
+                                }
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] button.bg-primary",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-requests": null
+                                }
+                            }
+                        ],
+                        "focus": [],
+                        "noFocusReason": "The keyboard state walks the dialog by real keys."
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "invalid",
+                    "query": {
+                        "state": "delete-invalid"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[role=\"dialog\"].pilot-theme.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-dialog-fits": "true"
+                                }
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(h2,p,label,button,span)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] :is(button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] #password",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[role=\"dialog\"] .pilot-error p.text-destructive",
+                                "filter": "visible",
+                                "count": 1
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-requests": "post /settings/profile"
+                                }
+                            }
+                        ],
+                        "focus": [],
+                        "noFocusReason": "The refused password is read after its field."
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "busy",
+                    "query": {
+                        "state": "delete-busy"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[data-test=\"confirm-delete-user-button\"]:disabled",
+                                "count": 1
+                            }
+                        ],
+                        "focus": [],
+                        "noFocusReason": "Busy: the confirming button is disabled."
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                }
+            ],
+            "noFocusReason": "The keyboard states walk the controls by real keys."
+        },
+        {
+            "id": "delete-account-keyboard",
+            "path": "/resources/js/fixtures/rest-c4-landing.html",
+            "query": {
+                "page": "settings/Profile"
+            },
+            "root": ".reference-style",
+            "panels": ".pilot-panel",
+            "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content label,#main-content a,#main-content button,#main-content input,#main-content .pilot-status",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "states": [
+                {
+                    "id": "keyboard-light",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[role=\"dialog\"]",
+                                "count": 0
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"delete-user-button\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[role=\"dialog\"] #password:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ],
+                                "layout": {
+                                    "root": "[role=\"dialog\"]",
+                                    "panels": "[role=\"dialog\"] [data-slot=\"dialog-header\"],[role=\"dialog\"] .pilot-error,[role=\"dialog\"] [data-slot=\"dialog-footer\"]",
+                                    "content": "[role=\"dialog\"] button:not([data-slot=\"dialog-close\"]),[role=\"dialog\"] input"
+                                }
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] #password + button:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] [data-slot=\"dialog-footer\"] button:first-child:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] [data-test=\"confirm-delete-user-button\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] [data-slot=\"dialog-close\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "styles": {
+                                            "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(250, 241, 220) 0px 0px 0px 2px, rgb(168, 95, 18) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] #password:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "ShiftTab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] [data-slot=\"dialog-close\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "styles": {
+                                            "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(250, 241, 220) 0px 0px 0px 2px, rgb(168, 95, 18) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Escape",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "[data-test=\"delete-user-button\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-requests": null
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "focus": [],
+                        "noFocusReason": "The steps are the focus evidence."
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "keyboard-dark",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[role=\"dialog\"]",
+                                "count": 0
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"delete-user-button\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[role=\"dialog\"] #password:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ],
+                                "layout": {
+                                    "root": "[role=\"dialog\"]",
+                                    "panels": "[role=\"dialog\"] [data-slot=\"dialog-header\"],[role=\"dialog\"] .pilot-error,[role=\"dialog\"] [data-slot=\"dialog-footer\"]",
+                                    "content": "[role=\"dialog\"] button:not([data-slot=\"dialog-close\"]),[role=\"dialog\"] input"
+                                }
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] #password + button:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] [data-slot=\"dialog-footer\"] button:first-child:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] [data-test=\"confirm-delete-user-button\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] [data-slot=\"dialog-close\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "styles": {
+                                            "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(28, 32, 31) 0px 0px 0px 2px, rgb(241, 189, 110) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] #password:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "ShiftTab",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"] [data-slot=\"dialog-close\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "styles": {
+                                            "box-shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(28, 32, 31) 0px 0px 0px 2px, rgb(241, 189, 110) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Escape",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "[data-test=\"delete-user-button\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-requests": null
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "focus": [],
+                        "noFocusReason": "The steps are the focus evidence."
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                }
+            ],
+            "noFocusReason": "The keyboard states walk the controls by real keys."
+        },
+        {
+            "id": "appearance",
+            "path": "/resources/js/fixtures/rest-c4-landing.html",
+            "query": {
+                "page": "settings/Appearance"
+            },
+            "root": ".reference-style",
+            "panels": ".pilot-panel",
+            "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content label,#main-content a,#main-content button,#main-content input,#main-content .pilot-status",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "states": [
+                {
+                    "id": "base-light",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(40, 101, 133)",
+                                    "data-ev-background": "rgb(250, 241, 220)",
+                                    "data-ev-card": "rgb(255, 250, 240)",
+                                    "data-ev-stored": "light"
+                                }
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,p,label,a,button,span,div.pilot-status):not(.border-destructive *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".pilot-settings-main button",
+                                "count": 0
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"appearance-trigger\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "menu-light",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[role=\"menuitemradio\"]",
+                                "count": 0
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"appearance-trigger\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"dropdown-menu-content\"].landing",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[role=\"menuitemradio\"]",
+                                        "count": 3
+                                    },
+                                    {
+                                        "selector": "[role=\"menuitemradio\"]",
+                                        "minWidth": 44,
+                                        "minHeight": 44
+                                    },
+                                    {
+                                        "selector": "[role=\"menuitemradio\"]",
+                                        "filter": "text",
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "[role=\"menuitemradio\"][aria-checked=\"true\"]",
+                                        "text": "Clar"
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-stored": "light"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Escape",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"menuitemradio\"]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "[data-test=\"appearance-trigger\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-stored": "light",
+                                            "data-ev-requests": null
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "focus": [],
+                        "noFocusReason": "The steps are the focus evidence."
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "base-dark",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(143, 197, 223)",
+                                    "data-ev-background": "rgb(28, 32, 31)",
+                                    "data-ev-card": "rgb(36, 42, 41)",
+                                    "data-ev-stored": "dark"
+                                }
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,p,label,a,button,span,div.pilot-status):not(.border-destructive *)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-settings :is(a,button,input:not([type=\"hidden\"]))",
+                                "filter": "visible",
+                                "minWidth": 44,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".pilot-settings-main button",
+                                "count": 0
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"appearance-trigger\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "menu-dark",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[role=\"menuitemradio\"]",
+                                "count": 0
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"appearance-trigger\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"dropdown-menu-content\"].landing",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[role=\"menuitemradio\"]",
+                                        "count": 3
+                                    },
+                                    {
+                                        "selector": "[role=\"menuitemradio\"]",
+                                        "minWidth": 44,
+                                        "minHeight": 44
+                                    },
+                                    {
+                                        "selector": "[role=\"menuitemradio\"]",
+                                        "filter": "text",
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "[role=\"menuitemradio\"][aria-checked=\"true\"]",
+                                        "text": "Fosc"
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-stored": "dark"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Escape",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"menuitemradio\"]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "[data-test=\"appearance-trigger\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-stored": "dark",
+                                            "data-ev-requests": null
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "focus": [],
+                        "noFocusReason": "The steps are the focus evidence."
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "choose-system",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-stored": "light"
+                                }
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"appearance-trigger\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"menuitemradio\"]",
+                                        "count": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "ArrowDown",
+                                "assertions": []
+                            },
+                            {
+                                "press": "ArrowDown",
+                                "assertions": []
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"menuitemradio\"]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": ".reference-style.landing",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-stored": "system"
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "focus": [],
+                        "noFocusReason": "The steps are the focus evidence."
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                }
+            ],
+            "noFocusReason": "The keyboard states walk the controls by real keys."
+        }
+    ]
+}

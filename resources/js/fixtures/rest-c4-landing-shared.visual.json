@@ -9,10 +9,10 @@
     },
     "views": [
         {
-            "id": "profile-unchanged",
+            "id": "security-variant-off",
             "path": "/resources/js/fixtures/rest-c4-landing.html",
             "query": {
-                "page": "settings/Profile"
+                "page": "settings/Security"
             },
             "root": ".reference-style",
             "panels": ".pilot-panel",
@@ -24,7 +24,7 @@
                 {
                     "id": "light",
                     "query": {
-                        "state": "default"
+                        "state": "variant-off"
                     },
                     "ready": "body[data-visual-ready]",
                     "checks": {
@@ -63,7 +63,7 @@
                 {
                     "id": "dark",
                     "query": {
-                        "state": "default"
+                        "state": "variant-off"
                     },
                     "ready": "body[data-visual-ready]",
                     "checks": {
@@ -234,6 +234,60 @@
                                 "selector": "body",
                                 "attributes": {
                                     "data-ev-card": "rgb(255, 255, 255)"
+                                }
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "profile-variant-off",
+            "path": "/resources/js/fixtures/rest-c4-landing.html",
+            "query": {
+                "page": "settings/Profile"
+            },
+            "root": ".reference-style",
+            "panels": ".pilot-panel",
+            "fonts": ["16px Nunito Variable"],
+            "content": ".reference-style h1:not(.sr-only)",
+            "focus": [],
+            "noFocusReason": "Identity probe: only colours, fonts and the carrier are recorded.",
+            "states": [
+                {
+                    "id": "light",
+                    "query": {
+                        "state": "variant-off"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".landing",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-landing": "false",
+                                    "data-ev-font": "\"Nunito Variable\", ui-sans-serif, system-ui, sans-serif",
+                                    "data-ev-primary": "rgb(36, 107, 87)",
+                                    "data-ev-background": "rgb(248, 247, 244)"
+                                }
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-card": "rgb(255, 255, 255)",
+                                    "data-ev-action": "rgb(36, 107, 87)"
                                 }
                             }
                         ]

@@ -454,8 +454,17 @@ const pageProps: Record<string, Record<string, unknown>> = {
     'Member/Baskets/Show': basketProps(),
     'Stock/Index': stockProps(),
     'Wallet/Statement': statementProps(),
-    // Unmigrated page of a later checkpoint (C4): the shell must go back to the old identity on it and return (S26).
-    'settings/Profile': { verificationLinkSent: false },
+    // Unmigrated page of a later checkpoint (C5): the shell must go back to the old identity on it and return (S26).
+    Dashboard: {
+        roles: ['member'],
+        isManager: false,
+        isMember: true,
+        attention: [],
+        opportunities: [],
+        lastUpdatedAt: '2026-12-01T10:00:00Z',
+        can: { showCaughtUp: true, showNoContext: false },
+        areaShortcuts: [],
+    },
 };
 const urls: Record<string, string> = {
     'Orders/Index': '/orders',
@@ -463,7 +472,7 @@ const urls: Record<string, string> = {
     'Member/Baskets/Show': '/baskets/basket-1',
     'Stock/Index': '/stock',
     'Wallet/Statement': walletUrl,
-    'settings/Profile': '/settings/profile',
+    Dashboard: '/dashboard',
 };
 const roleAreas = [
     { role: 'member', label: 'Llar', href: '/orders' },
@@ -653,11 +662,11 @@ const snapshot = (label: string) => {
     set(`${label}-primary`, getComputedStyle(probe).color);
     probe.remove();
 };
-// S26 start: the statement (landing) -> Profile (unmigrated, keeps its own look) -> the statement again, for each audience.
+// S26 start: the statement (landing) -> Dashboard (unmigrated, keeps its own look) -> the statement again, for each audience.
 const runNavigation = async () => {
     const title = heading() ?? '';
     snapshot('s1');
-    await visit('/settings/profile', 'Configuració del perfil');
+    await visit('/dashboard', 'Inici');
     snapshot('s2');
     await visit(walletUrl, title);
     snapshot('s3');
