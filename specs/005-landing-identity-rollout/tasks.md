@@ -1219,6 +1219,7 @@ name is *to confirm in T35*). Run unchanged; no test change to sign-in, two-fact
 - **Done when.** As T23 for C4; the auth shell change re-measured on one slice 1 and one slice 2 page; `Dashboard` and `Welcome` unchanged; system-appearance and reduced-motion cases; approval requested, never recorded by the task.
 - **First checkpoint.** Run the C4 shared manifest. **Size.** Documentation and evidence only. **Limits.** No C5 work.
 - **Acceptance record.** C4 record; verdict "pending approval".
+- **Status.** Awaiting approval. Record and request in Q&A `history/2026-12-09T15-49-20.584Z-DRA-315-25cba381-1fdf-4421-917a-05f63621ddf5.md` (base `5bed634f`; 38 manifests, 1486 cases passed incl. C4 239; Vitest 658; Pest guards 61, `RolePermissionMatrixTest` 4, `DemoSeederTest` 20; per-page R5–R9 text; R5–R9 met on ten pages and four overlays; demo seeder: no change). Verdict pending approval. Remainder: the user's visual approval and two decisions carried from the T37 Deviation (focus after Escape from "Enable 2FA"; accessible name of the setup-key copy button); S24 transition to `Dashboard` and first paint are C5.
 
 ## Checkpoint C5 — Dashboard, errors and promotion (T40–T45)
 
