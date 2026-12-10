@@ -96,6 +96,7 @@ const landingPages = new Set([
     'Member/Baskets/Index',
     'Member/Baskets/Show',
     'Stock/Index',
+    'Dashboard',
     'auth/Login',
     'auth/ForgotPassword',
     'auth/ResetPassword',

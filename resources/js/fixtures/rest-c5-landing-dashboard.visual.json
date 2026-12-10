@@ -1,0 +1,2510 @@
+{
+    "baseUrl": "http://127.0.0.1:5311",
+    "rootFontPx": 16,
+    "darkSelector": "html.dark",
+    "matrix": {
+        "widths": [375, 1024, 1280],
+        "modes": ["light", "dark", "system-light", "system-dark"],
+        "text": [100, 200]
+    },
+    "views": [
+        {
+            "id": "dashboard-member",
+            "path": "/resources/js/fixtures/rest-c5-landing.html",
+            "query": {
+                "role": "member"
+            },
+            "root": ".reference-style",
+            "panels": ".pilot-layout-panel",
+            "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content li,#main-content span",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [
+                "[data-test=\"refresh-button\"]",
+                "section[aria-label=\"accions dels membres\"] a"
+            ],
+            "states": [
+                {
+                    "id": "base-light",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"refresh-button\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "section[aria-label=\"accions dels membres\"] a",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ],
+                        "assertions": [
+                            {
+                                "selector": "section[aria-label=\"accions dels membres\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions dels productors\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions de gestió\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test^=\"area-shortcut-\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-landing": "true",
+                                    "data-ev-primary": "rgb(40, 101, 133)",
+                                    "data-ev-background": "rgb(250, 241, 220)",
+                                    "data-ev-card": "rgb(255, 250, 240)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "fontSizeRem": 1.5
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,p,a,button,span,li):not(.sr-only)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content :is(a,button)",
+                                "filter": "visible",
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-shortcut": "rgb(40, 101, 133)",
+                                    "data-ev-font": "\"Nunito Variable\", ui-sans-serif, system-ui, sans-serif"
+                                }
+                            },
+                            {
+                                "selector": "[data-test=\"attention-list\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-test=\"attention-group\"]",
+                                "count": 2
+                            },
+                            {
+                                "selector": "[data-test=\"opportunity\"]",
+                                "count": 2
+                            },
+                            {
+                                "selector": "[data-test=\"read-error\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"caught-up\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"no-context\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"freshness-stale\"]",
+                                "count": 0
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "base-dark",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"refresh-button\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "section[aria-label=\"accions dels membres\"] a",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ],
+                        "assertions": [
+                            {
+                                "selector": "section[aria-label=\"accions dels membres\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions dels productors\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions de gestió\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test^=\"area-shortcut-\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-landing": "true",
+                                    "data-ev-primary": "rgb(143, 197, 223)",
+                                    "data-ev-background": "rgb(28, 32, 31)",
+                                    "data-ev-card": "rgb(36, 42, 41)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "fontSizeRem": 1.5
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,p,a,button,span,li):not(.sr-only)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content :is(a,button)",
+                                "filter": "visible",
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-shortcut": "rgb(143, 197, 223)",
+                                    "data-ev-font": "\"Nunito Variable\", ui-sans-serif, system-ui, sans-serif"
+                                }
+                            },
+                            {
+                                "selector": "[data-test=\"attention-list\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-test=\"attention-group\"]",
+                                "count": 2
+                            },
+                            {
+                                "selector": "[data-test=\"opportunity\"]",
+                                "count": 2
+                            },
+                            {
+                                "selector": "[data-test=\"read-error\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"caught-up\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"no-context\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"freshness-stale\"]",
+                                "count": 0
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "dashboard-producer",
+            "path": "/resources/js/fixtures/rest-c5-landing.html",
+            "query": {
+                "role": "producer"
+            },
+            "root": ".reference-style",
+            "panels": ".pilot-layout-panel",
+            "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content li,#main-content span",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [
+                "[data-test=\"refresh-button\"]",
+                "section[aria-label=\"accions dels productors\"] a"
+            ],
+            "states": [
+                {
+                    "id": "base-light",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"refresh-button\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "section[aria-label=\"accions dels productors\"] a",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ],
+                        "assertions": [
+                            {
+                                "selector": "section[aria-label=\"accions dels membres\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions dels productors\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions de gestió\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test^=\"area-shortcut-\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-landing": "true",
+                                    "data-ev-primary": "rgb(40, 101, 133)",
+                                    "data-ev-background": "rgb(250, 241, 220)",
+                                    "data-ev-card": "rgb(255, 250, 240)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "fontSizeRem": 1.5
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,p,a,button,span,li):not(.sr-only)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content :is(a,button)",
+                                "filter": "visible",
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-shortcut": "rgb(40, 101, 133)",
+                                    "data-ev-font": "\"Nunito Variable\", ui-sans-serif, system-ui, sans-serif"
+                                }
+                            },
+                            {
+                                "selector": "[data-test=\"attention-list\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-test=\"attention-group\"]",
+                                "count": 2
+                            },
+                            {
+                                "selector": "[data-test=\"opportunity\"]",
+                                "count": 2
+                            },
+                            {
+                                "selector": "[data-test=\"read-error\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"caught-up\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"no-context\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"freshness-stale\"]",
+                                "count": 0
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "base-dark",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"refresh-button\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "section[aria-label=\"accions dels productors\"] a",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ],
+                        "assertions": [
+                            {
+                                "selector": "section[aria-label=\"accions dels membres\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions dels productors\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions de gestió\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test^=\"area-shortcut-\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-landing": "true",
+                                    "data-ev-primary": "rgb(143, 197, 223)",
+                                    "data-ev-background": "rgb(28, 32, 31)",
+                                    "data-ev-card": "rgb(36, 42, 41)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "fontSizeRem": 1.5
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,p,a,button,span,li):not(.sr-only)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content :is(a,button)",
+                                "filter": "visible",
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-shortcut": "rgb(143, 197, 223)",
+                                    "data-ev-font": "\"Nunito Variable\", ui-sans-serif, system-ui, sans-serif"
+                                }
+                            },
+                            {
+                                "selector": "[data-test=\"attention-list\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-test=\"attention-group\"]",
+                                "count": 2
+                            },
+                            {
+                                "selector": "[data-test=\"opportunity\"]",
+                                "count": 2
+                            },
+                            {
+                                "selector": "[data-test=\"read-error\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"caught-up\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"no-context\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"freshness-stale\"]",
+                                "count": 0
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "dashboard-manager",
+            "path": "/resources/js/fixtures/rest-c5-landing.html",
+            "query": {
+                "role": "manager"
+            },
+            "root": ".reference-style",
+            "panels": ".pilot-layout-panel",
+            "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content li,#main-content span",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [
+                "[data-test=\"refresh-button\"]",
+                "section[aria-label=\"accions de gestió\"] a"
+            ],
+            "states": [
+                {
+                    "id": "base-light",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"refresh-button\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "section[aria-label=\"accions de gestió\"] a",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ],
+                        "assertions": [
+                            {
+                                "selector": "section[aria-label=\"accions dels membres\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions dels productors\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions de gestió\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-test^=\"area-shortcut-\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-landing": "true",
+                                    "data-ev-primary": "rgb(40, 101, 133)",
+                                    "data-ev-background": "rgb(250, 241, 220)",
+                                    "data-ev-card": "rgb(255, 250, 240)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "fontSizeRem": 1.5
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,p,a,button,span,li):not(.sr-only)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content :is(a,button)",
+                                "filter": "visible",
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-shortcut": "rgb(40, 101, 133)",
+                                    "data-ev-font": "\"Nunito Variable\", ui-sans-serif, system-ui, sans-serif"
+                                }
+                            },
+                            {
+                                "selector": "[data-test=\"attention-list\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-test=\"attention-group\"]",
+                                "count": 2
+                            },
+                            {
+                                "selector": "[data-test=\"opportunity\"]",
+                                "count": 2
+                            },
+                            {
+                                "selector": "[data-test=\"read-error\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"caught-up\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"no-context\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"freshness-stale\"]",
+                                "count": 0
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "base-dark",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"refresh-button\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "section[aria-label=\"accions de gestió\"] a",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ],
+                        "assertions": [
+                            {
+                                "selector": "section[aria-label=\"accions dels membres\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions dels productors\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions de gestió\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-test^=\"area-shortcut-\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-landing": "true",
+                                    "data-ev-primary": "rgb(143, 197, 223)",
+                                    "data-ev-background": "rgb(28, 32, 31)",
+                                    "data-ev-card": "rgb(36, 42, 41)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "fontSizeRem": 1.5
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,p,a,button,span,li):not(.sr-only)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content :is(a,button)",
+                                "filter": "visible",
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-shortcut": "rgb(143, 197, 223)",
+                                    "data-ev-font": "\"Nunito Variable\", ui-sans-serif, system-ui, sans-serif"
+                                }
+                            },
+                            {
+                                "selector": "[data-test=\"attention-list\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-test=\"attention-group\"]",
+                                "count": 2
+                            },
+                            {
+                                "selector": "[data-test=\"opportunity\"]",
+                                "count": 2
+                            },
+                            {
+                                "selector": "[data-test=\"read-error\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"caught-up\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"no-context\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"freshness-stale\"]",
+                                "count": 0
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "dashboard-multi",
+            "path": "/resources/js/fixtures/rest-c5-landing.html",
+            "query": {
+                "role": "multi"
+            },
+            "root": ".reference-style",
+            "panels": ".pilot-layout-panel",
+            "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content li,#main-content span",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [
+                "[data-test=\"area-shortcut-member\"]",
+                "[data-test=\"area-shortcut-producer\"]",
+                "[data-test=\"area-shortcut-manager\"]",
+                "[data-test=\"refresh-button\"]",
+                "section[aria-label=\"accions dels membres\"] a",
+                "section[aria-label=\"accions dels productors\"] a",
+                "section[aria-label=\"accions de gestió\"] a"
+            ],
+            "states": [
+                {
+                    "id": "base-light",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"area-shortcut-member\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "[data-test=\"area-shortcut-producer\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "[data-test=\"area-shortcut-manager\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "[data-test=\"refresh-button\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "section[aria-label=\"accions dels membres\"] a",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "section[aria-label=\"accions dels productors\"] a",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "section[aria-label=\"accions de gestió\"] a",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ],
+                        "assertions": [
+                            {
+                                "selector": "section[aria-label=\"accions dels membres\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions dels productors\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions de gestió\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-test^=\"area-shortcut-\"]",
+                                "count": 3
+                            },
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-landing": "true",
+                                    "data-ev-primary": "rgb(40, 101, 133)",
+                                    "data-ev-background": "rgb(250, 241, 220)",
+                                    "data-ev-card": "rgb(255, 250, 240)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "fontSizeRem": 1.5
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,p,a,button,span,li):not(.sr-only)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content :is(a,button)",
+                                "filter": "visible",
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-shortcut": "rgb(40, 101, 133)",
+                                    "data-ev-font": "\"Nunito Variable\", ui-sans-serif, system-ui, sans-serif"
+                                }
+                            },
+                            {
+                                "selector": "[data-test=\"attention-list\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-test=\"attention-group\"]",
+                                "count": 2
+                            },
+                            {
+                                "selector": "[data-test=\"opportunity\"]",
+                                "count": 2
+                            },
+                            {
+                                "selector": "[data-test=\"read-error\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"caught-up\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"no-context\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"freshness-stale\"]",
+                                "count": 0
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "base-dark",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"area-shortcut-member\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "[data-test=\"area-shortcut-producer\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "[data-test=\"area-shortcut-manager\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "[data-test=\"refresh-button\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "section[aria-label=\"accions dels membres\"] a",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "section[aria-label=\"accions dels productors\"] a",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "section[aria-label=\"accions de gestió\"] a",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ],
+                        "assertions": [
+                            {
+                                "selector": "section[aria-label=\"accions dels membres\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions dels productors\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions de gestió\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-test^=\"area-shortcut-\"]",
+                                "count": 3
+                            },
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-landing": "true",
+                                    "data-ev-primary": "rgb(143, 197, 223)",
+                                    "data-ev-background": "rgb(28, 32, 31)",
+                                    "data-ev-card": "rgb(36, 42, 41)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "fontSizeRem": 1.5
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,p,a,button,span,li):not(.sr-only)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content :is(a,button)",
+                                "filter": "visible",
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-shortcut": "rgb(143, 197, 223)",
+                                    "data-ev-font": "\"Nunito Variable\", ui-sans-serif, system-ui, sans-serif"
+                                }
+                            },
+                            {
+                                "selector": "[data-test=\"attention-list\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-test=\"attention-group\"]",
+                                "count": 2
+                            },
+                            {
+                                "selector": "[data-test=\"opportunity\"]",
+                                "count": 2
+                            },
+                            {
+                                "selector": "[data-test=\"read-error\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"caught-up\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"no-context\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"freshness-stale\"]",
+                                "count": 0
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "dashboard-member-caught-up",
+            "path": "/resources/js/fixtures/rest-c5-landing.html",
+            "query": {
+                "role": "member"
+            },
+            "root": ".reference-style",
+            "panels": ".pilot-layout-panel",
+            "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content li,#main-content span",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [
+                "[data-test=\"refresh-button\"]",
+                "section[aria-label=\"accions dels membres\"] a"
+            ],
+            "states": [
+                {
+                    "id": "light",
+                    "query": {
+                        "state": "caught-up"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"refresh-button\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "section[aria-label=\"accions dels membres\"] a",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ],
+                        "assertions": [
+                            {
+                                "selector": "section[aria-label=\"accions dels membres\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions dels productors\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions de gestió\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test^=\"area-shortcut-\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-landing": "true",
+                                    "data-ev-primary": "rgb(40, 101, 133)",
+                                    "data-ev-background": "rgb(250, 241, 220)",
+                                    "data-ev-card": "rgb(255, 250, 240)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "fontSizeRem": 1.5
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,p,a,button,span,li):not(.sr-only)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content :is(a,button)",
+                                "filter": "visible",
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-shortcut": "rgb(40, 101, 133)",
+                                    "data-ev-font": "\"Nunito Variable\", ui-sans-serif, system-ui, sans-serif"
+                                }
+                            },
+                            {
+                                "selector": "[data-test=\"caught-up\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-test=\"no-context\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"attention-list\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"opportunity-list\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"read-error\"]",
+                                "count": 0
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "dark",
+                    "query": {
+                        "state": "caught-up"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"refresh-button\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "section[aria-label=\"accions dels membres\"] a",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ],
+                        "assertions": [
+                            {
+                                "selector": "section[aria-label=\"accions dels membres\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions dels productors\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions de gestió\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test^=\"area-shortcut-\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-landing": "true",
+                                    "data-ev-primary": "rgb(143, 197, 223)",
+                                    "data-ev-background": "rgb(28, 32, 31)",
+                                    "data-ev-card": "rgb(36, 42, 41)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "fontSizeRem": 1.5
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,p,a,button,span,li):not(.sr-only)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content :is(a,button)",
+                                "filter": "visible",
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-shortcut": "rgb(143, 197, 223)",
+                                    "data-ev-font": "\"Nunito Variable\", ui-sans-serif, system-ui, sans-serif"
+                                }
+                            },
+                            {
+                                "selector": "[data-test=\"caught-up\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-test=\"no-context\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"attention-list\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"opportunity-list\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"read-error\"]",
+                                "count": 0
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "dashboard-member-no-context",
+            "path": "/resources/js/fixtures/rest-c5-landing.html",
+            "query": {
+                "role": "member"
+            },
+            "root": ".reference-style",
+            "panels": ".pilot-layout-panel",
+            "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content li,#main-content span",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [
+                "[data-test=\"refresh-button\"]",
+                "section[aria-label=\"accions dels membres\"] a"
+            ],
+            "states": [
+                {
+                    "id": "light",
+                    "query": {
+                        "state": "no-context"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"refresh-button\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "section[aria-label=\"accions dels membres\"] a",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ],
+                        "assertions": [
+                            {
+                                "selector": "section[aria-label=\"accions dels membres\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions dels productors\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions de gestió\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test^=\"area-shortcut-\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-landing": "true",
+                                    "data-ev-primary": "rgb(40, 101, 133)",
+                                    "data-ev-background": "rgb(250, 241, 220)",
+                                    "data-ev-card": "rgb(255, 250, 240)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "fontSizeRem": 1.5
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,p,a,button,span,li):not(.sr-only)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content :is(a,button)",
+                                "filter": "visible",
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-shortcut": "rgb(40, 101, 133)",
+                                    "data-ev-font": "\"Nunito Variable\", ui-sans-serif, system-ui, sans-serif"
+                                }
+                            },
+                            {
+                                "selector": "[data-test=\"no-context\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-test=\"caught-up\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"attention-list\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"opportunity-list\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"read-error\"]",
+                                "count": 0
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "dark",
+                    "query": {
+                        "state": "no-context"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"refresh-button\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "section[aria-label=\"accions dels membres\"] a",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ],
+                        "assertions": [
+                            {
+                                "selector": "section[aria-label=\"accions dels membres\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions dels productors\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions de gestió\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test^=\"area-shortcut-\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-landing": "true",
+                                    "data-ev-primary": "rgb(143, 197, 223)",
+                                    "data-ev-background": "rgb(28, 32, 31)",
+                                    "data-ev-card": "rgb(36, 42, 41)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "fontSizeRem": 1.5
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,p,a,button,span,li):not(.sr-only)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content :is(a,button)",
+                                "filter": "visible",
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-shortcut": "rgb(143, 197, 223)",
+                                    "data-ev-font": "\"Nunito Variable\", ui-sans-serif, system-ui, sans-serif"
+                                }
+                            },
+                            {
+                                "selector": "[data-test=\"no-context\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-test=\"caught-up\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"attention-list\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"opportunity-list\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"read-error\"]",
+                                "count": 0
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "dashboard-manager-read-failed",
+            "path": "/resources/js/fixtures/rest-c5-landing.html",
+            "query": {
+                "role": "manager"
+            },
+            "root": ".reference-style",
+            "panels": ".pilot-layout-panel",
+            "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content li,#main-content span",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [
+                "[data-test=\"refresh-button\"]",
+                "section[aria-label=\"accions de gestió\"] a"
+            ],
+            "states": [
+                {
+                    "id": "light",
+                    "query": {
+                        "state": "read-failed"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"refresh-button\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "section[aria-label=\"accions de gestió\"] a",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ],
+                        "assertions": [
+                            {
+                                "selector": "section[aria-label=\"accions dels membres\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions dels productors\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions de gestió\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-test^=\"area-shortcut-\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-landing": "true",
+                                    "data-ev-primary": "rgb(40, 101, 133)",
+                                    "data-ev-background": "rgb(250, 241, 220)",
+                                    "data-ev-card": "rgb(255, 250, 240)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "fontSizeRem": 1.5
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,p,a,button,span,li):not(.sr-only)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content :is(a,button)",
+                                "filter": "visible",
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-shortcut": "rgb(40, 101, 133)",
+                                    "data-ev-font": "\"Nunito Variable\", ui-sans-serif, system-ui, sans-serif"
+                                }
+                            },
+                            {
+                                "selector": "[data-test=\"read-error\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-test=\"freshness-stale\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"read-error\"] [data-slot=\"alert-description\"]",
+                                "text": "No s’ha pogut llegir la feina pendent. Torna-ho a provar per veure-la."
+                            },
+                            {
+                                "selector": "[data-test=\"caught-up\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"attention-list\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"refresh-button\"]",
+                                "text": "Torna-ho a provar"
+                            },
+                            {
+                                "selector": "[data-test=\"read-error\"]",
+                                "styles": {
+                                    "color": "rgb(163, 58, 47)"
+                                }
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "dark",
+                    "query": {
+                        "state": "read-failed"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"refresh-button\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "section[aria-label=\"accions de gestió\"] a",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ],
+                        "assertions": [
+                            {
+                                "selector": "section[aria-label=\"accions dels membres\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions dels productors\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions de gestió\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-test^=\"area-shortcut-\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-landing": "true",
+                                    "data-ev-primary": "rgb(143, 197, 223)",
+                                    "data-ev-background": "rgb(28, 32, 31)",
+                                    "data-ev-card": "rgb(36, 42, 41)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "fontSizeRem": 1.5
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,p,a,button,span,li):not(.sr-only)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content :is(a,button)",
+                                "filter": "visible",
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-shortcut": "rgb(143, 197, 223)",
+                                    "data-ev-font": "\"Nunito Variable\", ui-sans-serif, system-ui, sans-serif"
+                                }
+                            },
+                            {
+                                "selector": "[data-test=\"read-error\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-test=\"freshness-stale\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"read-error\"] [data-slot=\"alert-description\"]",
+                                "text": "No s’ha pogut llegir la feina pendent. Torna-ho a provar per veure-la."
+                            },
+                            {
+                                "selector": "[data-test=\"caught-up\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"attention-list\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"refresh-button\"]",
+                                "text": "Torna-ho a provar"
+                            },
+                            {
+                                "selector": "[data-test=\"read-error\"]",
+                                "styles": {
+                                    "color": "rgb(240, 161, 153)"
+                                }
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "dashboard-manager-long",
+            "path": "/resources/js/fixtures/rest-c5-landing.html",
+            "query": {
+                "role": "manager"
+            },
+            "root": ".reference-style",
+            "panels": ".pilot-layout-panel",
+            "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content li,#main-content span",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [
+                "[data-test=\"refresh-button\"]",
+                "section[aria-label=\"accions de gestió\"] a"
+            ],
+            "states": [
+                {
+                    "id": "light",
+                    "query": {
+                        "state": "long"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"refresh-button\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "section[aria-label=\"accions de gestió\"] a",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ],
+                        "assertions": [
+                            {
+                                "selector": "section[aria-label=\"accions dels membres\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions dels productors\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions de gestió\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-test^=\"area-shortcut-\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-landing": "true",
+                                    "data-ev-primary": "rgb(40, 101, 133)",
+                                    "data-ev-background": "rgb(250, 241, 220)",
+                                    "data-ev-card": "rgb(255, 250, 240)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "fontSizeRem": 1.5
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,p,a,button,span,li):not(.sr-only)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content :is(a,button)",
+                                "filter": "visible",
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-shortcut": "rgb(40, 101, 133)",
+                                    "data-ev-font": "\"Nunito Variable\", ui-sans-serif, system-ui, sans-serif"
+                                }
+                            },
+                            {
+                                "selector": "[data-test=\"attention-list\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-test=\"attention-group\"]",
+                                "count": 2
+                            },
+                            {
+                                "selector": "[data-test=\"attention-group\"]:first-child .text-muted-foreground",
+                                "text": "Cooperativa agrícola de productors i productores de la vall alta · Recollida del ds., 12 de des."
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "dark",
+                    "query": {
+                        "state": "long"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"refresh-button\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "section[aria-label=\"accions de gestió\"] a",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ],
+                        "assertions": [
+                            {
+                                "selector": "section[aria-label=\"accions dels membres\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions dels productors\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions de gestió\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-test^=\"area-shortcut-\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-landing": "true",
+                                    "data-ev-primary": "rgb(143, 197, 223)",
+                                    "data-ev-background": "rgb(28, 32, 31)",
+                                    "data-ev-card": "rgb(36, 42, 41)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "fontSizeRem": 1.5
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,p,a,button,span,li):not(.sr-only)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content :is(a,button)",
+                                "filter": "visible",
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-shortcut": "rgb(143, 197, 223)",
+                                    "data-ev-font": "\"Nunito Variable\", ui-sans-serif, system-ui, sans-serif"
+                                }
+                            },
+                            {
+                                "selector": "[data-test=\"attention-list\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-test=\"attention-group\"]",
+                                "count": 2
+                            },
+                            {
+                                "selector": "[data-test=\"attention-group\"]:first-child .text-muted-foreground",
+                                "text": "Cooperativa agrícola de productors i productores de la vall alta · Recollida del ds., 12 de des."
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "dashboard-manager-busy",
+            "path": "/resources/js/fixtures/rest-c5-landing.html",
+            "query": {
+                "role": "manager"
+            },
+            "root": ".reference-style",
+            "panels": ".pilot-layout-panel",
+            "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content li,#main-content span",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [
+                "[data-test=\"refresh-button\"]",
+                "section[aria-label=\"accions de gestió\"] a"
+            ],
+            "states": [
+                {
+                    "id": "light",
+                    "query": {
+                        "state": "busy"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"refresh-button\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "section[aria-label=\"accions de gestió\"] a",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ],
+                        "assertions": [
+                            {
+                                "selector": "section[aria-label=\"accions dels membres\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions dels productors\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions de gestió\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-test^=\"area-shortcut-\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-landing": "true",
+                                    "data-ev-primary": "rgb(40, 101, 133)",
+                                    "data-ev-background": "rgb(250, 241, 220)",
+                                    "data-ev-card": "rgb(255, 250, 240)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "fontSizeRem": 1.5
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,p,a,button,span,li):not(.sr-only)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content :is(a,button)",
+                                "filter": "visible",
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-shortcut": "rgb(40, 101, 133)",
+                                    "data-ev-font": "\"Nunito Variable\", ui-sans-serif, system-ui, sans-serif"
+                                }
+                            },
+                            {
+                                "selector": "[data-test=\"attention-list\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-test=\"read-error\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"refresh-button\"]",
+                                "attributes": {
+                                    "aria-disabled": "true"
+                                }
+                            },
+                            {
+                                "selector": "[data-test=\"refresh-busy\"]",
+                                "text": "S’està actualitzant la feina pendent…"
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "dark",
+                    "query": {
+                        "state": "busy"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"refresh-button\"]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "section[aria-label=\"accions de gestió\"] a",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ],
+                        "assertions": [
+                            {
+                                "selector": "section[aria-label=\"accions dels membres\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions dels productors\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "section[aria-label=\"accions de gestió\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-test^=\"area-shortcut-\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-landing": "true",
+                                    "data-ev-primary": "rgb(143, 197, 223)",
+                                    "data-ev-background": "rgb(28, 32, 31)",
+                                    "data-ev-card": "rgb(36, 42, 41)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "fontSizeRem": 1.5
+                            },
+                            {
+                                "selector": "#main-content :is(h1,h2,p,a,button,span,li):not(.sr-only)",
+                                "filter": "text",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content :is(a,button)",
+                                "filter": "visible",
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-shortcut": "rgb(143, 197, 223)",
+                                    "data-ev-font": "\"Nunito Variable\", ui-sans-serif, system-ui, sans-serif"
+                                }
+                            },
+                            {
+                                "selector": "[data-test=\"attention-list\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-test=\"read-error\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"refresh-button\"]",
+                                "attributes": {
+                                    "aria-disabled": "true"
+                                }
+                            },
+                            {
+                                "selector": "[data-test=\"refresh-busy\"]",
+                                "text": "S’està actualitzant la feina pendent…"
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
