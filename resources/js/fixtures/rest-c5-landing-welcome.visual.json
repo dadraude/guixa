@@ -1,0 +1,294 @@
+{
+    "baseUrl": "http://127.0.0.1:5311",
+    "rootFontPx": 16,
+    "darkSelector": "html.dark",
+    "matrix": {
+        "widths": [375, 1280],
+        "modes": ["light", "dark"],
+        "text": [100]
+    },
+    "views": [
+        {
+            "id": "welcome-to-login",
+            "path": "/resources/visual/welcome.html",
+            "root": "[data-visual-root]",
+            "panels": "[data-visual-panel]",
+            "content": "h1,h2,p,a,li",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "Transition colours only; focus is covered by the owning page manifests.",
+            "states": [
+                {
+                    "id": "light",
+                    "ready": ".welcome-access",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".welcome-page",
+                                "count": 1,
+                                "styles": {
+                                    "background-color": "rgb(250, 241, 220)"
+                                }
+                            },
+                            {
+                                "selector": "#welcome-action",
+                                "attributes": {
+                                    "href": "/login"
+                                },
+                                "styles": {
+                                    "color": "rgb(40, 101, 133)"
+                                },
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "dark",
+                    "ready": ".welcome-access",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".welcome-page",
+                                "count": 1,
+                                "styles": {
+                                    "background-color": "rgb(28, 32, 31)"
+                                }
+                            },
+                            {
+                                "selector": "#welcome-action",
+                                "attributes": {
+                                    "href": "/login"
+                                },
+                                "styles": {
+                                    "color": "rgb(143, 197, 223)"
+                                },
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "login",
+            "path": "/resources/js/fixtures/rest-c4-landing.html",
+            "query": {
+                "page": "auth/Login"
+            },
+            "root": ".material-auth",
+            "panels": ".pilot-panel",
+            "content": ".material-auth h1,.material-auth p,.material-auth label,.material-auth a,.material-auth button:not([role=\"checkbox\"])",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "Transition colours only; focus is covered by the owning page manifests.",
+            "states": [
+                {
+                    "id": "light",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".material-auth.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(40, 101, 133)",
+                                    "data-ev-background": "rgb(250, 241, 220)"
+                                }
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-action": "rgb(40, 101, 133)"
+                                }
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "dark",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".material-auth.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(143, 197, 223)",
+                                    "data-ev-background": "rgb(28, 32, 31)"
+                                }
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-action": "rgb(143, 197, 223)"
+                                }
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "dashboard",
+            "path": "/resources/js/fixtures/rest-c5-landing.html",
+            "query": {
+                "role": "member"
+            },
+            "root": ".reference-style",
+            "panels": ".pilot-layout-panel",
+            "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content li,#main-content span",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "Transition colours only; focus is covered by the owning page manifests.",
+            "states": [
+                {
+                    "id": "light",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(40, 101, 133)",
+                                    "data-ev-background": "rgb(250, 241, 220)"
+                                }
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-shortcut": "rgb(40, 101, 133)"
+                                }
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "dark",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-error": null,
+                                    "data-ev-primary": "rgb(143, 197, 223)",
+                                    "data-ev-background": "rgb(28, 32, 31)"
+                                }
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-shortcut": "rgb(143, 197, 223)"
+                                }
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
