@@ -22,15 +22,17 @@
         {{-- Keep the document background aligned with the editable runtime palette. --}}
         <style>
             html {
-                background-color: var(--background, #fff);
+                background-color: var(--background, #faf1dc);
             }
 
             html.dark {
-                background-color: var(--background, #1b1e1c);
+                background-color: var(--background, #1c201f);
             }
         </style>
 
         <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+        <link rel="icon" href="/favicon.ico" sizes="32x32">
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
         @fonts
 
