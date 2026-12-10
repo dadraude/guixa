@@ -21,7 +21,7 @@ const email = 'laguixamanresa@gmail.com';
             </div>
             <div class="welcome-contact-details">
                 <a class="welcome-contact-button" :href="`mailto:${email}`">
-                    {{ trans('Let’s talk') }}
+                    {{ trans('Email us') }}
                 </a>
                 <a class="welcome-email" :href="`mailto:${email}`">{{
                     email
