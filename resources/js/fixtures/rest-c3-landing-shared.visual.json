@@ -42,8 +42,8 @@
                                     "data-ev-nav-requests": "get /dashboard,get /wallet",
                                     "data-ev-s1-shell-landing": "true",
                                     "data-ev-s1-primary": "rgb(40, 101, 133)",
-                                    "data-ev-s2-shell-landing": "false",
-                                    "data-ev-s2-primary": "rgb(36, 107, 87)",
+                                    "data-ev-s2-shell-landing": "true",
+                                    "data-ev-s2-primary": "rgb(40, 101, 133)",
                                     "data-ev-s3-shell-landing": "true",
                                     "data-ev-s3-primary": "rgb(40, 101, 133)"
                                 }
@@ -158,8 +158,8 @@
                                     "data-ev-nav-requests": "get /dashboard,get /finance/households/household-1/wallet",
                                     "data-ev-s1-shell-landing": "true",
                                     "data-ev-s1-primary": "rgb(40, 101, 133)",
-                                    "data-ev-s2-shell-landing": "false",
-                                    "data-ev-s2-primary": "rgb(36, 107, 87)",
+                                    "data-ev-s2-shell-landing": "true",
+                                    "data-ev-s2-primary": "rgb(40, 101, 133)",
                                     "data-ev-s3-shell-landing": "true",
                                     "data-ev-s3-primary": "rgb(40, 101, 133)"
                                 }
@@ -212,8 +212,8 @@
                                     "data-ev-nav-requests": "get /dashboard,get /finance/households/household-1/wallet",
                                     "data-ev-s1-shell-landing": "true",
                                     "data-ev-s1-primary": "rgb(40, 101, 133)",
-                                    "data-ev-s2-shell-landing": "false",
-                                    "data-ev-s2-primary": "rgb(36, 107, 87)",
+                                    "data-ev-s2-shell-landing": "true",
+                                    "data-ev-s2-primary": "rgb(40, 101, 133)",
                                     "data-ev-s3-shell-landing": "true",
                                     "data-ev-s3-primary": "rgb(40, 101, 133)"
                                 }
@@ -266,8 +266,8 @@
                                     "data-ev-nav-requests": "get /dashboard,get /finance/households/household-1/wallet",
                                     "data-ev-s1-shell-landing": "true",
                                     "data-ev-s1-primary": "rgb(40, 101, 133)",
-                                    "data-ev-s2-shell-landing": "false",
-                                    "data-ev-s2-primary": "rgb(36, 107, 87)",
+                                    "data-ev-s2-shell-landing": "true",
+                                    "data-ev-s2-primary": "rgb(40, 101, 133)",
                                     "data-ev-s3-shell-landing": "true",
                                     "data-ev-s3-primary": "rgb(40, 101, 133)"
                                 }
@@ -287,7 +287,7 @@
             ]
         },
         {
-            "id": "dashboard-control",
+            "id": "dashboard-landing",
             "path": "/resources/js/fixtures/rest-c3-landing.html",
             "query": {
                 "page": "Dashboard",
@@ -317,14 +317,14 @@
                     "checks": {
                         "assertions": [
                             {
-                                "selector": ".landing",
-                                "count": 0
+                                "selector": ".reference-style.landing",
+                                "count": 1
                             },
                             {
                                 "selector": "body",
                                 "attributes": {
-                                    "data-ev-primary": "rgb(36, 107, 87)",
-                                    "data-ev-background": "rgb(248, 247, 244)",
+                                    "data-ev-primary": "rgb(40, 101, 133)",
+                                    "data-ev-background": "rgb(250, 241, 220)",
                                     "data-ev-error": null
                                 }
                             }
@@ -348,13 +348,13 @@
                     "checks": {
                         "assertions": [
                             {
-                                "selector": ".landing",
-                                "count": 0
+                                "selector": ".reference-style.landing",
+                                "count": 1
                             },
                             {
                                 "selector": "body",
                                 "attributes": {
-                                    "data-ev-primary": "rgb(167, 215, 193)",
+                                    "data-ev-primary": "rgb(143, 197, 223)",
                                     "data-ev-error": null
                                 }
                             }
