@@ -23,10 +23,18 @@ class ErrorPagesTest extends TestCase
     public static function errorStatuses(): array
     {
         return [
-            '403' => [403, 'Forbidden'],
-            '404' => [404, 'Not Found'],
-            '500' => [500, 'Server Error'],
+            'forbidden' => [403, 'Forbidden'],
+            'not found' => [404, 'Not Found'],
+            'server error' => [500, 'Server Error'],
         ];
+    }
+
+    /**
+     * @return array<string, array{int}>
+     */
+    public static function statuses(): array
+    {
+        return array_map(fn (array $case) => [$case[0]], self::errorStatuses());
     }
 
     #[DataProvider('errorStatuses')]
@@ -47,7 +55,7 @@ class ErrorPagesTest extends TestCase
     /**
      * Computed values read from the rendered view's own CSS, light and dark (D16).
      */
-    #[DataProvider('errorStatuses')]
+    #[DataProvider('statuses')]
     public function test_error_page_resolves_to_the_landing_palette(int $status): void
     {
         $css = $this->inlineCss($this->errorPage($status)->getContent());
