@@ -1,9 +1,8 @@
 import '@/../css/app.css';
 import '../../../public/theme-colors.css';
 import { createInertiaApp, http, router } from '@inertiajs/vue3';
-import { defineComponent, h, nextTick, type DefineComponent } from 'vue';
+import { nextTick, type DefineComponent } from 'vue';
 import AppLayout from '@/layouts/AppLayout.vue';
-import AppSidebarLayout from '@/layouts/app/AppSidebarLayout.vue';
 import { trans } from 'laravel-vue-i18n';
 import { initializeTheme } from '@/composables/useAppearance';
 import { installTranslations } from '@/lib/i18n';
@@ -102,7 +101,7 @@ const pageProps: Record<string, Record<string, unknown>> = {
         },
         preview: { totalCents: 0, amountCents: {} },
     },
-    // Unmigrated control page (Dashboard stays old-theme until C5).
+    // Unmigrated control page (Dashboard shares the landing identity after R29).
     Dashboard: {
         roles: ['member'],
         isManager: false,
@@ -222,19 +221,6 @@ if (
         },
     });
 }
-
-// Reversion fixture: the same route with the pilot theme but without the variant.
-const RevertedLayout = defineComponent({
-    inheritAttrs: false,
-    setup:
-        (_, { attrs, slots }) =>
-        () =>
-            h(
-                AppSidebarLayout,
-                { ...attrs, pilotTheme: true, managerTheme: true },
-                slots,
-            ),
-});
 
 const initialPage = document.createElement('script');
 initialPage.type = 'application/json';
@@ -387,7 +373,7 @@ void createInertiaApp({
     resolve: (name) => components[`../pages/${name}.vue`].default,
     layout: (name) => {
         if (name === 'Welcome') return null;
-        return state === 'variant-off' ? RevertedLayout : AppLayout;
+        return AppLayout;
     },
     withApp: (app, { page }) => {
         installTranslations(app, page.props.locale);

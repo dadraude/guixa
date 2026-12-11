@@ -2,7 +2,6 @@ import { describe, expect, it, vi } from 'vite-plus/test';
 import { createSSRApp } from 'vue';
 import { renderToString } from 'vue/server-renderer';
 import { installTranslations } from '@/lib/i18n';
-import { pilotVariantFor } from '@/lib/pilotTheme';
 import Movements from './Movements.vue';
 
 vi.mock('@inertiajs/vue3', () => ({
@@ -43,11 +42,6 @@ async function render(rows: App.Http.StockMovementRow[]) {
 }
 
 describe('Finance stock movement history (005 R21, R26, S19)', () => {
-    it('is shown in the landing identity on its exact page name only', () => {
-        expect(pilotVariantFor('Finance/Stock/Movements')).toBe('landing');
-        expect(pilotVariantFor('Finance/Stock/Movements/Extra')).toBeNull();
-    });
-
     it('titles the page with the product name and shows the available quantity line', async () => {
         const html = await render([line()]);
         expect(html).toMatch(/<h1[^>]*>\s*Mel de farigola\s*<\/h1>/);

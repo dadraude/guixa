@@ -8,7 +8,7 @@ import {
     type InjectionKey,
     type Ref,
 } from 'vue';
-import type { PilotVariant } from '@/lib/pilotTheme';
+import { landingVariant, type PilotVariant } from '@/lib/pilotTheme';
 
 const pilotThemeKey: InjectionKey<Readonly<Ref<boolean>>> =
     Symbol('pilotTheme');
@@ -33,4 +33,10 @@ export function providePilotVariant(
 export function usePilotVariantClass(): ComputedRef<string> {
     const variant = inject(pilotVariantKey, readonly(ref(null)));
     return computed(() => variant.value ?? '');
+}
+
+/** Every shell carries the landing identity; overlays portalled out of it read it from here. */
+export function provideLandingIdentity(): void {
+    providePilotTheme(readonly(ref(true)));
+    providePilotVariant(readonly(ref(landingVariant)));
 }

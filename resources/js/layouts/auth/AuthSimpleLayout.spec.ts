@@ -39,21 +39,16 @@ const VariantProbe = defineComponent({
     },
 });
 
-it.each([
-    ['landing', true, 'landing'],
-    [null, false, ''],
-] as const)(
-    'carries the %s variant on the auth root and into portalled content',
-    (pilotVariant, onRoot, carried) => {
-        const wrapper = mount(AuthSimpleLayout, {
-            props: { pilotTheme: true, pilotVariant },
-            slots: { default: () => h(VariantProbe) },
-        });
+it('carries the landing identity on the auth root and into portalled content', () => {
+    const wrapper = mount(AuthSimpleLayout, {
+        slots: { default: () => h(VariantProbe) },
+    });
 
-        expect(wrapper.get('.material-auth').classes('landing')).toBe(onRoot);
-        expect(wrapper.get('[data-carried]').attributes('data-carried')).toBe(
-            carried,
-        );
-        wrapper.unmount();
-    },
-);
+    expect(wrapper.get('.material-auth').classes()).toEqual(
+        expect.arrayContaining(['pilot-theme', 'landing']),
+    );
+    expect(wrapper.get('[data-carried]').attributes('data-carried')).toBe(
+        'landing',
+    );
+    wrapper.unmount();
+});

@@ -1,9 +1,8 @@
 import '@/../css/app.css';
 import '../../../public/theme-colors.css';
 import { createInertiaApp, http } from '@inertiajs/vue3';
-import { defineComponent, h, type DefineComponent } from 'vue';
+import type { DefineComponent } from 'vue';
 import AppLayout from '@/layouts/AppLayout.vue';
-import AppSidebarLayout from '@/layouts/app/AppSidebarLayout.vue';
 import { initializeTheme } from '@/composables/useAppearance';
 import { initializeFlashToast } from '@/lib/flashToast';
 import { installTranslations } from '@/lib/i18n';
@@ -11,7 +10,7 @@ import { installTranslations } from '@/lib/i18n';
 /*
  * Deterministic review fixture for checkpoint C5 (spec 005, slices 3-7): the dashboard per role. The real Inertia app,
  * layouts and page run with fixed props. It proves presentation only, never the dashboard's data or authorization (004).
- * Query: `role` (member, producer, manager, multi), `state` (default, variant-off, caught-up, no-context, read-failed, long, busy).
+ * Query: `role` (member, producer, manager, multi), `state` (default, caught-up, no-context, read-failed, long, busy).
  */
 const query = new URLSearchParams(window.location.search);
 const fixtureUrl = window.location.href;
@@ -177,18 +176,9 @@ const recordIdentity = () => {
     set('landing', String(!!document.querySelector('.landing')));
 };
 
-// `variant-off`: the app shell as it renders without an admission row, with the pilot theme and no variant.
-const RevertedAppLayout = defineComponent({
-    inheritAttrs: false,
-    setup:
-        (_, { attrs, slots }) =>
-        () =>
-            h(AppSidebarLayout, { ...attrs, pilotTheme: true }, slots),
-});
-
 void createInertiaApp({
     resolve: () => components['../pages/Dashboard.vue'].default,
-    layout: () => (state === 'variant-off' ? RevertedAppLayout : AppLayout),
+    layout: () => AppLayout,
     withApp: (app, { page: initial }) => {
         installTranslations(app, initial.props.locale);
     },

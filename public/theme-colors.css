@@ -1,36 +1,25 @@
 /*
- * Paleta compartida: superfícies neutres, contrast nítid i un sol color de marca.
- * Editeu els valors d'aquest bloc i recarregueu la pàgina.
+ * Paleta compartida: la identitat de la portada (paper crema, blau, tinta fosca) per a tota l'aplicació.
+ * Els valors literals viuen a resources/css/app.css (:root i .dark, --welcome-* i --landing-*); aquest
+ * bloc només els assigna a la paleta i als tokens semàntics, en mode clar i fosc.
  */
 :root {
-    --palette-canvas: #f8f7f4;
-    --palette-surface: #ffffff;
-    --palette-ink: #202b26;
-    --palette-brand: #246b57;
-    --palette-soft: #e8efeb;
-    --palette-soft-ink: #305747;
-    --palette-hover: #eceae5;
-    --palette-hover-ink: #36463e;
-    --palette-muted: #f2f4f1;
-    --palette-muted-ink: #58665e;
-    --palette-border: #d6ded8;
-    --palette-field-border: #788a7d;
-    --palette-danger: #a94440;
-    --palette-sidebar: #f1f3f0;
+    --palette-canvas: var(--welcome-paper);
+    --palette-surface: var(--landing-surface);
+    --palette-ink: var(--welcome-ink);
+    --palette-brand: var(--welcome-blue);
+    --palette-soft: var(--welcome-blue-soft);
+    --palette-soft-ink: var(--welcome-blue-hover);
+    --palette-hover: var(--welcome-blue-soft);
+    --palette-hover-ink: var(--welcome-blue-hover);
+    --palette-muted: var(--landing-muted);
+    --palette-muted-ink: var(--landing-muted-ink);
+    --palette-border: var(--welcome-border);
+    --palette-field-border: var(--landing-field-border);
+    --palette-danger: var(--landing-danger);
+    --palette-sidebar: var(--welcome-feature-surface);
 
-    --palette-dark-canvas: #1b1e1c;
-    --palette-dark-surface: #252a27;
-    --palette-dark-ink: #ecf2ed;
-    --palette-dark-brand: #a7d7c1;
-    --palette-dark-soft: #343a36;
-    --palette-dark-hover: #373a37;
-    --palette-dark-muted: #2f3430;
-    --palette-dark-muted-ink: #bcc9bf;
-    --palette-dark-border: #6b786f;
-    --palette-dark-field-border: #95a99b;
-    --palette-dark-danger: #e3918c;
-    --palette-dark-sidebar: #202521;
-    --palette-dark-sidebar-accent: #343d36;
+    --palette-dark-sidebar-accent: #41606e;
 }
 
 /* Una acció principal de marca, accions secundàries neutres i perill reservat al vermell. */
@@ -42,7 +31,7 @@
     --popover: var(--palette-surface);
     --popover-foreground: var(--palette-ink);
     --primary: var(--palette-brand);
-    --primary-foreground: var(--palette-surface);
+    --primary-foreground: #ffffff;
     --secondary: var(--palette-soft);
     --secondary-foreground: var(--palette-soft-ink);
     --muted: var(--palette-muted);
@@ -53,70 +42,42 @@
     --destructive-foreground: #ffffff;
     --border: var(--palette-border);
     --input: var(--palette-field-border);
-    --ring: var(--palette-brand);
-    --chart-1: #246b57;
-    --chart-2: #64a38c;
-    --chart-3: #668b9c;
-    --chart-4: #b19673;
-    --chart-5: #7d8ea4;
-    --sidebar: var(--palette-sidebar);
-    --sidebar-background: var(--palette-sidebar);
-    --sidebar-foreground: var(--palette-ink);
-    --sidebar-primary: var(--palette-brand);
-    --sidebar-primary-foreground: var(--palette-surface);
-    --sidebar-accent: var(--palette-soft);
-    --sidebar-accent-foreground: var(--palette-soft-ink);
-    --sidebar-border: var(--palette-border);
-    --sidebar-ring: var(--palette-brand);
+    --ring: var(--welcome-focus);
+    --chart-1: var(--welcome-blue);
+    --chart-2: var(--welcome-ochre);
+    --chart-3: var(--welcome-blue-hover);
+    --chart-4: var(--landing-muted-ink);
+    --chart-5: var(--landing-danger);
+    --sidebar: var(--welcome-feature-surface);
+    --sidebar-background: var(--welcome-feature-surface);
+    --sidebar-foreground: var(--welcome-feature-cream);
+    --sidebar-primary: var(--welcome-feature-cream);
+    --sidebar-primary-foreground: var(--welcome-feature-surface);
+    --sidebar-accent: var(--welcome-blue-hover);
+    --sidebar-accent-foreground: var(--welcome-feature-cream);
+    --sidebar-border: color-mix(
+        in srgb,
+        var(--welcome-feature-cream) 28%,
+        var(--welcome-feature-surface)
+    );
+    --sidebar-ring: var(--welcome-feature-cream);
 }
 
 .dark {
-    --background: var(--palette-dark-canvas);
-    --foreground: var(--palette-dark-ink);
-    --card: var(--palette-dark-surface);
-    --card-foreground: var(--palette-dark-ink);
-    --popover: var(--palette-dark-surface);
-    --popover-foreground: var(--palette-dark-ink);
-    --primary: var(--palette-dark-brand);
-    --primary-foreground: #1b3026;
-    --secondary: var(--palette-dark-soft);
-    --secondary-foreground: #ecf2ed;
-    --muted: var(--palette-dark-muted);
-    --muted-foreground: var(--palette-dark-muted-ink);
-    --accent: var(--palette-dark-hover);
-    --accent-foreground: #ecf2ed;
-    --destructive: var(--palette-dark-danger);
-    --destructive-foreground: #2b1f1e;
-    --border: var(--palette-dark-border);
-    --input: var(--palette-dark-field-border);
-    --ring: var(--palette-dark-brand);
-    --chart-1: #a7d7c1;
-    --chart-2: #83b8a0;
-    --chart-3: #8fb0bb;
-    --chart-4: #c6b59b;
-    --chart-5: #aab7d0;
-    --sidebar: var(--palette-dark-sidebar);
-    --sidebar-background: var(--palette-dark-sidebar);
-    --sidebar-foreground: var(--palette-dark-ink);
-    --sidebar-primary: var(--palette-dark-brand);
-    --sidebar-primary-foreground: #1b3026;
+    --primary-foreground: #10222c;
+    --destructive-foreground: #2b1210;
     --sidebar-accent: var(--palette-dark-sidebar-accent);
-    --sidebar-accent-foreground: var(--palette-dark-ink);
-    --sidebar-border: var(--palette-dark-border);
-    --sidebar-ring: var(--palette-dark-brand);
 }
 
 .pilot-theme {
-    --pilot-success: #276b4e;
+    --pilot-success: var(--welcome-blue-hover);
     --pilot-success-foreground: #ffffff;
-    --pilot-warning: #8f5d2e;
+    --pilot-warning: var(--welcome-ochre);
     --pilot-warning-foreground: #ffffff;
 }
 
 .dark .pilot-theme {
-    --pilot-success: #a9dcc1;
-    --pilot-success-foreground: #1b3026;
-    --pilot-warning: #efc693;
+    --pilot-success-foreground: #10222c;
     --pilot-warning-foreground: #302417;
-    --pilot-input-fill: var(--palette-dark-soft);
+    --pilot-input-fill: var(--welcome-blue-soft);
 }

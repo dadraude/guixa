@@ -2,7 +2,6 @@ import { describe, expect, it, vi } from 'vite-plus/test';
 import { createSSRApp } from 'vue';
 import { renderToString } from 'vue/server-renderer';
 import { installTranslations } from '@/lib/i18n';
-import { pilotVariantFor } from '@/lib/pilotTheme';
 import Movements from './Movements.vue';
 
 vi.mock('@inertiajs/vue3', () => ({
@@ -77,10 +76,5 @@ describe('Producer stock movement history (005 R14, R16, S16)', () => {
         expect(html).not.toMatch(/<button\b/);
         expect(html).not.toContain('name="quantity"');
         expect(html).not.toMatch(/data-test="[^"]*(entry|adjust|count)[^"]*"/);
-    });
-
-    it('is shown in the landing identity (005 R14)', () => {
-        expect(pilotVariantFor('Producer/Stock/Movements')).toBe('landing');
-        expect(pilotVariantFor('Producer/Stock/Movements/Extra')).toBeNull();
     });
 });

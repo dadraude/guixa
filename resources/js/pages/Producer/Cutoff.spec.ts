@@ -2,7 +2,6 @@ import { describe, expect, it, vi } from 'vite-plus/test';
 import { createSSRApp, defineComponent, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
 import { installTranslations } from '@/lib/i18n';
-import { pilotVariantFor } from '@/lib/pilotTheme';
 import Cutoff from './Cutoff.vue';
 
 const form = vi.hoisted(() => ({
@@ -41,10 +40,6 @@ function errorAfter(id: string, message: string) {
 }
 
 describe('producer default cutoff', () => {
-    it('takes the landing identity', () => {
-        expect(pilotVariantFor('Producer/Cutoff')).toBe('landing');
-    });
-
     it('titles the page and prefills both fields', async () => {
         const html = await render();
         expect(html).toContain('Hora de tancament habitual');

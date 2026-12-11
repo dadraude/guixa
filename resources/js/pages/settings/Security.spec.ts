@@ -8,7 +8,6 @@ import {
     primaryActions,
     resetFormState,
 } from '@/fixtures/rest-c4-landing-spec-support';
-import { pilotVariantFor } from '@/lib/pilotTheme';
 
 vi.mock('@inertiajs/vue3', () =>
     import('@/fixtures/rest-c4-landing-spec-support').then((support) => ({
@@ -35,8 +34,7 @@ describe('Security settings page', () => {
 
     afterEach(resetFormState);
 
-    it('takes the landing identity under its own title', () => {
-        expect(pilotVariantFor('settings/Security')).toBe('landing');
+    it('has its own title', () => {
         expect(mountPage().get('title').text()).toBe('Security settings');
     });
 

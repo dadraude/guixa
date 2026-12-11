@@ -2,7 +2,6 @@ import { describe, expect, it, vi } from 'vite-plus/test';
 import { createSSRApp, defineComponent, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
 import { installTranslations } from '@/lib/i18n';
-import { pilotVariantFor } from '@/lib/pilotTheme';
 import Create from './Create.vue';
 
 const form = vi.hoisted(() => ({
@@ -39,10 +38,6 @@ function submit(html: string) {
 }
 
 describe('producer product creation', () => {
-    it('takes the landing identity', () => {
-        expect(pilotVariantFor('Producer/Products/Create')).toBe('landing');
-    });
-
     it('titles the page and offers an enabled create submit', async () => {
         const html = await render();
         expect(html).toContain('Producte nou');

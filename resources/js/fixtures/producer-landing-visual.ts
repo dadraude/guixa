@@ -1,12 +1,11 @@
 import '@/../css/app.css';
 import '../../../public/theme-colors.css';
 import { createInertiaApp, http, router } from '@inertiajs/vue3';
-import { defineComponent, h, type DefineComponent } from 'vue';
+import type { DefineComponent } from 'vue';
 import CutoffController from '@/actions/App/Http/Controllers/Producer/CutoffController';
 import ProductAvailabilityController from '@/actions/App/Http/Controllers/Producer/ProductAvailabilityController';
 import ProductController from '@/actions/App/Http/Controllers/Producer/ProductController';
 import AppLayout from '@/layouts/AppLayout.vue';
-import AppSidebarLayout from '@/layouts/app/AppSidebarLayout.vue';
 import { initializeTheme } from '@/composables/useAppearance';
 import { installTranslations } from '@/lib/i18n';
 
@@ -113,7 +112,7 @@ const stockByState: Record<string, ReturnType<typeof makeStock>[]> = {
     ],
 };
 const productsState = state.replace(
-    /^(?:busy|error|toggle|variant-off|nav-.*)$/,
+    /^(?:busy|error|toggle|nav-.*)$/,
     'checkpoint',
 );
 // Stock rows are shown in every populated state; `no-stock` and `empty` have none.
@@ -247,7 +246,7 @@ const pageProps: Record<string, Record<string, unknown>> = {
         },
         history: movementHistory,
     },
-    // Unmigrated control page (Dashboard stays old-theme until C5).
+    // Unmigrated control page (Dashboard shares the landing identity after R29).
     Dashboard: {
         roles: ['member'],
         isManager: false,
@@ -421,19 +420,6 @@ http.setClient({
             props: { ...page.props, ...pageProps[component] },
         });
     },
-});
-
-// Pre-slice fixture: the same route with the pilot theme but without the variant.
-const RevertedLayout = defineComponent({
-    inheritAttrs: false,
-    setup:
-        (_, { attrs, slots }) =>
-        () =>
-            h(
-                AppSidebarLayout,
-                { ...attrs, pilotTheme: true, managerTheme: false },
-                slots,
-            ),
 });
 
 const initialPage = document.createElement('script');
@@ -947,7 +933,7 @@ void createInertiaApp({
     resolve: (name) => components[`../pages/${name}.vue`].default,
     layout: (name) => {
         if (name === 'Welcome') return null;
-        return state === 'variant-off' ? RevertedLayout : AppLayout;
+        return AppLayout;
     },
     withApp: (app, { page }) => {
         installTranslations(app, page.props.locale);

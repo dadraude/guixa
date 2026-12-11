@@ -2324,53 +2324,6 @@
             ]
         },
         {
-            "id": "products-variant-off",
-            "path": "/resources/js/fixtures/catalogue-landing.html",
-            "query": {
-                "page": "Catalogue/Producers/Products",
-                "role": "catalogue",
-                "state": "variant-off"
-            },
-            "root": ".reference-style",
-            "panels": "#main-content",
-            "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content .pilot-status-switch,#main-content li",
-            "fonts": ["16px Nunito Variable"],
-            "focus": [],
-            "noFocusReason": "Reversion fixture; only the exact pre-slice colours are checked.",
-            "states": [
-                {
-                    "id": "light",
-                    "query": {
-                        "state": "variant-off"
-                    },
-                    "ready": "body[data-visual-ready]",
-                    "settled": [".reference-style"],
-                    "cases": [
-                        {
-                            "width": 375,
-                            "mode": "light",
-                            "text": 100
-                        }
-                    ],
-                    "checks": {
-                        "assertions": [
-                            {
-                                "selector": ".landing",
-                                "count": 0
-                            },
-                            {
-                                "selector": "body",
-                                "attributes": {
-                                    "data-now-shell-primary": "rgb(36, 107, 87)",
-                                    "data-now-shell-bg": "rgb(248, 247, 244)"
-                                }
-                            }
-                        ]
-                    }
-                }
-            ]
-        },
-        {
             "id": "products-overlays",
             "path": "/resources/js/fixtures/catalogue-landing.html",
             "query": {

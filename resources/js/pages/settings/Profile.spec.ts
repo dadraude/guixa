@@ -8,7 +8,6 @@ import {
     primaryActions,
     resetFormState,
 } from '@/fixtures/rest-c4-landing-spec-support';
-import { pilotVariantFor } from '@/lib/pilotTheme';
 
 const account = vi.hoisted(() => ({
     name: 'Maria Soler',
@@ -39,9 +38,8 @@ describe('Profile settings page', () => {
         account.email_verified_at = null;
     });
 
-    it('takes the landing identity, titled and prefilled from the account', () => {
+    it('is titled and prefilled from the account', () => {
         const wrapper = mountPage();
-        expect(pilotVariantFor('settings/Profile')).toBe('landing');
         expect(wrapper.get('title').text()).toBe('Profile settings');
         expect(wrapper.get<HTMLInputElement>('#name').element.value).toBe(
             account.name,
