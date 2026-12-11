@@ -2,7 +2,6 @@ import { describe, expect, it, vi } from 'vite-plus/test';
 import { createSSRApp, defineComponent, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
 import { installTranslations } from '@/lib/i18n';
-import { pilotVariantFor } from '@/lib/pilotTheme';
 import CycleSummary from './CycleSummary.vue';
 
 vi.mock('@inertiajs/vue3', () => ({
@@ -51,11 +50,6 @@ const toggle = (html: string, id: string) =>
     )![0];
 
 describe('producer cycle summary', () => {
-    it('takes the landing identity', () => {
-        expect(pilotVariantFor('Producer/CycleSummary')).toBe('landing');
-        expect(pilotVariantFor('Producer/CycleSummary/Extra')).toBeNull();
-    });
-
     it('shows the sent quantities read-only, with no toggle', async () => {
         const html = await render(true, [
             line({ quantity: '12.500' }),

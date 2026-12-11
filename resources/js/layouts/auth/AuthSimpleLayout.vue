@@ -1,35 +1,20 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
 import { trans } from 'laravel-vue-i18n';
-import { toRef } from 'vue';
 import AppLogoIcon from '@/components/AppLogoIcon.vue';
-import {
-    providePilotTheme,
-    providePilotVariant,
-} from '@/composables/usePilotTheme';
-import type { PilotVariant } from '@/lib/pilotTheme';
+import { provideLandingIdentity } from '@/composables/usePilotTheme';
 import { home } from '@/routes';
 
-const props = withDefaults(
-    defineProps<{
-        title?: string;
-        description?: string;
-        pilotTheme?: boolean;
-        pilotVariant?: PilotVariant | null;
-    }>(),
-    { pilotTheme: false, pilotVariant: null },
-);
-providePilotTheme(toRef(props, 'pilotTheme'));
-providePilotVariant(toRef(props, 'pilotVariant'));
+defineProps<{
+    title?: string;
+    description?: string;
+}>();
+provideLandingIdentity();
 </script>
 
 <template>
     <div
-        class="material-auth reference-style-auth flex min-h-svh flex-col items-center justify-center gap-6 bg-background p-4 sm:p-6 md:p-10"
-        :class="[
-            pilotTheme ? 'pilot-theme text-foreground' : '',
-            pilotVariant ?? '',
-        ]"
+        class="material-auth reference-style-auth pilot-theme landing flex min-h-svh flex-col items-center justify-center gap-6 bg-background p-4 text-foreground sm:p-6 md:p-10"
     >
         <div class="pilot-auth w-full max-w-sm">
             <div class="flex flex-col gap-8">

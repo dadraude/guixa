@@ -1,10 +1,9 @@
 import '@/../css/app.css';
 import '../../../public/theme-colors.css';
 import { createInertiaApp, http, router } from '@inertiajs/vue3';
-import { defineComponent, h, type DefineComponent } from 'vue';
+import type { DefineComponent } from 'vue';
 import ProducerAvailabilityController from '@/actions/App/Http/Controllers/Catalogue/ProducerAvailabilityController';
 import AppLayout from '@/layouts/AppLayout.vue';
-import AppSidebarLayout from '@/layouts/app/AppSidebarLayout.vue';
 import { initializeTheme } from '@/composables/useAppearance';
 import { installTranslations } from '@/lib/i18n';
 import { initializeFlashToast } from '@/lib/flashToast';
@@ -210,16 +209,13 @@ const availabilityByState: Record<
         ],
     },
 };
-const availabilityState = state.replace(
-    /^(?:variant-off|migration-off|nav-.*|toggle)$/,
-    'default',
-);
+const availabilityState = state.replace(/^(?:nav-.*|toggle)$/, 'default');
 const availability =
     availabilityByState[availabilityState] ?? availabilityByState.default;
-// Error and busy states reuse the checkpoint products; navigation and reversion states the default ones.
+// Error and busy states reuse the checkpoint products; navigation states the default ones.
 const productsState =
     { error: 'checkpoint', busy: 'checkpoint' }[state] ??
-    state.replace(/^(?:variant-off|nav-.*)$/, 'default');
+    state.replace(/^nav-.*$/, 'default');
 const productRows = (
     productsByState[productsState] ?? productsByState.default
 ).map((product) => ({ ...product }));
@@ -357,9 +353,8 @@ const movementHistoriesByState: Record<string, typeof emptyHistory | object> = {
     },
 };
 const movementHistory =
-    movementHistoriesByState[
-        state.replace(/^(?:variant-off|migration-off|nav-.*)$/, 'default')
-    ] ?? movementHistoriesByState.default;
+    movementHistoriesByState[state.replace(/^nav-.*$/, 'default')] ??
+    movementHistoriesByState.default;
 const movementProduct = {
     name: state === 'long-content' ? longName : 'Mel de farigola',
     unit: 'pot',
@@ -417,7 +412,7 @@ const pageProps: Record<string, Record<string, unknown>> = {
         pickupWeekday: null,
         pendingCollections: {},
     },
-    // Unmigrated control page (Dashboard stays old-theme until C5).
+    // Unmigrated control page (Dashboard shares the landing identity after R29).
     Dashboard: {
         roles: ['member'],
         isManager: false,
@@ -658,32 +653,6 @@ http.setClient({
     },
 });
 initializeFlashToast();
-
-// Reversion fixture: the same route with the pilot theme but without the variant.
-const RevertedLayout = defineComponent({
-    inheritAttrs: false,
-    setup:
-        (_, { attrs, slots }) =>
-        () =>
-            h(
-                AppSidebarLayout,
-                { ...attrs, pilotTheme: true, managerTheme: true },
-                slots,
-            ),
-});
-
-// Pre-slice fixture for Availability: it was in neither list, so no pilot theme and no variant.
-const UnmigratedLayout = defineComponent({
-    inheritAttrs: false,
-    setup:
-        (_, { attrs, slots }) =>
-        () =>
-            h(
-                AppSidebarLayout,
-                { ...attrs, pilotTheme: false, managerTheme: false },
-                slots,
-            ),
-});
 
 const initialPage = document.createElement('script');
 initialPage.type = 'application/json';
@@ -1312,8 +1281,7 @@ void createInertiaApp({
     resolve: (name) => components[`../pages/${name}.vue`].default,
     layout: (name) => {
         if (name === 'Welcome') return null;
-        if (state === 'variant-off') return RevertedLayout;
-        return state === 'migration-off' ? UnmigratedLayout : AppLayout;
+        return AppLayout;
     },
     withApp: (app, { page }) => {
         installTranslations(app, page.props.locale);
@@ -1334,8 +1302,8 @@ void createInertiaApp({
         document.body.dataset.navRequests = requestLog.join(',');
     }
     if (state === 'nav-neighbours') {
-        // R2: the neighbours of Availability keep their own look. Availability (landing) -> Producers
-        // (landing, previous page) -> Products (landing, next page) -> Dashboard (unmigrated) -> Availability.
+        // R2/R29: the neighbours of Availability share its landing identity. Availability (landing) -> Producers
+        // (landing, previous page) -> Products (landing, next page) -> Dashboard (landing) -> Availability.
         await snapshotPage('s1');
         await visit('/catalogue/producers', 'Productors');
         await snapshotPage('s2');

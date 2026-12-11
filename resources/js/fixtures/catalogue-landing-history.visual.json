@@ -643,64 +643,6 @@
                     }
                 }
             ]
-        },
-        {
-            "id": "history-variant-off",
-            "path": "/resources/js/fixtures/catalogue-landing.html",
-            "query": {
-                "page": "Catalogue/Stock/Movements",
-                "role": "catalogue",
-                "state": "default"
-            },
-            "root": ".reference-style",
-            "panels": "#main-content",
-            "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content td",
-            "fonts": ["16px Nunito Variable"],
-            "focus": [],
-            "noFocusReason": "Reversibility probe (plan contract item 7): only the restored pre-admission computed values are checked.",
-            "states": [
-                {
-                    "id": "variant-off",
-                    "query": {
-                        "state": "variant-off"
-                    },
-                    "ready": "body[data-visual-ready]",
-                    "settled": [".reference-style"],
-                    "cases": [
-                        {
-                            "width": 1280,
-                            "mode": "light",
-                            "text": 100
-                        }
-                    ],
-                    "checks": {
-                        "assertions": [
-                            {
-                                "selector": ".landing",
-                                "count": 0
-                            },
-                            {
-                                "selector": ".reference-style.pilot-theme",
-                                "count": 1
-                            },
-                            {
-                                "selector": "#main-content h1:not(.sr-only)",
-                                "styles": {
-                                    "color": "rgb(32, 43, 38)",
-                                    "font-size": "24px"
-                                }
-                            },
-                            {
-                                "selector": "#main-content .pilot-layout-panel",
-                                "styles": {
-                                    "background-color": "rgb(255, 255, 255)",
-                                    "border-top-color": "rgb(214, 222, 216)"
-                                }
-                            }
-                        ]
-                    }
-                }
-            ]
         }
     ]
 }

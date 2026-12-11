@@ -3,7 +3,6 @@ import { flushPromises, mount } from '@vue/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 import Appearance from './Appearance.vue';
 import AppearanceMenu from '@/components/AppearanceMenu.vue';
-import { pilotVariantFor } from '@/lib/pilotTheme';
 
 vi.mock('@inertiajs/vue3', () =>
     import('@/fixtures/rest-c4-landing-spec-support').then(
@@ -19,9 +18,8 @@ describe('Appearance settings page', () => {
         document.body.innerHTML = '';
     });
 
-    it('takes the landing identity, titled, and points to the theme menu without a control of its own', () => {
+    it('is titled, and points to the theme menu without a control of its own', () => {
         const wrapper = mount(Appearance);
-        expect(pilotVariantFor('settings/Appearance')).toBe('landing');
         expect(wrapper.get('title').text()).toBe('Appearance settings');
         expect(wrapper.text()).toContain(
             'Select the theme from the top-right menu.',

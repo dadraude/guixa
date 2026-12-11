@@ -9,29 +9,20 @@ import Breadcrumbs from '@/components/Breadcrumbs.vue';
 import { Toaster } from '@/components/ui/sonner';
 import { useAppNavigation } from '@/composables/useAppNavigation';
 import type { BreadcrumbItem } from '@/types';
-import { computed, toRef } from 'vue';
-import {
-    providePilotTheme,
-    providePilotVariant,
-} from '@/composables/usePilotTheme';
-import type { PilotVariant } from '@/lib/pilotTheme';
+import { computed } from 'vue';
+import { provideLandingIdentity } from '@/composables/usePilotTheme';
 import { dashboard } from '@/routes';
 
 type Props = {
     breadcrumbs?: BreadcrumbItem[];
-    pilotTheme?: boolean;
-    pilotVariant?: PilotVariant | null;
     managerTheme?: boolean;
 };
 
 const props = withDefaults(defineProps<Props>(), {
     breadcrumbs: () => [],
-    pilotTheme: false,
-    pilotVariant: null,
     managerTheme: false,
 });
-providePilotTheme(toRef(props, 'pilotTheme'));
-providePilotVariant(toRef(props, 'pilotVariant'));
+provideLandingIdentity();
 
 const page = usePage();
 const { areas, currentItem } = useAppNavigation();
@@ -57,7 +48,7 @@ const pageBreadcrumbs = computed(() => [
     <AppShell
         variant="sidebar"
         sidebar-width="min(16rem, 42vw)"
-        :class="`material-app-shell reference-style ${pilotTheme ? 'pilot-theme bg-background text-foreground' : ''} ${managerTheme ? 'coop-manager-shell' : ''} ${pilotVariant ?? ''}`"
+        :class="`material-app-shell reference-style pilot-theme landing bg-background text-foreground ${managerTheme ? 'coop-manager-shell' : ''}`"
     >
         <a class="material-skip-link" href="#main-content">
             {{ trans('Skip to content') }}

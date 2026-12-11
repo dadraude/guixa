@@ -121,7 +121,7 @@ const SheetPortal = defineComponent({
     },
 });
 
-describe('pilot theme layout and portal', () => {
+describe('landing identity layout and portal', () => {
     const mountedWrappers: Array<{ unmount: () => void }> = [];
 
     beforeEach(() => {
@@ -145,89 +145,11 @@ describe('pilot theme layout and portal', () => {
         ).toBe(false);
     });
 
-    it('themes the shell and dialog on admitted pages and clears them after navigation away', async () => {
-        const page = usePage();
-        page.component = 'Welcome';
-        const wrapper = mount(AppLayout, {
-            slots: { default: () => h(Portal) },
-        });
-        mountedWrappers.push(wrapper);
-        await nextTick();
-        const shell = wrapper.get('[data-test="shell"]');
-        const dialog = () =>
-            document.querySelector('[data-slot="dialog-content"]');
-        const overlay = () =>
-            document.querySelector('[data-slot="dialog-overlay"]');
+    const carries = (element: Element | null | undefined) =>
+        element?.classList.contains('pilot-theme') === true &&
+        element.classList.contains('landing');
 
-        expect(shell.classes()).not.toContain('pilot-theme');
-        expect(dialog()?.classList.contains('pilot-theme')).toBe(false);
-        expect(overlay()?.classList.contains('pilot-theme')).toBe(false);
-        page.component = 'Dashboard';
-        await nextTick();
-        expect(shell.classes()).toContain('pilot-theme');
-        expect(dialog()?.classList.contains('pilot-theme')).toBe(true);
-        expect(overlay()?.classList.contains('pilot-theme')).toBe(true);
-        page.component = 'Orders/Index';
-        await nextTick();
-        expect(shell.classes()).toContain('pilot-theme');
-        expect(dialog()?.classList.contains('pilot-theme')).toBe(true);
-        expect(overlay()?.classList.contains('pilot-theme')).toBe(true);
-        page.component = 'Orders/Edit';
-        await nextTick();
-        expect(dialog()?.classList.contains('pilot-theme')).toBe(true);
-        expect(overlay()?.classList.contains('pilot-theme')).toBe(true);
-        page.component = 'Welcome';
-        await nextTick();
-        expect(shell.classes()).not.toContain('pilot-theme');
-        expect(dialog()?.classList.contains('pilot-theme')).toBe(false);
-        expect(overlay()?.classList.contains('pilot-theme')).toBe(false);
-    });
-
-    it('scopes the sheet backdrop with its content and clears both after navigation', async () => {
-        const page = usePage();
-        page.component = 'Welcome';
-        const wrapper = mount(AppLayout, {
-            slots: { default: () => h(SheetPortal) },
-        });
-        mountedWrappers.push(wrapper);
-        const content = () =>
-            document.querySelector('[data-slot="sheet-content"]');
-        const overlay = () =>
-            document.querySelector('[data-slot="sheet-overlay"]');
-        await nextTick();
-        expect(content()?.classList.contains('pilot-theme')).toBe(false);
-        expect(overlay()?.classList.contains('pilot-theme')).toBe(false);
-        page.component = 'Dashboard';
-        await nextTick();
-        expect(content()?.classList.contains('pilot-theme')).toBe(true);
-        expect(overlay()?.classList.contains('pilot-theme')).toBe(true);
-        page.component = 'Orders/Index';
-        await nextTick();
-        expect(content()?.classList.contains('pilot-theme')).toBe(true);
-        expect(overlay()?.classList.contains('pilot-theme')).toBe(true);
-        page.component = 'Welcome';
-        await nextTick();
-        expect(content()?.classList.contains('pilot-theme')).toBe(false);
-        expect(overlay()?.classList.contains('pilot-theme')).toBe(false);
-    });
-
-    it('defaults a portal outside the layout to neutral tokens', async () => {
-        const wrapper = mount(Portal);
-        mountedWrappers.push(wrapper);
-        await nextTick();
-        expect(
-            document
-                .querySelector('[data-slot="dialog-content"]')
-                ?.classList.contains('pilot-theme'),
-        ).toBe(false);
-        expect(
-            document
-                .querySelector('[data-slot="dialog-overlay"]')
-                ?.classList.contains('pilot-theme'),
-        ).toBe(false);
-    });
-
-    it('scopes landing to shell, dialog and sheet portals of the exact stock page only', async () => {
+    it('carries the identity on the shell, dialog and sheet portals', async () => {
         const page = usePage();
         page.component = 'Orders/Other';
         const wrapper = mount(AppLayout, {
@@ -236,125 +158,44 @@ describe('pilot theme layout and portal', () => {
         mountedWrappers.push(wrapper);
         await nextTick();
         const shell = wrapper.get('[data-test="shell"]');
-        const dialog = () =>
-            document.querySelector('[data-slot="dialog-content"]');
-        const sheet = () =>
-            document.querySelector('[data-slot="sheet-content"]');
-        const landing = (element: Element | null | undefined) =>
-            element?.classList.contains('landing');
+        const contents = [
+            '[data-slot="dialog-content"]',
+            '[data-slot="sheet-content"]',
+        ];
+        const backdrops = [
+            '[data-slot="dialog-overlay"]',
+            '[data-slot="sheet-overlay"]',
+        ];
 
-        for (const component of [
-            'Orders/Other',
-            'Catalogue/Producers/Index/Extra',
-            'Catalogue/Producers',
-            'Catalogue/Producers/Products/Extra',
-            'Catalogue/Producers/Product',
-            'Catalogue/Producers/Availability/Extra',
-            'Catalogue/Producers/WeeklyProduct/Create/Extra',
-            'Manage/Stock/Movements/Extra',
-            'Producer/Stock/Movements/Extra',
-            'Producer/Cutoff/Extra',
-            'Producer/CycleSummary/Extra',
-            'Producer/Products/Index/Extra',
-            'Producer/Products/Create/Extra',
-            'Producer/Products/Edit/Extra',
-            'Manage/Stock/Create/Extra',
-            'Manage/Accounts/Index/Extra',
-            'Manage/Roles/Index/Extra',
-            'Manage/Households/Index/Extra',
-            'Manage/Households/Show/Extra',
-            'Manage/Producers/Index/Extra',
-            'Manage/Settings/Extra',
-            'Manage/ReturnItems/Index/Extra',
-            'Catalogue/Stock/Movements/Extra',
-            'Receptions/Show/Extra',
-            'Receptions/Index/Extra',
-            'Finance/Baskets/Index/Extra',
-            'Finance/Baskets/Show/Extra',
-            'settings/Profile/Extra',
-            'settings/Security/Extra',
-            'Dashboard/Extra',
-            'Welcome',
-        ]) {
-            page.component = component;
-            await nextTick();
-            expect(shell.classes()).not.toContain('landing');
-            expect(landing(dialog())).toBe(false);
-            expect(landing(sheet())).toBe(false);
-        }
-        page.component = 'Manage/Stock/Index';
-        await nextTick();
-        expect(shell.classes()).toContain('landing');
-        expect(shell.classes()).toContain('pilot-theme');
-        expect(landing(dialog())).toBe(true);
-        expect(landing(sheet())).toBe(true);
-        for (const component of [
-            'Orders/Index',
-            'Orders/Edit',
-            'Catalogue/Producers/Index',
-            'Catalogue/Producers/Products',
-            'Catalogue/Producers/Availability',
-            'Catalogue/Producers/WeeklyProduct/Create',
-            'Catalogue/Producers/WeeklyProduct/Edit',
-            'Manage/Stock/Create',
-            'Manage/Stock/Edit',
-            'Manage/Stock/Movements',
-            'Manage/Accounts/Index',
-            'Manage/Roles/Index',
-            'Manage/Households/Index',
-            'Manage/Households/Show',
-            'Manage/Producers/Index',
-            'Manage/Settings',
-            'Manage/ReturnItems/Index',
-            'Manage/ReturnItems/Create',
-            'Manage/ReturnItems/Edit',
-            'Catalogue/Stock/Movements',
-            'Producer/Cutoff',
-            'Producer/CycleSummary',
-            'Producer/Stock/Movements',
-            'Producer/Products/Index',
-            'Producer/Products/Create',
-            'Producer/Products/Edit',
-            'Receptions/Index',
-            'Receptions/Show',
-            'Finance/Baskets/Index',
-            'Finance/Baskets/Create',
-            'Finance/Baskets/Show',
-            'Finance/Stock/Index',
-            'Finance/Stock/Movements',
-            'settings/Profile',
-            'settings/Appearance',
-            'settings/Security',
-            'Dashboard',
-        ]) {
-            page.component = component;
-            await nextTick();
-            expect(shell.classes(), component).toContain('landing');
-            expect(landing(dialog()), component).toBe(true);
-            expect(landing(sheet()), component).toBe(true);
-        }
-        page.component = 'Orders/Other';
-        await nextTick();
-        expect(shell.classes()).not.toContain('landing');
-        expect(landing(dialog())).toBe(false);
-        expect(landing(sheet())).toBe(false);
-        page.component = 'Manage/Stock/Index';
-        await nextTick();
-        expect(landing(dialog())).toBe(true);
+        expect(shell.classes()).toEqual(
+            expect.arrayContaining(['pilot-theme', 'landing']),
+        );
+        for (const selector of contents)
+            expect(carries(document.querySelector(selector)), selector).toBe(
+                true,
+            );
+        for (const selector of backdrops)
+            expect(
+                document.querySelector(selector)?.classList,
+                selector,
+            ).toContain('pilot-theme');
     });
 
-    it('does not apply landing to a portal outside the layout', async () => {
+    it('leaves a portal outside any layout on neutral tokens', async () => {
         const wrapper = mount(Portal);
         mountedWrappers.push(wrapper);
         await nextTick();
-        expect(
-            document
-                .querySelector('[data-slot="dialog-content"]')
-                ?.classList.contains('landing'),
-        ).toBe(false);
+        for (const selector of [
+            '[data-slot="dialog-content"]',
+            '[data-slot="dialog-overlay"]',
+        ]) {
+            const element = document.querySelector(selector);
+            expect(element?.classList.contains('pilot-theme')).toBe(false);
+            expect(element?.classList.contains('landing')).toBe(false);
+        }
     });
 
-    it('adds and removes landing on dropdown, submenu, tooltip and toaster content', async () => {
+    it('carries the identity on dropdown, submenu, tooltip and toaster content', async () => {
         const { Toaster: RealToaster } = await vi.importActual<
             typeof import('@/components/ui/sonner')
         >('@/components/ui/sonner');
@@ -388,8 +229,7 @@ describe('pilot theme layout and portal', () => {
                 disconnect() {}
             },
         );
-        const page = usePage();
-        page.component = 'Orders/Other';
+        usePage().component = 'Orders/Other';
         const wrapper = mount(AppLayout, {
             slots: { default: () => h(Overlays) },
         });
@@ -407,69 +247,13 @@ describe('pilot theme layout and portal', () => {
         const find = (selector: string) =>
             document.querySelector(selector) ??
             wrapper.element.querySelector(selector);
-        const has = (selector: string) =>
-            find(selector)?.classList.contains('landing');
         // Some content is loaded asynchronously (reka-ui tooltips).
         await vi.waitFor(() => {
             for (const selector of Object.values(targets))
                 expect(find(selector), selector).not.toBeNull();
         });
 
-        for (const component of [
-            'Orders/Other',
-            'Manage/Stock/Movements/Extra',
-            'Producer/Stock/Movements/Extra',
-            'Producer/Cutoff/Extra',
-            'Producer/CycleSummary/Extra',
-            'Producer/Products/Index/Extra',
-            'Producer/Products/Create/Extra',
-            'Producer/Products/Edit/Extra',
-            'Catalogue/Stock/Movements/Extra',
-        ]) {
-            page.component = component;
-            await nextTick();
-            for (const selector of Object.values(targets))
-                expect(has(selector), `${component} ${selector}`).toBe(false);
-        }
-        for (const component of [
-            'Orders/Index',
-            'Orders/Edit',
-            'Catalogue/Producers/Index',
-            'Catalogue/Producers/Products',
-            'Catalogue/Producers/Availability',
-            'Catalogue/Producers/WeeklyProduct/Create',
-            'Catalogue/Producers/WeeklyProduct/Edit',
-            'Manage/Stock/Create',
-            'Manage/Stock/Edit',
-            'Manage/Stock/Movements',
-            'Manage/ReturnItems/Index',
-            'Manage/ReturnItems/Create',
-            'Manage/ReturnItems/Edit',
-            'Catalogue/Stock/Movements',
-            'Producer/Cutoff',
-            'Producer/CycleSummary',
-            'Producer/Stock/Movements',
-            'Producer/Products/Index',
-            'Producer/Products/Create',
-            'Producer/Products/Edit',
-        ]) {
-            page.component = component;
-            await nextTick();
-            for (const [name, selector] of Object.entries(targets))
-                expect(has(selector), `${component} ${name}`).toBe(true);
-        }
-        page.component = 'Manage/Stock/Index';
-        await nextTick();
-        for (const [name, selector] of Object.entries(targets)) {
-            expect(has(selector), name).toBe(true);
-            expect(
-                find(selector)?.classList.contains('pilot-theme'),
-                name,
-            ).toBe(true);
-        }
-        page.component = 'Orders/Other';
-        await nextTick();
         for (const [name, selector] of Object.entries(targets))
-            expect(has(selector), name).toBe(false);
+            expect(carries(find(selector)), name).toBe(true);
     });
 });

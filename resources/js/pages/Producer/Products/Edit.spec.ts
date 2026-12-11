@@ -3,7 +3,6 @@ import { mount } from '@vue/test-utils';
 import { beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 import { defineComponent, h, nextTick } from 'vue';
 import { installTranslations } from '@/lib/i18n';
-import { pilotVariantFor } from '@/lib/pilotTheme';
 import Edit from './Edit.vue';
 
 const router = vi.hoisted(() => ({ delete: vi.fn() }));
@@ -55,10 +54,6 @@ function show(used = false) {
 }
 
 describe('producer product editing', () => {
-    it('takes the landing identity', () => {
-        expect(pilotVariantFor('Producer/Products/Edit')).toBe('landing');
-    });
-
     it('prefills every field and saves with the "Desa" submit', () => {
         const wrapper = show();
         const value = (name: string) =>

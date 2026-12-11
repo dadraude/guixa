@@ -1,11 +1,9 @@
 import '@/../css/app.css';
 import '../../../public/theme-colors.css';
 import { createInertiaApp, http } from '@inertiajs/vue3';
-import { defineComponent, h, type DefineComponent } from 'vue';
+import type { DefineComponent } from 'vue';
 import AppLayout from '@/layouts/AppLayout.vue';
-import AppSidebarLayout from '@/layouts/app/AppSidebarLayout.vue';
 import AuthLayout from '@/layouts/AuthLayout.vue';
-import AuthSimpleLayout from '@/layouts/auth/AuthSimpleLayout.vue';
 import SettingsLayout from '@/layouts/settings/Layout.vue';
 import { initializeTheme } from '@/composables/useAppearance';
 import { initializeFlashToast } from '@/lib/flashToast';
@@ -468,34 +466,12 @@ const recordStoredAppearance = () => {
     window.addEventListener('keyup', () => window.setTimeout(record), true);
 };
 
-// `variant-off`: the auth shell as it renders without an admission row, with the pilot theme and no variant.
-const RevertedAuthLayout = defineComponent({
-    inheritAttrs: false,
-    setup:
-        (_, { attrs, slots }) =>
-        () =>
-            h(AuthSimpleLayout, { ...attrs, pilotTheme: true }, slots),
-});
-// The same for the app shell of the settings pages.
-const RevertedAppLayout = defineComponent({
-    inheritAttrs: false,
-    setup:
-        (_, { attrs, slots }) =>
-        () =>
-            h(AppSidebarLayout, { ...attrs, pilotTheme: true }, slots),
-});
-
 void createInertiaApp({
     resolve: (name) => components[`../pages/${name}.vue`].default,
     layout: (name) => {
         if (name === 'Welcome') return null;
-        if (name.startsWith('auth/'))
-            return state === 'variant-off' ? RevertedAuthLayout : AuthLayout;
-        if (name.startsWith('settings/'))
-            return [
-                state === 'variant-off' ? RevertedAppLayout : AppLayout,
-                SettingsLayout,
-            ];
+        if (name.startsWith('auth/')) return AuthLayout;
+        if (name.startsWith('settings/')) return [AppLayout, SettingsLayout];
         return AppLayout;
     },
     withApp: (app, { page: initial }) => {
