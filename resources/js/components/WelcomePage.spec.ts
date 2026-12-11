@@ -17,9 +17,11 @@ describe('public cooperative landing', () => {
         const html = await render('/login');
 
         expect(html).toContain('Alimentem el canvi.');
+        expect(html).toContain('Cada setmana fem comanda');
         expect(html).toContain('Consumim amb sentit.');
         expect(html).toContain('De la comanda a la cistella.');
         expect(html).toContain('Ens vols conèixer?');
+        expect(html).toContain('Escriu-nos');
         expect(html).toContain('href="#cooperative"');
         expect(html).not.toContain('href="#how-it-works"');
         expect(html).not.toContain('Com funciona');

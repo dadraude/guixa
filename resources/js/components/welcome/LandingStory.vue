@@ -94,6 +94,12 @@ const steps = [
     padding-bottom: clamp(3rem, 6vw, 4.5rem);
 }
 
+.welcome-process {
+    border-radius: 0.625rem;
+    background: var(--welcome-blue-soft);
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+
 .welcome-section h2 {
     margin: 0;
     font-size: clamp(1.65rem, 3.2vw, 2.25rem);
@@ -180,12 +186,8 @@ const steps = [
     }
 
     .welcome-steps li {
-        display: block;
-    }
-
-    .welcome-step-number {
-        display: block;
-        margin-bottom: 0.125rem;
+        grid-template-columns: 1fr;
+        gap: 0.375rem;
     }
 }
 </style>

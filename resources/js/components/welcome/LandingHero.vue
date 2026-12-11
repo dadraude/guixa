@@ -15,7 +15,7 @@ import { Button } from '@/components/ui/button';
             <p class="welcome-intro">
                 {{
                     trans(
-                        'We are La Guixa. We organise to consume consciously and build community.',
+                        'We are a cooperative in Manresa. Every week we order from local producers and pick up our baskets.',
                     )
                 }}
             </p>
@@ -40,7 +40,7 @@ import { Button } from '@/components/ui/button';
     display: grid;
     align-items: center;
     gap: 1.5rem;
-    padding-block: clamp(3.5rem, 8vw, 6rem);
+    padding-block: clamp(2.5rem, 7vw, 5rem);
 }
 
 .welcome-hero-copy {
@@ -121,15 +121,14 @@ import { Button } from '@/components/ui/button';
 
 @container (min-width: 48rem) {
     .welcome-hero {
-        grid-template-columns: minmax(0, 1.35fr) minmax(12rem, 0.65fr);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 2rem;
     }
 
     .welcome-hero-art {
         display: block;
         justify-self: end;
-        width: min(100%, 22rem);
-        padding: 1rem;
+        width: min(100%, 28rem);
     }
 }
 
