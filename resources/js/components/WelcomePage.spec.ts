@@ -25,7 +25,10 @@ describe('public cooperative landing', () => {
         expect(html).toContain('Instagram · @la_guixa');
         expect(html).toContain('href="https://www.instagram.com/la_guixa/"');
         expect(html).toContain('Ateneu La Sèquia de Manresa');
-        expect(html).toContain('prenem les decisions en assemblea');
+        expect(html).toContain('Prenem les decisions en assemblea');
+        expect(html).toContain('acollim les noves sòcies');
+        expect(html).toContain('pa i llegums');
+        expect(html).toContain('No hi ha comanda mínima.');
         expect(html).not.toContain('laguixamanresa.wordpress.com');
         expect(html).toContain('href="#cooperative"');
         expect(html).not.toContain('href="#how-it-works"');
