@@ -121,7 +121,6 @@ export default defineConfig({
                 // Starter-kit components that predate A9; move them out of components/ or
                 // refactor them, then delete their line here.
                 files: [
-                    'resources/js/components/AppHeader.vue',
                     'resources/js/components/AppLogo.vue',
                     'resources/js/components/AppShell.vue',
                     'resources/js/components/AppSidebar.vue',
