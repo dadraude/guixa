@@ -28,7 +28,7 @@ const instagram = 'https://www.instagram.com/la_guixa/';
                     email
                 }}</a>
                 <a class="welcome-contact-link" :href="instagram">
-                    Instagram · @la_guixa
+                    {{ trans('Instagram · @la_guixa') }}
                 </a>
                 <p>{{ trans('Manresa') }}</p>
             </div>
