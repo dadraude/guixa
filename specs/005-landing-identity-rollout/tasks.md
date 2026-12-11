@@ -1265,7 +1265,7 @@ PHP guards for C5: `tests/Feature/Dashboard/DashboardTest.php` (*path to confirm
 - **Outcome.** `layouts/auth/AuthCardLayout.vue`, `layouts/auth/AuthSplitLayout.vue`, `layouts/app/AppHeaderLayout.vue` and `components/AppHeader.vue` are gone, with nothing importing them.
 - **Requirements/scenarios.** R29 (orphans); S29 start. Remainder: promotion T44.
 - **Plan sections.** Architecture overview (Orphans for C5); R29 item 4; D17.
-- **Files/surfaces reserved.** The four files, any spec that only covers them.
+- **Files/surfaces reserved.** `resources/js/layouts/auth/AuthCardLayout.vue`, `resources/js/layouts/auth/AuthSplitLayout.vue`, `resources/js/layouts/app/AppHeaderLayout.vue`, `resources/js/components/AppHeader.vue`, any spec that only covers them.
 - **Dependencies.** C4 measured (T39 integrated).
 - **Done when.** `rg` over `resources` and `tests` re-run in the task finds no importer (a page added meanwhile that imports one is a Deviation); `vp check`, type check and the full Vitest suite pass; the build still emits.
 - **First checkpoint.** The `rg` result recorded before deletion. **Size.** Deletions only. **Limits.** No other refactor.
