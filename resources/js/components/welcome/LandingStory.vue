@@ -2,8 +2,6 @@
 import { MapPin, Sprout, UsersRound } from '@lucide/vue';
 import { trans } from 'laravel-vue-i18n';
 
-const blog = 'https://laguixamanresa.wordpress.com/';
-
 const values = [
     {
         icon: Sprout,
@@ -71,9 +69,6 @@ const steps = [
             <p class="welcome-meeting-place">
                 {{ trans('We meet at Ateneu La Sèquia in Manresa.') }}
             </p>
-            <a class="welcome-blog-link" :href="blog">
-                {{ trans('Read the La Guixa blog') }}
-            </a>
         </section>
 
         <section
@@ -112,15 +107,6 @@ const steps = [
 
 .welcome-meeting-place {
     margin: 1.5rem 0 0;
-}
-
-.welcome-blog-link {
-    display: inline-flex;
-    min-height: 2.75rem;
-    align-items: center;
-    color: var(--welcome-blue);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
 }
 
 .welcome-section h2 {
