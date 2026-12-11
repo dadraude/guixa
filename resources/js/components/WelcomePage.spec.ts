@@ -22,6 +22,10 @@ describe('public cooperative landing', () => {
         expect(html).toContain('De la comanda a la cistella.');
         expect(html).toContain('Ens vols conèixer?');
         expect(html).toContain('Escriu-nos');
+        expect(html).toContain('Instagram · @la_guixa');
+        expect(html).toContain('href="https://www.instagram.com/la_guixa/"');
+        expect(html).toContain('Llegeix el blog de La Guixa');
+        expect(html).toContain('href="https://laguixamanresa.wordpress.com/"');
         expect(html).toContain('href="#cooperative"');
         expect(html).not.toContain('href="#how-it-works"');
         expect(html).not.toContain('Com funciona');
