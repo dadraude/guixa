@@ -2,6 +2,7 @@
 import { trans } from 'laravel-vue-i18n';
 
 const email = 'laguixamanresa@gmail.com';
+const instagram = 'https://www.instagram.com/la_guixa/';
 </script>
 
 <template>
@@ -23,9 +24,12 @@ const email = 'laguixamanresa@gmail.com';
                 <a class="welcome-contact-button" :href="`mailto:${email}`">
                     {{ trans('Email us') }}
                 </a>
-                <a class="welcome-email" :href="`mailto:${email}`">{{
+                <a class="welcome-contact-link" :href="`mailto:${email}`">{{
                     email
                 }}</a>
+                <a class="welcome-contact-link" :href="instagram">
+                    {{ trans('Instagram · @la_guixa') }}
+                </a>
                 <p>{{ trans('Manresa') }}</p>
             </div>
         </div>
@@ -83,7 +87,7 @@ const email = 'laguixamanresa@gmail.com';
     background: #fff9eb;
 }
 
-.welcome-email {
+.welcome-contact-link {
     display: inline-flex;
     min-height: 2.75rem;
     align-items: center;
