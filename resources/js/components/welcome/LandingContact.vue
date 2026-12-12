@@ -28,6 +28,24 @@ const instagram = 'https://www.instagram.com/la_guixa/';
                     email
                 }}</a>
                 <a class="welcome-contact-link" :href="instagram">
+                    <svg
+                        aria-hidden="true"
+                        class="welcome-instagram-icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
+                        <rect x="3" y="3" width="18" height="18" rx="5" />
+                        <circle cx="12" cy="12" r="4" />
+                        <circle
+                            cx="17.5"
+                            cy="6.5"
+                            r="1"
+                            fill="currentColor"
+                            stroke="none"
+                        />
+                    </svg>
                     {{ trans('Instagram · @la_guixa') }}
                 </a>
                 <p>{{ trans('Manresa') }}</p>
@@ -89,12 +107,19 @@ const instagram = 'https://www.instagram.com/la_guixa/';
 
 .welcome-contact-link {
     display: inline-flex;
+    gap: 0.5rem;
     min-height: 2.75rem;
     align-items: center;
     max-width: 100%;
     overflow-wrap: anywhere;
     color: var(--welcome-feature-cream);
     text-underline-offset: 0.2em;
+}
+
+.welcome-instagram-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex: none;
 }
 
 .welcome-contact :is(a:focus-visible) {

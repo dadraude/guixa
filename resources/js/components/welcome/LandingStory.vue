@@ -2,13 +2,13 @@
 import { MapPin, Sprout, UsersRound } from '@lucide/vue';
 import { trans } from 'laravel-vue-i18n';
 
-const blog = 'https://laguixamanresa.wordpress.com/';
-
 const values = [
     {
         icon: Sprout,
         title: trans('Agroecology'),
-        text: trans('We prioritise seasonal, organically grown food.'),
+        text: trans(
+            'We prioritise organic food, from seasonal fruit and vegetables to bread and legumes.',
+        ),
     },
     {
         icon: MapPin,
@@ -19,7 +19,7 @@ const values = [
         icon: UsersRound,
         title: trans('Community'),
         text: trans(
-            'We share the work in committees and make decisions in assemblies.',
+            'We make decisions in assemblies. In committees, we welcome new members and keep in touch with producers.',
         ),
     },
 ];
@@ -28,7 +28,9 @@ const steps = [
     {
         number: '01',
         title: trans('Choose'),
-        text: trans('Place your order for the week.'),
+        text: trans(
+            'Choose what you need for the week. There is no minimum order.',
+        ),
     },
     {
         number: '02',
@@ -71,9 +73,6 @@ const steps = [
             <p class="welcome-meeting-place">
                 {{ trans('We meet at Ateneu La Sèquia in Manresa.') }}
             </p>
-            <a class="welcome-blog-link" :href="blog">
-                {{ trans('Read the La Guixa blog') }}
-            </a>
         </section>
 
         <section
@@ -112,15 +111,6 @@ const steps = [
 
 .welcome-meeting-place {
     margin: 1.5rem 0 0;
-}
-
-.welcome-blog-link {
-    display: inline-flex;
-    min-height: 2.75rem;
-    align-items: center;
-    color: var(--welcome-blue);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
 }
 
 .welcome-section h2 {
