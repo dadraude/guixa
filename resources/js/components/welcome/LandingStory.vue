@@ -6,17 +6,48 @@ const values = [
     {
         icon: Sprout,
         title: trans('Agroecology'),
-        text: trans('Food grown with respect for the land.'),
+        text: trans(
+            'We prioritise organic food, from seasonal fruit and vegetables to bread and legumes.',
+        ),
     },
     {
         icon: MapPin,
         title: trans('Proximity'),
-        text: trans('We know the people who grow what we eat.'),
+        text: trans('We buy directly from local producers.'),
     },
     {
         icon: UsersRound,
         title: trans('Community'),
-        text: trans('We organise and make decisions together.'),
+        text: trans(
+            'We make decisions in assemblies. In committees, we welcome new members and keep in touch with producers.',
+        ),
+    },
+];
+
+const criteria = [
+    {
+        title: trans('Organic and seasonal food'),
+        text: trans(
+            'We prioritise organic production and food that follows the seasons.',
+        ),
+    },
+    {
+        title: trans('Local producers and direct purchasing'),
+        text: trans(
+            'We buy from producers and makers nearby and support small projects.',
+        ),
+    },
+    {
+        title: trans('Local varieties and food traditions'),
+        text: trans(
+            'We support the recovery of local varieties, breeds and food traditions.',
+        ),
+    },
+    {
+        title: trans('Less energy and fairer relationships'),
+        text: trans(
+            'We look for short supply chains, efficient use of energy and projects that treat people fairly.',
+        ),
     },
 ];
 
@@ -24,7 +55,9 @@ const steps = [
     {
         number: '01',
         title: trans('Choose'),
-        text: trans('Place your order for the week.'),
+        text: trans(
+            'Choose what you need for the week. There is no minimum order.',
+        ),
     },
     {
         number: '02',
@@ -64,6 +97,19 @@ const steps = [
                     </div>
                 </li>
             </ul>
+            <p class="welcome-meeting-place">
+                {{ trans('We meet at Ateneu La Sèquia in Manresa.') }}
+            </p>
+        </section>
+
+        <section class="welcome-section" aria-labelledby="criteria-title">
+            <h2 id="criteria-title">{{ trans('Our food criteria') }}</h2>
+            <ul class="welcome-criteria">
+                <li v-for="criterion in criteria" :key="criterion.title">
+                    <strong>{{ criterion.title }}</strong>
+                    {{ criterion.text }}
+                </li>
+            </ul>
         </section>
 
         <section
@@ -100,6 +146,10 @@ const steps = [
     padding: clamp(1.25rem, 4vw, 2.5rem);
 }
 
+.welcome-meeting-place {
+    margin: 1.5rem 0 0;
+}
+
 .welcome-section h2 {
     margin: 0;
     font-size: clamp(1.65rem, 3.2vw, 2.25rem);
@@ -108,6 +158,19 @@ const steps = [
     line-height: 1.2;
     text-wrap: balance;
     overflow-wrap: anywhere;
+}
+
+.welcome-criteria {
+    display: grid;
+    gap: 0.875rem;
+    margin: 1rem 0 0;
+    padding-inline-start: 1.25rem;
+    list-style: disc;
+    line-height: 1.6;
+}
+
+.welcome-criteria strong {
+    display: block;
 }
 
 .welcome-values,
