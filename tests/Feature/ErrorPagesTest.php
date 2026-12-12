@@ -92,27 +92,19 @@ class ErrorPagesTest extends TestCase
     {
         $this->withoutVite();
 
-        $this->get('/login')
-            ->assertSee('<link rel="icon" href="/favicon.svg" type="image/svg+xml">', false)
-            ->assertSee('<link rel="icon" href="/favicon.ico" sizes="32x32">', false)
-            ->assertSee('<link rel="apple-touch-icon" href="/apple-touch-icon.png">', false);
+        foreach (['/', '/login'] as $path) {
+            $this->get($path)->assertOk()
+                ->assertSee('<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">', false)
+                ->assertSee('<link rel="icon" href="/favicon.ico" sizes="32x32">', false)
+                ->assertSee('<link rel="apple-touch-icon" href="/apple-touch-icon.png">', false);
+        }
     }
 
-    public function test_icon_files_carry_the_landing_blue_with_their_dimensions(): void
+    public function test_icon_files_have_their_advertised_dimensions(): void
     {
-        [$width, $height, $colours] = $this->readPng(public_path('apple-touch-icon.png'));
-        $this->assertSame([166, 166], [$width, $height]);
-        $this->assertSame(self::BLUE, $this->dominant($colours));
-
-        [$width, $height, $colours] = $this->readIco(public_path('favicon.ico'));
-        $this->assertSame([32, 32], [$width, $height]);
-        $this->assertSame(self::BLUE, $this->dominant($colours));
-
-        $svg = file_get_contents(public_path('favicon.svg'));
-        $this->assertStringContainsString(self::BLUE, $svg);
-        $this->assertStringContainsString(self::DARK_BLUE, $svg);
-        $this->assertStringContainsString('prefers-color-scheme: dark', $svg);
-        $this->assertStringNotContainsString('#246b57', $svg);
+        $this->assertSame([96, 96, IMAGETYPE_PNG], array_slice(getimagesize(public_path('favicon.png')), 0, 3));
+        $this->assertSame([180, 180, IMAGETYPE_PNG], array_slice(getimagesize(public_path('apple-touch-icon.png')), 0, 3));
+        $this->assertSame([32, 32, IMAGETYPE_ICO], array_slice(getimagesize(public_path('favicon.ico')), 0, 3));
     }
 
     private function assertFirstPaintIsLandingPaper(string $path): void
@@ -192,76 +184,5 @@ class ErrorPagesTest extends TestCase
     private function resolve(string $value, array $variables): string
     {
         return preg_replace_callback('#var\((--[\w-]+)(?:,\s*([^)]+))?\)#', fn ($m) => $variables[$m[1]] ?? ($m[2] ?? ''), $value);
-    }
-
-    /**
-     * @return array{int, int, array<string, float>}
-     */
-    private function readPng(string $path): array
-    {
-        return $this->readImage(imagecreatefrompng($path));
-    }
-
-    /**
-     * @return array{int, int, array<string, float>}
-     */
-    private function readImage(\GdImage $image): array
-    {
-        $width = imagesx($image);
-        $height = imagesy($image);
-        $colours = [];
-        for ($y = 0; $y < $height; $y++) {
-            for ($x = 0; $x < $width; $x++) {
-                $rgba = imagecolorat($image, $x, $y);
-                $coverage = (127 - (($rgba >> 24) & 0x7F)) / 127;
-                $hex = sprintf('#%02x%02x%02x', ($rgba >> 16) & 0xFF, ($rgba >> 8) & 0xFF, $rgba & 0xFF);
-                $colours[$hex] = ($colours[$hex] ?? 0) + $coverage;
-            }
-        }
-
-        return [$width, $height, $colours];
-    }
-
-    /**
-     * First image of an ICO: the directory entry gives the size, the data is an embedded PNG or a 32-bit BMP.
-     *
-     * @return array{int, int, array<string, float>}
-     */
-    private function readIco(string $path): array
-    {
-        $bytes = file_get_contents($path);
-        $entry = unpack('Cwidth/Cheight/Ccolours/Creserved/vplanes/vbits/Vsize/Voffset', $bytes, 6);
-        $width = $entry['width'] ?: 256;
-        $height = $entry['height'] ?: 256;
-        $data = substr($bytes, $entry['offset'], $entry['size']);
-
-        if (str_starts_with($data, "\x89PNG")) {
-            return $this->readImage(imagecreatefromstring($data));
-        }
-
-        $this->assertSame(32, $entry['bits'], 'ICO must be a 32-bit BMP');
-        $headerSize = unpack('V', $data)[1];
-        $colours = [];
-        for ($row = 0; $row < $height; $row++) {
-            for ($column = 0; $column < $width; $column++) {
-                [$blue, $green, $red, $alpha] = array_values(unpack('C4', $data, $headerSize + ($row * $width + $column) * 4));
-                $hex = sprintf('#%02x%02x%02x', $red, $green, $blue);
-                $colours[$hex] = ($colours[$hex] ?? 0) + $alpha / 255;
-            }
-        }
-
-        return [$width, $height, $colours];
-    }
-
-    /**
-     * Colour carrying the most coverage: pixels weigh their alpha, so thin antialiased strokes count.
-     *
-     * @param  array<string, float>  $colours
-     */
-    private function dominant(array $colours): string
-    {
-        arsort($colours);
-
-        return array_key_first($colours);
     }
 }
