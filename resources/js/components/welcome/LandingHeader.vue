@@ -7,7 +7,13 @@ defineProps<{ actionHref: string }>();
 <template>
     <header id="top" class="welcome-header">
         <a class="welcome-brand" href="#top" :aria-label="trans('La Guixa')">
-            {{ trans('la guixa') }}
+            <img
+                class="welcome-logo"
+                src="../../../images/welcome/guixa-logo.webp"
+                alt=""
+                width="384"
+                height="384"
+            />
         </a>
         <nav class="welcome-nav" :aria-label="trans('Main navigation')">
             <a href="#cooperative">{{ trans('The cooperative') }}</a>
@@ -32,12 +38,12 @@ defineProps<{ actionHref: string }>();
     display: inline-flex;
     min-height: 2.75rem;
     align-items: center;
-    color: var(--welcome-ink);
-    font-size: clamp(2rem, 5vw, 2.25rem);
-    font-weight: 900;
-    letter-spacing: -0.07em;
-    line-height: 1;
-    text-decoration: none;
+}
+
+.welcome-logo {
+    display: block;
+    width: clamp(4.5rem, 8vw, 6rem);
+    height: auto;
 }
 
 .welcome-nav {
