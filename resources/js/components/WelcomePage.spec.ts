@@ -19,6 +19,9 @@ describe('public cooperative landing', () => {
         expect(html).toContain('Alimentem el canvi.');
         expect(html).toContain('Cada setmana fem comanda');
         expect(html).toContain('Consumim amb sentit.');
+        expect(html).toContain('Els criteris de La Guixa');
+        expect(html).toContain('Varietats locals i tradicions alimentàries');
+        expect(html).toContain('guixa-logo.webp');
         expect(html).toContain('De la comanda a la cistella.');
         expect(html).toContain('Ens vols conèixer?');
         expect(html).toContain('Escriu-nos');
