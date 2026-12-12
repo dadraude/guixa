@@ -24,6 +24,33 @@ const values = [
     },
 ];
 
+const criteria = [
+    {
+        title: trans('Organic and seasonal food'),
+        text: trans(
+            'We prioritise organic production and food that follows the seasons.',
+        ),
+    },
+    {
+        title: trans('Local producers and direct purchasing'),
+        text: trans(
+            'We buy from producers and makers nearby and support small projects.',
+        ),
+    },
+    {
+        title: trans('Local varieties and food traditions'),
+        text: trans(
+            'We support the recovery of local varieties, breeds and food traditions.',
+        ),
+    },
+    {
+        title: trans('Less energy and fairer relationships'),
+        text: trans(
+            'We look for short supply chains, efficient use of energy and projects that treat people fairly.',
+        ),
+    },
+];
+
 const steps = [
     {
         number: '01',
@@ -75,6 +102,16 @@ const steps = [
             </p>
         </section>
 
+        <section class="welcome-section" aria-labelledby="criteria-title">
+            <h2 id="criteria-title">{{ trans('Our food criteria') }}</h2>
+            <ul class="welcome-criteria">
+                <li v-for="criterion in criteria" :key="criterion.title">
+                    <strong>{{ criterion.title }}</strong>
+                    {{ criterion.text }}
+                </li>
+            </ul>
+        </section>
+
         <section
             id="how-it-works"
             class="welcome-section welcome-process"
@@ -121,6 +158,19 @@ const steps = [
     line-height: 1.2;
     text-wrap: balance;
     overflow-wrap: anywhere;
+}
+
+.welcome-criteria {
+    display: grid;
+    gap: 0.875rem;
+    margin: 1rem 0 0;
+    padding-inline-start: 1.25rem;
+    list-style: disc;
+    line-height: 1.6;
+}
+
+.welcome-criteria strong {
+    display: block;
 }
 
 .welcome-values,
