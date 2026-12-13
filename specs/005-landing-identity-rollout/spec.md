@@ -362,7 +362,7 @@ corrections R23 names; the pages that still use them outside the landing page se
   extended with its test where it is not (R13).
 - **R28 — Dashboard, welcome, errors and tab icons: presentation only.** In C5 the dashboard keeps the capability and behaviour owned by 004 and gets only the
   landing identity. The transition from the public landing to sign-in and to the app, and from error pages back, shows no flash of another palette (the first-paint background in light and dark follows the landing). The error page uses landing palette and type only,
-  with no illustration (R4). The tab icons follow the landing identity; no new asset is required when the existing icons already do.
+  with no illustration (R4). The tab icons come from the Guixa logo, with one variant that serves light and dark.
 - **R29 — Global promotion and removal of the older opt-in.** In C5, once every page is migrated and C1 to C4 are approved (R20), the landing values become the application's theme, the older green opt-in `pilotPages` and the
   page-by-page `landingPages` boundary are removed, and the orphan layouts and components with no importer (`layouts/app/AppHeaderLayout`, `layouts/auth/{AuthCardLayout,AuthSplitLayout}`, `components/AppHeader.vue`) are deleted. The way back is reverting C5's
   PR. An inventory shows no old-theme page; the rendered look of every page of C1 to C4 and of slices 1 and 2 is unchanged by the promotion (computed colours and fonts before and after).
@@ -390,7 +390,7 @@ corrections R23 names; the pages that still use them outside the landing page se
 
 **S27 — Measurable invariants (R5 to R9, R22).** Given each page in Scope, when measured at 375 and 1280 px in light and dark and at 1024 px with 200% text per composition, then every text, border and focus pair meets R5, every target is 44 x 44 px or larger, there is no clipping or horizontal overflow, and the states of R22 are legible.
 
-**S28 — Dashboard, errors and tab icons (R28).** Given any account, when it opens the dashboard, an unknown URL, a forbidden page and a server-error page, then they show the landing identity with no illustration, the dashboard offers what 004 gives and no more, and the tab icon matches the landing identity in light and dark.
+**S28 — Dashboard, errors and tab icons (R28).** Given any account, when it opens the dashboard, an unknown URL, a forbidden page and a server-error page, then they show the landing identity with no illustration, the dashboard offers what 004 gives and no more, and the tab icon is the one taken from the Guixa logo, the same in light and dark.
 
 **S29 — Closure and promotion (R29, R30).** Given every page migrated and C1 to C4 approved, when the global theme is promoted and the older opt-in removed, then an inventory lists no old-theme page, the computed colours and fonts of one page of each of C1 to C4 and of slices 1 and 2 are the same before and after, a page reached after Inertia navigation with the mobile menu open keeps the identity in both appearances, and the orphan layouts no longer exist. Reverting C5 restores the page-by-page boundary.
 
@@ -442,7 +442,7 @@ None open. Answered 2026-11-16, OQ5 and OQ6 amended 2026-12-06 (see history):
 - **OQ6 — A later change touches an approved checkpoint's page (R20, R23, R30, S30).** The fix goes in the current checkpoint's PR with a Deviation and R30 re-measures the affected pages. The earlier approval stands. When a computed colour, font or size of the approved page changes, the change is listed for information in the current checkpoint's approval request and that approval covers it; there is no separate re-approval (2026-12-06; until then the user re-approved that page only).
 - **OQ7 — Flash on first paint before C5 (R28, S24).** Accepted until C5, as in slices 1 and 2; S24 is measured at C4 for navigation after hydration and fully at C5.
 - **OQ8 — Source of the "no old-theme page" inventory (R29, S29).** `resources/js/pages/**`, `resources/views/**` and the overlay components listed in Scope; a page added during the slice joins the checkpoint of its audience, and the plan re-verifies the list at each checkpoint start.
-- **OQ4 — Tab icons in C5 (R28, S28).** Recolour `favicon.svg`, `favicon.ico` and `apple-touch-icon.png` to the landing palette and link all three in `app.blade.php`; no new icon design.
+- **OQ4 — Tab icons in C5 (R28, S28).** Amended 2026-12-13 (see history): `favicon.ico`, `favicon.png` and `apple-touch-icon.png` are taken from the Guixa logo and linked in `app.blade.php`, with one variant for both modes; `favicon.svg` is removed.
 
 Answered 2026-11-16: slice 3-7 delivered as one slice in checkpoints C1 to C5; visual approval at each checkpoint; the older green opt-in is removed at C5 (see history). The split of the C2 pages into tasks is a plan matter, not a spec question.
 
