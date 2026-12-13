@@ -20,7 +20,7 @@ defineProps<{
             <SidebarTrigger class="min-h-11 min-w-11" />
             <div class="material-app-brand">
                 <span class="material-app-brand-icon" aria-hidden="true">
-                    <AppLogoIcon class="size-5" />
+                    <AppLogoIcon class="size-full" />
                 </span>
                 <span>Guixa</span>
             </div>
