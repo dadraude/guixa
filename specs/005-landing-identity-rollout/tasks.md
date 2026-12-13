@@ -1316,7 +1316,7 @@ PHP guards for C5: `tests/Feature/Dashboard/DashboardTest.php` (*path to confirm
   - A Deviation covers #535 to #538; `spec.md` status (spec-sync PR) and `workflow.json` are in step; CI green.
 - **First checkpoint.** Run all manifests on the integrated base SHA. **Size.** Large; evidence only. **Limits.** No product code change; a failed measurement is recorded and reported, not fixed. Approves nothing for the user; other older manifests stay as they are.
 - **Acceptance record.** One result per item with the commit measured; nothing unmeasured is marked as passed. Demo seeder: no change.
-- **Status.** Measured at `957d28ac`: results per item and what stays unmeasured in Deviation `history/2026-12-13T23-12-19.614Z-DRA-359-8d7b5acc-2336-4efb-ae83-99cfd6516ebc.md`. `spec.md` status (spec-sync PR) and CI pending; nothing approved for the user.
+- **Status.** Measured at `957d28ac` (45 manifests) and `f5dc2f1d` (`rest-c5-landing-welcome`): results per item and what stays unmeasured in Deviation `history/2026-12-13T23-12-19.614Z-DRA-359-8d7b5acc-2336-4efb-ae83-99cfd6516ebc.md`, corrected by `history/2026-12-13T23-18-28.722Z-DRA-359-00379539-d649-4591-a42a-ddd0bc56e9b6.md`. `workflow.json` is left with stale stage pointers (user). `spec.md` status (spec-sync PR) and CI pending; nothing approved for the user.
 
 ## Coverage notes and settled decisions
 

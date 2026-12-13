@@ -21,7 +21,8 @@ screen and shared browser chrome.
 The `Welcome` manifest of this record, `welcome.visual.json`, described the page
 before the landing identity and was removed by DRA-359.
 `resources/js/fixtures/rest-c5-landing-welcome.visual.json` covers the current
-`WelcomePage` (375, 1280 and, at 200% root text, 1024 px, light and dark); its
+`WelcomePage`, guest and signed in, light and dark, with its focus targets
+(375 and 1280 px; at 200% root text also 768 and 1024 px for guests); its
 history is in `specs/005-landing-identity-rollout/history/`.
 
 `resources/js/fixtures/manager-fields.visual.json` checks 16 existing manager
