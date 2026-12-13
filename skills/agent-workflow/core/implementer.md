@@ -46,6 +46,9 @@ means pause and request coordinator admission before writing it. Do not omit req
 5. Inspect the diff, commit only the task's authorized code/tests/docs with the configured message,
    and return committed only with green focused evidence bound to HEAD/base. Full validation awaits CI
    after independent review and publication.
+   After each commit that changes shared-scope CSS (rules that reach beyond the task's own page), run the
+   [shared CSS change report](../references/visual.md#report-what-shared-css-changes). When it fails, add a new
+   Change entry that carries its `measured-changes` block, commit it and rerun until it passes.
 6. For UI changes, generate or verify reusable final evidence for that commit, inspect text reports for failures, distinct layouts/states
    and changed patterns, and satisfy the visual coverage gate before returning it. Include
    focused acceptance checks for requirements beyond the shared harness.
