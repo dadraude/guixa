@@ -8634,7 +8634,7 @@
                             {
                                 "selector": "body",
                                 "attributes": {
-                                    "data-ev-tokens": "rgb(163, 58, 47) ; rgb(29, 82, 111) ; rgb(160, 90, 16)",
+                                    "data-ev-tokens": "rgb(163, 58, 47) ; rgb(29, 82, 111) ; rgb(125, 101, 0)",
                                     "data-ev-ochre-uses": "0"
                                 }
                             }
@@ -8660,7 +8660,7 @@
                             {
                                 "selector": "body",
                                 "attributes": {
-                                    "data-ev-tokens": "rgb(240, 161, 153) ; rgb(178, 217, 232) ; rgb(229, 166, 80)",
+                                    "data-ev-tokens": "rgb(240, 161, 153) ; rgb(178, 217, 232) ; rgb(227, 204, 61)",
                                     "data-ev-ochre-uses": "0"
                                 }
                             }
