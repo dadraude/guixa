@@ -55,7 +55,7 @@
       "sliceId": "rest-of-application",
       "specification": {
         "path": "specs/005-landing-identity-rollout/spec.md",
-        "sha256": "0e8e5683f44a6f89a3724872a13d014dfbf7cc20b05705afcae8c30175051ff7"
+        "sha256": "f6ad2e1ec24b835aaa30a12839c93da5ae1f37c3ffc68495d20dd53a0cd23b3c"
       },
       "gapReview": {
         "path": "specs/005-landing-identity-rollout/history/2026-11-16T14-07-42.297Z-no-task-079a7e5d-a7db-4623-b02b-d5ad9d39b09d.md",
@@ -70,7 +70,7 @@
       "sliceId": "rest-of-application",
       "plan": {
         "path": "specs/005-landing-identity-rollout/plan.md",
-        "sha256": "667af62b96a7e31c07ff749a412dc578f3ff1cb52811ec3d2a13b9481b9bdb84"
+        "sha256": "48201e560d62c708e405403c8abe2fb420cab4067fbb4d5645382b767b00125f"
       },
       "acceptance": {
         "path": "specs/005-landing-identity-rollout/history/2026-11-16T16-01-30.625Z-no-task-b7dafb8b-49f4-47cc-8301-db32bd5456cc.md",
@@ -81,7 +81,7 @@
       "sliceId": "rest-of-application",
       "tasks": {
         "path": "specs/005-landing-identity-rollout/tasks.md",
-        "sha256": "8edcaa29e1c4bfef3cf5cae823061b4dcda1324b08a8e4a9a5d6e78072cbc1ab"
+        "sha256": "e21b72c38ac9641decbc8a14724511a53936bf1a08ad131bb8d012781c0fa648"
       },
       "acceptance": {
         "path": "specs/005-landing-identity-rollout/history/2026-11-16T22-11-06.551Z-no-task-2f20515a-ffcb-4dd1-ab04-9f42696a36dc.md",
