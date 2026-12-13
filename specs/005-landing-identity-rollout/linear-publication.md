@@ -127,3 +127,13 @@ A search found no matching issue before creation. Read-back of title, parent, st
 DRA-337 also blocks DRA-311 (T34), which keeps its blockers DRA-333 and DRA-309; its "Depends on" line now names the approval entry that answers T50's request. The DRA-297 description now links the current tasks for T46 to T50.
 
 Listings before publication showed no matching open issue and no issue created in the three days before it. Read-back of parent, status, labels and relations of DRA-334 to DRA-337 and of the DRA-311 relations matched. DRA-336 states that the R23 wording question is open before it starts. No pending operation.
+
+## T51 (evidence revalidation)
+
+**Published 2026-12-13 after the user approved the proposed task (Q&A `history/2026-12-13T21-39-47.661Z-DRA-359-be1bcdef-29c5-4d88-b4f8-3cc1025b289a.md`).** Same workspace, team and project. No parent, no blockers. Backlog, unassigned, label `ready-for-agent`.
+
+| Task | Published issue |
+| --- | --- |
+| T51 | [DRA-359](https://linear.app/draude/issue/DRA-359) |
+
+Listings before creation showed no open issue in the project. No pending operation.
