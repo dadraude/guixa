@@ -1535,9 +1535,6 @@ html[data-font-fallback='true'] .pilot-theme {
     height: 2rem;
     flex: none;
     place-items: center;
-    border-radius: 50%;
-    background: var(--primary);
-    color: var(--primary-foreground);
 }
 
 .material-app-bar-title {
@@ -1928,9 +1925,6 @@ html.dark:has(.reference-style) [data-sidebar='sidebar'][data-mobile='true'] {
     height: 2.5rem;
     flex: none;
     place-items: center;
-    border-radius: 0.75rem;
-    background: var(--sidebar-foreground);
-    color: var(--sidebar-background);
 }
 
 .reference-style .material-app-bar {

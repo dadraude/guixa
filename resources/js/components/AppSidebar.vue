@@ -17,7 +17,7 @@ const { sections, currentItem } = useAppNavigation();
             aria-label="Guixa"
         >
             <span class="reference-sidebar-brand-mark" aria-hidden="true">
-                <AppLogoIcon class="size-5" />
+                <AppLogoIcon class="size-full" />
             </span>
             <span class="group-data-[collapsible=icon]:hidden">Guixa</span>
         </Link>

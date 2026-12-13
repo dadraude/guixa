@@ -23,11 +23,7 @@ provideLandingIdentity();
                         :href="home()"
                         class="flex flex-col items-center gap-2 font-bold"
                     >
-                        <div
-                            class="mb-1 flex size-12 items-center justify-center rounded-xl bg-primary text-primary-foreground"
-                        >
-                            <AppLogoIcon class="size-6 fill-current" />
-                        </div>
+                        <AppLogoIcon class="mb-1 size-14" />
                         <span>Guixa</span>
                     </Link>
                     <div class="space-y-2 text-center">
