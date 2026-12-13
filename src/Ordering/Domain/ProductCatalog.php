@@ -7,8 +7,8 @@ use Guixa\Ordering\Domain\ValueObject\OrderableProduct;
 /** What Ordering asks Catalog about products when a line is set (R3, R10). */
 interface ProductCatalog
 {
-    /** Locks a weekly Catalog product for a first reference; inactive weekly products can still enter reception. */
-    public function lockWeekly(string $productId): ?OrderableProduct;
+    /** A cycle exception must still match its original activation. Reception accepts either state. */
+    public function lockWeekly(string $productId, ?bool $expectedActive = null): ?OrderableProduct;
 
     /** @param list<string> $includedIds inactive weekly products explicitly offered for this cycle */
     public function orderable(string $productId, array $includedIds = []): ?OrderableProduct;

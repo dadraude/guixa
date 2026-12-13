@@ -22,9 +22,9 @@ final class CatalogProductCatalog implements ProductCatalog
         private readonly LockWeeklyProduct $lockWeeklyProduct,
     ) {}
 
-    public function lockWeekly(string $productId): ?OrderableProduct
+    public function lockWeekly(string $productId, ?bool $expectedActive = null): ?OrderableProduct
     {
-        $product = ($this->lockWeeklyProduct)($productId);
+        $product = ($this->lockWeeklyProduct)($productId, $expectedActive);
 
         return $product === null ? null : $this->translate($product);
     }

@@ -13,9 +13,13 @@ final class FakeProductCatalog implements ProductCatalog
     /** @var list<string> */
     public array $locked = [];
 
-    public function lockWeekly(string $productId): ?OrderableProduct
+    public function lockWeekly(string $productId, ?bool $expectedActive = null): ?OrderableProduct
     {
         $this->locked[] = $productId;
+
+        if ($expectedActive !== null && isset($this->orderable[$productId]) !== $expectedActive) {
+            return null;
+        }
 
         return $this->orderable[$productId] ?? $this->deactivated[$productId] ?? null;
     }

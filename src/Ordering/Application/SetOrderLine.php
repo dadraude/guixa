@@ -47,8 +47,8 @@ final class SetOrderLine
                 $included = $this->availability->includedIn($cycleId);
                 $product = $this->catalog->orderable($productId, $included) ?? throw ProductNotOrderable::withId($productId);
 
-                if (in_array($productId, $this->availability->unavailableIn($cycleId), true)) {
-                    throw ProductNotOrderable::unavailableInCycle($productId, $cycleId);
+                if (in_array($product->id, $this->availability->unavailableIn($cycleId), true)) {
+                    throw ProductNotOrderable::unavailableInCycle($product->id, $cycleId);
                 }
 
                 $order->setLine($product, $ordered, $cycle, $this->orders->nextId(), $actor->accountId, $now);

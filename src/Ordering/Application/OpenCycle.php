@@ -93,21 +93,16 @@ final class OpenCycle
      */
     private function validateProducts(Cycle $cycle, array $included, array $excluded): void
     {
-        $ids = [...$included, ...$excluded];
-        if (count($ids) !== count(array_unique($ids))) {
+        $expectedActive = array_fill_keys($included, false) + array_fill_keys($excluded, true);
+        if (count($expectedActive) !== count($included) + count($excluded)) {
             throw InvalidCycleProductSelection::create();
         }
 
         // Check exceptions under the same ordered product locks as classification and deletion.
-        sort($ids, SORT_STRING);
-        foreach ($ids as $id) {
-            $product = $this->catalog->lockWeekly($id);
+        ksort($expectedActive, SORT_STRING);
+        foreach ($expectedActive as $id => $active) {
+            $product = $this->catalog->lockWeekly($id, expectedActive: $active);
             if ($product === null || ! $cycle->isParticipating($product->producerId)) {
-                throw InvalidCycleProductSelection::create();
-            }
-
-            $active = $this->catalog->orderable($id) !== null;
-            if ($active !== in_array($id, $excluded, true)) {
                 throw InvalidCycleProductSelection::create();
             }
         }

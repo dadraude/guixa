@@ -3,6 +3,10 @@
 use Guixa\Catalog\Application\LockWeeklyProduct;
 use Guixa\Ordering\Infrastructure\Catalog\CatalogProductCatalog;
 use Tests\Support\Catalog\CatalogWorld;
+use Tests\TestCase;
+
+// The catalogue use cases in this fixture authorize through Laravel's Gate.
+pest()->extend(TestCase::class);
 
 beforeEach(function () {
     $this->world = new CatalogWorld;
@@ -35,6 +39,17 @@ it('hands Ordering the product with the fields a line snapshots (R3, R10)', func
 
 it('has no containers when the product comes without (R1)', function () {
     expect($this->catalog->orderable(($this->add)('Loaf'))->containersPerUnit)->toBeNull();
+});
+
+it('checks a cycle exception against the activation of the locked weekly product (R4a)', function () {
+    $id = ($this->add)('Loaf');
+    expect($this->catalog->lockWeekly($id, expectedActive: true)?->id)->toBe($id)
+        ->and($this->catalog->lockWeekly($id, expectedActive: false))->toBeNull();
+
+    ($this->world->deactivateProduct)($this->producer, $id);
+    expect($this->catalog->lockWeekly($id, expectedActive: true))->toBeNull()
+        ->and($this->catalog->lockWeekly($id, expectedActive: false)?->id)->toBe($id)
+        ->and($this->catalog->lockWeekly($id)?->id)->toBe($id);
 });
 
 it('gives nothing for an unknown or deactivated product (R3)', function () {
