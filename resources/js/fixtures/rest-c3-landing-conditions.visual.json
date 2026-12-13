@@ -140,9 +140,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -303,9 +313,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -481,9 +501,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -642,9 +672,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -773,9 +813,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "#main-content :is(input:not([type=\"hidden\"]),[data-slot=\"select-trigger\"]):not(:disabled)",
@@ -876,9 +926,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "#main-content :is(input:not([type=\"hidden\"]),[data-slot=\"select-trigger\"]):not(:disabled)",
@@ -979,9 +1039,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "#main-content :is(input:not([type=\"hidden\"]),[data-slot=\"select-trigger\"]):not(:disabled)",
@@ -1082,9 +1152,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "#main-content :is(input:not([type=\"hidden\"]),[data-slot=\"select-trigger\"]):not(:disabled)",
@@ -1193,9 +1273,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "#main-content :is(input:not([type=\"hidden\"]),[data-slot=\"select-trigger\"]):not(:disabled)",
@@ -1281,9 +1371,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "#main-content :is(input:not([type=\"hidden\"]),[data-slot=\"select-trigger\"]):not(:disabled)",
@@ -1367,9 +1467,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "#main-content :is(input:not([type=\"hidden\"]),[data-slot=\"select-trigger\"]):not(:disabled)",
@@ -1460,9 +1570,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "#main-content :is(input:not([type=\"hidden\"]),[data-slot=\"select-trigger\"]):not(:disabled)",
@@ -1622,9 +1742,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -1784,9 +1914,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -1961,9 +2101,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -2121,9 +2271,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -2310,9 +2470,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -2462,9 +2632,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -2629,9 +2809,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -2779,9 +2969,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -2886,9 +3086,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "#main-content .pilot-wallet-table",
@@ -2952,9 +3162,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "#main-content .pilot-wallet-table tbody tr",
@@ -3041,9 +3261,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "#main-content .pilot-wallet-table tbody tr",
@@ -3191,9 +3421,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -3337,9 +3577,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -3486,9 +3736,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -3630,9 +3890,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -3785,9 +4055,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -3940,9 +4220,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -4098,9 +4388,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -4251,9 +4551,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -4347,9 +4657,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             }
                         ]
                     }
@@ -4403,9 +4723,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "#main-content [data-test=\"all-baskets\"]",
@@ -4465,9 +4795,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "#main-content [data-test=\"basket-list\"] > li + li",
@@ -4563,9 +4903,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "#main-content [data-test=\"basket-list\"] > li + li",
@@ -4706,9 +5056,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -4843,9 +5203,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -4983,9 +5353,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -5118,9 +5498,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -5289,9 +5679,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -5461,9 +5861,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -5636,9 +6046,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -5806,9 +6226,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -5920,9 +6350,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -6093,9 +6533,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "#main-content [data-test=\"collect-basket\"]",
@@ -6157,9 +6607,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "#main-content [data-test=\"domain-error\"] p",
@@ -6218,9 +6678,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "#main-content [data-test=\"basket-status-collected\"]",
@@ -6284,9 +6754,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "#main-content [data-test=\"basket-status-cancelled\"]",
@@ -6350,9 +6830,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "#main-content [data-test=\"basket-status-reversed\"]",
@@ -6416,9 +6906,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "#main-content [data-test=\"basket-status-nothing_to_collect\"]",
@@ -6492,9 +6992,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "#main-content [data-test=\"stock-lines\"] .pilot-list-row-body > span.text-xs",
@@ -6570,9 +7080,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "#main-content .pilot-amount",
@@ -6714,9 +7234,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -6859,9 +7389,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -7004,9 +7544,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -7147,9 +7697,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -7290,9 +7850,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -7433,9 +8003,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "body",
@@ -7529,9 +8109,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             }
                         ]
                     }
@@ -7595,9 +8185,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "#main-content [data-test=\"stock-offer\"]:not(:last-child)",
@@ -7685,9 +8285,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "[data-sidebar=\"sidebar\"] [data-test=\"section-link\"]",
@@ -7762,9 +8372,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "[data-sidebar=\"sidebar\"] [data-test=\"section-link\"]",
@@ -7855,9 +8475,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "[data-sidebar=\"sidebar\"] [data-test=\"section-link\"]",
@@ -7932,9 +8562,19 @@
                                 "filter": "text"
                             },
                             {
-                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, .material-app-brand svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
+                                "selector": "[data-test=\"material-app-bar\"] :is(a,button) svg, [data-sidebar=\"sidebar\"] :is(a,button) svg",
                                 "contrast": 3,
                                 "filter": "visible"
+                            },
+                            {
+                                "selector": ".material-app-brand img[src$=\"/images/guixa-mark.webp\"], .reference-sidebar-brand-mark img[src$=\"/images/guixa-mark.webp\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "alt": ""
+                                },
+                                "minWidth": 32,
+                                "minHeight": 32
                             },
                             {
                                 "selector": "[data-sidebar=\"sidebar\"] [data-test=\"section-link\"]",

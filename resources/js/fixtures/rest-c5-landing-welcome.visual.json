@@ -3,9 +3,9 @@
     "rootFontPx": 16,
     "darkSelector": "html.dark",
     "matrix": {
-        "widths": [375, 1280],
+        "widths": [375, 1024, 1280],
         "modes": ["light", "dark"],
-        "text": [100]
+        "text": [100, 200]
     },
     "views": [
         {
@@ -13,7 +13,7 @@
             "path": "/resources/visual/welcome.html",
             "root": "[data-visual-root]",
             "panels": "[data-visual-panel]",
-            "content": "h1,h2,p,a,li",
+            "content": "h1,h2,h3,p,a,li,strong,.welcome-step-number",
             "fonts": ["16px Nunito Variable"],
             "focus": [],
             "noFocusReason": "Transition colours only; focus is covered by the owning page manifests.",
@@ -39,6 +39,73 @@
                                     "color": "rgb(40, 101, 133)"
                                 },
                                 "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".welcome-header .welcome-logo[src*=\"guixa-logo\"]",
+                                "count": 1,
+                                "minWidth": 72,
+                                "minHeight": 72
+                            },
+                            {
+                                "selector": ".welcome-eyebrow, .welcome-hero h1, .welcome-intro, .welcome-primary-action",
+                                "count": 4,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".welcome-hero-band",
+                                "count": 1,
+                                "styles": {
+                                    "background-color": "rgb(40, 101, 133)"
+                                }
+                            },
+                            {
+                                "selector": "#values-title, .welcome-values h3, .welcome-values p, .welcome-meeting-place",
+                                "count": 8,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#criteria-title, .welcome-criteria li, .welcome-criteria strong",
+                                "count": 9,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".welcome-process",
+                                "count": 1,
+                                "styles": {
+                                    "background-color": "rgb(236, 217, 170)"
+                                }
+                            },
+                            {
+                                "selector": "#process-title, .welcome-steps h3, .welcome-steps p",
+                                "count": 7,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".welcome-step-number",
+                                "count": 3,
+                                "contrast": 3
+                            },
+                            {
+                                "selector": ".welcome-contact",
+                                "count": 1,
+                                "styles": {
+                                    "background-color": "rgb(40, 101, 133)"
+                                }
+                            },
+                            {
+                                "selector": ".welcome-contact h2, .welcome-contact p, .welcome-contact a",
+                                "count": 6,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".welcome-contact a",
+                                "count": 3,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".welcome-footer a, .welcome-footer p",
+                                "count": 2,
                                 "contrast": 4.5
                             }
                         ]
@@ -78,6 +145,73 @@
                                 },
                                 "minHeight": 44,
                                 "contrast": 4.5
+                            },
+                            {
+                                "selector": ".welcome-header .welcome-logo[src*=\"guixa-logo\"]",
+                                "count": 1,
+                                "minWidth": 72,
+                                "minHeight": 72
+                            },
+                            {
+                                "selector": ".welcome-eyebrow, .welcome-hero h1, .welcome-intro, .welcome-primary-action",
+                                "count": 4,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".welcome-hero-band",
+                                "count": 1,
+                                "styles": {
+                                    "background-color": "rgb(35, 72, 92)"
+                                }
+                            },
+                            {
+                                "selector": "#values-title, .welcome-values h3, .welcome-values p, .welcome-meeting-place",
+                                "count": 8,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#criteria-title, .welcome-criteria li, .welcome-criteria strong",
+                                "count": 9,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".welcome-process",
+                                "count": 1,
+                                "styles": {
+                                    "background-color": "rgb(56, 50, 31)"
+                                }
+                            },
+                            {
+                                "selector": "#process-title, .welcome-steps h3, .welcome-steps p",
+                                "count": 7,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".welcome-step-number",
+                                "count": 3,
+                                "contrast": 3
+                            },
+                            {
+                                "selector": ".welcome-contact",
+                                "count": 1,
+                                "styles": {
+                                    "background-color": "rgb(35, 72, 92)"
+                                }
+                            },
+                            {
+                                "selector": ".welcome-contact h2, .welcome-contact p, .welcome-contact a",
+                                "count": 6,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".welcome-contact a",
+                                "count": 3,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".welcome-footer a, .welcome-footer p",
+                                "count": 2,
+                                "contrast": 4.5
                             }
                         ]
                     },
@@ -91,6 +225,206 @@
                             "width": 1280,
                             "mode": "dark",
                             "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "light-zoom",
+                    "ready": ".welcome-access",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".welcome-page",
+                                "count": 1,
+                                "styles": {
+                                    "background-color": "rgb(250, 241, 220)"
+                                }
+                            },
+                            {
+                                "selector": "#welcome-action",
+                                "attributes": {
+                                    "href": "/login"
+                                },
+                                "styles": {
+                                    "color": "rgb(40, 101, 133)"
+                                },
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".welcome-header .welcome-logo[src*=\"guixa-logo\"]",
+                                "count": 1,
+                                "minWidth": 72,
+                                "minHeight": 72
+                            },
+                            {
+                                "selector": ".welcome-eyebrow, .welcome-hero h1, .welcome-intro, .welcome-primary-action",
+                                "count": 4,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".welcome-hero-band",
+                                "count": 1,
+                                "styles": {
+                                    "background-color": "rgb(40, 101, 133)"
+                                }
+                            },
+                            {
+                                "selector": "#values-title, .welcome-values h3, .welcome-values p, .welcome-meeting-place",
+                                "count": 8,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#criteria-title, .welcome-criteria li, .welcome-criteria strong",
+                                "count": 9,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".welcome-process",
+                                "count": 1,
+                                "styles": {
+                                    "background-color": "rgb(236, 217, 170)"
+                                }
+                            },
+                            {
+                                "selector": "#process-title, .welcome-steps h3, .welcome-steps p",
+                                "count": 7,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".welcome-step-number",
+                                "count": 3,
+                                "contrast": 3
+                            },
+                            {
+                                "selector": ".welcome-contact",
+                                "count": 1,
+                                "styles": {
+                                    "background-color": "rgb(40, 101, 133)"
+                                }
+                            },
+                            {
+                                "selector": ".welcome-contact h2, .welcome-contact p, .welcome-contact a",
+                                "count": 6,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".welcome-contact a",
+                                "count": 3,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".welcome-footer a, .welcome-footer p",
+                                "count": 2,
+                                "contrast": 4.5
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "dark-zoom",
+                    "ready": ".welcome-access",
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".welcome-page",
+                                "count": 1,
+                                "styles": {
+                                    "background-color": "rgb(28, 32, 31)"
+                                }
+                            },
+                            {
+                                "selector": "#welcome-action",
+                                "attributes": {
+                                    "href": "/login"
+                                },
+                                "styles": {
+                                    "color": "rgb(143, 197, 223)"
+                                },
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".welcome-header .welcome-logo[src*=\"guixa-logo\"]",
+                                "count": 1,
+                                "minWidth": 72,
+                                "minHeight": 72
+                            },
+                            {
+                                "selector": ".welcome-eyebrow, .welcome-hero h1, .welcome-intro, .welcome-primary-action",
+                                "count": 4,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".welcome-hero-band",
+                                "count": 1,
+                                "styles": {
+                                    "background-color": "rgb(35, 72, 92)"
+                                }
+                            },
+                            {
+                                "selector": "#values-title, .welcome-values h3, .welcome-values p, .welcome-meeting-place",
+                                "count": 8,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#criteria-title, .welcome-criteria li, .welcome-criteria strong",
+                                "count": 9,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".welcome-process",
+                                "count": 1,
+                                "styles": {
+                                    "background-color": "rgb(56, 50, 31)"
+                                }
+                            },
+                            {
+                                "selector": "#process-title, .welcome-steps h3, .welcome-steps p",
+                                "count": 7,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".welcome-step-number",
+                                "count": 3,
+                                "contrast": 3
+                            },
+                            {
+                                "selector": ".welcome-contact",
+                                "count": 1,
+                                "styles": {
+                                    "background-color": "rgb(35, 72, 92)"
+                                }
+                            },
+                            {
+                                "selector": ".welcome-contact h2, .welcome-contact p, .welcome-contact a",
+                                "count": 6,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".welcome-contact a",
+                                "count": 3,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".welcome-footer a, .welcome-footer p",
+                                "count": 2,
+                                "contrast": 4.5
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
                         }
                     ]
                 }
