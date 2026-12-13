@@ -378,6 +378,11 @@
                             "width": 1024,
                             "mode": "light",
                             "text": 200
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 200
                         }
                     ]
                 },
@@ -975,6 +980,11 @@
                         },
                         {
                             "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        },
+                        {
+                            "width": 1280,
                             "mode": "dark",
                             "text": 200
                         }
