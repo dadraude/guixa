@@ -142,7 +142,7 @@ const steps = [
 
 .welcome-process {
     border-radius: 0.625rem;
-    background: var(--welcome-blue-soft);
+    background: var(--welcome-logo-surface);
     padding: clamp(1.25rem, 4vw, 2.5rem);
 }
 
