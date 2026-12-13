@@ -1,7 +1,7 @@
 # 005 — Landing identity rollout: Catalogue role complete
 
 **Status: Slice 1 accepted (2026-11-13, merge of PR #416); slice 2 accepted 2026-11-15 (merge of PR #435; no open questions).** Slice 3-7 (the rest of the application, five checkpoints)
-accepted 2026-11-16 (PRs #447 and #448); its state is at its own status line. The [discovery](discovery.md) holds its
+accepted 2026-11-16 (PRs #447 and #448) as of that date; amended since (see history); its state is at its own status line. The [discovery](discovery.md) holds its
 selection and boundary. Slice selection
 and boundary are recorded in [history](history/) (Q&A 2026-11-13: slice 1 selected; T85 visual approval
 granted; Manage stock and return-item pages moved into slice 1). Accepting this spec authorizes no plan,
@@ -279,7 +279,7 @@ recorded visual approval, then the slice is not complete and no later slice is s
 
 ## Slice 3-7 — Rest of the application
 
-**Status: Accepted 2026-11-16 (PRs #447 and #448); feature acceptance pending.** Checkpoints approved: C1 2026-11-19, C2
+**Status: Accepted 2026-11-16 (PRs #447 and #448) as of that date; amended since (see history); feature acceptance pending.** Checkpoints approved: C1 2026-11-19, C2
 2026-11-22, C4 2026-12-10, C3 and C5 2026-12-13. These approvals predate PRs #535 to #538 and #540, which no approval
 covers. T51 revalidated the evidence at `957d28ac` (45 manifests) and `f5dc2f1d` (`rest-c5-landing-welcome`); unmeasured
 items are listed in Deviations `history/2026-12-13T23-12-19.614Z-DRA-359-8d7b5acc-2336-4efb-ae83-99cfd6516ebc.md` and
