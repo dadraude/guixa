@@ -109,7 +109,7 @@ const groups = computed(() => {
             <label
                 v-for="producer in producers"
                 :key="producer.id"
-                class="flex min-w-0 cursor-pointer items-center gap-2 rounded-lg border border-input px-4 py-2 text-sm font-medium has-checked:border-primary has-checked:bg-primary/5"
+                class="flex min-w-0 cursor-pointer items-center gap-2 rounded-lg border border-input px-4 py-2 text-sm font-medium has-checked:border-primary has-checked:bg-secondary has-checked:text-secondary-foreground"
             >
                 <input
                     v-model="producerIds"
