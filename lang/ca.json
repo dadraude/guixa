@@ -515,6 +515,7 @@
     "Manage your two-factor authentication settings": "Gestiona la configuració de l’autenticació de dos factors",
     "When you enable two-factor authentication, you will be prompted for a secure pin during login. This pin can be retrieved from a TOTP-supported application on your phone.": "Quan activis l’autenticació de dos factors, se’t demanarà un codi segur en iniciar sessió. El trobaràs en una aplicació compatible amb TOTP al telèfon.",
     "Continue setup": "Continua la configuració",
+    "Copy setup key": "Copia la clau de configuració",
     "Enable 2FA": "Activa l’autenticació de dos factors",
     "You will be prompted for a secure, random pin during login, which you can retrieve from the TOTP-supported application on your phone.": "En iniciar sessió, se’t demanarà un codi segur i aleatori que trobaràs a l’aplicació compatible amb TOTP del telèfon.",
     "Disable 2FA": "Desactiva l’autenticació de dos factors",

@@ -2,7 +2,7 @@
 import { trans } from 'laravel-vue-i18n';
 import { Form } from '@inertiajs/vue3';
 import { ShieldCheck } from '@lucide/vue';
-import { onUnmounted, ref } from 'vue';
+import { onUnmounted, ref, useTemplateRef } from 'vue';
 import Heading from '@/components/Heading.vue';
 import TwoFactorRecoveryCodes from '@/components/TwoFactorRecoveryCodes.vue';
 import TwoFactorSetupModal from '@/components/TwoFactorSetupModal.vue';
@@ -24,6 +24,19 @@ withDefaults(defineProps<Props>(), {
 
 const { hasSetupData, clearTwoFactorAuthData } = useTwoFactorAuth();
 const showSetupModal = ref<boolean>(false);
+const resumeButton = useTemplateRef('resumeButton');
+
+// Enabling swaps the dialog's opener for this button, so the dialog has nothing to give focus back to.
+const focusResumeButton = (event: Event): void => {
+    const button = resumeButton.value?.$el as HTMLElement | undefined;
+
+    if (!button) {
+        return;
+    }
+
+    event.preventDefault();
+    button.focus();
+};
 
 onUnmounted(() => clearTwoFactorAuthData());
 </script>
@@ -51,7 +64,11 @@ onUnmounted(() => clearTwoFactorAuthData());
             </p>
 
             <div>
-                <Button v-if="hasSetupData" @click="showSetupModal = true">
+                <Button
+                    v-if="hasSetupData"
+                    ref="resumeButton"
+                    @click="showSetupModal = true"
+                >
                     <ShieldCheck />{{ trans('Continue setup') }}
                 </Button>
                 <Form
@@ -95,6 +112,7 @@ onUnmounted(() => clearTwoFactorAuthData());
             v-model:isOpen="showSetupModal"
             :requiresConfirmation="requiresConfirmation"
             :twoFactorEnabled="twoFactorEnabled"
+            @close-auto-focus="focusResumeButton"
         />
     </div>
 </template>

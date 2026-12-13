@@ -34,6 +34,7 @@ const { resolvedAppearance } = useAppearance();
 
 const props = defineProps<Props>();
 const isOpen = defineModel<boolean>('isOpen');
+const emit = defineEmits<{ closeAutoFocus: [event: Event] }>();
 
 const { copy, copied } = useClipboard();
 const { qrCodeSvg, manualSetupKey, clearSetupData, fetchSetupData, errors } =
@@ -124,6 +125,7 @@ watch(
         <DialogContent
             class="pilot-touch-dialog sm:max-w-md"
             @focusin="scrollFocusIntoView"
+            @close-auto-focus="emit('closeAutoFocus', $event)"
         >
             <DialogHeader class="flex items-center justify-center">
                 <div
@@ -239,6 +241,7 @@ watch(
                                     <button
                                         @click="copy(manualSetupKey || '')"
                                         class="relative block h-auto border-l border-border px-3 hover:bg-muted"
+                                        :aria-label="trans('Copy setup key')"
                                     >
                                         <Check
                                             v-if="copied"
