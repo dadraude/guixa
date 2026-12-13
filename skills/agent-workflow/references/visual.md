@@ -212,6 +212,39 @@ checks and complete correction sweeps before launching independent review. A gre
 prove that the manifest covers every requirement. Missing evidence returns to implementation without
 consuming a review round.
 
+## Report what shared CSS changes
+
+`report-changes.mjs` lists each computed style and box that the task's CSS changes, so nobody writes before/after
+probes by hand. It reuses the visual manifest for routes, states, appearances, text sizes and widths.
+
+It needs two fixture servers: the manifest's `baseUrl` serves the committed HEAD, and `--base-url` serves a separate
+checkout of the fixed base commit (for example a local clone inside the ignored artifact directory). Commit first,
+then run from the task worktree:
+
+```sh
+CHROME_BIN="/path/to/chrome" node skills/agent-workflow/scripts/visual/report-changes.mjs path/to/visual.json .atl/task-name/changes FIXED_BASE_SHA \
+    --base-url http://127.0.0.1:PORT --history path/to/feature/history --task ISSUE-ID
+```
+
+- Properties come from the changed declarations, with shorthands expanded. A changed custom property is followed to
+  the served rules that read it; a changed `@apply` compares every property.
+- Elements are everything under the nearest flex, grid or container ancestor of each element a changed rule matches.
+  Their boxes are compared even when no property of theirs changed.
+- `:hover`, `:focus`, `:focus-visible`, `:focus-within` and `:active` rules are read with the state forced on the whole page.
+- Each affected width threshold is measured on both sides. Viewports where a container query flips are searched
+  between 320 and 1920 px.
+- It compares the base with HEAD, and the previously measured HEAD with HEAD. Keep the output directory between
+  commits: it holds that earlier measurement.
+
+The output directory gets `measured-changes.md`, a `measured-changes` fenced block with one line per change:
+`base or previous | element | property | before -> after | cases`. The command exits nonzero and prints each line that
+the task's latest Change entry does not carry exactly. Paste the block into a new entry; describe it in prose outside
+the block. `unmeasured | …` lines name what the run could not read, such as a rule that matches no element of the
+manifest: extend the manifest, or keep the line and say why in the entry.
+
+Not detected: a reordering of rules that changes no declaration, changes from markup or utility classes alone, and
+state combinations on separate elements.
+
 ## Reuse unchanged rendering evidence
 
 Without a reviewed input declaration, evidence remains bound to its original HEAD/base. For safe reuse,
