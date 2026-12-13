@@ -9,6 +9,19 @@ final class InMemoryProductAvailabilityRepository implements ProductAvailability
     /** @var array<string, array<string, true>> product ids by cycle id */
     private array $unavailable = [];
 
+    /** @var array<string, array<string, true>> */
+    private array $included = [];
+
+    public function includeInactive(string $cycleId, string $productId): void
+    {
+        $this->included[$cycleId][$productId] = true;
+    }
+
+    public function includedIn(string $cycleId): array
+    {
+        return array_keys($this->included[$cycleId] ?? []);
+    }
+
     public function markUnavailable(string $cycleId, string $productId): void
     {
         $this->unavailable[$cycleId][$productId] = true;

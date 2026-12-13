@@ -9,6 +9,7 @@ Revised and accepted (2026-10-28): every product belongs to a producer and is ei
 Sales baskets separate actual purchases, validation and physical collection from weekly demand.
 Finance operates baskets and manual receipts; retained history establishes first use. Requirements
 R1–R36c and scenarios S1–S92 (S90 retired) include this amendment. Revised (2026-11-06): R28a and S93 add the stock movement history (T76). The amended plan and [task breakdown](tasks.md) are accepted (2026-10-28).
+Revised (2026-12-13) for the manager's weekly product selection at opening (R3, R3b, R3c, R4a, S94–S95).
 
 Households order products from local producers every week, with a planned pickup date. After each
 producer closes, a manager sends it the order, checks the delivery and allocates goods to households.

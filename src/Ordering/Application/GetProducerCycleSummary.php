@@ -60,7 +60,7 @@ final class GetProducerCycleSummary
 
         return array_map(
             fn ($product) => new ProducerProductTotalData($product->id, $product->name, $product->unit, ! isset($unavailable[$product->id]), null),
-            $this->catalog->orderableOf($producerId),
+            $this->catalog->orderableOf($producerId, $this->availability->includedIn($cycle->id)),
         );
     }
 

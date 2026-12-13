@@ -23,6 +23,12 @@ interface ProductRepository
     /** @return list<Product> of one producer, ordered by name, then id */
     public function listByProducer(string $producerId): array;
 
+    /**
+     * @param  list<string>  $producerIds
+     * @return list<Product> weekly products, including inactive ones, ordered by name then id
+     */
+    public function weeklyForProducers(array $producerIds): array;
+
     /** @return list<Product> stock products ordered by name, then id */
     public function listStock(): array;
 }

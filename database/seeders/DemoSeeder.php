@@ -139,15 +139,18 @@ final class DemoSeeder extends Seeder
         $this->grantStaffRoles($manager, $members);
         $this->createUnlinkedAccount($members[0]['householdId']);
         $catalog = $this->createCatalog($manager);
+        $cake = app(CreateProduct::class)($manager, $catalog['producers'][1], 'Coca de sucre', 'peça', 450, false, null);
+        app(DeactivateProduct::class)($manager, $cake);
         $this->createStock($manager, $catalog['producers'][0]);
         $dates = $this->pickupDates();
         $cycles = [];
 
-        foreach ($dates as $date) {
+        foreach ($dates as $index => $date) {
             $weekday = app(CooperativeSettings::class)->pickupWeekday();
             $cycleId = app(OpenCycle::class)(
                 $manager, $date->format('Y-m-d'), $catalog['producers'],
                 $weekday === null ? (int) $date->format('N') : null, $weekday === null,
+                includedProductIds: $index === 2 ? [$cake] : [],
             );
             $this->createOrders($cycleId, $members, $catalog['products']);
             $cycles[] = $cycleId;
@@ -226,9 +229,6 @@ final class DemoSeeder extends Seeder
         ));
 
         $this->createStockStates($manager, $catalog['producers'][0]);
-
-        $retiredWeeklyId = app(CreateProduct::class)($manager, $catalog['producers'][1], 'Coca de sucre', 'peça', 450, false, null);
-        app(DeactivateProduct::class)($manager, $retiredWeeklyId);
     }
 
     private function createStockStates(Actor $manager, string $producerId): void

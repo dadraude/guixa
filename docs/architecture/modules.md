@@ -93,16 +93,16 @@ Each table has one owner in the manifest. A foreign key to another module's tabl
 permission to query or update that table. Production module queries and model mappings belong in the
 owning module's Infrastructure. Cross-module access goes through the declared interface.
 
-| Owner      | Tables                                                                                                        |
-| ---------- | ------------------------------------------------------------------------------------------------------------- |
-| Catalog    | producers, products                                                                                           |
-| Membership | users, account_roles, role_changes, households, invitations                                                   |
-| Ordering   | cooperative_settings, cycles, cycle_producers, orders, order_lines, product_unavailabilities, received_totals |
-| Sales      | baskets, basket_lines, basket_adjustments, basket_adjustment_lines, basket_collection_events                  |
-| Stock      | return_items, stock_movements                                                                                 |
-| Wallet     | wallet_movements                                                                                              |
-| Platform   | password_reset_tokens, sessions, cache, cache_locks, jobs, job_batches, failed_jobs, passkeys                 |
-| Shared     | None                                                                                                          |
+| Owner      | Tables                                                                                                                                  |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Catalog    | producers, products                                                                                                                     |
+| Membership | users, account_roles, role_changes, households, invitations                                                                             |
+| Ordering   | cooperative_settings, cycles, cycle_producers, orders, order_lines, product_unavailabilities, cycle_product_inclusions, received_totals |
+| Sales      | baskets, basket_lines, basket_adjustments, basket_adjustment_lines, basket_collection_events                                            |
+| Stock      | return_items, stock_movements                                                                                                           |
+| Wallet     | wallet_movements                                                                                                                        |
+| Platform   | password_reset_tokens, sessions, cache, cache_locks, jobs, job_batches, failed_jobs, passkeys                                           |
+| Shared     | None                                                                                                                                    |
 
 Platform tables are managed through Laravel/Fortify infrastructure. Naming them here does not give
 business modules direct access. Historical migrations may span modules: tests reconcile their

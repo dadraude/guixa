@@ -127,6 +127,19 @@ it('shows each demo role its own opportunity below no false task: member orderin
         ->and($kinds('biel@demo.guixa.test')->pluck('kind')->all())->toContain('catalogue_maintenance');
 });
 
+it('offers the inactive cake only in the open demo cycle without reactivating it in the catalogue (S94)', function () {
+    $this->seed(DemoSeeder::class);
+    $cycle = DB::table('cycles')->orderByDesc('pickup_date')->value('id');
+    $cake = DB::table('products')->where('name', 'Coca de sucre')->sole();
+    expect($cake->active)->toBeFalse()
+        ->and($cake->stock)->toBeFalse();
+    $this->assertDatabaseCount('cycle_product_inclusions', 1);
+    $this->assertDatabaseHas('cycle_product_inclusions', ['cycle_id' => $cycle, 'product_id' => $cake->id]);
+    $member = User::query()->where('email', 'carla@demo.guixa.test')->firstOrFail();
+    $order = $this->actingAs($member)->get("/cycles/{$cycle}/order")->assertOk()->viewData('page')['props']['order'];
+    expect(collect($order->producers)->flatMap(fn ($row) => $row->products)->pluck('id'))->toContain($cake->id);
+});
+
 it('seeds the Catalogue states', function () {
     $this->seed(DemoSeeder::class);
     $this->withoutVite();
@@ -323,7 +336,7 @@ it('can be repeated without duplicating data or resetting demo edits', function 
     $cycle = DB::table('cycles')->orderByDesc('pickup_date')->value('id');
     $product = DB::table('products')->where('name', 'Pastanagues')->value('id');
     app(SetOrderLine::class)(app(ActorResolver::class)->forAccount($user->id), $cycle, $product, '3.250');
-    $tables = ['users', 'households', 'producers', 'products', 'cycles', 'orders', 'order_lines', 'wallet_movements', 'stock_movements', 'received_totals', 'return_items', 'product_unavailabilities'];
+    $tables = ['users', 'households', 'producers', 'products', 'cycles', 'orders', 'order_lines', 'wallet_movements', 'stock_movements', 'received_totals', 'return_items', 'product_unavailabilities', 'cycle_product_inclusions'];
     $counts = array_map(fn (string $table) => DB::table($table)->count(), $tables);
     $secret = DB::table('users')->whereNotNull('two_factor_secret')->value('two_factor_secret');
 

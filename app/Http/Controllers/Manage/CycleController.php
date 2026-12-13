@@ -7,7 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\CycleRow;
 use App\Http\CycleSummaryRow;
 use App\Http\ProducerOptionRow;
-use Guixa\Catalog\Application\ListActiveProducers;
+use Guixa\Catalog\Application\ListCycleProducers;
 use Guixa\Catalog\Application\ListProducers;
 use Guixa\Catalog\Application\ProducerData;
 use Guixa\Ordering\Application\CountPendingCollectionsByCycle;
@@ -16,6 +16,7 @@ use Guixa\Ordering\Application\GetCycleSummary;
 use Guixa\Ordering\Application\GetPickupWeekday;
 use Guixa\Ordering\Application\ListCycles;
 use Guixa\Ordering\Application\OpenCycle;
+use Guixa\Ordering\Application\SuggestPickupDate;
 use Guixa\Ordering\Domain\Error\CycleNotFound;
 use Guixa\Shared\Application\Actor;
 use Illuminate\Http\RedirectResponse;
@@ -25,15 +26,25 @@ use Inertia\Response;
 
 class CycleController extends Controller
 {
-    public function index(Actor $actor, ListCycles $listCycles, ListProducers $listProducers, ListActiveProducers $listActiveProducers, GetPickupWeekday $getPickupWeekday, CountPendingCollectionsByCycle $pendingCollections): Response
-    {
+    public function index(
+        Actor $actor,
+        ListCycles $listCycles,
+        ListProducers $listProducers,
+        ListCycleProducers $listCycleProducers,
+        GetPickupWeekday $getPickupWeekday,
+        SuggestPickupDate $suggestPickupDate,
+        CountPendingCollectionsByCycle $pendingCollections,
+    ): Response {
+        $cycles = $listCycles($actor);
+        $weekday = $getPickupWeekday($actor);
         $producers = $listProducers($actor);
         $names = array_column(array_map(fn (ProducerData $producer) => ['id' => $producer->id, 'name' => $producer->name], $producers), 'name', 'id');
 
         return Inertia::render('Manage/Cycles/Index', [
-            'cycles' => array_map(fn ($cycle) => CycleRow::from($cycle, $names), $listCycles($actor)),
-            'producers' => array_map(ProducerOptionRow::from(...), $listActiveProducers($actor)),
-            'pickupWeekday' => $getPickupWeekday($actor),
+            'cycles' => array_map(fn ($cycle) => CycleRow::from($cycle, $names), $cycles),
+            'producers' => array_map(ProducerOptionRow::from(...), $listCycleProducers($actor)),
+            'pickupWeekday' => $weekday,
+            'suggestedPickupDate' => $suggestPickupDate($actor, $weekday, $cycles),
             'pendingCollections' => $pendingCollections($actor),
         ]);
     }
@@ -60,8 +71,12 @@ class CycleController extends Controller
     {
         $data = $request->validate([
             'pickup_date' => ['required', 'string'],
-            'producer_ids' => ['nullable', 'array'],
-            'producer_ids.*' => ['uuid'],
+            'producer_ids' => ['nullable', 'array', 'list'],
+            'producer_ids.*' => ['uuid', 'distinct:ignore_case'],
+            'included_product_ids' => ['nullable', 'array', 'list'],
+            'included_product_ids.*' => ['uuid', 'distinct:ignore_case'],
+            'excluded_product_ids' => ['nullable', 'array', 'list'],
+            'excluded_product_ids.*' => ['uuid', 'distinct:ignore_case'],
             'pickup_weekday' => ['nullable', 'integer', 'between:1,7'],
             'permanent' => ['required_with:pickup_weekday', 'boolean'],
         ]);
@@ -72,6 +87,8 @@ class CycleController extends Controller
             array_values($data['producer_ids'] ?? []),
             isset($data['pickup_weekday']) ? (int) $data['pickup_weekday'] : null,
             (bool) ($data['permanent'] ?? false),
+            $data['included_product_ids'] ?? [],
+            $data['excluded_product_ids'] ?? [],
         );
 
         return to_route('manage.cycles.index');

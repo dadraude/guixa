@@ -40,6 +40,7 @@ final class GetHouseholdOrder
         $participating = array_filter($cycle->producerOrders(), fn (ProducerOrder $order) => $order->isParticipating());
         usort($participating, fn (ProducerOrder $a, ProducerOrder $b) => $a->producerId <=> $b->producerId);
 
+        $included = $this->availability->includedIn($cycleId);
         $unavailable = $this->availability->unavailableIn($cycleId);
 
         $producers = array_map(fn (ProducerOrder $order) => new OrderProducerData(
@@ -48,7 +49,7 @@ final class GetHouseholdOrder
             array_map(
                 OfferedProductData::of(...),
                 array_values(array_filter(
-                    $this->catalog->orderableOf($order->producerId),
+                    $this->catalog->orderableOf($order->producerId, $included),
                     fn (OrderableProduct $product) => ! in_array($product->id, $unavailable, true),
                 )),
             ),

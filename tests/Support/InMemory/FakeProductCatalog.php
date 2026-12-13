@@ -80,17 +80,17 @@ final class FakeProductCatalog implements ProductCatalog
         unset($this->deactivated[$productId]);
     }
 
-    public function orderable(string $productId): ?OrderableProduct
+    public function orderable(string $productId, array $includedIds = []): ?OrderableProduct
     {
-        return $this->orderable[$productId] ?? null;
+        return $this->orderable[$productId] ?? (in_array($productId, $includedIds, true) ? $this->deactivated[$productId] ?? null : null);
     }
 
-    public function orderableOf(string $producerId): array
+    public function orderableOf(string $producerId, array $includedIds = []): array
     {
-        $products = array_filter($this->orderable, fn (OrderableProduct $product) => $product->producerId === $producerId);
-        usort($products, fn (OrderableProduct $a, OrderableProduct $b) => $a->name <=> $b->name);
-
-        return $products;
+        return array_values(array_filter(
+            $this->allOf($producerId),
+            fn (OrderableProduct $product) => $this->orderable($product->id, $includedIds) !== null,
+        ));
     }
 
     public function allOf(string $producerId): array

@@ -267,10 +267,39 @@ const cycleParticipant = (
     canSendManually: true,
     ...over,
 });
-const cycleProducers = [
-    { id: 'baker', name: 'Forn de Pa' },
-    { id: 'dairy', name: 'Formatges de la Vall' },
-    { id: 'honey', name: 'Mel de Muntanya' },
+const cycleProducers: App.Http.ProducerOptionRow[] = [
+    {
+        id: 'baker',
+        name: 'Forn de Pa',
+        products: [
+            {
+                id: 'cake',
+                name: 'Coca de sucre de forn de llenya amb farina integral de proximitat',
+                unit: 'peça de mig quilo',
+                active: false,
+            },
+            { id: 'bread', name: 'Pa de pagès', unit: 'peça', active: true },
+            ...Array.from({ length: 7 }, (_, index) => ({
+                id: 'roll-' + index,
+                name: 'Panet de cereals ' + (index + 1),
+                unit: 'peça',
+                active: true,
+            })),
+        ],
+    },
+    {
+        id: 'dairy',
+        name: 'Formatges de la Vall',
+        products: [
+            {
+                id: 'cheese',
+                name: 'Formatge de cabra',
+                unit: 'kg',
+                active: true,
+            },
+        ],
+    },
+    { id: 'honey', name: 'Mel de Muntanya', products: [] },
 ];
 const cycleRows = () => {
     if (state === 'empty') return [];
@@ -330,6 +359,7 @@ const cycleIndexProps = () => ({
     cycles: cycleRows(),
     producers: state === 'empty' ? [] : cycleProducers,
     pickupWeekday: state === 'create-weekday' ? null : 4,
+    suggestedPickupDate: state === 'create-weekday' ? null : '2026-11-12',
     pendingCollections: state === 'empty' ? {} : { 'cycle-2': 3 },
 });
 const cycleShowProps = () => ({
@@ -1105,6 +1135,36 @@ void createInertiaApp({
                 '[data-test="open-create-cycle"]',
                 state.endsWith('-escape'),
             );
+        if (state === 'create-dialog') {
+            const dialog = cycleDialog()!;
+            dialog
+                .querySelector<HTMLElement>('[data-test="toggle-producers"]')!
+                .click();
+            const cake = await waitFor(() =>
+                dialog.querySelector<HTMLInputElement>(
+                    '[data-test="product-cake"]',
+                ),
+            );
+            const bread = dialog.querySelector<HTMLInputElement>(
+                '[data-test="product-bread"]',
+            )!;
+            set('weekly-defaults', String(bread.checked && !cake.checked));
+            bread.click();
+            cake.click();
+            await settle();
+            const form = new FormData(cake.form!);
+            const inclusion = form.get('included_product_ids[]');
+            const exclusion = form.get('excluded_product_ids[]');
+            set(
+                'cycle-inclusion',
+                typeof inclusion === 'string' ? inclusion : '',
+            );
+            set(
+                'cycle-exclusion',
+                typeof exclusion === 'string' ? exclusion : '',
+            );
+            set('dialog-requests', String(requests.length));
+        }
         if (state.startsWith('manage-'))
             await runCycleDialog(
                 `[data-test="${state.startsWith('manage-producer') ? 'manage-cycle-1-baker' : 'manage-cycle-1'}"]`,

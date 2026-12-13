@@ -59,6 +59,14 @@ final class InMemoryProductRepository extends InMemoryRepository implements Prod
         return $products;
     }
 
+    public function weeklyForProducers(array $producerIds): array
+    {
+        $products = array_values(array_filter($this->all(), fn (Product $product) => ! $product->isStock() && in_array($product->producerId, $producerIds, true)));
+        usort($products, fn (Product $a, Product $b) => [mb_strtolower($a->name()), $a->id] <=> [mb_strtolower($b->name()), $b->id]);
+
+        return $products;
+    }
+
     public function listStock(): array
     {
         $products = array_values(array_filter($this->all(), fn (Product $product) => $product->isStock()));

@@ -6,7 +6,7 @@ use Guixa\Catalog\Domain\ProducerRepository;
 use Guixa\Catalog\Domain\Product;
 use Guixa\Catalog\Domain\ProductRepository;
 
-/** Internal query for Ordering: a producer's active products, empty when the producer is unknown or inactive (R3). */
+/** Internal query for Ordering. Unknown or inactive producers never have a weekly offer (R3). */
 final class ListOrderableProducts
 {
     public function __construct(
@@ -14,15 +14,18 @@ final class ListOrderableProducts
         private readonly ProducerRepository $producers,
     ) {}
 
-    /** @return list<OrderableProductData> by name */
-    public function __invoke(string $producerId): array
+    /**
+     * @param  list<string>  $includedIds
+     * @return list<OrderableProductData> by name
+     */
+    public function __invoke(string $producerId, array $includedIds = []): array
     {
         if (! ($this->producers->get($producerId)?->isActive() ?? false)) {
             return [];
         }
 
-        $active = array_filter($this->products->listByProducer($producerId), fn (Product $product) => ! $product->isStock() && $product->isActive());
+        $offered = array_filter($this->products->listByProducer($producerId), fn (Product $product) => $product->isOfferedWeekly($includedIds));
 
-        return array_values(array_map(OrderableProductData::of(...), $active));
+        return array_values(array_map(OrderableProductData::of(...), $offered));
     }
 }

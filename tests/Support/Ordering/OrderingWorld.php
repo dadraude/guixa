@@ -160,7 +160,7 @@ final class OrderingWorld
 
         $this->setPickupWeekday = new SetPickupWeekday($this->settings);
         $this->getPickupWeekday = new GetPickupWeekday($this->settings);
-        $this->openCycle = new OpenCycle($this->cycles, $this->settings, $this->rules, $transactions, $this->clock);
+        $this->openCycle = new OpenCycle($this->cycles, $this->settings, $this->rules, $transactions, $this->clock, $this->catalog, $this->availability);
         $this->addParticipant = new AddParticipant($this->cycles, $this->rules, $transactions, $this->clock);
         $this->stopParticipating = new StopParticipating($this->cycles, $transactions);
         $this->participateAgain = new ParticipateAgain($this->cycles, $this->rules, $transactions);

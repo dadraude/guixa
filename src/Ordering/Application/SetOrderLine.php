@@ -44,7 +44,8 @@ final class SetOrderLine
                 $order->removeLine($productId, $cycle, $now);
             } else {
                 $this->catalog->lockWeekly($productId) ?? throw ProductNotOrderable::withId($productId);
-                $product = $this->catalog->orderable($productId) ?? throw ProductNotOrderable::withId($productId);
+                $included = $this->availability->includedIn($cycleId);
+                $product = $this->catalog->orderable($productId, $included) ?? throw ProductNotOrderable::withId($productId);
 
                 if (in_array($productId, $this->availability->unavailableIn($cycleId), true)) {
                     throw ProductNotOrderable::unavailableInCycle($productId, $cycleId);

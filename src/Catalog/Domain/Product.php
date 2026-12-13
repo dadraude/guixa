@@ -133,6 +133,12 @@ final class Product
         return $this->stock;
     }
 
+    /** @param list<string> $includedIds inactive weekly products explicitly offered for this cycle */
+    public function isOfferedWeekly(array $includedIds): bool
+    {
+        return ! $this->stock && ($this->active || in_array($this->id, $includedIds, true));
+    }
+
     private function parseContainers(?string $containersPerUnit): ?Quantity
     {
         if ($containersPerUnit === null) {
