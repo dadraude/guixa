@@ -1300,6 +1300,22 @@ PHP guards for C5: `tests/Feature/Dashboard/DashboardTest.php` (*path to confirm
 - **Acceptance record.** Closing record; verdict "pending approval".
 - **Status.** Awaiting approval. Request in Q&A `history/2026-12-11T17-14-02.451Z-DRA-321-a9ce2bcb-ac05-4b4c-b93d-325a061681a8.md`; current results in Deviation `history/2026-12-12T16-05-09.251Z-DRA-321-6b3b5993-513d-40a4-a428-72bed5bace31.md` (base `10375291`, runs at `33d9aa2f`: 46 of 47 manifests, 1734 cases, five of them only on a rerun after runner timeouts; Vitest 487; Pest 2056; `DemoSeederTest` 20; `ErrorPagesTest` 9; demo seeder: no change). Verdict pending approval. Remainders, all owned by the user: C3 approval not recorded while T44 is integrated; the tab icons now follow the user's later logo request, with no dark variant and no colour assertion, against the OQ4 wording; stale `welcome.visual.json` (18 of 18 fail; update or retire); the older per-ticket manifests, not rerun on this base (`dra-198` failed, cause not determined; `dra-205` partly run with failures; 21 others not run); the two C4 follow-ups still not implemented; `html` background not measured in the browser; error pages not measured in a browser; `Welcome` at 1024 px or 200 % text not re-proven, and its new sections have no contrast measurement.
 
+### T51 Revalidate the 005 evidence on the current base
+
+- **Outcome.** Every in-scope `R#`/`S#` row has evidence on the current `origin/main`, so the feature acceptance review can run again.
+- **Requirements/scenarios.** R9, R22, R28, R30; S22, S27, S28.
+- **Plan sections.** R22, R28, R30; Visual evidence plan.
+- **Files/surfaces reserved.** `resources/js/fixtures/rest-c3-landing-conditions*`, `resources/js/fixtures/welcome*`, `resources/js/fixtures/rest-c5-landing-welcome*`, `docs/visual-checks/app-wide-modern-palette.md`, `specs/005-landing-identity-rollout/tasks.md`, `specs/005-landing-identity-rollout/workflow.json`, new files in `specs/005-landing-identity-rollout/history/`; `spec.md` in the spec-sync PR only.
+- **Dependencies.** T45 integrated; the fixes of #540 integrated.
+- **Done when.**
+  - `rest-c3-landing-conditions` checks the logo image in place of `.material-app-brand svg`, and a selector that matches nothing fails.
+  - The stale `welcome.visual.json` is removed, with its fixture if nothing else uses it; `rest-c5-landing-welcome` covers `Welcome` at 1024 px and 200% text, light and dark, including its new sections. The page itself stays.
+  - The manifests T45 ran are re-run on one fixed base commit; the `html` background and the error pages are read in a browser.
+  - The gold warning dot, the 2FA focus return and button name, and the C2 cycle cases rebuilt by #536 have a recorded result.
+  - A Deviation covers #535 to #538; `spec.md` status (spec-sync PR) and `workflow.json` are in step; CI green.
+- **First checkpoint.** Run all manifests on the integrated base SHA. **Size.** Large; evidence only. **Limits.** No product code change; a failed measurement is recorded and reported, not fixed. Approves nothing for the user; other older manifests stay as they are.
+- **Acceptance record.** One result per item with the commit measured; nothing unmeasured is marked as passed. Demo seeder: no change.
+
 ## Coverage notes and settled decisions
 
 1. **Plan allocation gaps filled.** The plan's slicing table omits R4 for T02–T08, R7 and R9 for T05, R5/R6/R8
@@ -1395,7 +1411,7 @@ Published 2026-11-16 ([record](linear-publication.md#slices-3-7-checkpoint-c1-fi
 
 ## Linear mapping — slices 3-7, checkpoints C2 to C5
 
-Published 2026-11-17 ([record](linear-publication.md#slices-3-7-checkpoints-c2-to-c5)). Parents: DRA-296 (C2), DRA-297 (C3), DRA-298 (C4), DRA-299 (C5); none has a task ID or label. T46 (DRA-333, parent DRA-297) was published 2026-11-25 ([record](linear-publication.md#t46-c3-measurement-task)). T47–T50 (DRA-334 to DRA-337, parent DRA-297) were published 2026-11-28 ([record](linear-publication.md#t47-to-t50-c3-rework)).
+Published 2026-11-17 ([record](linear-publication.md#slices-3-7-checkpoints-c2-to-c5)). Parents: DRA-296 (C2), DRA-297 (C3), DRA-298 (C4), DRA-299 (C5); none has a task ID or label. T46 (DRA-333, parent DRA-297) was published 2026-11-25 ([record](linear-publication.md#t46-c3-measurement-task)). T47–T50 (DRA-334 to DRA-337, parent DRA-297) were published 2026-11-28 ([record](linear-publication.md#t47-to-t50-c3-rework)). T51 (DRA-359, no parent) was published 2026-12-13 ([record](linear-publication.md#t51-evidence-revalidation)).
 
 | Task | Issue   | Task | Issue   |
 | ---- | ------- | ---- | ------- |
@@ -1412,4 +1428,4 @@ Published 2026-11-17 ([record](linear-publication.md#slices-3-7-checkpoints-c2-t
 | T34  | DRA-311 | T45  | DRA-321 |
 | T46  | DRA-333 | T47  | DRA-334 |
 | T48  | DRA-335 | T49  | DRA-336 |
-| T50  | DRA-337 |      |         |
+| T50  | DRA-337 | T51  | DRA-359 |
