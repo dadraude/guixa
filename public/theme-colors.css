@@ -72,12 +72,13 @@
 .pilot-theme {
     --pilot-success: var(--welcome-blue-hover);
     --pilot-success-foreground: #ffffff;
-    --pilot-warning: var(--welcome-ochre);
+    --pilot-warning: #7d6500;
     --pilot-warning-foreground: #ffffff;
 }
 
 .dark .pilot-theme {
     --pilot-success-foreground: #10222c;
+    --pilot-warning: #e3cc3d;
     --pilot-warning-foreground: #302417;
     --pilot-input-fill: var(--welcome-blue-soft);
 }

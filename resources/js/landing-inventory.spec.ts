@@ -115,4 +115,14 @@ describe('global palette', () => {
             /:root\s*{[^}]*--welcome-paper:\s*#faf1dc/,
         );
     });
+
+    // 005 R9: ochre is the landing accent, never the warning colour, in either mode.
+    it('paints warnings gold, not the ochre accent', () => {
+        const palette = read('public/theme-colors.css');
+
+        expect(palette.match(/--pilot-warning:[^;]+;/g)).toEqual([
+            '--pilot-warning: #7d6500;',
+            '--pilot-warning: #e3cc3d;',
+        ]);
+    });
 });
