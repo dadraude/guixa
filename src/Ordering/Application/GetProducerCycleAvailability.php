@@ -10,7 +10,7 @@ use Guixa\Ordering\Domain\ValueObject\OrderableProduct;
 use Guixa\Shared\Application\Actor;
 use Illuminate\Support\Facades\Gate;
 
-/** A producer's active weekly products and whether each is available in a cycle, never the cycle's totals (D9, R14). */
+/** A producer's weekly choices and their availability in a cycle, never the cycle's totals (D9, R14). */
 final class GetProducerCycleAvailability
 {
     public function __construct(
@@ -37,7 +37,7 @@ final class GetProducerCycleAvailability
             ! $cycle->isSent($producerId),
             array_map(
                 fn (OrderableProduct $product) => new ProductAvailabilityData($product->id, $product->name, $product->unit, ! isset($unavailable[$product->id])),
-                $this->catalog->orderableOf($producerId),
+                $this->catalog->orderableOf($producerId, $this->availability->includedIn($cycle->id)),
             ),
         );
     }

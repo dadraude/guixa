@@ -8,10 +8,18 @@ final class LockWeeklyProduct
 {
     public function __construct(private readonly ProductRepository $products) {}
 
-    public function __invoke(string $id): ?OrderableProductData
+    public function __invoke(string $id, ?bool $expectedActive = null): ?OrderableProductData
     {
         $product = $this->products->getForUpdate($id);
 
-        return $product !== null && ! $product->isStock() ? OrderableProductData::of($product) : null;
+        if ($product === null || $product->isStock()) {
+            return null;
+        }
+
+        if ($expectedActive !== null && $product->isActive() !== $expectedActive) {
+            return null;
+        }
+
+        return OrderableProductData::of($product);
     }
 }

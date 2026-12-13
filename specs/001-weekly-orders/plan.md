@@ -224,7 +224,8 @@ reads them afterwards, in a new statement, so a waiting transaction sees the oth
 | `ListProducerStockProducts` | Own producer in T54; read-only own stock including inactive records, with current availability |
 | `ListProductsOfProducer`, `IsProductUsed`, `GetProductProducer` | Manager catalogue read across both modes, retained-use flag for allowed actions and producer context |
 | `ListStockOfferProducts` | Internal Sales read in T54; active stock metadata including products of inactive producers, without quantity |
-| `GetOrderableProduct`, `ListOrderableProducts` | Internal; active weekly products of active producers only |
+| `ListCycleProducers` | Manager. Load the active producers' weekly choices in one product query, including inactive records. |
+| `GetOrderableProduct`, `ListOrderableProducts` | Internal. Active producers' weekly products, active by default plus inactive ids explicitly included by Ordering for this cycle. |
 | `ListProducerProductsForReception` | Internal; weekly products including inactive records/producers; never stock |
 | `GetStockProduct`, `ListStockProducts` | Internal metadata queries; mode stock, with producer id/name; stock sale does not require producer active |
 | `LockWeeklyProduct`, `LockStockProduct` | Internal; lock, verify the expected mode and operation-specific active rules, return a snapshot |
@@ -316,11 +317,11 @@ constructor cycle. Stock-only validation does not call Ordering readiness/closur
 
 | Use cases / queries | Actor and rules |
 | --- | --- |
-| `SetPickupWeekday`, `GetPickupWeekday`, `OpenCycle`, `ListCycles` | Existing Manager rules; no weekday default; permanent/provisional setup unchanged |
+| `SetPickupWeekday`, `GetPickupWeekday`, `SuggestPickupDate`, `OpenCycle`, `ListCycles` | Manager. Suggest the first free date on the configured weekday in local time. No weekday default. Validate exceptions under weekly product locks in id order and persist them with the participants and optional permanent weekday in one transaction. |
 | `AddParticipant`, `StopParticipating`, `ParticipateAgain` | Manager; active producer, not sent, preserve cutoff |
 | `SetCutoff`, `CloseProducerNow`, `ClearCutoff` | Manager; existing time bounds and sent guards |
 | `CancelCycle` | Manager; before any send; retain archived orders/lines |
-| `SetProductAvailability` | Own producer; weekly only, before send |
+| `SetProductAvailability` | Own producer, Catalogue or manager before send. A temporary unavailability also hides an explicit inclusion until made available again. |
 | `SetOrderLine`, `RemoveMarkedLine` | Member of the household; existing cutoff/quantity/snapshot rules; archive removals |
 | `GetHouseholdOrder`, `ListMemberCycles` | Own household; link to its Sales base and related baskets after settlement |
 | `SendProducerOrder`, `SendEmptyProducerOrders` | Manager / existing every-minute scheduler; notify totals after commit; reuse settlement |
@@ -573,7 +574,7 @@ All ids are UUID v7; money is integer cents, quantities numeric(10,3), times tim
 | --- | --- |
 | `products` | id, immutable producer_id FK, stock bool, name/unit/price_cents/variable/containers_per_unit?/active; existing positive bounds; no usage marker |
 | `account_roles` | PK(user_id, role); explicit manager/producer/finance values; member remains derived |
-| `cycles`, `cycle_producers`, `product_unavailabilities`, `received_totals` | Existing cycle/cutoff/reception model; weekly-product eligibility enforced through use cases |
+| `cycles`, `cycle_producers`, `product_unavailabilities`, `cycle_product_inclusions`, `received_totals` | Ordering stores only exceptions to the weekly catalogue. Inclusions are keyed by cycle and product, separate from reversible unavailability marks. Member reads, line edits, producer availability and delivery marks use the same eligibility rule. |
 | `orders` | id, cycle_id, household_id, cancelled_at?; unique(cycle_id, household_id); no pickup/charge columns |
 | `order_lines` | Existing weekly snapshot/ordered/allocated/manual/creation fields plus removed_at?; no delivered column; one active line per order/product using a partial unique index |
 | `baskets` | id, household_id, source_order_id?, kind weekly/stock, state, created/validated/cancelled actor/time, validated_total_cents?; source order unique when present; source/household consistency checked at creation |
@@ -624,6 +625,7 @@ All route middleware is backed by Application gate/policy checks against the exp
 
 | Route / area | Page/action and use cases |
 | --- | --- |
+| `GET` and `POST /manage/cycles` | `Manage/Cycles/Index` opens one dialog for date, participants and weekly offer. Submit only the chosen producer ids and changed products (`included_product_ids`, `excluded_product_ids`). Omitting both lists preserves catalogue defaults. |
 | `/cycles/{cycle}/order` and its line mutations | Existing `Orders/Edit` and SetOrderLine; weekly only, references to base/related baskets; archived lines hidden |
 | `/baskets`, `/baskets/{basket}` | `Member/Baskets/Index`, `Member/Baskets/Show`; member's own household, ordered-versus-actual content, validation/collection state and global wallet link |
 | `PUT /baskets/{basket}/collection` | Own-household member action; validated basket only; `MarkBasketCollected`, no financial effect |

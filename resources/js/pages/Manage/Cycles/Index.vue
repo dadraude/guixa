@@ -21,6 +21,7 @@ const props = defineProps<{
     cycles: App.Http.CycleRow[];
     producers: App.Http.ProducerOptionRow[];
     pickupWeekday: number | null;
+    suggestedPickupDate: string | null;
     pendingCollections: Record<string, number>;
 }>();
 const weekdays = [
@@ -300,6 +301,7 @@ function cutoffLabel(value: string | null) {
             :return-focus-to="dialogTrigger"
             :producers="producers"
             :pickup-weekday="pickupWeekday"
+            :suggested-pickup-date="suggestedPickupDate"
             @close="createOpen = false"
         />
         <CycleManageDialog

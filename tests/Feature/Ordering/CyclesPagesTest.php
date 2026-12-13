@@ -2,6 +2,8 @@
 
 use Carbon\CarbonImmutable;
 use Guixa\Catalog\Infrastructure\Persistence\ProducerModel;
+use Guixa\Catalog\Infrastructure\Persistence\ProductModel;
+use Guixa\Ordering\Domain\CooperativeSettings;
 use Guixa\Shared\Domain\Clock;
 use Guixa\Shared\Domain\Role;
 use Illuminate\Support\Facades\DB;
@@ -33,6 +35,129 @@ function cyclesBaker(array $overrides = []): ProducerModel
         'name' => 'Baker', 'active' => true, 'cutoff_days_before' => 3, 'cutoff_time' => '20:00', ...$overrides,
     ]);
 }
+
+function cycleChoice(ProducerModel $producer, string $name, bool $active = true, bool $stock = false): string
+{
+    return ProductModel::query()->create([
+        'name' => $name, 'producer_id' => $producer->id, 'active' => $active, 'stock' => $stock,
+        'unit' => 'piece', 'variable' => false, 'price_cents' => 100,
+    ])->id;
+}
+
+it('offers a free pickup and only weekly choices then opens with the confirmed selection (S94)', function () {
+    $this->app->instance(Clock::class, new FrozenClock('2026-10-22 10:00'));
+    pickupOnSaturdays();
+    $baker = cyclesBaker();
+    $bread = cycleChoice($baker, 'Bread');
+    $cake = cycleChoice($baker, 'Cake', active: false);
+    $roll = cycleChoice($baker, 'Roll');
+    cycleChoice($baker, 'Flour', stock: true);
+    cycleChoice($baker, 'Sugar', active: false, stock: true);
+    $manager = accountWith(Role::Manager);
+    $this->actingAs($manager)->get('/manage/cycles')->assertInertia(fn (Assert $page) => $page
+        ->where('suggestedPickupDate', '2026-10-24')
+        ->where('producers.0.id', $baker->id)
+        ->has('producers.0.products', 3)
+        ->where('producers.0.products.0.id', $bread)
+        ->where('producers.0.products.0.active', true)
+        ->where('producers.0.products.1.id', $cake)
+        ->where('producers.0.products.1.active', false)
+        ->where('producers.0.products.1.unit', 'piece')
+        ->where('producers.0.products.2.id', $roll));
+
+    $this->actingAs($manager)->post('/manage/cycles', [
+        'pickup_date' => '2026-10-24', 'producer_ids' => [$baker->id],
+        'included_product_ids' => [$cake], 'excluded_product_ids' => [$roll],
+    ])->assertRedirect('/manage/cycles')->assertSessionHasNoErrors();
+    $cycle = DB::table('cycles')->sole()->id;
+    $this->assertDatabaseHas('products', ['id' => $cake, 'active' => false]);
+    $this->assertDatabaseHas('products', ['id' => $roll, 'active' => true]);
+    $this->assertDatabaseHas('cycle_product_inclusions', ['cycle_id' => $cycle, 'product_id' => $cake]);
+    $this->assertDatabaseHas('product_unavailabilities', ['cycle_id' => $cycle, 'product_id' => $roll]);
+    $this->actingAs($manager)->get('/manage/cycles')->assertInertia(fn (Assert $page) => $page
+        ->where('suggestedPickupDate', '2026-10-31'));
+
+    $member = accountWith(Role::Member);
+    $this->actingAs($member)->get("/cycles/{$cycle}/order")->assertInertia(fn (Assert $page) => $page
+        ->has('order.producers.0.products', 2)
+        ->where('order.producers.0.products.0.id', $bread)
+        ->where('order.producers.0.products.1.id', $cake));
+    $this->actingAs($member)->put("/cycles/{$cycle}/order/lines/{$cake}", ['quantity' => '2'])->assertSessionHasNoErrors();
+    $this->actingAs($member)->put("/cycles/{$cycle}/order/lines/{$roll}", ['quantity' => '1'])->assertSessionHasErrors('domain');
+    $sameRoll = strtoupper($roll);
+    $this->actingAs($member)->put("/cycles/{$cycle}/order/lines/{$sameRoll}", ['quantity' => '1'])->assertSessionHasErrors('domain');
+    expect(DB::table('order_lines')->pluck('product_id')->all())->toBe([$cake]);
+});
+
+it('keeps an included product out of weekly orders if it becomes stock before first use (R3, S94)', function () {
+    pickupOnSaturdays();
+    $baker = cyclesBaker();
+    $cake = cycleChoice($baker, 'Cake', active: false);
+    $manager = accountWith(Role::Manager);
+    $this->actingAs($manager)->post('/manage/cycles', [
+        'pickup_date' => upcoming()->toDateString(), 'producer_ids' => [$baker->id],
+        'included_product_ids' => [$cake],
+    ])->assertSessionHasNoErrors();
+    $cycle = DB::table('cycles')->sole()->id;
+    $this->actingAs($manager)->put("/catalogue/products/{$cake}/classification", ['stock' => true])->assertSessionHasNoErrors();
+    $this->assertDatabaseHas('products', ['id' => $cake, 'stock' => true]);
+    $member = accountWith(Role::Member);
+    $this->actingAs($member)->get("/cycles/{$cycle}/order")
+        ->assertInertia(fn (Assert $page) => $page->has('order.producers.0.products', 0));
+    $this->actingAs($member)->put("/cycles/{$cycle}/order/lines/{$cake}", ['quantity' => '1'])->assertSessionHasErrors('domain');
+    $this->assertDatabaseCount('order_lines', 0);
+});
+
+it('rolls back both choices and participants when saving the permanent weekday fails (R4a, R4c, S95)', function () {
+    $baker = cyclesBaker();
+    $bread = cycleChoice($baker, 'Bread');
+    $cake = cycleChoice($baker, 'Cake', active: false);
+    $settings = Mockery::mock(CooperativeSettings::class);
+    $settings->shouldReceive('pickupWeekday')->andReturnNull();
+    $settings->shouldReceive('changePickupWeekday')->once()->andThrow(new RuntimeException('Settings write failed'));
+    $this->app->instance(CooperativeSettings::class, $settings);
+    $this->withoutExceptionHandling();
+
+    expect(fn () => $this->actingAs(accountWith(Role::Manager))->post('/manage/cycles', [
+        'pickup_date' => upcoming()->toDateString(), 'pickup_weekday' => 6, 'permanent' => '1',
+        'producer_ids' => [$baker->id], 'included_product_ids' => [$cake], 'excluded_product_ids' => [$bread],
+    ]))->toThrow(RuntimeException::class, 'Settings write failed');
+
+    $this->assertDatabaseCount('cycles', 0);
+    $this->assertDatabaseCount('cycle_producers', 0);
+    $this->assertDatabaseCount('cycle_product_inclusions', 0);
+    $this->assertDatabaseCount('product_unavailabilities', 0);
+});
+
+it('refuses stock and foreign choices without creating a partial cycle or changing the weekday (S95)', function (string $choice) {
+    $baker = cyclesBaker();
+    $bread = cycleChoice($baker, 'Bread');
+    $invalid = match ($choice) {
+        'stock' => cycleChoice($baker, 'Stock', active: false, stock: true),
+        'other' => cycleChoice(cyclesBaker(['name' => 'Other']), 'Cake', active: false),
+        'active' => cycleChoice($baker, 'Active'),
+        'missing' => fake()->uuid(),
+    };
+    $this->actingAs(accountWith(Role::Manager))->from('/manage/cycles')->post('/manage/cycles', [
+        'pickup_date' => upcoming()->toDateString(), 'pickup_weekday' => 6, 'permanent' => '1',
+        'producer_ids' => [$baker->id], 'included_product_ids' => [$invalid], 'excluded_product_ids' => [$bread],
+    ])->assertSessionHasErrors(['domain' => __('errors.InvalidCycleProductSelection')]);
+
+    $this->assertDatabaseCount('cycles', 0);
+    $this->assertDatabaseCount('cycle_producers', 0);
+    $this->assertDatabaseCount('product_unavailabilities', 0);
+    $this->assertDatabaseCount('cycle_product_inclusions', 0);
+    expect(DB::table('cooperative_settings')->value('pickup_weekday'))->toBeNull();
+})->with(['stock', 'other', 'active', 'missing']);
+
+it('requires lists of distinct product ids for the cycle exceptions (S95)', function () {
+    $id = fake()->uuid();
+    $this->actingAs(accountWith(Role::Manager))->post('/manage/cycles', [
+        'pickup_date' => upcoming()->toDateString(), 'pickup_weekday' => 6, 'permanent' => '0',
+        'included_product_ids' => ['not-an-id'], 'excluded_product_ids' => [$id, $id],
+    ])->assertSessionHasErrors(['included_product_ids.0', 'excluded_product_ids.1']);
+    $this->assertDatabaseCount('cycles', 0);
+});
 
 it('keeps the cycle and settings pages to managers', function (string $method, string $uri) {
     $baker = cyclesBaker();

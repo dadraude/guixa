@@ -74,6 +74,20 @@ final class EloquentProductRepository implements ProductRepository
         return array_values($items);
     }
 
+    public function weeklyForProducers(array $producerIds): array
+    {
+        $products = ProductModel::query()
+            ->whereIn('producer_id', $producerIds)
+            ->where('stock', false)
+            ->orderByRaw('lower(name)')
+            ->orderBy('id')
+            ->get()
+            ->map(fn (ProductModel $model) => $this->toDomain($model))
+            ->all();
+
+        return array_values($products);
+    }
+
     public function listStock(): array
     {
         $items = ProductModel::query()->where('stock', true)

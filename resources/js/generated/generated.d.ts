@@ -256,6 +256,12 @@ readonly products: App.Http.ProducerProductTotalRow[],
 export type ProducerOptionRow = {
 readonly id: string,
 readonly name: string,
+readonly products: {
+id: string,
+name: string,
+unit: string,
+active: boolean,
+}[],
 };
 export type ProducerProductRow = {
 readonly id: string,

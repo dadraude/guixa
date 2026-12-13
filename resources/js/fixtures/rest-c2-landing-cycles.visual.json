@@ -654,7 +654,7 @@
             },
             "root": ".reference-style",
             "panels": "#main-content",
-            "content": "dialog.manager-dialog[open] h2,dialog.manager-dialog[open] p,dialog.manager-dialog[open] label,dialog.manager-dialog[open] legend,dialog.manager-dialog[open] button,dialog.manager-dialog[open] .text-destructive",
+            "content": "dialog.manager-dialog[open] h2,dialog.manager-dialog[open] p,dialog.manager-dialog[open] label,dialog.manager-dialog[open] legend,dialog.manager-dialog[open] button,dialog.manager-dialog[open] .text-destructive,dialog.manager-dialog[open] h3,dialog.manager-dialog[open] summary",
             "fonts": ["16px Nunito Variable"],
             "focus": [],
             "noFocusReason": "Each state names its own focus list or reason.",
@@ -667,6 +667,9 @@
                     "ready": "body[data-visual-ready]",
                     "settled": [".reference-style"],
                     "checks": {
+                        "root": "dialog.manager-dialog[open]",
+                        "panels": "dialog.manager-dialog[open]",
+                        "content": "h2,h3,p,label,input:not([type=\"hidden\"]),legend,summary,button,.text-destructive,.text-muted-foreground",
                         "assertions": [
                             {
                                 "selector": ".reference-style.landing",
@@ -717,13 +720,44 @@
                                     "data-ev-dialog-requests": "0",
                                     "data-ev-dialog-bg": "rgb(255, 250, 240)",
                                     "data-ev-dialog-ink": "rgb(44, 44, 43)",
-                                    "data-ev-dialog-border": "rgb(216, 215, 209)"
+                                    "data-ev-dialog-border": "rgb(216, 215, 209)",
+                                    "data-ev-weekly-defaults": "true",
+                                    "data-ev-cycle-inclusion": "cake",
+                                    "data-ev-cycle-exclusion": "bread"
                                 }
+                            },
+                            {
+                                "selector": "dialog[open] label:has(input[type=\"checkbox\"])",
+                                "count": 13,
+                                "minHeight": 44,
+                                "minWidth": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] summary",
+                                "count": 3,
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"open-cycle\"]",
+                                "text": "Inicia el cicle",
+                                "count": 1
+                            },
+                            {
+                                "selector": "dialog[open] input[type=\"search\"]",
+                                "count": 1,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "dialog[open] .text-muted-foreground",
+                                "contrast": 4.5
                             }
                         ],
                         "focus": [
                             "dialog.manager-dialog[open] input:not([type=\"hidden\"])",
-                            "dialog.manager-dialog[open] button:not([disabled])"
+                            "dialog.manager-dialog[open] button:not([disabled])",
+                            "dialog.manager-dialog[open] summary"
                         ]
                     },
                     "cases": [
@@ -741,6 +775,11 @@
                             "width": 1280,
                             "mode": "light",
                             "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
                         }
                     ]
                 },
@@ -752,6 +791,9 @@
                     "ready": "body[data-visual-ready]",
                     "settled": [".reference-style"],
                     "checks": {
+                        "root": "dialog.manager-dialog[open]",
+                        "panels": "dialog.manager-dialog[open]",
+                        "content": "h2,h3,p,label,input:not([type=\"hidden\"]),legend,summary,button,.text-destructive,.text-muted-foreground",
                         "assertions": [
                             {
                                 "selector": ".reference-style.landing",
@@ -802,13 +844,44 @@
                                     "data-ev-dialog-requests": "0",
                                     "data-ev-dialog-bg": "rgb(36, 42, 41)",
                                     "data-ev-dialog-ink": "rgb(242, 240, 233)",
-                                    "data-ev-dialog-border": "rgb(79, 90, 93)"
+                                    "data-ev-dialog-border": "rgb(79, 90, 93)",
+                                    "data-ev-weekly-defaults": "true",
+                                    "data-ev-cycle-inclusion": "cake",
+                                    "data-ev-cycle-exclusion": "bread"
                                 }
+                            },
+                            {
+                                "selector": "dialog[open] label:has(input[type=\"checkbox\"])",
+                                "count": 13,
+                                "minHeight": 44,
+                                "minWidth": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] summary",
+                                "count": 3,
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"open-cycle\"]",
+                                "text": "Inicia el cicle",
+                                "count": 1
+                            },
+                            {
+                                "selector": "dialog[open] input[type=\"search\"]",
+                                "count": 1,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "dialog[open] .text-muted-foreground",
+                                "contrast": 4.5
                             }
                         ],
                         "focus": [
                             "dialog.manager-dialog[open] input:not([type=\"hidden\"])",
-                            "dialog.manager-dialog[open] button:not([disabled])"
+                            "dialog.manager-dialog[open] button:not([disabled])",
+                            "dialog.manager-dialog[open] summary"
                         ]
                     },
                     "cases": [
@@ -821,6 +894,16 @@
                             "width": 1280,
                             "mode": "dark",
                             "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 200
                         }
                     ]
                 },

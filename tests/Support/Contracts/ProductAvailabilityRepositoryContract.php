@@ -22,6 +22,22 @@ trait ProductAvailabilityRepositoryContract
     protected function referencedRowsExist(): void {}
 
     #[Test]
+    public function explicitly_included_products_stay_local_to_the_cycle_and_survive_availability_changes(): void
+    {
+        $this->referencedRowsExist();
+        $repository = $this->repository();
+        $repository->includeInactive(self::CYCLE_A, self::JAM);
+        $repository->includeInactive(self::CYCLE_A, self::JAM);
+        $repository->markUnavailable(self::CYCLE_A, self::JAM);
+        $this->assertSame([self::JAM], $repository->includedIn(self::CYCLE_A));
+        $this->assertSame([self::JAM], $repository->unavailableIn(self::CYCLE_A));
+        $repository->markAvailable(self::CYCLE_A, self::JAM);
+        $this->assertSame([self::JAM], $repository->includedIn(self::CYCLE_A));
+        $this->assertSame([], $repository->unavailableIn(self::CYCLE_A));
+        $this->assertSame([], $repository->includedIn(self::CYCLE_B));
+    }
+
+    #[Test]
     public function every_product_is_available_until_it_is_marked(): void
     {
         $this->referencedRowsExist();

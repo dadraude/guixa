@@ -2,9 +2,14 @@
 
 namespace Guixa\Ordering\Domain;
 
-/** The products a producer marked unavailable in a cycle (R3c). Everything else is available. */
+/** Cycle exceptions to the weekly catalogue (R3c, R4a). An unavailability takes precedence over an inclusion. */
 interface ProductAvailabilityRepository
 {
+    public function includeInactive(string $cycleId, string $productId): void;
+
+    /** @return list<string> inactive weekly products explicitly included at opening */
+    public function includedIn(string $cycleId): array;
+
     /** Marking a product that is already unavailable changes nothing. */
     public function markUnavailable(string $cycleId, string $productId): void;
 

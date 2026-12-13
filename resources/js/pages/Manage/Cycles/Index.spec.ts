@@ -49,8 +49,9 @@ describe('manager cycles', () => {
                         ],
                     },
                 ],
-                producers: [{ id: 'baker', name: 'Forn' }],
+                producers: [{ id: 'baker', name: 'Forn', products: [] }],
                 pickupWeekday: 6,
+                suggestedPickupDate: '2026-11-14',
                 pendingCollections: {},
             },
             global: { plugins: [{ install: installTranslations }] },
@@ -116,8 +117,9 @@ describe('manager cycles', () => {
                     ],
                 },
             ],
-            producers: [{ id: 'grower', name: 'Hort' }],
+            producers: [{ id: 'grower', name: 'Hort', products: [] }],
             pickupWeekday: 6,
+            suggestedPickupDate: '2026-11-14',
             pendingCollections: { cycle: 2 },
         });
         installTranslations(app);
@@ -154,10 +156,11 @@ describe('manager cycles', () => {
                 },
             ],
             producers: [
-                { id: 'baker', name: 'Forn' },
-                { id: 'grower', name: 'Hort' },
+                { id: 'baker', name: 'Forn', products: [] },
+                { id: 'grower', name: 'Hort', products: [] },
             ],
             pickupWeekday: 6,
+            suggestedPickupDate: '2026-11-14',
             pendingCollections: {},
         });
         installTranslations(app);
@@ -189,8 +192,9 @@ describe('manager cycles', () => {
                     ],
                 },
             ],
-            producers: [{ id: 'grower', name: 'Hort' }],
+            producers: [{ id: 'grower', name: 'Hort', products: [] }],
             pickupWeekday: 6,
+            suggestedPickupDate: '2026-11-14',
             pendingCollections: {},
         });
         installTranslations(app);
@@ -231,6 +235,7 @@ describe('manager cycles', () => {
             ],
             producers: [],
             pickupWeekday: 6,
+            suggestedPickupDate: '2026-11-14',
             pendingCollections: {},
         });
         installTranslations(app);

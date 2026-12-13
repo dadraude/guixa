@@ -22,23 +22,23 @@ final class CatalogProductCatalog implements ProductCatalog
         private readonly LockWeeklyProduct $lockWeeklyProduct,
     ) {}
 
-    public function lockWeekly(string $productId): ?OrderableProduct
+    public function lockWeekly(string $productId, ?bool $expectedActive = null): ?OrderableProduct
     {
-        $product = ($this->lockWeeklyProduct)($productId);
+        $product = ($this->lockWeeklyProduct)($productId, $expectedActive);
 
         return $product === null ? null : $this->translate($product);
     }
 
-    public function orderable(string $productId): ?OrderableProduct
+    public function orderable(string $productId, array $includedIds = []): ?OrderableProduct
     {
-        $product = ($this->getOrderableProduct)($productId);
+        $product = ($this->getOrderableProduct)($productId, $includedIds);
 
         return $product === null ? null : $this->translate($product);
     }
 
-    public function orderableOf(string $producerId): array
+    public function orderableOf(string $producerId, array $includedIds = []): array
     {
-        return array_map($this->translate(...), ($this->listOrderableProducts)($producerId));
+        return array_map($this->translate(...), ($this->listOrderableProducts)($producerId, $includedIds));
     }
 
     public function allOf(string $producerId): array

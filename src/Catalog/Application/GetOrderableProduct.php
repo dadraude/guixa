@@ -7,7 +7,7 @@ use Guixa\Catalog\Domain\ProductRepository;
 
 /**
  * Internal query: other contexts use it through their own ports, so it takes no actor.
- * Catalog's part of R3: the product is active and so is its producer. Availability in a cycle belongs to Ordering.
+ * Ordering supplies the cycle's explicit inclusions. A producer must always be active (R3).
  */
 final class GetOrderableProduct
 {
@@ -16,11 +16,12 @@ final class GetOrderableProduct
         private readonly ProducerRepository $producers,
     ) {}
 
-    public function __invoke(string $productId): ?OrderableProductData
+    /** @param list<string> $includedIds */
+    public function __invoke(string $productId, array $includedIds = []): ?OrderableProductData
     {
         $product = $this->products->get($productId);
 
-        if ($product === null || $product->isStock() || ! $product->isActive()) {
+        if ($product === null || ! $product->isOfferedWeekly($includedIds)) {
             return null;
         }
 

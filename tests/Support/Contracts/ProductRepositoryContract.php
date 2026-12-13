@@ -22,6 +22,25 @@ trait ProductRepositoryContract
     }
 
     #[Test]
+    public function it_reads_weekly_choices_for_the_requested_producers_in_name_and_id_order(): void
+    {
+        $repository = $this->repository();
+        $first = $this->newProducerId();
+        $second = $this->newProducerId();
+        $cake = $this->product($repository, $first, 'Cake');
+        $cake->deactivate();
+        $bread = $this->product($repository, $second, 'bread');
+        $stock = $this->product($repository, $second, 'Flour');
+        foreach ([$cake, $bread, $stock, $this->product($repository, $this->newProducerId())] as $product) {
+            $repository->add($product);
+        }
+        $repository->setClassification($stock->id, true);
+
+        $this->assertSame([$bread->id, $cake->id], array_column($repository->weeklyForProducers([$first, $second]), 'id'));
+        $this->assertSame([], $repository->weeklyForProducers([]));
+    }
+
+    #[Test]
     public function it_reclassifies_only_the_mode_and_deletes_an_unused_record(): void
     {
         $repository = $this->repository();

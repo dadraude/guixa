@@ -165,6 +165,7 @@ preserves; implement changed behavior through T52–T68; T69–T76 are the 2026-
 | T83 | <a id="t83"></a>[Implement approved light cooperative landing](tasks/landing.md#t83) | Plan: Public Welcome landing direction | — |
 | T84 | <a id="t84"></a>[Aplicar la identitat de la landing al pilot d’Estoc de gestió](tasks/landing-style-pilot.md#t84) | Pla: llenguatge visual de la portada; regressió parcial 001 R25/R27/R28/R28a, S23/S71/S93; permisos 003 R4 | — (base integrada; sense autorització d’execució) |
 | T85 | <a id="t85"></a>[Aplicar la identitat de la landing a les comandes del membre](tasks/landing-orders.md#t85) | Pla: llenguatge visual de la portada, fase 2; regressió parcial 001 R3b, R4b, R7–R10, R23a, R35; S2/S4/S32/S33/S37/S48/S49 | T84 (integrada). Estat: integrada (PR #413); decisió B aprovada (2026-11-13) |
+| T86 | <a id="t86"></a>[Open a cycle with its weekly offer](ordering.md#cycles-and-visibility) in one confirmation. Verify stock exclusion, cycle-local inclusions, ordering and delivery. | R3, R3b, R3c, R4, R4a, R4c, S94–S95 | T11, T15, T19 |
 
 ## Linear mapping — 2026-11-05 audit tasks
 

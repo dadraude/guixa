@@ -32,7 +32,8 @@ Catalog, cycles and cutoffs, ordering, sending orders to producers and what prod
 - **R2** Acting as a producer, an account cannot see or edit another producer's products. Its own
   stock products are read-only (R25b). An account also linked to a household can consult the
   cooperative's stock catalogue as a member (R25c); a manager administers stock products (R25).
-- **R3** Only weekly products that are active and available in the cycle (R3c), of producers
+- **R3** Only weekly products that are active in the catalogue or explicitly included for this cycle
+  (R4a), and available in the cycle (R3c), of active producers
   participating in it, can be ordered. Stock products never appear in the weekly order selector,
   and attempts to add them to an order are rejected even if their producer participates.
 - **R3a** Only a manager deactivates or reactivates a producer. A deactivated producer loses the producer
@@ -42,12 +43,13 @@ Catalog, cycles and cutoffs, ordering, sending orders to producers and what prod
   its stock products: the manager can still sell their remaining stock while the product is active
   (R20).
 - **R3b** While a producer order is not sent, a line whose product is not orderable in its cycle (the
-  product is deactivated, or unavailable in the cycle) stays in the order, marked *will not be delivered*.
+  product is inactive without a cycle inclusion, or unavailable in the cycle) stays in the order, marked *will not be delivered*.
   Members see the mark and can remove the line. The mark disappears if the product becomes orderable
   again before the order is sent; a line a member already removed does not come back. Marked lines are
   never sent to the producer (R12a), never received and never charged.
-- **R3c** Each active weekly product is available in every cycle by default. While its producer order is not sent,
-  the producer can mark a product unavailable in a cycle and available again; it cannot be newly ordered
+- **R3c** Each active weekly product is available in every cycle by default. An inactive weekly product
+  included at opening has the same availability controls in that cycle alone. While its producer order is not sent,
+  the producer, Catalogue or manager can mark either unavailable in a cycle and available again; it cannot be newly ordered
   in that cycle while unavailable. This per-cycle availability does not apply to stock products.
 
 ### Cycles and cutoffs
@@ -60,7 +62,17 @@ Catalog, cycles and cutoffs, ordering, sending orders to producers and what prod
   basket uses its own source order plus any stock/returns added to that basket; validation charges
   that basket (R22), while collection has no financial effect (R23b). Independent stock baskets
   need no cycle (R19).
-- **R4a** When opening a cycle, the manager picks which active producers participate. Until the cycle is
+- **R4a** When opening a cycle, the manager picks which active producers participate. Where a weekday
+  is configured, suggest the first free future pickup on it and allow the manager to change the date.
+  For each selected producer show its weekly products by name, then id, with active ones preselected
+  and inactive ones identified and unchecked. The manager can remove or restore any selection and
+  include inactive weekly products just for this cycle. Stock products are never offered or accepted.
+  Removing a producer drops its choices. A producer can participate with no products, and the manager
+  can still open an empty cycle (R12a). Confirming opens the cycle with its participants, exclusions
+  and special inclusions together. Cancelling the form or submitting invalid choices changes nothing.
+  A product exception must still match its weekly classification, catalogue status and a selected
+  producer at confirmation. Exceptions leave the catalogue and other cycles unchanged. Products
+  without exceptions follow the live catalogue (R3b, R3c). Until the cycle is
   settled (R18), a manager can make more producers participate. A cycle is *open* for members while at
   least one participating producer in it is open (R8).
 - **R4b** A manager can cancel a cycle while no producer order of the cycle has been sent. Its weekly
@@ -174,6 +186,21 @@ Then the 0.5 loaf and the 0.0005 kg are rejected and the 0.250 kg line is added
 And setting the apples to 0 removes the line.
 
 ### Cycles and visibility
+
+**S94 — Choose the weekly offer at opening** (R3, R3b, R3c, R4, R4a)
+Given a baker with two active weekly breads, an inactive weekly cake and stock flour
+When a manager selects the baker for the next free pickup
+Then both breads are selected, the cake can be added and the flour is absent
+When the manager removes one bread, adds the cake and confirms
+Then members can order the other bread and cake in this cycle and both breads alone in a default cycle
+And the cake remains inactive in the catalogue, follows availability changes before sending
+and counts towards delivery when ordered and available.
+
+**S95 — Reject an invalid opening as a whole** (R3, R4a, R4c)
+Given a manager opening a cycle with a permanent pickup weekday and a selected producer
+When an exception names a stock product, an unknown product, a product with changed activation
+or a product of an unselected producer
+Then the opening fails and no cycle, product choice or weekday is saved.
 
 **S6 — Cutoff override** (R5, R6)
 Given the baker's default cutoff is 3 days before pickup at 20:00

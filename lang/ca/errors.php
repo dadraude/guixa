@@ -87,6 +87,7 @@ return [
     'ProducerOrderSent' => 'La comanda d’aquest productor ja s’ha enviat i no es pot modificar.',
     'NotEnoughStock' => 'No hi ha prou estoc disponible per a aquesta quantitat.',
     'ProductNotOrderable' => 'Aquest producte no està disponible per demanar.',
+    'InvalidCycleProductSelection' => 'La selecció ja no coincideix amb els productes setmanals dels productors triats. Revisa-la abans d’iniciar el cicle.',
     'ReturnItemNotFound' => 'No s’ha trobat aquest article retornable.',
     'RoleAlreadyHeld' => 'Aquest compte ja té aquest rol.',
     'RoleNotHeld' => 'Aquest compte ja no té aquest rol.',

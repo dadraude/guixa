@@ -56,6 +56,8 @@ export const checkedFiles = [
     'pages/Catalogue/Producers/WeeklyProduct/Edit.vue',
     'components/ProductAdministrationActions.vue',
     'pages/Manage/Cycles/Index.vue',
+    'pages/Manage/Cycles/CycleCreateDialog.vue',
+    'components/manager/CycleProductPicker.vue',
     'pages/Manage/Cycles/Show.vue',
     'pages/Manage/Settings.vue',
     'pages/Manage/Stock/Index.vue',
