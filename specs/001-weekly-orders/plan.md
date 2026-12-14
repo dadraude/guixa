@@ -337,6 +337,144 @@ and clock ports remain, with a Sales port replacing the pickup-facing Stock/Wall
 retains derived-before-send/stored-after-send not-delivered marks (D9); empty sent orders still
 validate/distribute through the scheduler and common settlement (D10).
 
+#### 2026-12-14 Step-by-step cycle opening
+
+Covers the amended R4a and S94, S96–S99 (`history/2026-12-14T11-56-10.598Z-*.md`). Keep the
+`OpenCycle` command, its transaction and `validateProducts` unchanged; the change adds a read model,
+one persisted fact and a stepped UI over the existing exclusions/inclusions.
+
+**Choice record (the gap).** R4a preselects the products *chosen* for a producer in the reference cycle,
+regardless of later R3c unavailability. Today the opening exclusions and a later R3c mark share
+`product_unavailabilities`, and the offer follows the live catalogue, so "chosen at opening" cannot be
+derived (a product inactive at that opening but active now would look chosen). Options:
+
+1. **`cycle_producer_offers` table** `(cycle_id, product_id)`, primary key on both, one row per weekly
+   product chosen for a participant when it joined, written by `OpenCycle` and `AddParticipant`.
+   A participant with no rows and a `cycle_producers` row is a legitimate "chose nothing".
+2. **Origin column** on `product_unavailabilities` (`opening` / `producer`) plus a "chosen" flag on
+   inclusions. Cannot record active products left selected, so inactive-then-active products stay
+   ambiguous; rejected.
+3. **Snapshot of the chosen set as a JSON column** on `cycle_producers`. One write, but no foreign keys,
+   no cascade when a product is deleted and awkward to assert in contract tests.
+
+Recommended: option 1. It states the fact directly, keeps R3b/R3c derivation untouched (the offer still
+follows the live catalogue) and fits the repository contract tests. `Cycle` gains no behaviour; the
+record is written through a small `CycleOfferRepository` port (Eloquent plus in-memory, one contract
+trait) called from the same transaction as `addParticipant`. `AddParticipant` gains optional
+`$includedProductIds` / `$excludedProductIds` with the same validation, so a later-added producer records
+its choice too (R4a); without them it records every active weekly product.
+
+**Cycles opened before this change (decided 2026-12-14, backfill).** The migration writes, for each
+existing participant, the active weekly products that are not in `product_unavailabilities`, plus its
+`cycle_product_inclusions`. Reference cycles then behave as if the record always existed. Accepted
+approximation: an R3c mark made after opening reads as an opening exclusion, and a product inactive
+then and active now reads as chosen; the next opening corrects both. Rejected: no backfill (the first
+opening would ignore past exclusions and need a marker column) and backfilling only the latest cycle.
+
+**Read use case.** `PrepareCycleOpening` (Manager gate `manage`), returning `CycleOpeningData`:
+`referenceCycleId` or null, `suggestedPickupDate`, `weekday`, and per active producer `{id, name,
+preselected, products: [{id, name, unit, active, selected, new}]}` ordered by name then id. It needs
+`CycleRepository::latestNotCancelled()` (latest pickup date, cancelled ones excluded, ties impossible
+under R4) and `CycleOfferRepository::chosenFor(cycleId)`. Rules, each from R4a: `preselected` = the
+producer has a `cycle_producers` row in the reference cycle (stopped included) and is still active;
+products are the producer's weekly products only (no stock; a chosen product no longer weekly is
+dropped); with a participation, `selected` = chosen and active, `new` = active and not chosen,
+inactive products are `selected=false`; without one, `selected` = active and `new=false`. With no
+reference cycle nothing is preselected. `AddParticipant`'s form uses a sibling query
+`PrepareParticipant(cycleId, producerId)` that calls the same selector with `excludeCycleId = cycleId`
+(the reference is the latest other cycle), so the rule lives in one class `ProductPreselection`.
+The cycle opened by the flow itself cannot be the reference as it does not exist yet.
+
+**Snapshot semantics.** The controller calls `PrepareCycleOpening` once, when the dialog's page props
+load, and passes the result as props; the date step re-queries only `SuggestPickupDate`'s existing
+output when the manager changes the date client-side from the already loaded weekday, so the reference
+cycle never changes during the flow. Opening the dialog again reloads the props (Inertia partial reload
+of `opening`). The existing `Index` props (`CycleController.php:29-50`) keep `producers`; the
+`opening` prop is lazy and loaded when the dialog opens, so the list page does not pay for it.
+
+**Confirmation.** The client derives, per selected producer, `excludedProductIds` = active weekly products
+unselected and `includedProductIds` = inactive weekly products selected, and posts them to the existing
+`CycleController@store` validation and `OpenCycle`; nothing the preselection computes is trusted by the
+server, which revalidates (S95). Unselecting a *new* active product is an exclusion, like any other.
+Removed producers send no choices (R4a). The inline validation in `store` is unchanged, so S95 holds.
+
+**Vue structure.** Recommend a stepper inside the existing `CycleCreateDialog` (Dialog on wide screens,
+the `Sheet` primitive as a full-height bottom sheet below the `sm` breakpoint) rather than a new page:
+the dialog already owns the form state, mount point (`Index.vue:299`) and T27 styling, and a page would
+add a route and a second Inertia visit for a flow that saves nothing until the end. Steps are plain
+components, no stepper primitive is added: `CycleOpeningDateStep` (date, weekday if missing, producer
+checkboxes), one `CycleOpeningProducerStep` per selected producer (search, select all/none, product
+checkbox list with *inactive* and *new* `Badge`s, previous/next) and `CycleOpeningSummary`. State lives
+in one composable `useCycleOpening(props)`: `step` index, `selectedProducers`, `choices` keyed by producer
+(`Set` of product ids) and `search` per step (client-only; it filters the displayed list and never
+mutates `choices`). *Select all* adds every active product of the producer, *select none* clears it, both
+ignoring the search. Removing a producer deletes its `choices` entry; selecting it again re-seeds from
+the preselection props, which satisfies "starts from its preselection". Changing the date or producers
+keeps the entries of producers still selected. Rework `CycleProductPicker` into the per-producer list
+(drop the global search and per-producer groups, which the step supersedes); keep it a presentational
+component so `rest-c2-landing-cycles.visual.json` and the `pilotTheme`/`app.css` rules from 005 T27 apply
+to the new steps; coordinate the files with T27's owner and rerun that probe. Controls are at least
+44 px, the list scrolls inside the sheet, labels wrap, and next/previous and the producer's name stay
+visible (sticky footer) at 375 px.
+
+**Add producer to an open cycle.** The existing add-producer form on the cycles page is reused by
+mounting the same `CycleOpeningProducerStep` for one producer, fed by `PrepareParticipant`; the date
+and summary steps are omitted. Verify the current form location in `Index.vue` before the task starts.
+
+**Authorization.** Both read use cases and the existing commands use the `manage` gate; no new
+permission. Non-managers get 403 from the controller as for the other cycle routes.
+
+**Translations.** New static text (step titles, *Select all*, *Select none*, *New*, *Inactive*, search
+placeholder, next/previous/summary/confirm labels, empty-producer and empty-cycle messages) goes in
+`lang/ca.json` with English source keys; `ca` is the only shipped locale (see Translations), so there
+is no `es` file. The architecture translation test covers it.
+
+**Tests.** TDD, per scenario:
+- Application (`tests/Application/Ordering/CycleOpeningTest.php`, new `CycleOpeningPreselectionTest.php`):
+  S96 through `PrepareCycleOpening` with in-memory ports (stopped producer counts, later reference
+  date, inactive producer not preselected, no reference cycle, cancelled cycle ignored, chosen product no
+  longer weekly dropped); `OpenCycle`/`AddParticipant` record the chosen set; S94 start state; S95 stays
+  green; `PrepareParticipant` excludes the cycle itself. Contract test for `CycleOfferRepository`
+  (in-memory and Eloquent).
+- Feature (`tests/Feature/Ordering/CyclesPagesTest.php`): `opening` props shape, 403 for non-managers,
+  one reference read per page load, store with exclusions/inclusions unchanged.
+- Vitest (`CycleCreateDialog.spec.ts`, new step specs): S97 (search keeps selections, select none/all
+  ignore search, inactive stays unchecked, next/previous keep choices), S98 (summary mirrors choices,
+  date/producer changes, removed then re-selected producer reseeds, cancel posts nothing, confirm
+  payload equals the summary). Constitution: scenarios are tested at Application level; S97–S99 are UI
+  behaviours with no use-case seam, so Vitest and the visual runner are their level.
+- S99: visual runner at 375 px in measurement mode (no horizontal overflow, 44 px targets, sticky
+  footer reachable) on date step, a 30-product producer step and the summary; no screenshots unless
+  a measurement fails.
+
+**DemoSeeder.** Open the three cycles as today, then make the latest cycle's baker participation record
+a varied choice: one baker bread left out, the inactive cake included (already index 2), one grocer with
+no products, and one active product added to the catalogue after it (so the next opening shows a *new*
+product), keeping the existing single unavailability. `DemoSeederTest` asserts the recorded choices and
+that `PrepareCycleOpening` returns the baker preselected with one unchecked bread, one *new* product and
+the cake inactive. Also record that seeding goes through `OpenCycle`, so no direct inserts.
+
+**Verification of readiness.** Behavior: Ready (R4a, S94–S99, glossary). Decisions: backfill of pre-existing
+cycles decided (2026-12-14); no open question. Design: this subsection, UI states from R4a text
+only (no mock-up; visual approval of the stepper layout is requested before implementation). Paths:
+existing files above verified on origin/main; `PrepareCycleOpening`, `PrepareParticipant`,
+`ProductPreselection`, `CycleOfferRepository`, `cycle_producer_offers` and the step components are
+planned. External prerequisites: none.
+
+**Proposed task cuts** (not added to `tasks.md`; next free id T87; T86's title "in one confirmation" is
+reconciled there later, as the confirmation now follows the steps):
+1. **T87 Record the chosen offer** (S94, S95, S96 via the Application seam; R3c, R4a): migration,
+   `CycleOfferRepository` (contract, both implementations), `OpenCycle` and `AddParticipant` write it,
+   plus the pre-existing-cycles decision applied. Depends on T86 (the opening command). Size M.
+2. **T88 Prepare the opening** (S96, S94; R4a): `PrepareCycleOpening`, `PrepareParticipant`,
+   `latestNotCancelled`, `opening` props and 403 test. Depends on T87 (it reads the record). Size M.
+3. **T89 Step through the opening** (S94, S97, S98; R4a, R4c): stepper in `CycleCreateDialog`, per-producer
+   steps, summary and payload mapping, translations. Depends on T88 (props) and on 005 T27's styling being
+   on main (already merged). Size L; split date/producer step and producer step/summary if over a day.
+4. **T90 Open and add on a phone** (S99, S51; R4a): sheet layout at 375 px, measurement check, and the
+   add-producer form on the same step. Depends on T89. Size S.
+5. **T91 Demo the reference cycle** (S96): `DemoSeeder` and `DemoSeederTest`. Depends on T87. Size S.
+
 ## Sales
 
 ### Basket aggregate and history
@@ -1461,6 +1599,7 @@ late collection after cycle closure, Finance boundaries, own-household self-coll
 Rendered coverage includes draft/validated/collected, zero stock, empty, insufficient stock, long names,
 closed-cycle pending indicators and narrow-role navigation at the shared workflow's required dimensions.
 No screenshot is the first check: measure layout/styles/structure, then use the visual runner's report.
+Step-by-step cycle opening (2026-12-14): preselection rules S96 are checked through `PrepareCycleOpening` and the opening commands in Application tests, S97/S98 in Vitest, S99 in the visual runner's measurement mode, props and the gate in Feature tests.
 This document amendment itself has no executable behavior; validate links/identifiers/history/whitespace,
 not application tests. Implementation and task creation require their own later scope.
 
