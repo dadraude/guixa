@@ -62,18 +62,32 @@ Catalog, cycles and cutoffs, ordering, sending orders to producers and what prod
   basket uses its own source order plus any stock/returns added to that basket; validation charges
   that basket (R22), while collection has no financial effect (R23b). Independent stock baskets
   need no cycle (R19).
-- **R4a** When opening a cycle, the manager picks which active producers participate. Where a weekday
-  is configured, suggest the first free future pickup on it and allow the manager to change the date.
-  For each selected producer show its weekly products by name, then id, with active ones preselected
-  and inactive ones identified and unchecked. The manager can remove or restore any selection and
-  include inactive weekly products just for this cycle. Stock products are never offered or accepted.
+- **R4a** The manager opens a cycle in steps, each usable on a phone-sized screen. The first step sets the
+  pickup date and picks which active producers participate. Where a weekday is configured, suggest the
+  first free future pickup on it and allow the manager to change the date; with no weekday, the first
+  step asks for it as in R4c. Producers that participated in the reference cycle, including any later
+  stopped (R6c), start selected if still active; with no reference cycle, none do. The reference cycle
+  is used even when its pickup date is later than the new one, and it and its choices are read when the
+  opening starts and do not change during it. Each selected producer then
+  gets its own step, even with no weekly products, reached with next and previous, listing its weekly products by name, then id,
+  with a search by name or id that only filters the list and keeps every selection. Inactive weekly
+  products are identified and start unchecked. If the producer participates in the reference cycle,
+  the active weekly products chosen for it there start selected, regardless of their later availability
+  (R3c), and its other active weekly products start unchecked and marked *new*; otherwise every active
+  weekly product starts selected. A product chosen there that is no longer a weekly product of the
+  producer is not listed. *Select all* selects every active weekly product of the producer and
+  *select none* clears its selection, both regardless of the search. A final summary lists each selected producer with its chosen
+  products before confirming; with no producer selected it shows an empty cycle. The manager can return to any step, remove or restore any selection and
+  include inactive weekly products just for this cycle. Changing the date or the producers keeps the
+  choices of producers still selected; a producer removed and selected again starts from its preselection. Stock products are never offered or accepted.
   Removing a producer drops its choices. A producer can participate with no products, and the manager
   can still open an empty cycle (R12a). Confirming opens the cycle with its participants, exclusions
   and special inclusions together. Cancelling the form or submitting invalid choices changes nothing.
   A product exception must still match its weekly classification, catalogue status and a selected
   producer at confirmation. Exceptions leave the catalogue and other cycles unchanged. Products
   without exceptions follow the live catalogue (R3b, R3c). Until the cycle is
-  settled (R18), a manager can make more producers participate. A cycle is *open* for members while at
+  settled (R18), a manager can make more producers participate, each through the same producer
+  step and preselection, with a reference cycle other than this one. A cycle is *open* for members while at
   least one participating producer in it is open (R8).
 - **R4b** A manager can cancel a cycle while no producer order of the cycle has been sent. Its weekly
   orders leave current contents/totals and members see the cycle as cancelled; retain the cancelled
@@ -188,8 +202,8 @@ And setting the apples to 0 removes the line.
 ### Cycles and visibility
 
 **S94 — Choose the weekly offer at opening** (R3, R3b, R3c, R4, R4a)
-Given a baker with two active weekly breads, an inactive weekly cake and stock flour
-When a manager selects the baker for the next free pickup
+Given no earlier cycle, and a baker with two active weekly breads, an inactive weekly cake and stock flour
+When a manager selects the baker for the next free pickup and moves to the baker's step
 Then both breads are selected, the cake can be added and the flour is absent
 When the manager removes one bread, adds the cake and confirms
 Then members can order the other bread and cake in this cycle and both breads alone in a default cycle
@@ -201,6 +215,33 @@ Given a manager opening a cycle with a permanent pickup weekday and a selected p
 When an exception names a stock product, an unknown product, a product with changed activation
 or a product of an unselected producer
 Then the opening fails and no cycle, product choice or weekday is saved.
+
+**S96 — Start from the reference cycle** (R4a)
+Given a reference cycle where the baker offered bread A, while marked unavailable, and the grower took part with no products
+And, since then, the baker added the active bread B and deactivated bread A, and the dairy never took part
+When a manager starts opening a cycle
+Then the baker and the grower start selected and the dairy does not
+And in the baker's step, bread A is unchecked and identified as inactive, and bread B is unchecked and marked *new*
+And in the grower's step, every active weekly product is unchecked and marked *new*.
+
+**S97 — Review one producer at a time** (R4a)
+Given a baker with 30 active weekly products and an inactive cake, selected at opening
+When the manager searches "sègol" and unchecks the one rye loaf shown
+And clears the search, chooses *select none*, then *select all*
+Then all 30 active products are selected and the cake is still unchecked
+And next and previous move between the selected producers' steps without losing choices.
+
+**S98 — Confirm from the summary** (R4a, R4c)
+Given a manager who reached the summary with the baker and the grower selected
+When they go back to the first step, change the pickup date and drop the grower
+Then the summary shows only the baker, with the choices made in the baker's step
+And confirming opens the cycle exactly as summarised, while cancelling at any step opens nothing.
+
+**S99 — Open on a phone** (R4a)
+Given a manager on a phone-sized screen
+When they open a cycle with several producers
+Then every step, its search, *select all*/*select none*, next and previous and the summary are usable
+without horizontal scrolling.
 
 **S6 — Cutoff override** (R5, R6)
 Given the baker's default cutoff is 3 days before pickup at 20:00
