@@ -3,6 +3,7 @@
 namespace Guixa\Ordering\Application;
 
 use Guixa\Ordering\Domain\CycleOfferRepository;
+use Guixa\Ordering\Domain\CycleProductSelection;
 use Guixa\Ordering\Domain\CycleRepository;
 use Guixa\Ordering\Domain\Error\CycleNotFound;
 use Guixa\Ordering\Domain\Error\ProducerNotActive;
@@ -45,9 +46,10 @@ final class AddParticipant
                 return; // It keeps its cutoff and its recorded choice.
             }
 
-            $this->selection->validate($cycle, $includedProductIds, $excludedProductIds);
+            $this->selection->validate($cycle, [$producerId], $includedProductIds, $excludedProductIds);
             $this->cycles->add($cycle);
             $this->offers->choose($cycleId, $this->selection->chosenFor($producerId, $includedProductIds, $excludedProductIds));
+            $this->selection->apply($cycleId, $includedProductIds, $excludedProductIds);
         });
     }
 }

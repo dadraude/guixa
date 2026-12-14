@@ -6,6 +6,7 @@ use Guixa\Ordering\Domain\Error\InvalidCycleProductSelection;
 use Guixa\Ordering\Domain\Error\ProducerNotActive;
 use Guixa\Ordering\Domain\Error\ProducerNotInCycle;
 use Guixa\Ordering\Domain\Error\ProducerNotParticipating;
+use Guixa\Ordering\Domain\Error\ProductNotOrderable;
 use Guixa\Shared\Application\Actor;
 use Illuminate\Auth\Access\AuthorizationException;
 use Tests\Support\Ordering\OrderingWorld;
@@ -165,20 +166,27 @@ it('records the validated choice when a producer is added with exceptions (R4a)'
     ($this->world->addParticipant)($this->world->manager, $this->cycleA, OrderingWorld::GROWER, [$quince], [$pear]);
 
     expect($this->world->offers->chosenIn($this->cycleA))->toEqualCanonicalizing([$this->bread, $apple, $quince]);
+    ($this->world->setOrderLine)($this->anna, $this->cycleA, $quince, '1');
+    expect(fn () => ($this->world->setOrderLine)($this->anna, $this->cycleA, $pear, '1'))->toThrow(ProductNotOrderable::class);
 });
 
 it('saves nothing when an added producer has an invalid product (R4a, S95)', function (string $invalid) {
     $world = $this->world;
     $stock = $world->catalog->offerStock(OrderingWorld::GROWER, 'Crate', 'unit', 100);
     $elsewhere = $world->catalog->offer('00000000-0000-7000-8000-0000000000b3', 'Honey', 'jar', 500, false);
-    $invalidId = ['stock' => $stock, 'unknown' => 'unknown', 'other producer' => $elsewhere][$invalid];
+    $invalidId = [
+        'stock' => $stock,
+        'unknown' => 'unknown',
+        'other producer' => $elsewhere,
+        'producer already in the cycle' => $this->bread,
+    ][$invalid];
     $participants = fn () => count(collect(($world->listCycles)($world->manager))->firstWhere('id', $this->cycleA)->participants);
 
     expect(fn () => ($world->addParticipant)($world->manager, $this->cycleA, OrderingWorld::GROWER, [], [$invalidId]))
         ->toThrow(InvalidCycleProductSelection::class)
         ->and($participants())->toBe(1)
-        ->and($world->offers->chosenIn($this->cycleA))->toBe([$this->bread]);
-})->with(['stock', 'unknown', 'other producer']);
+        ->and($world->offers->all())->toBe([$this->cycleA => [$this->bread], $this->cycleB => [$this->bread]]);
+})->with(['stock', 'unknown', 'other producer', 'producer already in the cycle']);
 
 it('leaves the record of a producer already in the cycle unchanged (R4a)', function () {
     $this->world->catalog->offer(OrderingWorld::BAKER, 'Roll', 'unit', 100, variable: false);

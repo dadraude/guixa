@@ -6,6 +6,7 @@ use DateTimeImmutable;
 use Guixa\Ordering\Domain\CooperativeSettings;
 use Guixa\Ordering\Domain\Cycle;
 use Guixa\Ordering\Domain\CycleOfferRepository;
+use Guixa\Ordering\Domain\CycleProductSelection;
 use Guixa\Ordering\Domain\CycleRepository;
 use Guixa\Ordering\Domain\Error\CycleAlreadyExists;
 use Guixa\Ordering\Domain\Error\InvalidPickupDate;
@@ -13,7 +14,6 @@ use Guixa\Ordering\Domain\Error\PickupWeekdayAlreadySet;
 use Guixa\Ordering\Domain\Error\PickupWeekdayNotSet;
 use Guixa\Ordering\Domain\Error\ProducerNotActive;
 use Guixa\Ordering\Domain\ProducerCutoffRules;
-use Guixa\Ordering\Domain\ProductAvailabilityRepository;
 use Guixa\Ordering\Domain\ValueObject\PickupWeekday;
 use Guixa\Shared\Application\Actor;
 use Guixa\Shared\Application\TransactionRunner;
@@ -28,7 +28,6 @@ final class OpenCycle
         private readonly ProducerCutoffRules $rules,
         private readonly TransactionRunner $transactions,
         private readonly Clock $clock,
-        private readonly ProductAvailabilityRepository $availability,
         private readonly CycleProductSelection $selection,
         private readonly CycleOfferRepository $offers,
     ) {}
@@ -69,19 +68,14 @@ final class OpenCycle
                 $cycle->addParticipant($producerId, $rule, $now);
             }
 
-            $this->selection->validate($cycle, $includedProductIds, $excludedProductIds);
+            $this->selection->validate($cycle, $producerIds, $includedProductIds, $excludedProductIds);
             $this->cycles->add($cycle);
 
             foreach ($producerIds as $producerId) {
                 $this->offers->choose($cycle->id, $this->selection->chosenFor($producerId, $includedProductIds, $excludedProductIds));
             }
 
-            foreach ($includedProductIds as $productId) {
-                $this->availability->includeInactive($cycle->id, $productId);
-            }
-            foreach ($excludedProductIds as $productId) {
-                $this->availability->markUnavailable($cycle->id, $productId);
-            }
+            $this->selection->apply($cycle->id, $includedProductIds, $excludedProductIds);
 
             if ($given !== null && $permanent) {
                 $this->settings->changePickupWeekday($given);

@@ -23,4 +23,10 @@ final class InMemoryCycleOfferRepository implements CycleOfferRepository
 
         return $ids;
     }
+
+    /** @return array<string, list<string>> everything recorded, by cycle id */
+    public function all(): array
+    {
+        return array_map(fn (array $ids) => array_keys($ids), $this->chosen);
+    }
 }

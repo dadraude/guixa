@@ -88,37 +88,26 @@ final class CycleOfferBackfillTest extends TestCase
     }
 
     #[Test]
-    public function each_existing_participant_gets_its_active_weekly_products_not_excluded_plus_its_inclusions(): void
+    public function existing_participants_get_their_active_weekly_products_not_excluded_plus_inclusions_and_the_migration_reruns_identically(): void
     {
         $migration = $this->migration();
         $migration->down();
         $this->seedOldCycles();
         $unavailable = DB::table('product_unavailabilities')->count();
         $inclusions = DB::table('cycle_product_inclusions')->count();
-
-        $migration->up();
-
-        $this->assertSame([
+        $expected = [
             self::CYCLE_A => [self::BREAD, self::CAKE],
             self::CYCLE_B => [self::BREAD, self::RYE],
-        ], $this->offers());
+        ];
+
+        $migration->up();
+        $this->assertSame($expected, $this->offers());
         $this->assertSame($unavailable, DB::table('product_unavailabilities')->count());
         $this->assertSame($inclusions, DB::table('cycle_product_inclusions')->count());
-    }
-
-    #[Test]
-    public function the_migration_can_be_rolled_back_and_run_again_with_the_same_result(): void
-    {
-        $migration = $this->migration();
-        $migration->down();
-        $this->seedOldCycles();
-        $migration->up();
-        $first = $this->offers();
 
         $migration->down();
         $this->assertFalse(Schema::hasTable('cycle_producer_offers'));
         $migration->up();
-
-        $this->assertSame($first, $this->offers());
+        $this->assertSame($expected, $this->offers());
     }
 }

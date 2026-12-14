@@ -228,7 +228,8 @@ serializes them; coordinate with 005 T27's owner (T27 is already on main).
   `tests/Unit/Ordering/InMemoryCycleOfferRepositoryTest.php`, `src/Ordering/Application/OpenCycle.php`,
   `src/Ordering/Application/AddParticipant.php`, `app/Providers/AppServiceProvider.php`,
   `architecture/modules.php`, `docs/architecture/modules.md`, `tests/Application/Ordering/CycleOpeningTest.php`,
-  `tests/Application/Ordering/ParticipationTest.php`.
+  `tests/Application/Ordering/ParticipationTest.php`, `src/Ordering/Domain/CycleProductSelection.php`,
+  `tests/Support/Ordering/OrderingWorld.php`, `tests/Integration/Ordering/CycleOfferBackfillTest.php`.
 - **Scope and path.** `OpenCycle` and `AddParticipant` call the port in the same transaction as
   `addParticipant`; `AddParticipant` gains optional `$includedProductIds` and `$excludedProductIds` with the
   same validation as `OpenCycle`, and without them records every active weekly product. The migration backfills,

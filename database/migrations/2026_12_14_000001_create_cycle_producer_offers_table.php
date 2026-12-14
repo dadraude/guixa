@@ -10,7 +10,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('cycle_producer_offers', function (Blueprint $table) {
-            $table->foreignUuid('cycle_id')->constrained('cycles')->cascadeOnDelete();
+            $table->foreignUuid('cycle_id')->constrained('cycles');
             $table->foreignUuid('product_id')->constrained('products')->cascadeOnDelete();
             $table->primary(['cycle_id', 'product_id']);
         });

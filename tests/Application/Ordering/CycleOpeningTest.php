@@ -135,5 +135,5 @@ it('rejects invalid exceptions before saving the cycle or permanent weekday (R4a
         ->toThrow(InvalidCycleProductSelection::class);
     expect(($world->listCycles)($world->manager))->toBeEmpty()
         ->and(($world->getPickupWeekday)($world->manager))->toBeNull()
-        ->and($world->offers->chosenIn('anything'))->toBe([]);
+        ->and($world->offers->all())->toBe([]);
 })->with(['stock included', 'stock excluded', 'unknown', 'other producer', 'now active', 'now inactive', 'both']);

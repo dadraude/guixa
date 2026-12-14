@@ -8,7 +8,6 @@ use Guixa\Ordering\Application\AddUnorderedProduct;
 use Guixa\Ordering\Application\CancelCycle;
 use Guixa\Ordering\Application\ClearCutoff;
 use Guixa\Ordering\Application\CloseProducerNow;
-use Guixa\Ordering\Application\CycleProductSelection;
 use Guixa\Ordering\Application\GetContainerCount;
 use Guixa\Ordering\Application\GetCycleSummary;
 use Guixa\Ordering\Application\GetHouseholdOrder;
@@ -34,6 +33,7 @@ use Guixa\Ordering\Application\SetProductAvailability;
 use Guixa\Ordering\Application\SetReceivedTotal;
 use Guixa\Ordering\Application\StopParticipating;
 use Guixa\Ordering\Application\StopParticipatingWhereNotSent;
+use Guixa\Ordering\Domain\CycleProductSelection;
 use Guixa\Ordering\Domain\ProducerNotifier;
 use Guixa\Ordering\Domain\ReceptionLoader;
 use Guixa\Ordering\Domain\ValueObject\PickupWeekday;
@@ -153,7 +153,7 @@ final class OrderingWorld
         $this->catalog = new FakeProductCatalog;
         $this->availability = new InMemoryProductAvailabilityRepository;
         $this->offers = new InMemoryCycleOfferRepository;
-        $selection = new CycleProductSelection($this->catalog);
+        $selection = new CycleProductSelection($this->catalog, $this->availability);
         $this->receivedTotals = new InMemoryReceivedTotalRepository;
         $this->households = new FakeHouseholds;
         $this->baskets = new FakeSalesBaskets;
@@ -166,7 +166,7 @@ final class OrderingWorld
 
         $this->setPickupWeekday = new SetPickupWeekday($this->settings);
         $this->getPickupWeekday = new GetPickupWeekday($this->settings);
-        $this->openCycle = new OpenCycle($this->cycles, $this->settings, $this->rules, $transactions, $this->clock, $this->availability, $selection, $this->offers);
+        $this->openCycle = new OpenCycle($this->cycles, $this->settings, $this->rules, $transactions, $this->clock, $selection, $this->offers);
         $this->addParticipant = new AddParticipant($this->cycles, $this->rules, $transactions, $this->clock, $selection, $this->offers);
         $this->stopParticipating = new StopParticipating($this->cycles, $transactions);
         $this->participateAgain = new ParticipateAgain($this->cycles, $this->rules, $transactions);
