@@ -16,9 +16,10 @@ fins a la revisió del pilot. No hi ha autorització d’implementació ni de pu
 **2026-11-13 — Fase 2, comandes del membre:** T85 acceptada per l’usuari i implementada i integrada (PR #413); decisió B (tres captures d’`Orders/Edit`) aprovada visualment per l’usuari el 2026-11-13.
 
 **2026-12-14 — Step-by-step cycle opening:** task breakdown for the step-by-step opening (T87–T93)
-proposed 2026-12-14, from the plan subsection accepted by merging PR #546 (R4a, S94–S99). T86 stays
-delivered and is reused as the single-confirmation command. Not yet accepted; no implementation or
-Linear publication is authorized, and the stepper layout needs explicit visual approval before T89.
+accepted 2026-12-14 by merging PR #547, from the plan subsection accepted by merging PR #546 (R4a,
+S94–S99). T86 stays delivered and is reused as the single-confirmation command. Published to Linear the
+same day: DRA-361 parent, DRA-362–DRA-368 children ([mapping](#linear-mapping--2026-12-14-step-by-step-cycle-opening)).
+The stepper layout needs explicit visual approval before T89.
 
 Source: [spec](spec.md) and areas · [plan](plan.md) · [coverage allocation](tasks/coverage.md).
 
@@ -179,12 +180,12 @@ preserves; implement changed behavior through T52–T68; T69–T76 are the 2026-
 | T92 | <a id="t92"></a>[Open a cycle on a phone](#t92) | R4a (phone-sized steps); S99 | T89, T90 |
 | T93 | <a id="t93"></a>[Demo the reference cycle choices](#t93) | R4a (demo data); S96 | T87, T88 |
 
-## Step-by-step cycle opening — task details (proposed 2026-12-14)
+## Step-by-step cycle opening — task details (accepted 2026-12-14)
 
 Source: [R4a](ordering.md#cycles-and-visibility) and S94–S99 in `ordering.md`; design in the plan subsection
 [2026-12-14 Step-by-step cycle opening](plan.md#2026-12-14-step-by-step-cycle-opening), accepted by merging
-PR #546. Proposed, not yet accepted. Dependencies live in the registry above; each `Dependencies.` field
-below gives the reason. Linear publication is a separate step.
+PR #546. Accepted by merging PR #547. Dependencies live in the registry above; each `Dependencies.` field
+below gives the reason. Linear issues are in the mapping below.
 
 **Overview.** T86 already delivers the `OpenCycle` command (stock exclusion, cycle-local exclusions and
 inclusions, S95 validation) and a dialog with a global product picker. Missing, in order: the fact "chosen
@@ -449,6 +450,22 @@ serializes them; coordinate with 005 T27's owner (T27 is already on main).
 | S98 | T89 |
 | S99 | T92 |
 | S51 | T91 (regression) |
+
+## Linear mapping — 2026-12-14 step-by-step cycle opening
+
+All seven are children of the non-executable parent
+[DRA-361](https://linear.app/draude/issue/DRA-361) (no Tnn, no ready label). Blockers are native Linear
+relations; `ready-for-agent` waits for the stepper's visual approval on T89–T92.
+
+| Task | Linear issue | After | `ready-for-agent` |
+| --- | --- | --- | --- |
+| [T87](#t87) | [DRA-362](https://linear.app/draude/issue/DRA-362) | T86 (delivered) | yes |
+| [T88](#t88) | [DRA-363](https://linear.app/draude/issue/DRA-363) | T87 | yes |
+| [T89](#t89) | [DRA-364](https://linear.app/draude/issue/DRA-364) | T88 | no: visual approval |
+| [T90](#t90) | [DRA-365](https://linear.app/draude/issue/DRA-365) | T89 | no: visual approval |
+| [T91](#t91) | [DRA-366](https://linear.app/draude/issue/DRA-366) | T87, T88, T89 | no: visual approval |
+| [T92](#t92) | [DRA-367](https://linear.app/draude/issue/DRA-367) | T89, T90 | no: visual approval |
+| [T93](#t93) | [DRA-368](https://linear.app/draude/issue/DRA-368) | T87, T88 | yes |
 
 ## Linear mapping — 2026-11-05 audit tasks
 
