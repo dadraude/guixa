@@ -18,15 +18,12 @@ screen and shared browser chrome.
 
 ## Selected coverage
 
-`resources/js/fixtures/welcome.visual.json` renders the real WelcomePage:
-
-- Guest: 375 and 1280 px, light and dark, 100% and 200% root text; 1024 px,
-  light and dark, 200% root text. This covers the mobile single-column layout,
-  desktop two-column layout, theme contrast and enlarged-text reflow.
-- Signed in: 375 and 1280 px, light and dark, 100% root text. This checks the
-  alternative dashboard action on both layouts.
-- Every case tabs to the main action. The fixture uses local translation data
-  and deterministic links; it does not prove authentication or navigation.
+The `Welcome` manifest of this record, `welcome.visual.json`, described the page
+before the landing identity and was removed by DRA-359.
+`resources/js/fixtures/rest-c5-landing-welcome.visual.json` covers the current
+`WelcomePage`, guest and signed in, light and dark, with its focus targets
+(375 and 1280 px; at 200% root text also 768 and 1024 px for guests); its
+history is in `specs/005-landing-identity-rollout/history/`.
 
 `resources/js/fixtures/manager-fields.visual.json` checks 16 existing manager
 and shared-control cases, including normal, invalid and disabled form states,
@@ -34,7 +31,7 @@ all action variants, both themes and enlarged text. These fixtures check the
 shared patterns used throughout the application; they do not render every
 route or prove saved actions.
 
-The first Welcome run found text escaping its column at 1024 px with 200% text.
+The first Welcome run at the time found text escaping its column at 1024 px with 200% text.
 Moving the two-column breakpoint to 1280 px fixed it. The expanded matrix
 then found a narrow list overflow at 375 px with 200% text; wrapping and
 spacing adjustments fixed it. Final Chrome reports have no overflow or focus
@@ -45,9 +42,9 @@ failure. I inspected the mobile light, desktop dark and 200% mobile captures.
 - `pnpm run check`
 - `pnpm run types:check`
 - `pnpm run build`
-- `node skills/agent-workflow/scripts/visual/run.mjs verify` for both manifests
+- `node skills/agent-workflow/scripts/visual/run.mjs verify` for both manifests of the time
 - `git diff --check`
 
 The visual fixtures ran from `pnpm run dev --host 127.0.0.1 --port 5182` using
-Chrome. Reports and galleries are in `/tmp/guixa-welcome-visual` and
+Chrome. Reports and galleries were written to `/tmp/guixa-welcome-visual` and
 `/tmp/guixa-manager-visual`.

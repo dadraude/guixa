@@ -139,6 +139,7 @@ No Linear column: tickets are not published. "After" lists genuine prerequisites
 | T43 | <a id="t43"></a>[Remove the unused layouts](#t43-remove-the-unused-layouts) | R29 (orphans); S29 start | T39 |
 | T44 | <a id="t44"></a>[Promote the landing identity to the whole application](#t44-promote-the-landing-identity-to-the-whole-application) | R29 (promotion, inventory), R30; S29 | T40–T43; C1–C4 approved |
 | T45 | <a id="t45"></a>[Record checkpoint C5 closure and request feature acceptance](#t45-record-checkpoint-c5-closure-and-request-feature-acceptance) | R20, R27, R30 for C5; S27–S30 | T44 |
+| T51 | <a id="t51"></a>[Revalidate the 005 evidence on the current base](#t51-revalidate-the-005-evidence-on-the-current-base) | R9, R22, R28, R30; S22, S27, S28 | T45 |
 
 **Current dependency frontier (nothing merged on this base): T01 and T02.** After T01 integrates: T03, T04, T07, T08
 (and T05/T06 once T03 integrates; confirmed hard dependency, Q&A 2026-11-13). T09 needs all of T02–T08.
@@ -1315,6 +1316,7 @@ PHP guards for C5: `tests/Feature/Dashboard/DashboardTest.php` (*path to confirm
   - A Deviation covers #535 to #538; `spec.md` status (spec-sync PR) and `workflow.json` are in step; CI green.
 - **First checkpoint.** Run all manifests on the integrated base SHA. **Size.** Large; evidence only. **Limits.** No product code change; a failed measurement is recorded and reported, not fixed. Approves nothing for the user; other older manifests stay as they are.
 - **Acceptance record.** One result per item with the commit measured; nothing unmeasured is marked as passed. Demo seeder: no change.
+- **Status.** Measured at `957d28ac` (45 manifests) and `f5dc2f1d` (`rest-c5-landing-welcome`): results per item and what stays unmeasured in Deviation `history/2026-12-13T23-12-19.614Z-DRA-359-8d7b5acc-2336-4efb-ae83-99cfd6516ebc.md`, corrected by `history/2026-12-13T23-18-28.722Z-DRA-359-00379539-d649-4591-a42a-ddd0bc56e9b6.md`. `workflow.json` is left with stale stage pointers (user). `spec.md` status (spec-sync PR) and CI pending; nothing approved for the user.
 
 ## Coverage notes and settled decisions
 
