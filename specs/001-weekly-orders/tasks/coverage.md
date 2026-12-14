@@ -23,7 +23,7 @@ semicolon identify retained work; the amendment owner implements the stated chan
 | [R3b](../ordering.md) | [T15](../tasks.md#t15)/[T18](../tasks.md#t18); [T53](../tasks.md#t53) (removal history), [T59](../tasks.md#t59) (fulfilment) |
 | [R3c](../ordering.md) | [T15](../tasks.md#t15); [T52](../tasks.md#t52) (weekly only) |
 | [R4](../ordering.md) | [T11](../tasks.md#t11); [T55](../tasks.md#t55)/[T59](../tasks.md#t59) (purchase/validation boundary) |
-| [R4a](../ordering.md) | [T11](../tasks.md#t11)/[T14](../tasks.md#t14) |
+| [R4a](../ordering.md) | [T11](../tasks.md#t11)/[T14](../tasks.md#t14); [T86](../tasks.md#t86) (weekly offer at opening); [T87](../tasks.md#t87)–[T93](../tasks.md#t93) (step-by-step opening, reference-cycle preselection) |
 | [R4b](../ordering.md) | [T17](../tasks.md#t17); [T53](../tasks.md#t53) (archive), [T60](../tasks.md#t60) (independent baskets) |
 | [R4c](../ordering.md) | [T11](../tasks.md#t11) |
 | [R5](../ordering.md) | [T08](../tasks.md#t08)/[T11](../tasks.md#t11) |
@@ -181,6 +181,12 @@ behavior and verify its regression through the new final contracts, not that the
 | [S91 — Successive late arrivals share one open draft](../pickup.md) | — | [T59](../tasks.md#t59) |
 | [S92 — Container balance accumulates per household](../reception.md) | — | [T60](../tasks.md#t60) |
 | [S93 — Stock movement history](../stock-wallet.md) | — | [T76](../tasks.md#t76) |
+| [S94 — Choose the weekly offer at opening](../ordering.md) | — | [T86](../tasks.md#t86); [T88](../tasks.md#t88) (start state), [T89](../tasks.md#t89) (steps) |
+| [S95 — Reject an invalid opening as a whole](../ordering.md) | — | [T86](../tasks.md#t86); [T87](../tasks.md#t87)/[T89](../tasks.md#t89) (regression) |
+| [S96 — Start from the reference cycle](../ordering.md) | — | [T88](../tasks.md#t88); [T89](../tasks.md#t89)/[T91](../tasks.md#t91) (screen), [T93](../tasks.md#t93) (demo) |
+| [S97 — Review one producer at a time](../ordering.md) | — | [T90](../tasks.md#t90) |
+| [S98 — Confirm from the summary](../ordering.md) | — | [T89](../tasks.md#t89) |
+| [S99 — Open on a phone](../ordering.md) | — | [T92](../tasks.md#t92) |
 
 ## Required checks beyond scenario identifiers
 
