@@ -46,7 +46,7 @@ final class AddParticipant
                 return; // It keeps its cutoff and its recorded choice.
             }
 
-            $this->selection->validate($cycle, [$producerId], $includedProductIds, $excludedProductIds);
+            $this->selection->validate([$producerId], $includedProductIds, $excludedProductIds);
             $this->cycles->add($cycle);
             $this->offers->choose($cycleId, $this->selection->chosenFor($producerId, $includedProductIds, $excludedProductIds));
             $this->selection->apply($cycleId, $includedProductIds, $excludedProductIds);

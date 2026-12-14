@@ -68,7 +68,7 @@ final class OpenCycle
                 $cycle->addParticipant($producerId, $rule, $now);
             }
 
-            $this->selection->validate($cycle, $producerIds, $includedProductIds, $excludedProductIds);
+            $this->selection->validate($producerIds, $includedProductIds, $excludedProductIds);
             $this->cycles->add($cycle);
 
             foreach ($producerIds as $producerId) {

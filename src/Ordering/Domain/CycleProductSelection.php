@@ -18,7 +18,7 @@ final class CycleProductSelection
      * @param  list<string>  $included  inactive weekly products added for this cycle only
      * @param  list<string>  $excluded  active weekly products left out of this cycle
      */
-    public function validate(Cycle $cycle, array $producerIds, array $included, array $excluded): void
+    public function validate(array $producerIds, array $included, array $excluded): void
     {
         $expectedActive = array_fill_keys($included, false) + array_fill_keys($excluded, true);
         if (count($expectedActive) !== count($included) + count($excluded)) {
@@ -29,7 +29,7 @@ final class CycleProductSelection
         ksort($expectedActive, SORT_STRING);
         foreach ($expectedActive as $id => $active) {
             $product = $this->catalog->lockWeekly($id, expectedActive: $active);
-            if ($product === null || ! in_array($product->producerId, $producerIds, true) || ! $cycle->isParticipating($product->producerId)) {
+            if ($product === null || ! in_array($product->producerId, $producerIds, true)) {
                 throw InvalidCycleProductSelection::create();
             }
         }

@@ -80,7 +80,7 @@ final class CycleOfferBackfillTest extends TestCase
     private function offers(): array
     {
         $offers = [];
-        foreach (DB::table('cycle_producer_offers')->orderBy('product_id')->get() as $row) {
+        foreach (DB::table('cycle_producer_offers')->orderBy('cycle_id')->orderBy('product_id')->get() as $row) {
             $offers[$row->cycle_id][] = $row->product_id;
         }
 
