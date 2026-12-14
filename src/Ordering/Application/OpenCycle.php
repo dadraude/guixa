@@ -5,16 +5,15 @@ namespace Guixa\Ordering\Application;
 use DateTimeImmutable;
 use Guixa\Ordering\Domain\CooperativeSettings;
 use Guixa\Ordering\Domain\Cycle;
+use Guixa\Ordering\Domain\CycleOfferRepository;
 use Guixa\Ordering\Domain\CycleRepository;
 use Guixa\Ordering\Domain\Error\CycleAlreadyExists;
-use Guixa\Ordering\Domain\Error\InvalidCycleProductSelection;
 use Guixa\Ordering\Domain\Error\InvalidPickupDate;
 use Guixa\Ordering\Domain\Error\PickupWeekdayAlreadySet;
 use Guixa\Ordering\Domain\Error\PickupWeekdayNotSet;
 use Guixa\Ordering\Domain\Error\ProducerNotActive;
 use Guixa\Ordering\Domain\ProducerCutoffRules;
 use Guixa\Ordering\Domain\ProductAvailabilityRepository;
-use Guixa\Ordering\Domain\ProductCatalog;
 use Guixa\Ordering\Domain\ValueObject\PickupWeekday;
 use Guixa\Shared\Application\Actor;
 use Guixa\Shared\Application\TransactionRunner;
@@ -29,8 +28,9 @@ final class OpenCycle
         private readonly ProducerCutoffRules $rules,
         private readonly TransactionRunner $transactions,
         private readonly Clock $clock,
-        private readonly ProductCatalog $catalog,
         private readonly ProductAvailabilityRepository $availability,
+        private readonly CycleProductSelection $selection,
+        private readonly CycleOfferRepository $offers,
     ) {}
 
     /**
@@ -69,8 +69,12 @@ final class OpenCycle
                 $cycle->addParticipant($producerId, $rule, $now);
             }
 
-            $this->validateProducts($cycle, $includedProductIds, $excludedProductIds);
+            $this->selection->validate($cycle, $includedProductIds, $excludedProductIds);
             $this->cycles->add($cycle);
+
+            foreach ($producerIds as $producerId) {
+                $this->offers->choose($cycle->id, $this->selection->chosenFor($producerId, $includedProductIds, $excludedProductIds));
+            }
 
             foreach ($includedProductIds as $productId) {
                 $this->availability->includeInactive($cycle->id, $productId);
@@ -85,27 +89,6 @@ final class OpenCycle
         });
 
         return $cycle->id;
-    }
-
-    /**
-     * @param  list<string>  $included
-     * @param  list<string>  $excluded
-     */
-    private function validateProducts(Cycle $cycle, array $included, array $excluded): void
-    {
-        $expectedActive = array_fill_keys($included, false) + array_fill_keys($excluded, true);
-        if (count($expectedActive) !== count($included) + count($excluded)) {
-            throw InvalidCycleProductSelection::create();
-        }
-
-        // Check exceptions under the same ordered product locks as classification and deletion.
-        ksort($expectedActive, SORT_STRING);
-        foreach ($expectedActive as $id => $active) {
-            $product = $this->catalog->lockWeekly($id, expectedActive: $active);
-            if ($product === null || ! $cycle->isParticipating($product->producerId)) {
-                throw InvalidCycleProductSelection::create();
-            }
-        }
     }
 
     /** The cooperative's weekday, or the one given when it has none; giving one when it has one is refused (R4c). */

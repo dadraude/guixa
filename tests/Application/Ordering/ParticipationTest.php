@@ -2,6 +2,7 @@
 
 use Guixa\Ordering\Domain\Error\CycleCancelled;
 use Guixa\Ordering\Domain\Error\CycleNotFound;
+use Guixa\Ordering\Domain\Error\InvalidCycleProductSelection;
 use Guixa\Ordering\Domain\Error\ProducerNotActive;
 use Guixa\Ordering\Domain\Error\ProducerNotInCycle;
 use Guixa\Ordering\Domain\Error\ProducerNotParticipating;
@@ -140,4 +141,49 @@ it('leaves a cycle where the producer already stopped as it was, and an unknown 
 
     expect(($this->participating)($this->cycleA))->toBeFalse()
         ->and(fn () => ($this->again)('00000000-0000-7000-8000-0000000000fe'))->toThrow(CycleNotFound::class);
+});
+
+// R4a — a producer added to an open cycle records its chosen products
+
+it('records every active weekly product when a producer is added without choices (R4a)', function () {
+    $apple = $this->world->catalog->offer(OrderingWorld::GROWER, 'Apple', 'kg', 200, true);
+    $pear = $this->world->catalog->offer(OrderingWorld::GROWER, 'Pear', 'kg', 250, true);
+    $quince = $this->world->catalog->offer(OrderingWorld::GROWER, 'Quince', 'kg', 300, true);
+    $this->world->catalog->deactivate($quince);
+
+    ($this->world->addParticipant)($this->world->manager, $this->cycleA, OrderingWorld::GROWER);
+
+    expect($this->world->offers->chosenIn($this->cycleA))->toEqualCanonicalizing([$this->bread, $apple, $pear]);
+});
+
+it('records the validated choice when a producer is added with exceptions (R4a)', function () {
+    $apple = $this->world->catalog->offer(OrderingWorld::GROWER, 'Apple', 'kg', 200, true);
+    $pear = $this->world->catalog->offer(OrderingWorld::GROWER, 'Pear', 'kg', 250, true);
+    $quince = $this->world->catalog->offer(OrderingWorld::GROWER, 'Quince', 'kg', 300, true);
+    $this->world->catalog->deactivate($quince);
+
+    ($this->world->addParticipant)($this->world->manager, $this->cycleA, OrderingWorld::GROWER, [$quince], [$pear]);
+
+    expect($this->world->offers->chosenIn($this->cycleA))->toEqualCanonicalizing([$this->bread, $apple, $quince]);
+});
+
+it('saves nothing when an added producer has an invalid product (R4a, S95)', function (string $invalid) {
+    $world = $this->world;
+    $stock = $world->catalog->offerStock(OrderingWorld::GROWER, 'Crate', 'unit', 100);
+    $elsewhere = $world->catalog->offer('00000000-0000-7000-8000-0000000000b3', 'Honey', 'jar', 500, false);
+    $invalidId = ['stock' => $stock, 'unknown' => 'unknown', 'other producer' => $elsewhere][$invalid];
+    $participants = fn () => count(collect(($world->listCycles)($world->manager))->firstWhere('id', $this->cycleA)->participants);
+
+    expect(fn () => ($world->addParticipant)($world->manager, $this->cycleA, OrderingWorld::GROWER, [], [$invalidId]))
+        ->toThrow(InvalidCycleProductSelection::class)
+        ->and($participants())->toBe(1)
+        ->and($world->offers->chosenIn($this->cycleA))->toBe([$this->bread]);
+})->with(['stock', 'unknown', 'other producer']);
+
+it('leaves the record of a producer already in the cycle unchanged (R4a)', function () {
+    $this->world->catalog->offer(OrderingWorld::BAKER, 'Roll', 'unit', 100, variable: false);
+
+    ($this->world->addParticipant)($this->world->manager, $this->cycleA, OrderingWorld::BAKER);
+
+    expect($this->world->offers->chosenIn($this->cycleA))->toBe([$this->bread]);
 });

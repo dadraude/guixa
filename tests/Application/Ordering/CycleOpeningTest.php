@@ -56,6 +56,19 @@ it('opens with cycle-only changes and leaves the catalogue and other pickups unt
     expect($line->notDelivered)->toBeFalse()->and($line->unitPriceCents)->toBe(450);
 });
 
+it('records the chosen products of each participant, none for a participant opened without products (R3c, R4a, S94)', function () {
+    $world = $this->world;
+    $apple = $world->catalog->offer(OrderingWorld::GROWER, 'Apple', 'kg', 200, true);
+    $cycle = ($this->open)();
+    $other = ($world->openCycle)($world->manager, '2026-11-14', [$this->baker]);
+    $none = ($world->openCycle)($world->manager, '2026-11-21', [OrderingWorld::GROWER], excludedProductIds: [$apple]);
+
+    expect($world->offers->chosenIn($cycle))->toEqualCanonicalizing([$this->bread, $this->cake])
+        ->and($world->offers->chosenIn($other))->toEqualCanonicalizing([$this->bread, $this->roll])
+        ->and($world->offers->chosenIn($none))->toBe([])
+        ->and(collect(($world->listCycles)($world->manager))->firstWhere('id', $none)->participants)->toHaveCount(1);
+});
+
 it('honours later availability changes on the included product through delivery and the sent snapshot (R3b, R3c, S94)', function () {
     $world = $this->world;
     $cycle = ($this->open)();
@@ -121,5 +134,6 @@ it('rejects invalid exceptions before saving the cycle or permanent weekday (R4a
     expect(fn () => ($world->openCycle)($world->manager, '2026-11-07', [$this->baker], 6, true, $include, $exclude))
         ->toThrow(InvalidCycleProductSelection::class);
     expect(($world->listCycles)($world->manager))->toBeEmpty()
-        ->and(($world->getPickupWeekday)($world->manager))->toBeNull();
+        ->and(($world->getPickupWeekday)($world->manager))->toBeNull()
+        ->and($world->offers->chosenIn('anything'))->toBe([]);
 })->with(['stock included', 'stock excluded', 'unknown', 'other producer', 'now active', 'now inactive', 'both']);
