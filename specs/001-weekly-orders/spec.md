@@ -10,6 +10,8 @@ Sales baskets separate actual purchases, validation and physical collection from
 Finance operates baskets and manual receipts; retained history establishes first use. Requirements
 R1–R36c and scenarios S1–S92 (S90 retired) include this amendment. Revised (2026-11-06): R28a and S93 add the stock movement history (T76). The amended plan and [task breakdown](tasks.md) are accepted (2026-10-28).
 Revised (2026-12-13) for the manager's weekly product selection at opening (R3, R3b, R3c, R4a, S94–S95).
+Revised (2026-12-14, proposed): step-by-step opening, one producer per step, with product search, bulk
+selection and preselection from the reference cycle (R4a, S94, S96–S99).
 
 Households order products from local producers every week, with a planned pickup date. After each
 producer closes, a manager sends it the order, checks the delivery and allocates goods to households.
@@ -33,6 +35,7 @@ is recorded manually as a separate credit to the household's global wallet.
 | Weekly product | Producte de comanda setmanal | Product offered through weekly ordering and received and allocated in a cycle. Not a stock product. |
 | Variable product | Producte de pes variable | Quantity can be fractional (weight); delivered quantity may differ from ordered. |
 | Cycle | Cicle | One week of ordering, identified by its planned pickup date. Closed once distribution is finished and all base and late weekly baskets are validated or have nothing to collect (R24b). |
+| Reference cycle | Cicle de referència | When opening a cycle, the non-cancelled cycle with the latest pickup date, read when the opening starts. Its participants and their chosen weekly products seed the selection (R4a). |
 | Participating producer | Productor/a actiu al cicle | A producer a manager has made active in a cycle. Only they can be ordered from in it. |
 | Cutoff | Tancament | Moment after which a producer's products can no longer be ordered in a cycle. Optional. |
 | Producer order | Comanda al productor | Everything households ordered from one producer in one cycle. |
