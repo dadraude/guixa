@@ -39,6 +39,8 @@ export function useCycleOpening(
     const permanent = ref<string | null>(null);
     const selectedIds = ref<string[]>([]);
     const choices = reactive(new Map<string, Set<string>>());
+    // Per producer step; it only filters the list and never touches `choices` or the payload.
+    const searches = reactive(new Map<string, string>());
 
     const ready = computed(() => snapshot.value !== null);
     const producers = computed(() => snapshot.value?.producers ?? []);
@@ -93,6 +95,7 @@ export function useCycleOpening(
                 (id) => id !== producer.id,
             );
             choices.delete(producer.id);
+            searches.delete(producer.id);
             return;
         }
         if (isProducerSelected(producer.id)) {
@@ -127,6 +130,41 @@ export function useCycleOpening(
 
     function isCurrentProductSelected(productId: string) {
         return isProductSelected(currentProducer.value?.id ?? '', productId);
+    }
+
+    const currentSearch = computed({
+        get: () => searches.get(currentProducer.value?.id ?? '') ?? '',
+        set: (value: string) => {
+            if (currentProducer.value) {
+                searches.set(currentProducer.value.id, value);
+            }
+        },
+    });
+
+    const visibleProducts = computed(() => {
+        const needle = currentSearch.value.trim().toLocaleLowerCase();
+        const products = currentProducer.value?.products ?? [];
+        return products.filter(
+            (product) =>
+                product.name.toLocaleLowerCase().includes(needle) ||
+                product.id.toLocaleLowerCase().includes(needle),
+        );
+    });
+
+    // Both ignore the search: they act on every product of the producer, not on the visible ones.
+    function selectAllCurrent() {
+        const chosen = choices.get(currentProducer.value?.id ?? '');
+        if (!chosen || !currentProducer.value) {
+            return;
+        }
+        chosen.clear();
+        currentProducer.value.products
+            .filter((product) => product.active)
+            .forEach((product) => chosen.add(product.id));
+    }
+
+    function selectNoneCurrent() {
+        choices.get(currentProducer.value?.id ?? '')?.clear();
     }
 
     // Preselection applies once per opening: a later snapshot must not undo the manager's choices.
@@ -165,6 +203,7 @@ export function useCycleOpening(
         permanent.value = null;
         selectedIds.value = [];
         choices.clear();
+        searches.clear();
         seeded.value = false;
         snapshot.value = null;
     }
@@ -211,6 +250,10 @@ export function useCycleOpening(
         isProductSelected,
         isCurrentProductSelected,
         setCurrentProduct,
+        currentSearch,
+        visibleProducts,
+        selectAllCurrent,
+        selectNoneCurrent,
         next,
         previous,
         toDate,
