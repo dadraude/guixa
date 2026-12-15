@@ -42,12 +42,18 @@ const emit = defineEmits<{ toggle: [productId: string, selected: boolean] }>();
                     >
                 </span>
                 <span class="flex flex-wrap gap-1">
-                    <Badge v-if="product.new" variant="secondary">{{
-                        trans('New')
-                    }}</Badge>
-                    <Badge v-if="!product.active" variant="outline">{{
-                        trans('Inactive in the catalogue')
-                    }}</Badge>
+                    <Badge
+                        v-if="product.new"
+                        variant="secondary"
+                        class="max-w-full whitespace-normal"
+                        >{{ trans('New') }}</Badge
+                    >
+                    <Badge
+                        v-if="!product.active"
+                        variant="outline"
+                        class="max-w-full whitespace-normal"
+                        >{{ trans('Inactive in the catalogue') }}</Badge
+                    >
                 </span>
             </span>
         </label>

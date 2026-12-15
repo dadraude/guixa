@@ -1682,7 +1682,8 @@
                             {
                                 "selector": "dialog.manager-dialog[open] button",
                                 "minHeight": 44,
-                                "contrast": 4.5
+                                "contrast": 4.5,
+                                "filter": "text"
                             },
                             {
                                 "selector": "dialog.manager-dialog[open] h2",
@@ -1703,6 +1704,11 @@
                                     "data-ev-dialog-ink": "rgb(44, 44, 43)",
                                     "data-ev-dialog-border": "rgb(216, 215, 209)"
                                 }
+                            },
+                            {
+                                "selector": "dialog.manager-dialog[open] [data-test=\"next-step\"][disabled]",
+                                "count": 1,
+                                "minHeight": 44
                             }
                         ],
                         "focus": [

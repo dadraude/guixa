@@ -676,7 +676,10 @@ http.setClient({
             // Busy: the request never answers, so the page stays in `processing`.
             if (state === 'busy') return new Promise(() => {});
             // The redirect after an error is a full visit: the lazy `opening` prop is not part of it.
-            const { opening: _lazy, ...stable } = page.props;
+            const { opening: _lazy, ...stable } = page.props as Record<
+                string,
+                unknown
+            >;
             return reply({
                 ...page,
                 props: {

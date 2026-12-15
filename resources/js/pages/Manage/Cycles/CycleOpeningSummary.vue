@@ -97,9 +97,12 @@ const hasChoice = (producer: Producer) =>
                             class="flex flex-wrap items-center gap-1"
                         >
                             {{ product.name }}
-                            <Badge v-if="!product.active" variant="outline">{{
-                                trans('Inactive in the catalogue')
-                            }}</Badge>
+                            <Badge
+                                v-if="!product.active"
+                                variant="outline"
+                                class="max-w-full whitespace-normal"
+                                >{{ trans('Inactive in the catalogue') }}</Badge
+                            >
                         </li>
                     </template>
                 </ul>
