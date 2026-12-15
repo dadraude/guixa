@@ -1064,6 +1064,20 @@ only to the blue hero: irregular cream paper chips and weathered edges. Keep
 solid blue behind copy/actions to preserve contrast under the stronger texture;
 retain the new basket and clean lower sections.
 
+**2026-12-15 public page refresh.** The [redesign request](history/2026-12-15T21-55-43.529Z-no-task-8453bc3c-1bea-465f-b94e-0606d8d1b026.md)
+updates the presentation of [T83](tasks/landing.md#t83). Keep the Guixa logo,
+Nunito, blue and cream, dark appearance and the Catalan copy beginning
+“Alimentem el canvi.” Use a full-colour illustrated basket on both phone and
+desktop, field contours and a curved paper edge, with warm yellow for the
+contact actions. Illustrate the three values and the four buying criteria.
+Keep the meeting place, assembly and committee work, weekly order steps on
+the logo colour, absence of a minimum order, email and Instagram visible.
+Show links to the cooperative, criteria and contact in the header, grouped
+under a menu button on phones. Keep the blog and process links out of the
+navigation. Member access stays visible without opening the menu. These
+choices supersede the earlier illustration, texture, button and navigation
+details for Welcome only. The route and the app-wide theme stay the same.
+
 T40 extends the same reactive opt-in to Dashboard, Wallet/Statement and the five existing producer
 pages. Their current page components retain their props, actions and form contracts. Shared page,
 panel, empty-state and mobile table presentation classes live under the pilot theme, so the two

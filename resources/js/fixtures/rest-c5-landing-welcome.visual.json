@@ -13,8 +13,18 @@
             "path": "/resources/visual/welcome.html",
             "root": "[data-visual-root]",
             "panels": "[data-visual-panel]",
-            "content": "h1,h2,h3,p,a,li,strong,.welcome-step-number",
+            "content": "h1,h2,h3,p,a,button,li,strong,.welcome-step-number,.welcome-basket,.welcome-farm",
             "fonts": ["16px Nunito Variable"],
+            "tabOrder": {
+                "regions": [
+                    ".welcome-header",
+                    ".welcome-hero",
+                    ".welcome-contact-inner > :first-child",
+                    ".welcome-contact-details",
+                    ".welcome-footer"
+                ],
+                "minTarget": 44
+            },
             "focus": [
                 ".welcome-header .welcome-brand",
                 "#welcome-action",
@@ -24,6 +34,94 @@
                 ".welcome-contact-link[href^=\"https:\"]"
             ],
             "states": [
+                {
+                    "id": "mobile-navigation",
+                    "ready": ".welcome-menu-toggle",
+                    "reducedMotion": true,
+                    "checks": {
+                        "focus": [".welcome-menu-toggle"],
+                        "keys": [
+                            {
+                                "tabTo": ".welcome-menu-toggle",
+                                "assertions": [
+                                    {
+                                        "selector": ".welcome-menu-toggle",
+                                        "attributes": {
+                                            "aria-expanded": "false"
+                                        },
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": ".welcome-menu-toggle",
+                                        "attributes": {
+                                            "aria-expanded": "true"
+                                        }
+                                    },
+                                    {
+                                        "selector": "#welcome-mobile-links a",
+                                        "count": 3,
+                                        "minHeight": 44,
+                                        "minWidth": 44,
+                                        "contrast": 4.5
+                                    }
+                                ],
+                                "layout": {
+                                    "root": ".welcome-header",
+                                    "panels": "#welcome-mobile-links",
+                                    "content": "a,button"
+                                }
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "#welcome-mobile-links a[href=\"#cooperative\"]",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "#welcome-mobile-links a[href=\"#criteria\"]",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "#welcome-mobile-links a[href=\"#contact\"]",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Escape",
+                                "assertions": [
+                                    {
+                                        "selector": ".welcome-menu-toggle",
+                                        "attributes": {
+                                            "aria-expanded": "false"
+                                        },
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "cases": [
+                        { "width": 375, "mode": "light", "text": 100 },
+                        { "width": 375, "mode": "dark", "text": 200 }
+                    ]
+                },
                 {
                     "id": "light",
                     "ready": ".welcome-access",

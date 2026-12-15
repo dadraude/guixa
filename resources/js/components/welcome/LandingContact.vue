@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { ArrowUpRight, Mail, MapPin } from '@lucide/vue';
 import { trans } from 'laravel-vue-i18n';
+import { Button } from '@/components/ui/button';
 
 const email = 'laguixamanresa@gmail.com';
 const instagram = 'https://www.instagram.com/la_guixa/';
@@ -19,18 +21,25 @@ const instagram = 'https://www.instagram.com/la_guixa/';
                 <p>
                     {{ trans('We will listen and tell you how to take part.') }}
                 </p>
+                <Button
+                    as-child
+                    size="lg"
+                    class="welcome-call welcome-contact-button"
+                >
+                    <a :href="`mailto:${email}`">
+                        {{ trans('Email us') }}
+                        <ArrowUpRight aria-hidden="true" />
+                    </a>
+                </Button>
             </div>
             <div class="welcome-contact-details">
-                <a class="welcome-contact-button" :href="`mailto:${email}`">
-                    {{ trans('Email us') }}
+                <a class="welcome-contact-link" :href="`mailto:${email}`">
+                    <Mail aria-hidden="true" />
+                    <span>{{ email }}</span>
                 </a>
-                <a class="welcome-contact-link" :href="`mailto:${email}`">{{
-                    email
-                }}</a>
                 <a class="welcome-contact-link" :href="instagram">
                     <svg
                         aria-hidden="true"
-                        class="welcome-instagram-icon"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
@@ -48,7 +57,7 @@ const instagram = 'https://www.instagram.com/la_guixa/';
                     </svg>
                     {{ trans('Instagram · @la_guixa') }}
                 </a>
-                <p>{{ trans('Manresa') }}</p>
+                <p><MapPin aria-hidden="true" />{{ trans('Manresa') }}</p>
             </div>
         </div>
     </section>
@@ -57,28 +66,37 @@ const instagram = 'https://www.instagram.com/la_guixa/';
 <style scoped>
 .welcome-contact {
     --welcome-focus: var(--welcome-feature-cream);
+    position: relative;
     color: var(--welcome-feature-cream);
     background: var(--welcome-feature-surface);
+    container-type: inline-size;
+}
+
+.welcome-contact::before {
+    position: absolute;
+    inset: -1px 0 auto;
+    height: clamp(1.25rem, 3vw, 3rem);
+    background: var(--welcome-paper);
+    mask: url('../../../images/welcome/hills.svg') center / 100% 100% no-repeat;
+    transform: rotate(180deg);
+    pointer-events: none;
+    content: '';
 }
 
 .welcome-contact-inner {
     display: grid;
-    gap: 1.5rem;
-    width: min(100% - 2.5rem, 72rem);
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 2rem;
+    width: var(--welcome-width);
     margin-inline: auto;
-    padding-block: clamp(1.5rem, 4vw, 2rem);
-}
-
-.welcome-contact h2 {
-    margin: 0;
-    font-size: clamp(1.65rem, 3.2vw, 2.25rem);
-    font-weight: 900;
-    letter-spacing: -0.035em;
-    line-height: 1.2;
+    padding-block: calc(var(--welcome-spacing) + 1.5rem) var(--welcome-spacing);
 }
 
 .welcome-contact p {
-    margin: 0.5rem 0 0;
+    margin: 0.875rem 0 1.5rem;
+    font-size: 1.1875rem;
+    font-weight: 550;
     line-height: 1.5;
 }
 
@@ -86,59 +104,46 @@ const instagram = 'https://www.instagram.com/la_guixa/';
     display: grid;
     justify-items: start;
     gap: 0.5rem;
+    border-top: 1px solid rgb(250 241 220 / 35%);
+    padding-top: 1.5rem;
 }
 
-.welcome-contact-button {
-    display: inline-flex;
+.welcome-contact-details p,
+.welcome-contact-link {
+    display: flex;
     min-height: 2.75rem;
+    max-width: 100%;
     align-items: center;
-    justify-content: center;
-    border-radius: 0.4rem;
-    background: var(--welcome-feature-cream);
-    padding: 0.625rem 1.25rem;
-    color: #173e53;
+    gap: 0.875rem;
+    margin: 0;
+    color: var(--welcome-feature-cream);
+    font-size: clamp(1rem, 1.6vw, 1.375rem);
     font-weight: 750;
+    line-height: 1.45;
     text-decoration: none;
 }
 
-.welcome-contact-button:hover {
-    background: #fff9eb;
+.welcome-contact-details svg {
+    width: 1.25em;
+    height: 1.25em;
+    flex: none;
+    color: var(--welcome-sun);
 }
 
-.welcome-contact-link {
-    display: inline-flex;
-    gap: 0.5rem;
-    min-height: 2.75rem;
-    align-items: center;
-    max-width: 100%;
-    overflow-wrap: anywhere;
-    color: var(--welcome-feature-cream);
+.welcome-contact-link:hover {
+    text-decoration: underline;
     text-underline-offset: 0.2em;
 }
 
-.welcome-instagram-icon {
-    width: 1.125rem;
-    height: 1.125rem;
-    flex: none;
-}
-
-.welcome-contact :is(a:focus-visible) {
-    outline: 3px solid var(--welcome-focus);
-    outline-offset: 3px;
-}
-
-@media (min-width: 48rem) {
+@container (min-width: 54rem) {
     .welcome-contact-inner {
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-        align-items: center;
-        gap: 2.5rem;
-        width: min(100% - 4rem, 72rem);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-}
 
-@media (max-width: 25rem) {
-    .welcome-contact-inner {
-        width: min(100% - 2rem, 72rem);
+    .welcome-contact-details {
+        border-top: none;
+        border-left: 1px solid rgb(250 241 220 / 35%);
+        padding: 1rem 0 1rem clamp(2rem, 8vw, 8rem);
     }
 }
 </style>
