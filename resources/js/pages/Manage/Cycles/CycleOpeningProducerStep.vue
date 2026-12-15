@@ -54,7 +54,7 @@ defineExpose({ focusHeading: () => heading.value?.focus() });
                 <Button
                     type="button"
                     variant="outline"
-                    class="min-h-11"
+                    class="h-auto min-h-11 max-w-full whitespace-normal"
                     data-test="select-all-products"
                     @click="emit('selectAll')"
                     >{{ trans('Select all') }}</Button
@@ -62,7 +62,7 @@ defineExpose({ focusHeading: () => heading.value?.focus() });
                 <Button
                     type="button"
                     variant="outline"
-                    class="min-h-11"
+                    class="h-auto min-h-11 max-w-full whitespace-normal"
                     data-test="select-no-products"
                     @click="emit('selectNone')"
                     >{{ trans('Select none') }}</Button
