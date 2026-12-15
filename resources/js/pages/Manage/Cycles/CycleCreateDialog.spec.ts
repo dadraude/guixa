@@ -155,6 +155,37 @@ describe('cycle create dialog', () => {
         expect(data().getAll('included_product_ids[]')).toEqual(['cake']);
     });
 
+    it('filters the producer step by name or id and selects all or none whatever the search (R4a, S97)', async () => {
+        const wrapper = mountDialog();
+        await wrapper.get('input[value="baker"]').setValue(true);
+        await wrapper.get('[data-test="next-step"]').trigger('click');
+        const shown = () =>
+            wrapper
+                .findAll('[data-test^="product-"]')
+                .map((box) => box.attributes('data-test'));
+        const search = wrapper.get<HTMLInputElement>('#cycle-product-search');
+
+        await search.setValue('panet');
+        expect(shown()).toEqual(['product-roll']);
+        await search.setValue('bread');
+        expect(shown()).toEqual(['product-bread']);
+
+        await search.setValue('zzz');
+        expect(shown()).toEqual([]);
+        expect(wrapper.get('[data-test="no-products-match"]').text()).toBe(
+            'No hi ha productes que coincideixin amb la cerca.',
+        );
+
+        await wrapper.get('[data-test="select-no-products"]').trigger('click');
+        await wrapper.get('[data-test="select-all-products"]').trigger('click');
+        await search.setValue('');
+        const checked = () =>
+            wrapper
+                .findAll<HTMLInputElement>('[data-test^="product-"]')
+                .map((box) => box.element.checked);
+        expect(checked()).toEqual([true, false, true]);
+    });
+
     it('reseeds a removed producer from its preselection and resets on reopen (S98)', async () => {
         const wrapper = mountDialog();
         const baker = wrapper.get<HTMLInputElement>('input[value="baker"]');
