@@ -165,10 +165,12 @@ it('prepares the opening from the reference cycle only when the page asks for it
     $baker = cyclesBaker();
     $bread = cycleChoice($baker, 'Bread');
     $roll = cycleChoice($baker, 'Roll');
+    $stopped = cyclesBaker(['name' => 'Dairy']);
     $manager = accountWith(Role::Manager);
     $this->actingAs($manager)->post('/manage/cycles', [
-        'pickup_date' => '2026-10-31', 'producer_ids' => [$baker->id], 'excluded_product_ids' => [$roll],
+        'pickup_date' => '2026-10-31', 'producer_ids' => [$baker->id, $stopped->id], 'excluded_product_ids' => [$roll],
     ])->assertRedirect('/manage/cycles');
+    $stopped->update(['active' => false]); // Took part in the reference cycle, but only active producers are offered (R4a).
     $cycle = DB::table('cycles')->sole()->id;
 
     $this->actingAs($manager)->get('/manage/cycles')->assertInertia(fn (Assert $page) => $page
@@ -178,6 +180,7 @@ it('prepares the opening from the reference cycle only when the page asks for it
             ->where('opening.referenceCycleId', $cycle)
             ->where('opening.weekday', 6)
             ->where('opening.suggestedPickupDate', '2026-10-24')
+            ->has('opening.producers', 1)
             ->where('opening.producers.0.id', $baker->id)
             ->where('opening.producers.0.name', 'Baker')
             ->where('opening.producers.0.preselected', true)

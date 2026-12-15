@@ -19,6 +19,7 @@ final class PrepareCycleOpening
         Gate::forUser($actor)->authorize('manage');
 
         $ids = array_keys($activeProducers);
+        // Same order as the catalogue lists (lower(name), id), so the dialog matches the rest of the page.
         usort($ids, fn (string $a, string $b) => [mb_strtolower($activeProducers[$a]), $a] <=> [mb_strtolower($activeProducers[$b]), $b]);
         $preselection = ($this->preselection)($ids);
 

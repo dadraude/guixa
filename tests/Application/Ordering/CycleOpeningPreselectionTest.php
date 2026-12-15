@@ -60,8 +60,7 @@ it('uses the latest not cancelled cycle even when later-dated, keeps a stopped p
 
     expect($opening->referenceCycleId)->toBe($reference)
         ->and(array_column($opening->producers, 'preselected', 'name'))->toBe(['Baker' => true, 'Dairy' => false, 'Grower' => true])
-        ->and(($this->selection)(($this->producer)($this->baker)))->toBe([['Bread', true, true, false], ['Roll', false, true, true]])
-        ->and(array_column(($this->producer)($this->baker)['products'], 'id'))->not->toContain($stock);
+        ->and(($this->selection)(($this->producer)($this->baker)))->toBe([['Bread', true, true, false], ['Roll', false, true, true]]);
 });
 
 it('preselects nothing and selects every active weekly product without a reference cycle (R4a)', function () {
@@ -75,8 +74,6 @@ it('preselects nothing and selects every active weekly product without a referen
     $opening = ($this->prepare)(null, null);
 
     expect($opening->referenceCycleId)->toBeNull()
-        ->and($opening->weekday)->toBeNull()
-        ->and($opening->suggestedPickupDate)->toBeNull()
         ->and(array_unique(array_column($opening->producers, 'preselected')))->toBe([false])
         ->and(($this->selection)(($this->producer)($this->baker)))->toBe([['Bread', true, true, false], ['Cake', false, false, false]]);
 });

@@ -8,6 +8,7 @@ use App\Http\CycleOpeningRow;
 use App\Http\CycleRow;
 use App\Http\CycleSummaryRow;
 use App\Http\ProducerOptionRow;
+use Guixa\Catalog\Application\CycleProducerData;
 use Guixa\Catalog\Application\ListCycleProducers;
 use Guixa\Catalog\Application\ListProducers;
 use Guixa\Catalog\Application\ProducerData;
@@ -43,7 +44,7 @@ class CycleController extends Controller
         $producers = $listProducers($actor);
         $names = array_column(array_map(fn (ProducerData $producer) => ['id' => $producer->id, 'name' => $producer->name], $producers), 'name', 'id');
         $cycleProducers = $listCycleProducers($actor);
-        $activeProducerNames = array_column(array_map(fn ($producer) => ['id' => $producer->id, 'name' => $producer->name], $cycleProducers), 'name', 'id');
+        $activeProducerNames = array_column(array_map(fn (CycleProducerData $producer) => ['id' => $producer->id, 'name' => $producer->name], $cycleProducers), 'name', 'id');
         $suggestedPickupDate = $suggestPickupDate($actor, $weekday, $cycles);
 
         return Inertia::render('Manage/Cycles/Index', [

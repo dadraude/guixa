@@ -52,6 +52,7 @@ final class ProductPreselection
     {
         $active = array_flip(array_map(fn (OrderableProduct $product) => $product->id, $this->catalog->orderableOf($producerId)));
         $products = $this->catalog->allOf($producerId);
+        // Same order as the catalogue lists (lower(name), id), so the dialog matches the rest of the page.
         usort($products, fn (OrderableProduct $a, OrderableProduct $b) => [mb_strtolower($a->name), $a->id] <=> [mb_strtolower($b->name), $b->id]);
 
         return array_map(function (OrderableProduct $product) use ($active, $participated, $chosen) {
