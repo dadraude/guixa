@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Manage;
 
 use App\Http\ContainerCountRow;
 use App\Http\Controllers\Controller;
+use App\Http\CycleOpeningRow;
 use App\Http\CycleRow;
 use App\Http\CycleSummaryRow;
 use App\Http\ProducerOptionRow;
@@ -50,7 +51,7 @@ class CycleController extends Controller
             'pickupWeekday' => $weekday,
             'suggestedPickupDate' => $suggestedPickupDate,
             // Read once when the dialog asks for it, so the reference cycle cannot change during the opening (R4a).
-            'opening' => Inertia::optional(fn () => get_object_vars($prepareCycleOpening(
+            'opening' => Inertia::optional(fn () => CycleOpeningRow::from($prepareCycleOpening(
                 $actor,
                 array_column(array_map(fn ($producer) => ['id' => $producer->id, 'name' => $producer->name], $cycleProducers), 'name', 'id'),
                 $weekday,

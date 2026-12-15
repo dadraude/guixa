@@ -99,3 +99,16 @@ it('never takes the cycle itself as the reference of a producer being added (R4a
         ->and(($this->world->prepareParticipant)($this->world->manager, $current, $this->grower)[0]['selected'])->toBeTrue()
         ->and(($this->world->prepareCycleOpening)($this->world->manager, $this->producers, 6, null)->referenceCycleId)->toBe($current);
 });
+
+it('orders producers and products with the same name by id (R4a)', function () {
+    $catalog = $this->world->catalog;
+    $first = $catalog->offer($this->baker, 'Bread', 'loaf', 300, false);
+    $second = $catalog->offer($this->baker, 'Bread', 'loaf', 320, false);
+    $catalog->deactivate($first); // The fake lists inactive products last, so only the id tie-break puts $first before $second.
+    $other = '00000000-0000-7000-8000-0000000000a0';
+
+    $opening = ($this->world->prepareCycleOpening)($this->world->manager, [$this->baker => 'Bakery', $other => 'Bakery'], 6, null);
+
+    expect(array_column($opening->producers, 'id'))->toBe([$other, $this->baker])
+        ->and(array_column($opening->producers[1]['products'], 'id'))->toBe([$first, $second]);
+});
