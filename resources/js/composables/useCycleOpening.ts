@@ -76,6 +76,7 @@ export function useCycleOpening(
     const currentProducer = computed(() =>
         step.value.kind === 'producer' ? step.value.producer : null,
     );
+    const onDateStep = computed(() => step.value.kind === 'date');
     const isLast = computed(() => step.value.kind === 'summary');
     const position = computed(() => ({
         current: Math.min(stepIndex.value, steps.value.length - 1) + 1,
@@ -202,6 +203,7 @@ export function useCycleOpening(
         step,
         position,
         currentProducer,
+        onDateStep,
         isLast,
         stepIndex,
         isProducerSelected,

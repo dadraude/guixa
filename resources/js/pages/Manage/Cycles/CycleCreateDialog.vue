@@ -126,7 +126,7 @@ function showDateError(errors: Record<string, string>) {
             >
                 {{ trans('The cycle opening could not be loaded.') }}
             </p>
-            <div v-show="cycleOpening.step.value.kind === 'date'">
+            <div v-show="cycleOpening.onDateStep.value">
                 <CycleOpeningDateStep
                     ref="dateStep"
                     v-model:pickup-date="cycleOpening.pickupDate.value"
@@ -151,7 +151,7 @@ function showDateError(errors: Record<string, string>) {
                 @toggle="cycleOpening.setCurrentProduct"
             />
             <CycleOpeningSummary
-                v-if="cycleOpening.step.value.kind === 'summary'"
+                v-if="cycleOpening.isLast.value"
                 ref="summary"
                 :pickup-date="cycleOpening.pickupDate.value"
                 :ask-weekday="cycleOpening.askWeekday.value"
