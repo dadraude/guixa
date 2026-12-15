@@ -16,6 +16,7 @@ use Guixa\Ordering\Application\GetCycleSummary;
 use Guixa\Ordering\Application\GetPickupWeekday;
 use Guixa\Ordering\Application\ListCycles;
 use Guixa\Ordering\Application\OpenCycle;
+use Guixa\Ordering\Application\PrepareCycleOpening;
 use Guixa\Ordering\Application\SuggestPickupDate;
 use Guixa\Ordering\Domain\Error\CycleNotFound;
 use Guixa\Shared\Application\Actor;
@@ -34,17 +35,27 @@ class CycleController extends Controller
         GetPickupWeekday $getPickupWeekday,
         SuggestPickupDate $suggestPickupDate,
         CountPendingCollectionsByCycle $pendingCollections,
+        PrepareCycleOpening $prepareCycleOpening,
     ): Response {
         $cycles = $listCycles($actor);
         $weekday = $getPickupWeekday($actor);
         $producers = $listProducers($actor);
         $names = array_column(array_map(fn (ProducerData $producer) => ['id' => $producer->id, 'name' => $producer->name], $producers), 'name', 'id');
+        $cycleProducers = $listCycleProducers($actor);
+        $suggestedPickupDate = $suggestPickupDate($actor, $weekday, $cycles);
 
         return Inertia::render('Manage/Cycles/Index', [
             'cycles' => array_map(fn ($cycle) => CycleRow::from($cycle, $names), $cycles),
-            'producers' => array_map(ProducerOptionRow::from(...), $listCycleProducers($actor)),
+            'producers' => array_map(ProducerOptionRow::from(...), $cycleProducers),
             'pickupWeekday' => $weekday,
-            'suggestedPickupDate' => $suggestPickupDate($actor, $weekday, $cycles),
+            'suggestedPickupDate' => $suggestedPickupDate,
+            // Read once when the dialog asks for it, so the reference cycle cannot change during the opening (R4a).
+            'opening' => Inertia::optional(fn () => get_object_vars($prepareCycleOpening(
+                $actor,
+                array_column(array_map(fn ($producer) => ['id' => $producer->id, 'name' => $producer->name], $cycleProducers), 'name', 'id'),
+                $weekday,
+                $suggestedPickupDate,
+            ))),
             'pendingCollections' => $pendingCollections($actor),
         ]);
     }

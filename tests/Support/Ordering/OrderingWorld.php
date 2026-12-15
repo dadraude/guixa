@@ -21,6 +21,9 @@ use Guixa\Ordering\Application\ListMemberCycles;
 use Guixa\Ordering\Application\ListProducerUnsentCycles;
 use Guixa\Ordering\Application\OpenCycle;
 use Guixa\Ordering\Application\ParticipateAgain;
+use Guixa\Ordering\Application\PrepareCycleOpening;
+use Guixa\Ordering\Application\PrepareParticipant;
+use Guixa\Ordering\Application\ProductPreselection;
 use Guixa\Ordering\Application\RemoveMarkedLine;
 use Guixa\Ordering\Application\SendableTotals;
 use Guixa\Ordering\Application\SendEmptyProducerOrders;
@@ -87,6 +90,10 @@ final class OrderingWorld
     public readonly OpenCycle $openCycle;
 
     public readonly AddParticipant $addParticipant;
+
+    public readonly PrepareCycleOpening $prepareCycleOpening;
+
+    public readonly PrepareParticipant $prepareParticipant;
 
     public readonly StopParticipating $stopParticipating;
 
@@ -168,6 +175,9 @@ final class OrderingWorld
         $this->getPickupWeekday = new GetPickupWeekday($this->settings);
         $this->openCycle = new OpenCycle($this->cycles, $this->settings, $this->rules, $transactions, $this->clock, $selection, $this->offers);
         $this->addParticipant = new AddParticipant($this->cycles, $this->rules, $transactions, $this->clock, $selection, $this->offers);
+        $preselection = new ProductPreselection($this->cycles, $this->offers, $this->catalog);
+        $this->prepareCycleOpening = new PrepareCycleOpening($preselection);
+        $this->prepareParticipant = new PrepareParticipant($preselection);
         $this->stopParticipating = new StopParticipating($this->cycles, $transactions);
         $this->participateAgain = new ParticipateAgain($this->cycles, $this->rules, $transactions);
         $this->stopParticipatingWhereNotSent = new StopParticipatingWhereNotSent($this->cycles);

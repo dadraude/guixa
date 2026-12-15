@@ -205,6 +205,40 @@ trait CycleRepositoryContract
     }
 
     #[Test]
+    public function it_finds_the_latest_cycle_that_is_not_cancelled_leaving_out_the_excluded_one(): void
+    {
+        $repository = $this->repository();
+        $cycles = [];
+        foreach (['2026-11-14', '2026-11-07', '2026-12-05'] as $date) {
+            $cycles[$date] = $this->cycle($repository, $date);
+            $cycles[$date]->addParticipant(self::BAKER, CutoffRule::of(3, '20:00'), $this->madrid('2026-10-22 10:00'));
+            $repository->add($cycles[$date]);
+        }
+
+        $this->assertSame($cycles['2026-12-05']->id, $repository->latestNotCancelled()?->id);
+        $this->assertCount(1, $repository->latestNotCancelled()->producerOrders());
+        $this->assertSame($cycles['2026-11-14']->id, $repository->latestNotCancelled($cycles['2026-12-05']->id)?->id);
+
+        $cycles['2026-12-05']->cancel($this->madrid('2026-10-23 10:00'));
+        $repository->add($cycles['2026-12-05']);
+
+        $this->assertSame($cycles['2026-11-14']->id, $repository->latestNotCancelled()?->id);
+        $this->assertSame($cycles['2026-11-07']->id, $repository->latestNotCancelled($cycles['2026-11-14']->id)?->id);
+    }
+
+    #[Test]
+    public function it_finds_no_latest_cycle_when_none_is_left(): void
+    {
+        $repository = $this->repository();
+        $this->assertNull($repository->latestNotCancelled());
+
+        $only = $this->cycle($repository);
+        $repository->add($only);
+
+        $this->assertNull($repository->latestNotCancelled($only->id));
+    }
+
+    #[Test]
     public function it_knows_whether_a_cycle_has_a_pickup_date(): void
     {
         $repository = $this->repository();
