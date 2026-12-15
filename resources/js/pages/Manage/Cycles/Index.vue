@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Form, Head, Link } from '@inertiajs/vue3';
+import { Form, Head, Link, router } from '@inertiajs/vue3';
 import { Settings } from '@lucide/vue';
 import { trans } from 'laravel-vue-i18n';
 import { computed, shallowRef } from 'vue';
@@ -21,7 +21,6 @@ const props = defineProps<{
     cycles: App.Http.CycleRow[];
     producers: App.Http.ProducerOptionRow[];
     pickupWeekday: number | null;
-    suggestedPickupDate: string | null;
     pendingCollections: Record<string, number>;
 }>();
 const weekdays = [
@@ -34,6 +33,9 @@ const weekdays = [
     trans('Sunday'),
 ];
 const createOpen = shallowRef(false);
+const openingFailed = shallowRef(false);
+// The only owner of the opening: cleared on open and close, filled by the reload, so a reopen never sees the last one.
+const loadedOpening = shallowRef<App.Http.CycleOpeningRow | null>(null);
 const manageOpen = shallowRef(false);
 const selectedCycle = shallowRef<App.Http.CycleRow | null>(null);
 const selectedParticipant = shallowRef<
@@ -52,6 +54,26 @@ const pageDescription = computed(() =>
 function openCreate(event: MouseEvent) {
     dialogTrigger.value = event.currentTarget as HTMLElement;
     createOpen.value = true;
+    loadedOpening.value = null;
+    openingFailed.value = false;
+    const failed = () => {
+        openingFailed.value = true;
+    };
+    router.reload({
+        only: ['opening'],
+        onSuccess: (page) => {
+            loadedOpening.value =
+                (page.props.opening as App.Http.CycleOpeningRow | undefined) ??
+                null;
+        },
+        onError: failed,
+        onHttpException: failed,
+        onNetworkError: failed,
+    });
+}
+function closeCreate() {
+    createOpen.value = false;
+    loadedOpening.value = null;
 }
 function openManage(
     cycle: App.Http.CycleRow,
@@ -299,10 +321,9 @@ function cutoffLabel(value: string | null) {
         <CycleCreateDialog
             :open="createOpen"
             :return-focus-to="dialogTrigger"
-            :producers="producers"
-            :pickup-weekday="pickupWeekday"
-            :suggested-pickup-date="suggestedPickupDate"
-            @close="createOpen = false"
+            :opening="loadedOpening"
+            :load-failed="openingFailed"
+            @close="closeCreate"
         />
         <CycleManageDialog
             :open="manageOpen"

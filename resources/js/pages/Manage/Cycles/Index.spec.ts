@@ -1,12 +1,15 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi } from 'vite-plus/test';
-import { createSSRApp, defineComponent, h } from 'vue';
+import { createSSRApp, defineComponent, h, nextTick } from 'vue';
 import { mount } from '@vue/test-utils';
 import { installTranslations } from '@/lib/i18n';
 import { renderToString } from 'vue/server-renderer';
 import Index from './Index.vue';
 
+const reload = vi.hoisted(() => vi.fn());
+
 vi.mock('@inertiajs/vue3', () => ({
+    router: { reload },
     Head: () => null,
     Link: defineComponent({
         setup:
@@ -23,6 +26,59 @@ vi.mock('@inertiajs/vue3', () => ({
 }));
 
 describe('manager cycles', () => {
+    it('reads the cycle opening only when the dialog opens and hands it to the dialog', async () => {
+        HTMLDialogElement.prototype.showModal = function () {
+            this.open = true;
+        };
+        HTMLDialogElement.prototype.close = function () {
+            this.open = false;
+        };
+        const wrapper = mount(Index, {
+            props: {
+                cycles: [],
+                producers: [],
+                pickupWeekday: 4,
+                pendingCollections: {},
+            },
+            global: { plugins: [{ install: installTranslations }] },
+        });
+        try {
+            expect(reload).not.toHaveBeenCalled();
+            await wrapper
+                .get('[data-test="open-create-cycle"]')
+                .trigger('click');
+            expect(reload).toHaveBeenCalledWith(
+                expect.objectContaining({ only: ['opening'] }),
+            );
+            reload.mock.calls[0][0].onNetworkError();
+            await nextTick();
+            expect(
+                wrapper
+                    .getComponent({ name: 'CycleCreateDialog' })
+                    .props('loadFailed'),
+            ).toBe(true);
+            const dialog = () =>
+                wrapper.getComponent({ name: 'CycleCreateDialog' });
+            expect(dialog().props('opening')).toBeNull();
+            const delivered = {
+                referenceCycleId: null,
+                suggestedPickupDate: '2026-11-12',
+                weekday: 4,
+                producers: [],
+            };
+            reload.mock.calls[0][0].onSuccess({
+                props: { opening: delivered },
+            });
+            await nextTick();
+            expect(dialog().props('opening')).toStrictEqual(delivered);
+            await dialog().vm.$emit('close');
+            await nextTick();
+            expect(dialog().props('opening')).toBeNull();
+        } finally {
+            wrapper.unmount();
+        }
+    });
+
     it('keeps cycle cancellation separate from producer cutoff management', async () => {
         HTMLDialogElement.prototype.showModal = function () {
             this.open = true;
@@ -51,7 +107,6 @@ describe('manager cycles', () => {
                 ],
                 producers: [{ id: 'baker', name: 'Forn', products: [] }],
                 pickupWeekday: 6,
-                suggestedPickupDate: '2026-11-14',
                 pendingCollections: {},
             },
             global: { plugins: [{ install: installTranslations }] },
@@ -119,7 +174,6 @@ describe('manager cycles', () => {
             ],
             producers: [{ id: 'grower', name: 'Hort', products: [] }],
             pickupWeekday: 6,
-            suggestedPickupDate: '2026-11-14',
             pendingCollections: { cycle: 2 },
         });
         installTranslations(app);
@@ -160,7 +214,6 @@ describe('manager cycles', () => {
                 { id: 'grower', name: 'Hort', products: [] },
             ],
             pickupWeekday: 6,
-            suggestedPickupDate: '2026-11-14',
             pendingCollections: {},
         });
         installTranslations(app);
@@ -194,7 +247,6 @@ describe('manager cycles', () => {
             ],
             producers: [{ id: 'grower', name: 'Hort', products: [] }],
             pickupWeekday: 6,
-            suggestedPickupDate: '2026-11-14',
             pendingCollections: {},
         });
         installTranslations(app);
@@ -235,7 +287,6 @@ describe('manager cycles', () => {
             ],
             producers: [],
             pickupWeekday: 6,
-            suggestedPickupDate: '2026-11-14',
             pendingCollections: {},
         });
         installTranslations(app);

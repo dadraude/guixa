@@ -301,6 +301,29 @@ const cycleProducers: App.Http.ProducerOptionRow[] = [
     },
     { id: 'honey', name: 'Mel de Muntanya', products: [] },
 ];
+// The lazy `opening` prop (T88) the stepper renders: weekly products preselected, the cake inactive, one new roll.
+const cycleOpening = (): App.Http.CycleOpeningRow => ({
+    referenceCycleId: null,
+    suggestedPickupDate: state === 'create-weekday' ? null : '2026-11-12',
+    weekday: state === 'create-weekday' ? null : 4,
+    producers: (state === 'empty' ? [] : cycleProducers).map((producer) => ({
+        id: producer.id,
+        name: producer.name,
+        // The baker takes part in the reference cycle, as in S96; the error state keeps its choices across the reply; busy, invalid, the weekday and the empty summary start with none.
+        preselected:
+            producer.id === 'baker' &&
+            (state === 'error' ||
+                (state.startsWith('create-') &&
+                    !['create-empty-summary', 'create-weekday'].includes(
+                        state,
+                    ))),
+        products: producer.products.map((product) => ({
+            ...product,
+            selected: product.active,
+            new: product.id === 'roll-6',
+        })),
+    })),
+});
 const cycleRows = () => {
     if (state === 'empty') return [];
     if (state === 'long-content')
@@ -360,6 +383,7 @@ const cycleIndexProps = () => ({
     producers: state === 'empty' ? [] : cycleProducers,
     pickupWeekday: state === 'create-weekday' ? null : 4,
     suggestedPickupDate: state === 'create-weekday' ? null : '2026-11-12',
+    opening: cycleOpening(),
     pendingCollections: state === 'empty' ? {} : { 'cycle-2': 3 },
 });
 const cycleShowProps = () => ({
@@ -654,10 +678,15 @@ http.setClient({
             requests.push(`${method} ${url.pathname}`);
             // Busy: the request never answers, so the page stays in `processing`.
             if (state === 'busy') return new Promise(() => {});
+            // The redirect after an error is a full visit: the lazy `opening` prop is not part of it.
+            const { opening: _lazy, ...stable } = page.props as Record<
+                string,
+                unknown
+            >;
             return reply({
                 ...page,
                 props: {
-                    ...page.props,
+                    ...stable,
                     errors:
                         state === 'invalid'
                             ? (invalidErrors[pageName] ?? invalidErrors.default)
@@ -892,7 +921,18 @@ const runCycleDialog = async (openerSelector: string, close: boolean) => {
     set('dialog-requests', String(requests.length));
     set('dialog-focus-returned', String(document.activeElement === opener));
 };
-// Submits the create dialog with a date, so busy (button disabled) and error come from the request the page sends.
+// Clicks a dialog button of the opening stepper and lets the next step render.
+const stepDialog = async (test: string) => {
+    (
+        await waitFor(() =>
+            cycleDialog()?.querySelector<HTMLElement>(
+                `[data-test="${test}"]:not([disabled])`,
+            ),
+        )
+    ).click();
+    await settle();
+};
+// Submits the create dialog through its steps with a date, so busy (button disabled) and error come from the request the page sends.
 const runCycleRequest = async () => {
     (
         await waitFor(() =>
@@ -905,6 +945,10 @@ const runCycleRequest = async () => {
         document.querySelector<HTMLInputElement>('#pickup-date'),
     );
     date.value = '2026-11-14';
+    date.dispatchEvent(new Event('input', { bubbles: true }));
+    // Step on to the summary: with the baker preselected (error state) that passes its product step.
+    while (!document.querySelector('[data-test="open-cycle"]'))
+        await stepDialog('next-step');
     document.querySelector<HTMLElement>('[data-test="open-cycle"]')!.click();
     await awaitRequestOutcome(state !== 'busy');
 };
@@ -1135,11 +1179,10 @@ void createInertiaApp({
                 '[data-test="open-create-cycle"]',
                 state.endsWith('-escape'),
             );
-        if (state === 'create-dialog') {
+        if (state === 'create-empty-summary') await stepDialog('next-step');
+        if (['create-dialog', 'create-summary'].includes(state)) {
             const dialog = cycleDialog()!;
-            dialog
-                .querySelector<HTMLElement>('[data-test="toggle-producers"]')!
-                .click();
+            await stepDialog('next-step');
             const cake = await waitFor(() =>
                 dialog.querySelector<HTMLInputElement>(
                     '[data-test="product-cake"]',
@@ -1164,6 +1207,7 @@ void createInertiaApp({
                 typeof exclusion === 'string' ? exclusion : '',
             );
             set('dialog-requests', String(requests.length));
+            if (state === 'create-summary') await stepDialog('next-step');
         }
         if (state.startsWith('manage-'))
             await runCycleDialog(
