@@ -66,4 +66,24 @@ describe('useCycleOpening product search', () => {
         expect(chosenIds(cycle)).toHaveLength(30);
         expect(cycle.isCurrentProductSelected('cake')).toBe(false);
     });
+
+    it("next and previous keep each producer's choices and search; the search never changes the payload (R4a)", () => {
+        const cycle = onBakerStep();
+        const withoutSearch = () => JSON.stringify(cycle.payload.value);
+        cycle.setCurrentProduct('rye', false);
+        const before = withoutSearch();
+
+        cycle.currentSearch.value = 'sègol';
+        expect(withoutSearch()).toBe(before);
+
+        cycle.next();
+        expect(cycle.currentSearch.value).toBe('');
+        cycle.currentSearch.value = 'cabra';
+        cycle.previous();
+        expect(cycle.currentSearch.value).toBe('sègol');
+        expect(cycle.isCurrentProductSelected('rye')).toBe(false);
+        cycle.next();
+        expect(cycle.currentSearch.value).toBe('cabra');
+        expect(withoutSearch()).toBe(before);
+    });
 });
