@@ -403,7 +403,7 @@ final class DemoSeeder extends Seeder
 
     /**
      * @param  list<array{actor: Actor, householdId: string}>  $members
-     * @param  list<array{id: string, producerId: string}>  $products
+     * @param  array<int, array{id: string, producerId: string}>  $products  keyed by the QUANTITIES column, kept when products are left out
      */
     private function createOrders(string $cycleId, array $members, array $products): void
     {
