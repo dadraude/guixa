@@ -145,14 +145,20 @@ final class DemoSeeder extends Seeder
         $dates = $this->pickupDates();
         $cycles = [];
 
+        // The latest cycle records a varied choice (R4a): the baker leaves the croissants out, and the cheese maker, a producer
+        // that still takes part, offers nothing. The next opening starts from it.
+        $leftOut = [$catalog['products'][3]['id'], $catalog['products'][4]['id'], $catalog['products'][5]['id']];
+
         foreach ($dates as $index => $date) {
+            $latest = $index === 2;
             $weekday = app(CooperativeSettings::class)->pickupWeekday();
             $cycleId = app(OpenCycle::class)(
                 $manager, $date->format('Y-m-d'), $catalog['producers'],
                 $weekday === null ? (int) $date->format('N') : null, $weekday === null,
-                includedProductIds: $index === 2 ? [$cake] : [],
+                includedProductIds: $latest ? [$cake] : [],
+                excludedProductIds: $latest ? $leftOut : [],
             );
-            $this->createOrders($cycleId, $members, $catalog['products']);
+            $this->createOrders($cycleId, $members, array_filter($catalog['products'], fn (array $product) => ! $latest || ! in_array($product['id'], $leftOut, true)));
             $cycles[] = $cycleId;
         }
 
@@ -173,7 +179,9 @@ final class DemoSeeder extends Seeder
         app(ValidateReception::class)($manager, $cycles[1], $catalog['producers'][0]);
 
         // A closed, ordered, unsent producer with an account is the one send the dashboard offers the manager (R9).
-        app(CloseProducerNow::class)($manager, $cycles[2], $catalog['producers'][2]);
+        // Hort de la Vall is the one closed: the cheese maker offers nothing in this cycle, and the baker stays open so members can
+        // order the included cake (S94).
+        app(CloseProducerNow::class)($manager, $cycles[2], $catalog['producers'][0]);
 
         $this->createCatalogueStates($manager, $cycles[2], $catalog);
         $this->createProducerStates($manager, $catalog);
@@ -275,6 +283,9 @@ final class DemoSeeder extends Seeder
 
         $retiredProductId = app(CreateProduct::class)($manager, $catalog['producers'][1], 'Coca de recapte', 'peça', 420, false, null);
         app(DeactivateProduct::class)($manager, $retiredProductId);
+
+        // Added after the latest cycle opened, so the next opening shows it as new next to the unchecked croissants (S96).
+        app(CreateProduct::class)($manager, $catalog['producers'][1], 'Pa de sègol', 'peça', 420, false, null);
 
         app(SetProductAvailability::class)($manager, $unsentCycleId, $catalog['products'][1]['id'], false);
 

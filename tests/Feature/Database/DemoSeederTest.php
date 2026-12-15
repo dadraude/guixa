@@ -4,7 +4,9 @@ use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Database\Seeders\DemoSeeder;
 use Guixa\Catalog\Application\CreateProduct;
+use Guixa\Ordering\Application\PrepareCycleOpening;
 use Guixa\Ordering\Application\SetOrderLine;
+use Guixa\Ordering\Domain\CycleOfferRepository;
 use Guixa\Shared\Application\ActorResolver;
 use Guixa\Shared\Domain\Clock;
 use Illuminate\Support\Facades\DB;
@@ -37,10 +39,10 @@ it('seeds a usable cooperative with accounts, orders, reception and pickups', fu
     expect(User::count())->toBe(12);
     $this->assertDatabaseCount('households', 5);
     $this->assertDatabaseCount('producers', 5);
-    $this->assertDatabaseCount('products', 13);
+    $this->assertDatabaseCount('products', 14);
     $this->assertDatabaseCount('cycles', 3);
     $this->assertDatabaseCount('orders', 12);
-    expect(DB::table('order_lines')->count())->toBeGreaterThan(60);
+    expect(DB::table('order_lines')->count())->toBeGreaterThan(50);
     expect(DB::table('cycles')->whereNotNull('settled_at')->count())->toBe(1);
     expect(DB::table('baskets')->where('kind', 'weekly')->where('state', 'draft')->count())->toBe(2);
     expect(DB::table('baskets')->where('kind', 'weekly')->where('state', 'validated')->count())->toBe(1);
@@ -138,6 +140,59 @@ it('offers the inactive cake only in the open demo cycle without reactivating it
     $member = User::query()->where('email', 'carla@demo.guixa.test')->firstOrFail();
     $order = $this->actingAs($member)->get("/cycles/{$cycle}/order")->assertOk()->viewData('page')['props']['order'];
     expect(collect($order->producers)->flatMap(fn ($row) => $row->products)->pluck('id'))->toContain($cake->id);
+
+    // Listed is not enough: the baker must still be open in that cycle, so a member can actually order the cake.
+    app(SetOrderLine::class)(app(ActorResolver::class)->forAccount($member->id), $cycle, $cake->id, '1');
+    $this->assertDatabaseHas('order_lines', ['product_id' => $cake->id, 'ordered_quantity' => '1.000']);
+});
+
+/** @return array{string, array<string, string>, array<string, string>} latest cycle id, producer ids by name, product ids by name */
+function demoReference(): array
+{
+    return [
+        DB::table('cycles')->orderByDesc('pickup_date')->value('id'),
+        DB::table('producers')->pluck('id', 'name')->all(),
+        DB::table('products')->pluck('id', 'name')->all(),
+    ];
+}
+
+it('records a varied choice in the latest demo cycle: a baker leaving one bread out with the cake in, a grocer with none (R4a, S96)', function () {
+    $this->seed(DemoSeeder::class);
+    [$cycle, $producers, $products] = demoReference();
+
+    $chosen = app(CycleOfferRepository::class)->chosenIn($cycle);
+
+    $bakerChoice = array_values(array_filter($chosen, fn (string $id) => DB::table('products')->where('id', $id)->value('producer_id') === $producers['Forn del Barri']));
+    $grocerChoice = array_filter($chosen, fn (string $id) => DB::table('products')->where('id', $id)->value('producer_id') === $producers['La Formatgeria']);
+    sort($bakerChoice);
+    $expectedBaker = [$products['Pa de pagès'], $products['Coca de sucre']];
+    sort($expectedBaker);
+    expect($bakerChoice)->toBe($expectedBaker)
+        ->and($chosen)->not->toContain($products['Croissants'])
+        ->and($grocerChoice)->toBe([])
+        ->and(DB::table('cycle_producers')->where('cycle_id', $cycle)->where('producer_id', $producers['La Formatgeria'])->exists())->toBeTrue();
+});
+
+it('starts the next opening from the demo reference: baker preselected with one unchecked bread, a new product and the cake inactive, grocer preselected with nothing selected (S96)', function () {
+    $this->seed(DemoSeeder::class);
+    [$cycle, $producers] = demoReference();
+    $manager = app(ActorResolver::class)->forAccount(User::query()->where('email', 'gestora@demo.guixa.test')->firstOrFail()->id);
+    $active = DB::table('producers')->where('active', true)->pluck('name', 'id')->all();
+
+    $opening = app(PrepareCycleOpening::class)($manager, $active, 4, null);
+    $byName = collect($opening->producers)->keyBy('name');
+    $product = fn (string $producer, string $name) => collect($byName[$producer]['products'])->keyBy('name')[$name];
+
+    expect($opening->referenceCycleId)->toBe($cycle)
+        ->and($byName['Forn del Barri']['preselected'])->toBeTrue()
+        ->and($product('Forn del Barri', 'Pa de pagès'))->toMatchArray(['selected' => true, 'new' => false, 'active' => true])
+        ->and($product('Forn del Barri', 'Croissants'))->toMatchArray(['selected' => false, 'new' => true, 'active' => true])
+        ->and($product('Forn del Barri', 'Pa de sègol'))->toMatchArray(['selected' => false, 'new' => true, 'active' => true])
+        ->and($product('Forn del Barri', 'Coca de sucre'))->toMatchArray(['selected' => false, 'new' => false, 'active' => false])
+        ->and($byName['La Formatgeria']['preselected'])->toBeTrue()
+        ->and(collect($byName['La Formatgeria']['products'])->where('selected', true))->toBeEmpty()
+        ->and(collect($byName['La Formatgeria']['products'])->every(fn ($row) => $row['new'] && $row['active']))->toBeTrue()
+        ->and($byName['Ramaderia Nova']['preselected'])->toBeFalse();
 });
 
 it('seeds the Catalogue states', function () {
@@ -153,18 +208,22 @@ it('seeds the Catalogue states', function () {
     expect($inactiveProducts)->toHaveCount(2)
         ->and(DB::table('order_lines')->whereIn('product_id', $inactiveProducts)->count())->toBe(0);
 
-    $unavailable = DB::table('product_unavailabilities')->get();
-    expect($unavailable)->toHaveCount(1)
-        ->and($unavailable->first()->cycle_id)->toBe($unsentCycle)
+    // Leaving a product out of the latest cycle's opening marks it unavailable there (S96): the one toggled product plus the
+    // three left out, in no other cycle.
+    $toggled = DB::table('products')->where('name', 'Tomàquets')->value('id');
+    $leftOut = DB::table('products')->whereIn('name', ['Croissants', 'Formatge de cabra', 'Iogurt natural'])->pluck('id')->sort()->values()->all();
+    expect(DB::table('product_unavailabilities')->count())->toBe(4)
+        ->and(DB::table('product_unavailabilities')->where('cycle_id', $unsentCycle)->where('product_id', $toggled)->exists())->toBeTrue()
+        ->and(DB::table('product_unavailabilities')->where('product_id', '<>', $toggled)->where('cycle_id', $unsentCycle)->pluck('product_id')->sort()->values()->all())->toBe($leftOut)
         ->and(DB::table('cycle_producers')->where('cycle_id', $unsentCycle)
-            ->where('producer_id', DB::table('products')->where('id', $unavailable->first()->product_id)->value('producer_id'))
+            ->where('producer_id', DB::table('products')->where('id', $toggled)->value('producer_id'))
             ->value('sent_at'))->toBeNull();
 
     expect(DB::table('return_items')->count())->toBe(2)
         ->and(DB::table('return_items')->where('active', false)->count())->toBe(1);
 
     $this->actingAs(User::query()->where('email', 'biel@demo.guixa.test')->firstOrFail());
-    $producer = DB::table('products')->where('id', $unavailable->first()->product_id)->value('producer_id');
+    $producer = DB::table('products')->where('id', $toggled)->value('producer_id');
     foreach (['/catalogue/producers', "/catalogue/producers/{$producer}/products", "/catalogue/producers/{$producer}/availability", '/catalogue/return-items'] as $path) {
         $this->get($path)->assertOk();
     }
@@ -334,9 +393,9 @@ it('can be repeated without duplicating data or resetting demo edits', function 
     $user = User::query()->where('email', 'anna@demo.guixa.test')->firstOrFail();
     $user->forceFill(['name' => 'Updated demo member', 'password' => 'changed-password'])->save();
     $cycle = DB::table('cycles')->orderByDesc('pickup_date')->value('id');
-    $product = DB::table('products')->where('name', 'Pastanagues')->value('id');
-    app(SetOrderLine::class)(app(ActorResolver::class)->forAccount($user->id), $cycle, $product, '3.250');
-    $tables = ['users', 'households', 'producers', 'products', 'cycles', 'orders', 'order_lines', 'wallet_movements', 'stock_movements', 'received_totals', 'return_items', 'product_unavailabilities', 'cycle_product_inclusions'];
+    $product = DB::table('products')->where('name', 'Pa de pagès')->value('id');
+    app(SetOrderLine::class)(app(ActorResolver::class)->forAccount($user->id), $cycle, $product, '3');
+    $tables = ['users', 'households', 'producers', 'products', 'cycles', 'orders', 'order_lines', 'wallet_movements', 'stock_movements', 'received_totals', 'return_items', 'product_unavailabilities', 'cycle_product_inclusions', 'cycle_producer_offers'];
     $counts = array_map(fn (string $table) => DB::table($table)->count(), $tables);
     $secret = DB::table('users')->whereNotNull('two_factor_secret')->value('two_factor_secret');
 
@@ -344,12 +403,13 @@ it('can be repeated without duplicating data or resetting demo edits', function 
 
     expect(DB::table('users')->whereNotNull('two_factor_secret')->pluck('two_factor_secret')->all())->toBe([$secret]);
 
-    expect(array_map(fn (string $table) => DB::table($table)->count(), $tables))->toBe($counts);
+    expect(array_map(fn (string $table) => DB::table($table)->count(), $tables))->toBe($counts)
+        ->and(DB::table('cycle_producer_offers')->distinct()->count('cycle_id'))->toBe(3);
     expect($manager->fresh()->email)->toBe('changed-manager@example.test');
     expect($user->fresh()->name)->toBe('Updated demo member');
     expect(Hash::check('changed-password', $user->fresh()->password))->toBeTrue();
     $order = DB::table('orders')->where('cycle_id', $cycle)->where('household_id', $user->household_id)->value('id');
-    $this->assertDatabaseHas('order_lines', ['order_id' => $order, 'product_id' => $product, 'ordered_quantity' => '3.250']);
+    $this->assertDatabaseHas('order_lines', ['order_id' => $order, 'product_id' => $product, 'ordered_quantity' => '3.000']);
 });
 
 it('preserves existing data and uses free dates in the configured pickup weekday and timezone', function () {
