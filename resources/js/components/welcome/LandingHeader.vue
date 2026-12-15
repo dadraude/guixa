@@ -147,6 +147,7 @@ function dismissMenu() {
 #welcome-mobile-links {
     display: grid;
     grid-column: 1 / -1;
+    row-gap: 0.5rem;
     width: 100%;
     border-top: 1px solid var(--welcome-border);
     padding-block: 0.5rem;
