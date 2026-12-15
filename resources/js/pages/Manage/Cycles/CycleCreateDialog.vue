@@ -1,21 +1,21 @@
 <script setup lang="ts">
 import { trans } from 'laravel-vue-i18n';
 import { Form } from '@inertiajs/vue3';
-import { nextTick, useTemplateRef } from 'vue';
+import { nextTick, useTemplateRef, watch } from 'vue';
 import CycleController from '@/actions/App/Http/Controllers/Manage/CycleController';
 import FormSelect from '@/components/FormSelect.vue';
-import InputError from '@/components/InputError.vue';
-import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import InputError from '@/components/InputError.vue';
 import NativeDialog from '@/components/manager/NativeDialog.vue';
-import CycleProductPicker from '@/components/manager/CycleProductPicker.vue';
+import { useCycleOpening } from '@/composables/useCycleOpening';
+import CycleOpeningDateStep from './CycleOpeningDateStep.vue';
+import CycleOpeningProducerStep from './CycleOpeningProducerStep.vue';
+import CycleOpeningSummary from './CycleOpeningSummary.vue';
 
-defineProps<{
+const props = defineProps<{
     open: boolean;
     returnFocusTo: HTMLElement | null;
-    producers: App.Http.ProducerOptionRow[];
-    pickupWeekday: number | null;
-    suggestedPickupDate: string | null;
+    opening?: App.Http.CycleOpeningRow | null;
 }>();
 const emit = defineEmits<{ close: [] }>();
 const weekdays = [
@@ -31,6 +31,12 @@ const weekdayOptions = weekdays.map((label, index) => ({
     value: String(index + 1),
     label,
 }));
+
+const cycleOpening = useCycleOpening(() => props.opening);
+watch(
+    () => props.open,
+    (open) => open && cycleOpening.reset(),
+);
 
 const errorSummary = useTemplateRef('errorSummary');
 
@@ -56,6 +62,7 @@ async function showErrors() {
             v-bind="CycleController.store.form()"
             class="space-y-4"
             disable-while-processing
+            novalidate
             @success="emit('close')"
             @finish="showErrors"
             v-slot="{ errors, processing }"
@@ -74,55 +81,86 @@ async function showErrors() {
                     :message="message"
                 />
             </div>
-            <div class="grid gap-2">
-                <Label for="pickup-date">{{ trans('Pickup date') }}</Label>
-                <Input
-                    id="pickup-date"
-                    name="pickup_date"
-                    type="date"
-                    :default-value="suggestedPickupDate ?? ''"
-                    :aria-invalid="Boolean(errors.pickup_date)"
-                    :aria-describedby="
-                        errors.pickup_date ? 'cycle-errors' : undefined
-                    "
-                    required
-                    autofocus
+            <div
+                v-show="cycleOpening.step.value.kind === 'date'"
+                class="space-y-4"
+            >
+                <CycleOpeningDateStep
+                    v-model:pickup-date="cycleOpening.pickupDate.value"
+                    :producers="cycleOpening.producers.value"
+                    :is-selected="cycleOpening.isProducerSelected"
+                    :invalid="Boolean(errors.pickup_date)"
+                    @toggle="cycleOpening.setProducer"
                 />
-            </div>
-            <template v-if="pickupWeekday === null">
-                <div class="grid gap-2">
-                    <Label for="cycle-weekday">{{
-                        trans('Pickup weekday')
-                    }}</Label>
-                    <FormSelect
-                        id="cycle-weekday"
-                        name="pickup_weekday"
-                        required
-                        :options="weekdayOptions"
-                        :default-value="weekdayOptions[0]?.value"
-                        class="w-full"
-                    />
-                </div>
-                <fieldset class="grid gap-1">
-                    <legend class="text-sm font-medium">
-                        {{ trans('Will this weekday be permanent?') }}
-                    </legend>
-                    <label class="flex items-center gap-2"
-                        ><input
-                            type="radio"
-                            name="permanent"
-                            value="1"
+                <template v-if="cycleOpening.weekday.value === null">
+                    <div class="grid gap-2">
+                        <Label for="cycle-weekday">{{
+                            trans('Pickup weekday')
+                        }}</Label>
+                        <FormSelect
+                            id="cycle-weekday"
+                            name="pickup_weekday"
                             required
+                            :options="weekdayOptions"
+                            :default-value="weekdayOptions[0]?.value"
+                            class="w-full"
                         />
-                        {{ trans('Yes, for the cooperative') }}</label
-                    >
-                    <label class="flex items-center gap-2"
-                        ><input type="radio" name="permanent" value="0" />
-                        {{ trans('Only for this cycle') }}</label
-                    >
-                </fieldset>
-            </template>
-            <CycleProductPicker :producers="producers" />
+                    </div>
+                    <fieldset class="grid gap-1">
+                        <legend class="text-sm font-medium">
+                            {{ trans('Will this weekday be permanent?') }}
+                        </legend>
+                        <label class="flex items-center gap-2"
+                            ><input
+                                type="radio"
+                                name="permanent"
+                                value="1"
+                                required
+                            />
+                            {{ trans('Yes, for the cooperative') }}</label
+                        >
+                        <label class="flex items-center gap-2"
+                            ><input type="radio" name="permanent" value="0" />
+                            {{ trans('Only for this cycle') }}</label
+                        >
+                    </fieldset>
+                </template>
+            </div>
+            <CycleOpeningProducerStep
+                v-if="cycleOpening.currentProducer.value"
+                :key="cycleOpening.currentProducer.value.id"
+                :producer="cycleOpening.currentProducer.value"
+                :is-selected="cycleOpening.isCurrentProductSelected"
+                @toggle="cycleOpening.setCurrentProduct"
+            />
+            <CycleOpeningSummary
+                v-if="cycleOpening.step.value.kind === 'summary'"
+                :pickup-date="cycleOpening.pickupDate.value"
+                :producers="cycleOpening.selectedProducers.value"
+                :is-selected="cycleOpening.isProductSelected"
+            />
+            <!-- Posted from state: the steps that hold the choices are not always mounted. -->
+            <input
+                v-for="id in cycleOpening.payload.value.producerIds"
+                :key="'producer-' + id"
+                type="hidden"
+                name="producer_ids[]"
+                :value="id"
+            />
+            <input
+                v-for="id in cycleOpening.payload.value.excludedProductIds"
+                :key="'excluded-' + id"
+                type="hidden"
+                name="excluded_product_ids[]"
+                :value="id"
+            />
+            <input
+                v-for="id in cycleOpening.payload.value.includedProductIds"
+                :key="'included-' + id"
+                type="hidden"
+                name="included_product_ids[]"
+                :value="id"
+            />
             <div
                 class="sticky bottom-0 flex flex-wrap justify-end gap-2 border-t bg-card py-2"
             >
@@ -134,6 +172,25 @@ async function showErrors() {
                     {{ trans('Cancel') }}
                 </button>
                 <button
+                    v-if="cycleOpening.stepIndex.value > 0"
+                    type="button"
+                    class="manager-button manager-button-secondary"
+                    data-test="previous-step"
+                    @click="cycleOpening.previous"
+                >
+                    {{ trans('Previous') }}
+                </button>
+                <button
+                    v-if="!cycleOpening.isLast.value"
+                    type="button"
+                    class="manager-button"
+                    data-test="next-step"
+                    @click="cycleOpening.next"
+                >
+                    {{ trans('Next') }}
+                </button>
+                <button
+                    v-else
                     type="submit"
                     class="manager-button"
                     :disabled="processing"

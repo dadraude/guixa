@@ -21,30 +21,64 @@ vi.mock('@inertiajs/vue3', () => ({
     }),
 }));
 
-const producers: App.Http.ProducerOptionRow[] = [
-    {
-        id: 'baker',
-        name: 'Forn',
-        products: [
-            { id: 'cake', name: 'Coca de sucre', unit: 'peça', active: false },
-            { id: 'bread', name: 'Pa de pagès', unit: 'peça', active: true },
-            { id: 'roll', name: 'Panet', unit: 'peça', active: true },
-        ],
-    },
-    {
-        id: 'dairy',
-        name: 'Formatges',
-        products: [
-            { id: 'goat', name: 'Formatge de cabra', unit: 'kg', active: true },
-        ],
-    },
-];
+const opening: App.Http.CycleOpeningRow = {
+    referenceCycleId: null,
+    suggestedPickupDate: '2026-11-12',
+    weekday: 4,
+    producers: [
+        {
+            id: 'baker',
+            name: 'Forn',
+            preselected: false,
+            products: [
+                {
+                    id: 'bread',
+                    name: 'Pa de pagès',
+                    unit: 'peça',
+                    active: true,
+                    selected: true,
+                    new: false,
+                },
+                {
+                    id: 'cake',
+                    name: 'Coca de sucre',
+                    unit: 'peça',
+                    active: false,
+                    selected: false,
+                    new: false,
+                },
+                {
+                    id: 'roll',
+                    name: 'Panet',
+                    unit: 'peça',
+                    active: true,
+                    selected: true,
+                    new: false,
+                },
+            ],
+        },
+        {
+            id: 'dairy',
+            name: 'Formatges',
+            preselected: false,
+            products: [
+                {
+                    id: 'goat',
+                    name: 'Formatge de cabra',
+                    unit: 'kg',
+                    active: true,
+                    selected: true,
+                    new: false,
+                },
+            ],
+        },
+    ],
+};
 
 function mountDialog(
     props: {
         open?: boolean;
-        producers?: typeof producers;
-        pickupWeekday?: number | null;
+        opening?: App.Http.CycleOpeningRow | null;
     } = {},
 ) {
     HTMLDialogElement.prototype.showModal = function () {
@@ -54,9 +88,7 @@ function mountDialog(
         props: {
             open: true,
             returnFocusTo: null,
-            producers,
-            pickupWeekday: 4,
-            suggestedPickupDate: '2026-11-12',
+            opening,
             ...props,
         },
         attachTo: document.body,
@@ -77,7 +109,7 @@ describe('cycle create dialog', () => {
         const wrapper = mountDialog();
 
         const labels = wrapper
-            .findAll('input[name="producer_ids[]"]')
+            .findAll('fieldset input[type="checkbox"]')
             .map((box) => box.element.closest('label')?.textContent?.trim());
         expect(labels).toEqual(['Forn', 'Formatges']);
         expect(wrapper.find('#pickup-date').exists()).toBe(true);
@@ -85,67 +117,49 @@ describe('cycle create dialog', () => {
         expect(wrapper.find('input[name="permanent"]').exists()).toBe(false);
     });
 
-    it('prefills the suggested pickup and submits only the exceptions to the weekly defaults (S94)', async () => {
-        const wrapper = mountDialog();
+    it('baker step starts from the preselection, confirm posts the derived exclusions (S94, S96)', async () => {
+        const wrapper = mountDialog({ opening });
         const data = () =>
             new FormData(
                 wrapper.get<HTMLFormElement>('form:not([method="dialog"])')
                     .element,
             );
-        const baker = wrapper.get<HTMLInputElement>('input[value="baker"]');
         expect(data().get('pickup_date')).toBe('2026-11-12');
-        expect(wrapper.find('[data-test="product-bread"]').exists()).toBe(
-            false,
-        );
-        await baker.setValue(true);
-        const bread = wrapper.get<HTMLInputElement>(
-            '[data-test="product-bread"]',
-        );
-        const cake = wrapper.get<HTMLInputElement>(
-            '[data-test="product-cake"]',
-        );
-        expect(bread.element.checked).toBe(true);
-        expect(
-            wrapper.get<HTMLInputElement>('[data-test="product-roll"]').element
-                .checked,
-        ).toBe(true);
-        expect(cake.element.checked).toBe(false);
-        expect(cake.element.closest('label')?.textContent).toContain(
+        await wrapper.get('input[value="baker"]').setValue(true);
+        await wrapper.get('[data-test="next-step"]').trigger('click');
+
+        const box = (id: string) =>
+            wrapper.get<HTMLInputElement>(`[data-test="product-${id}"]`);
+        expect(box('bread').element.checked).toBe(true);
+        expect(box('roll').element.checked).toBe(true);
+        expect(box('cake').element.checked).toBe(false);
+        expect(box('cake').element.closest('label')?.textContent).toContain(
             'Inactiu al catàleg',
         );
-        expect(data().getAll('producer_ids[]')).toEqual(['baker']);
-        expect(data().getAll('excluded_product_ids[]')).toEqual([]);
-        expect(data().getAll('included_product_ids[]')).toEqual([]);
+        expect(wrapper.find('[data-test="product-flour"]').exists()).toBe(
+            false,
+        );
 
-        await bread.setValue(false);
-        await cake.setValue(true);
-        expect(data().getAll('excluded_product_ids[]')).toEqual(['bread']);
+        await box('roll').setValue(false);
+        await box('cake').setValue(true);
+        await wrapper.get('[data-test="next-step"]').trigger('click');
+        expect(wrapper.find('[data-test="open-cycle"]').exists()).toBe(true);
+        expect(data().getAll('producer_ids[]')).toEqual(['baker']);
+        expect(data().getAll('excluded_product_ids[]')).toEqual(['roll']);
         expect(data().getAll('included_product_ids[]')).toEqual(['cake']);
-        await wrapper.get('[data-test="toggle-producers"]').trigger('click');
-        expect(data().getAll('producer_ids[]')).toEqual(['baker', 'dairy']);
-        expect(
-            wrapper.get<HTMLInputElement>('[data-test="product-goat"]').element
-                .checked,
-        ).toBe(true);
-        expect(data().getAll('included_product_ids[]')).toEqual(['cake']);
-        await wrapper.get('[data-test="restore-products"]').trigger('click');
-        expect(data().getAll('excluded_product_ids[]')).toEqual([]);
-        expect(data().getAll('included_product_ids[]')).toEqual([]);
-        expect(bread.element.checked).toBe(true);
-        expect(cake.element.checked).toBe(false);
-        await wrapper.get('[data-test="toggle-producers"]').trigger('click');
-        expect(data().getAll('producer_ids[]')).toEqual([]);
     });
 
-    it('drops removed producers and resets choices and date when the dialog is reopened', async () => {
+    it('reseeds a removed producer from its preselection and resets on reopen (S98)', async () => {
         const wrapper = mountDialog();
         const baker = wrapper.get<HTMLInputElement>('input[value="baker"]');
         await baker.setValue(true);
+        await wrapper.get('[data-test="next-step"]').trigger('click');
         await wrapper.get('[data-test="product-cake"]').setValue(true);
         await wrapper.get('[data-test="product-roll"]').setValue(false);
+        await wrapper.get('[data-test="previous-step"]').trigger('click');
         await baker.setValue(false);
-        expect(wrapper.findAll('input[type="hidden"]')).toHaveLength(0);
         await baker.setValue(true);
+        await wrapper.get('[data-test="next-step"]').trigger('click');
         expect(
             wrapper.get<HTMLInputElement>('[data-test="product-cake"]').element
                 .checked,
@@ -158,7 +172,7 @@ describe('cycle create dialog', () => {
         await wrapper.setProps({ open: false });
         await wrapper.setProps({
             open: true,
-            suggestedPickupDate: '2026-11-19',
+            opening: { ...opening, suggestedPickupDate: '2026-11-19' },
         });
         expect(
             wrapper.get<HTMLInputElement>('#pickup-date').element.value,
@@ -173,79 +187,54 @@ describe('cycle create dialog', () => {
     it('makes an empty weekly catalogue explicit and shows indexed product errors', async () => {
         form.errors = { 'excluded_product_ids.0': 'Revisa el producte.' };
         const wrapper = mountDialog({
-            producers: [{ id: 'empty', name: 'Hort', products: [] }],
+            opening: {
+                ...opening,
+                producers: [
+                    {
+                        id: 'empty',
+                        name: 'Hort',
+                        preselected: false,
+                        products: [],
+                    },
+                ],
+            },
         });
         await wrapper.get('input[value="empty"]').setValue(true);
+        await wrapper.get('[data-test="next-step"]').trigger('click');
         expect(wrapper.text()).toContain(
             'Aquest productor no té productes setmanals.',
         );
         expect(wrapper.text()).toContain('Revisa el producte.');
+        await wrapper.get('[data-test="next-step"]').trigger('click');
         expect(wrapper.get('[data-test="open-cycle"]').text()).toBe(
             'Inicia el cicle',
         );
     });
 
-    it('filters a long offer without losing or submitting the search as a selection', async () => {
-        const products = Array.from({ length: 12 }, (_, id) => ({
-            id: String(id),
-            name: id === 0 ? 'Préssec' : 'Poma ' + id,
-            unit: 'kg',
-            active: true,
-        }));
-        const wrapper = mountDialog({
-            open: false,
-            producers: [{ id: 'fruit', name: 'Hort', products }],
-        });
-        await wrapper.setProps({ open: true });
-        await wrapper.get('input[value="fruit"]').setValue(true);
-        await wrapper.get('[data-test="product-1"]').setValue(false);
-        wrapper.get<HTMLDetailsElement>('details').element.open = false;
-        const search = wrapper.get('input[type="search"]');
-        await search.setValue('pressec');
-        expect(wrapper.get<HTMLDetailsElement>('details').element.open).toBe(
-            true,
-        );
-        expect(wrapper.get('[data-test="product-0"]').isVisible()).toBe(true);
-        expect(wrapper.find('[data-test="product-1"]').exists()).toBe(false);
-        await search.setValue('tomàquet');
-        expect(wrapper.text()).toContain(
-            'No hi ha productes que coincideixin amb la cerca.',
-        );
-        const data = new FormData(
-            wrapper.get<HTMLFormElement>('form:not([method="dialog"])').element,
-        );
-        expect(data.getAll('excluded_product_ids[]')).toEqual(['1']);
-        await search.setValue('');
-        expect(
-            wrapper.get<HTMLInputElement>('[data-test="product-1"]').element
-                .checked,
-        ).toBe(false);
-    });
-
     it('asks for the weekday and whether it is permanent while the cooperative has none', () => {
-        const wrapper = mountDialog({ pickupWeekday: null });
+        const wrapper = mountDialog({ opening: { ...opening, weekday: null } });
 
         expect(wrapper.find('#cycle-weekday').exists()).toBe(true);
         expect(wrapper.findAll('input[name="permanent"]')).toHaveLength(2);
     });
 
     it('says in text that there are no active producers', () => {
-        const wrapper = mountDialog({ producers: [] });
+        const wrapper = mountDialog({ opening: { ...opening, producers: [] } });
 
         expect(wrapper.text()).toContain('No hi ha productors actius.');
-        expect(wrapper.find('input[name="producer_ids[]"]').exists()).toBe(
-            false,
-        );
+        expect(wrapper.find('fieldset input').exists()).toBe(false);
     });
 
-    it('disables the submit action only while the request runs', () => {
+    it('disables the submit action only while the request runs', async () => {
         const idle = mountDialog();
+        await idle.get('[data-test="next-step"]').trigger('click');
         const idleSubmit = idle.get('[data-test="open-cycle"]');
         expect(idleSubmit.attributes('disabled')).toBeUndefined();
         idle.unmount();
 
         form.processing = true;
         const busy = mountDialog();
+        await busy.get('[data-test="next-step"]').trigger('click');
         expect(
             busy.get('[data-test="open-cycle"]').attributes('disabled'),
         ).toBeDefined();
@@ -260,6 +249,7 @@ describe('cycle create dialog', () => {
         const wrapper = mountDialog({ open: false });
         await wrapper.setProps({ open: true });
         await wrapper.get('input[value="baker"]').setValue(true);
+        await wrapper.get('[data-test="next-step"]').trigger('click');
         await wrapper.get('[data-test="product-cake"]').setValue(true);
         const alert = wrapper.get<HTMLElement>('[role="alert"]').element;
         const scroll = vi.fn();

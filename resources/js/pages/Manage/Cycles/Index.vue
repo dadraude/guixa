@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Form, Head, Link } from '@inertiajs/vue3';
+import { Form, Head, Link, router } from '@inertiajs/vue3';
 import { Settings } from '@lucide/vue';
 import { trans } from 'laravel-vue-i18n';
 import { computed, shallowRef } from 'vue';
@@ -22,6 +22,7 @@ const props = defineProps<{
     producers: App.Http.ProducerOptionRow[];
     pickupWeekday: number | null;
     suggestedPickupDate: string | null;
+    opening?: App.Http.CycleOpeningRow;
     pendingCollections: Record<string, number>;
 }>();
 const weekdays = [
@@ -52,6 +53,8 @@ const pageDescription = computed(() =>
 function openCreate(event: MouseEvent) {
     dialogTrigger.value = event.currentTarget as HTMLElement;
     createOpen.value = true;
+    // The opening is a lazy prop: read the reference cycle only when the dialog opens.
+    router.reload({ only: ['opening'] });
 }
 function openManage(
     cycle: App.Http.CycleRow,
@@ -299,9 +302,7 @@ function cutoffLabel(value: string | null) {
         <CycleCreateDialog
             :open="createOpen"
             :return-focus-to="dialogTrigger"
-            :producers="producers"
-            :pickup-weekday="pickupWeekday"
-            :suggested-pickup-date="suggestedPickupDate"
+            :opening="opening"
             @close="createOpen = false"
         />
         <CycleManageDialog
