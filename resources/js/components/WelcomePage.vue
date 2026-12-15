@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ArrowUp } from '@lucide/vue';
 import { trans } from 'laravel-vue-i18n';
 import LandingContact from '@/components/welcome/LandingContact.vue';
 import LandingHeader from '@/components/welcome/LandingHeader.vue';
@@ -19,167 +20,173 @@ defineProps<{ actionHref: string }>();
                     <LandingHero />
                 </div>
             </div>
-            <div class="welcome-shell welcome-story-shell">
+            <div class="welcome-shell">
                 <LandingStory />
             </div>
             <LandingContact />
         </main>
-        <div class="welcome-shell">
-            <footer class="welcome-footer">
-                <a class="welcome-brand welcome-footer-brand" href="#top">
-                    {{ trans('la guixa') }}
-                </a>
-                <span class="welcome-footer-divider" aria-hidden="true"></span>
-                <p>{{ trans('Agroecological consumer cooperative') }}</p>
-            </footer>
-        </div>
+        <footer class="welcome-shell welcome-footer">
+            <a
+                class="welcome-footer-brand"
+                href="#top"
+                :aria-label="trans('La Guixa, back to top')"
+            >
+                {{ trans('la guixa') }}
+                <ArrowUp aria-hidden="true" />
+            </a>
+            <p>{{ trans('Agroecological consumer cooperative') }}</p>
+        </footer>
     </div>
 </template>
 
 <style scoped>
 .welcome-page {
-    --welcome-paper: #faf1dc;
-    --welcome-ink: #2c2c2b;
-    --welcome-blue: #286585;
-    --welcome-blue-hover: #1d526f;
-    --welcome-blue-soft: #e7f0f3;
     --welcome-logo-surface: #ecd9aa;
-    --welcome-feature-surface: #286585;
-    --welcome-feature-cream: #faf1dc;
-    --welcome-ochre: #a05a10;
-    --welcome-border: #d8d7d1;
-    --welcome-focus: #a85f12;
+    --welcome-step: #8b4e10;
+    --welcome-sun: #ffce63;
+    --welcome-deep-blue: #153f54;
+    --welcome-width: min(100% - clamp(32px, 12vw, 10rem), 77rem);
+    --welcome-spacing: clamp(3rem, 6vw, 5.5rem);
     color: var(--welcome-ink);
     background: var(--welcome-paper);
-    font-family: var(--font-body);
+    overflow-wrap: anywhere;
 }
 
 :global(.dark .welcome-page) {
-    --welcome-paper: #1c201f;
-    --welcome-ink: #f2f0e9;
-    --welcome-blue: #8fc5df;
-    --welcome-blue-hover: #b2d9e8;
-    --welcome-blue-soft: #27363d;
     --welcome-logo-surface: #38321f;
-    --welcome-feature-surface: #23485c;
-    --welcome-ochre: #e5a650;
-    --welcome-border: #4f5a5d;
-    --welcome-focus: #f1bd6e;
+    --welcome-step: var(--welcome-ochre);
 }
 
 .welcome-shell {
-    width: min(100% - 2.5rem, 72rem);
+    width: var(--welcome-width);
     margin-inline: auto;
     container-type: inline-size;
 }
 
 .welcome-hero-band {
-    --welcome-hero-cream: var(--welcome-feature-cream);
     --welcome-focus: var(--welcome-feature-cream);
     position: relative;
+    isolation: isolate;
     color: var(--welcome-feature-cream);
     background: var(--welcome-feature-surface);
 }
 
-.welcome-hero-band::before {
+.welcome-hero-band::before,
+.welcome-hero-band::after {
     position: absolute;
-    inset: 0;
-    background: var(--welcome-paper);
-    opacity: 1;
-    mask-image: url('../../images/welcome/hero-wear-subtle-mask.png');
-    mask-position: center;
-    mask-repeat: no-repeat;
-    mask-size: 100% 100%;
+    z-index: -1;
+    inset: auto 0 0;
     pointer-events: none;
     content: '';
 }
 
-.welcome-hero-band > .welcome-shell {
-    position: relative;
-    z-index: 1;
+.welcome-hero-band::before {
+    top: 0;
+    background:
+        url('../../images/welcome/fields.svg') center bottom / 100%
+            clamp(7rem, 16vw, 18rem) no-repeat,
+        url('../../images/welcome/grain.svg');
+    opacity: 0.24;
 }
 
-.welcome-story-shell {
-    padding-top: clamp(3rem, 6vw, 4.5rem);
+.welcome-hero-band::after {
+    bottom: -1px;
+    height: clamp(1.5rem, 3.5vw, 4rem);
+    background: var(--welcome-paper);
+    mask: url('../../images/welcome/hills.svg') center bottom / 100% 100%
+        no-repeat;
 }
 
-.welcome-brand {
+.welcome-page :deep(h2) {
+    margin: 0;
+    font-size: min(16cqi, clamp(2.125rem, 1.5rem + 2.5vw, 3.75rem));
+    font-weight: 950;
+    letter-spacing: -0.012em;
+    line-height: 1.06;
+    text-wrap: balance;
+}
+
+.welcome-page :deep(.welcome-call) {
     display: inline-flex;
-    min-height: 2.75rem;
-    align-items: center;
-    color: var(--welcome-ink);
-    font-size: 2.25rem;
+    width: fit-content;
+    max-width: 100%;
+    min-height: 3.375rem;
+    height: auto;
+    gap: 1rem;
+    border-radius: 3rem;
+    padding: 0.875rem 1.625rem;
+    background: var(--welcome-sun);
+    color: var(--welcome-deep-blue);
+    font-size: 1.0625rem;
     font-weight: 900;
-    letter-spacing: -0.07em;
-    line-height: 1;
+    line-height: 1.3;
+    text-align: center;
     text-decoration: none;
+    white-space: normal;
+    text-wrap: balance;
+    transition: background-color 160ms ease;
+}
+
+.welcome-page :deep(.welcome-call svg) {
+    width: 1.25em;
+    height: 1.25em;
+    stroke-width: 2.5;
+}
+
+.welcome-page :deep(.welcome-call:hover) {
+    background: var(--welcome-feature-cream);
+}
+
+@container (max-width: 16rem) {
+    .welcome-page :deep(.welcome-call) {
+        padding-inline: 0.75rem;
+    }
+
+    .welcome-page :deep(.welcome-call svg) {
+        display: none;
+    }
 }
 
 .welcome-footer {
     display: flex;
     flex-wrap: wrap;
-    min-height: 5rem;
     align-items: center;
-    gap: 1.25rem;
-    padding-block: 1.25rem;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding-block: 1.5rem;
 }
 
 .welcome-footer-brand {
-    flex-shrink: 0;
-    font-size: 1.75rem;
-    white-space: nowrap;
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.5em;
+    color: var(--welcome-blue);
+    font-size: 1.875rem;
+    font-weight: 1000;
+    letter-spacing: -0.015em;
+    line-height: 1;
+    text-decoration: none;
 }
 
-.welcome-footer-divider {
-    width: 1px;
-    align-self: stretch;
-    background: var(--welcome-border);
+.welcome-footer-brand:hover {
+    color: var(--welcome-blue-hover);
 }
 
 .welcome-footer p {
     margin: 0;
-    color: var(--welcome-ink);
-    font-size: 0.9375rem;
+    font-weight: 650;
 }
 
-:deep(:focus-visible) {
+.welcome-page :deep(:focus-visible) {
     outline: 3px solid var(--welcome-focus);
-    outline-offset: 3px;
+    outline-offset: 4px;
+    box-shadow: none;
 }
 
-@media (min-width: 48rem) {
-    .welcome-shell {
-        width: min(100% - 4rem, 72rem);
-    }
-}
-
-@media (max-width: 25rem) {
-    .welcome-shell {
-        width: min(100% - 2rem, 72rem);
-    }
-}
-
-@media (max-width: 47.999rem) {
-    .welcome-hero-band::before {
-        bottom: auto;
-        height: 48px;
-        mask-position: left top;
-        mask-size: 200% 250px;
-    }
-
-    .welcome-hero-band::after {
-        position: absolute;
-        right: 0;
-        bottom: 0;
-        left: 0;
-        height: 48px;
-        background: var(--welcome-paper);
-        mask-image: url('../../images/welcome/hero-wear-subtle-mask.png');
-        mask-position: left bottom;
-        mask-repeat: no-repeat;
-        mask-size: 200% 250px;
-        pointer-events: none;
-        content: '';
+@media (prefers-reduced-motion: reduce) {
+    .welcome-page :deep(.welcome-call) {
+        transition: none;
     }
 }
 </style>
