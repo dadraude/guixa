@@ -13,6 +13,8 @@ overrides:
     # js-beautify (via @vue/test-utils) pins vulnerable glob 13 / minimatch 10; it only uses them in its CLI.
     glob@<14.0.2: '>=14.0.2'
     minimatch@<11.0.10: '>=11.0.10'
+    # semver range-parsing ReDoS (GHSA-rfgr-cjwv-66j6), reached only through @vue/test-utils > js-beautify > editorconfig.
+    semver@>=7.0.0 <7.8.6: '>=7.8.6'
     # ws pong DoS (GHSA-37g9-w4hg-h9qr), reached only through vitest browser tooling.
     ws@>=8.0.0 <8.23.0: '>=8.23.0'
 peerDependencyRules:
