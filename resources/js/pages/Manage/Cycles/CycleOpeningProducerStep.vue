@@ -69,15 +69,19 @@ defineExpose({ focusHeading: () => heading.value?.focus() });
                 >
             </div>
         </div>
-        <p
-            v-if="producer.products.length > 0 && visibleProducts.length === 0"
-            class="text-sm text-muted-foreground"
-            data-test="no-products-match"
-        >
-            {{ trans('No products match the search.') }}
-        </p>
+        <div role="status" data-test="products-search-status">
+            <p
+                v-if="
+                    producer.products.length > 0 && visibleProducts.length === 0
+                "
+                class="text-sm text-muted-foreground"
+                data-test="no-products-match"
+            >
+                {{ trans('No products match the search.') }}
+            </p>
+        </div>
         <CycleProductPicker
-            v-else
+            v-if="visibleProducts.length > 0"
             :products="visibleProducts"
             :is-selected="isSelected"
             @toggle="

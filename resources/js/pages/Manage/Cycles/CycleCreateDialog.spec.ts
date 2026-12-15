@@ -170,10 +170,15 @@ describe('cycle create dialog', () => {
         await search.setValue('bread');
         expect(shown()).toEqual(['product-bread']);
 
+        const status = wrapper.get('[data-test="products-search-status"]');
+        expect(status.text()).toBe('');
         await search.setValue('zzz');
         expect(shown()).toEqual([]);
-        expect(wrapper.get('[data-test="no-products-match"]').text()).toBe(
+        expect(status.text()).toBe(
             'No hi ha productes que coincideixin amb la cerca.',
+        );
+        expect(status.find('[data-test="no-products-match"]').exists()).toBe(
+            true,
         );
 
         await wrapper.get('[data-test="select-no-products"]').trigger('click');
@@ -193,10 +198,15 @@ describe('cycle create dialog', () => {
         await wrapper.get('[data-test="next-step"]').trigger('click');
         await wrapper.get('[data-test="product-cake"]').setValue(true);
         await wrapper.get('[data-test="product-roll"]').setValue(false);
+        await wrapper.get('#cycle-product-search').setValue('pa');
         await wrapper.get('[data-test="previous-step"]').trigger('click');
         await baker.setValue(false);
         await baker.setValue(true);
         await wrapper.get('[data-test="next-step"]').trigger('click');
+        expect(
+            wrapper.get<HTMLInputElement>('#cycle-product-search').element
+                .value,
+        ).toBe('');
         expect(
             wrapper.get<HTMLInputElement>('[data-test="product-cake"]').element
                 .checked,
