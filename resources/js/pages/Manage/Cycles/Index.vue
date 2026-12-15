@@ -34,7 +34,7 @@ const weekdays = [
 ];
 const createOpen = shallowRef(false);
 const openingFailed = shallowRef(false);
-// The opening is read when the dialog opens and kept for that opening only; the page prop is never reused.
+// The only owner of the opening: cleared on open and close, filled by the reload, so a reopen never sees the last one.
 const loadedOpening = shallowRef<App.Http.CycleOpeningRow | null>(null);
 const manageOpen = shallowRef(false);
 const selectedCycle = shallowRef<App.Http.CycleRow | null>(null);

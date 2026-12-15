@@ -463,9 +463,9 @@ describe('cycle create dialog', () => {
         await wrapper.get('[data-test="next-step"]').trigger('click');
         wrapper.get<HTMLElement>('[role="alert"]').element.scrollIntoView =
             vi.fn();
-        const form_ = wrapper.getComponent({ name: 'Form' });
-        form_.vm.$emit('error', form.errors);
-        form_.vm.$emit('finish');
+        const formComponent = wrapper.getComponent({ name: 'Form' });
+        formComponent.vm.$emit('error', form.errors);
+        formComponent.vm.$emit('finish');
         await nextTick();
         await nextTick();
 

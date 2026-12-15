@@ -24,7 +24,8 @@ export const weekdayOptions = () =>
 /**
  * State machine of the step-by-step opening. It keeps its own copy of the `opening`
  * snapshot: the prop is lazy, so the redirect after a server error drops it while the
- * manager still needs the summary. The snapshot is only read, never mutated, so a
+ * manager still needs the summary. `reset()` does not take the current prop: the owner
+ * (Index) clears the opening on open and close and delivers the new one. The snapshot is only read, never mutated, so a
  * producer that is removed and selected again reseeds from it.
  */
 export function useCycleOpening(
@@ -32,8 +33,6 @@ export function useCycleOpening(
 ) {
     const snapshot = ref<Opening | null>(null);
     const seeded = ref(false);
-    // The object the page still held when the opening started: it belongs to an earlier opening.
-    let stale: Opening | null = null;
     const stepIndex = ref(0);
     const pickupDateInput = ref<string | null>(null);
     const pickupWeekday = ref('1');
@@ -131,7 +130,7 @@ export function useCycleOpening(
 
     // Preselection applies once per opening: a later snapshot must not undo the manager's choices.
     function take(opening: Opening | null | undefined) {
-        if (!opening || opening === stale) {
+        if (!opening) {
             return;
         }
         snapshot.value = opening;
@@ -167,7 +166,6 @@ export function useCycleOpening(
         choices.clear();
         seeded.value = false;
         snapshot.value = null;
-        stale = toValue(source) ?? null;
     }
 
     // The server revalidates every id; this is what the summary shows and what is posted.
