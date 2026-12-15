@@ -30,6 +30,9 @@ describe('manager cycles', () => {
         HTMLDialogElement.prototype.showModal = function () {
             this.open = true;
         };
+        HTMLDialogElement.prototype.close = function () {
+            this.open = false;
+        };
         const wrapper = mount(Index, {
             props: {
                 cycles: [],

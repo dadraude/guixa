@@ -90,6 +90,9 @@ function mountDialog(
     HTMLDialogElement.prototype.showModal = function () {
         this.open = true;
     };
+    HTMLDialogElement.prototype.close = function () {
+        this.open = false;
+    };
     return mount(CycleCreateDialog, {
         props: {
             open: true,
