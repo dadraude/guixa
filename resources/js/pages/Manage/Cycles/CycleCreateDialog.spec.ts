@@ -177,9 +177,7 @@ describe('cycle create dialog', () => {
         expect(status.text()).toBe(
             'No hi ha productes que coincideixin amb la cerca.',
         );
-        expect(status.find('[data-test="no-products-match"]').exists()).toBe(
-            true,
-        );
+        expect(status.attributes('role')).toBe('status');
 
         await wrapper.get('[data-test="select-no-products"]').trigger('click');
         await wrapper.get('[data-test="select-all-products"]').trigger('click');
