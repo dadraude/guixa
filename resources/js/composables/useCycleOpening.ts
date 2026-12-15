@@ -141,23 +141,27 @@ export function useCycleOpening(
         },
     });
 
+    // Case and accents do not matter, on the query and on the name alike.
+    const fold = (text: string) =>
+        text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase();
+
+    // The id is not shown in the list, so only an exact id counts: a substring of a UUID matches unrelated products.
     const visibleProducts = computed(() => {
-        const needle = currentSearch.value.trim().toLocaleLowerCase();
+        const needle = fold(currentSearch.value.trim());
         const products = currentProducer.value?.products ?? [];
         return products.filter(
             (product) =>
-                product.name.toLocaleLowerCase().includes(needle) ||
-                product.id.toLocaleLowerCase().includes(needle),
+                fold(product.name).includes(needle) ||
+                product.id.toLocaleLowerCase() === needle,
         );
     });
 
-    // Both ignore the search: they act on every product of the producer, not on the visible ones.
+    // Both ignore the search: they act on every product of the producer, not on the visible ones. Select all only adds, so an inactive product the manager included stays.
     function selectAllCurrent() {
         const chosen = choices.get(currentProducer.value?.id ?? '');
         if (!chosen || !currentProducer.value) {
             return;
         }
-        chosen.clear();
         currentProducer.value.products
             .filter((product) => product.active)
             .forEach((product) => chosen.add(product.id));
