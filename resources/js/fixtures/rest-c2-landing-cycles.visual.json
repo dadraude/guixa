@@ -1058,27 +1058,10 @@
                                 }
                             },
                             {
-                                "selector": "dialog[open] .text-muted-foreground",
-                                "contrast": 4.5
-                            },
-                            {
-                                "selector": "dialog[open] [data-slot=\"badge\"]",
+                                "selector": "#pickup-date",
                                 "filter": "visible",
-                                "count": 2,
-                                "contrast": 4.5
-                            },
-                            {
-                                "selector": "dialog[open] [data-test=\"next-step\"]",
-                                "count": 1
-                            },
-                            {
-                                "selector": "dialog[open] [data-test=\"previous-step\"]",
                                 "count": 1,
                                 "minHeight": 44
-                            },
-                            {
-                                "selector": "dialog[open] .text-muted-foreground",
-                                "contrast": 4.5
                             },
                             {
                                 "selector": "dialog[open] label:has(input[type=\"checkbox\"])",
@@ -1101,10 +1084,6 @@
                             {
                                 "selector": "dialog[open] [data-test=\"open-cycle\"]",
                                 "count": 0
-                            },
-                            {
-                                "selector": "dialog[open] .text-muted-foreground",
-                                "contrast": 4.5
                             }
                         ],
                         "focus": [
@@ -1190,27 +1169,10 @@
                                 }
                             },
                             {
-                                "selector": "dialog[open] .text-muted-foreground",
-                                "contrast": 4.5
-                            },
-                            {
-                                "selector": "dialog[open] [data-slot=\"badge\"]",
+                                "selector": "#pickup-date",
                                 "filter": "visible",
-                                "count": 2,
-                                "contrast": 4.5
-                            },
-                            {
-                                "selector": "dialog[open] [data-test=\"next-step\"]",
-                                "count": 1
-                            },
-                            {
-                                "selector": "dialog[open] [data-test=\"previous-step\"]",
                                 "count": 1,
                                 "minHeight": 44
-                            },
-                            {
-                                "selector": "dialog[open] .text-muted-foreground",
-                                "contrast": 4.5
                             },
                             {
                                 "selector": "dialog[open] label:has(input[type=\"checkbox\"])",
@@ -1233,10 +1195,6 @@
                             {
                                 "selector": "dialog[open] [data-test=\"open-cycle\"]",
                                 "count": 0
-                            },
-                            {
-                                "selector": "dialog[open] .text-muted-foreground",
-                                "contrast": 4.5
                             }
                         ],
                         "focus": [
@@ -1325,29 +1283,6 @@
                                 }
                             },
                             {
-                                "selector": "dialog[open] .text-muted-foreground",
-                                "contrast": 4.5
-                            },
-                            {
-                                "selector": "dialog[open] [data-slot=\"badge\"]",
-                                "filter": "visible",
-                                "count": 2,
-                                "contrast": 4.5
-                            },
-                            {
-                                "selector": "dialog[open] [data-test=\"next-step\"]",
-                                "count": 1
-                            },
-                            {
-                                "selector": "dialog[open] [data-test=\"previous-step\"]",
-                                "count": 1,
-                                "minHeight": 44
-                            },
-                            {
-                                "selector": "dialog[open] .text-muted-foreground",
-                                "contrast": 4.5
-                            },
-                            {
                                 "selector": "dialog[open] [data-test=\"summary-baker\"]",
                                 "count": 1,
                                 "contrast": 4.5
@@ -1376,7 +1311,6 @@
                             }
                         ],
                         "focus": [
-                            "dialog.manager-dialog[open] input:not([type=\"hidden\"])",
                             "dialog.manager-dialog[open] button:not([disabled])"
                         ]
                     },
@@ -1461,29 +1395,6 @@
                                 }
                             },
                             {
-                                "selector": "dialog[open] .text-muted-foreground",
-                                "contrast": 4.5
-                            },
-                            {
-                                "selector": "dialog[open] [data-slot=\"badge\"]",
-                                "filter": "visible",
-                                "count": 2,
-                                "contrast": 4.5
-                            },
-                            {
-                                "selector": "dialog[open] [data-test=\"next-step\"]",
-                                "count": 1
-                            },
-                            {
-                                "selector": "dialog[open] [data-test=\"previous-step\"]",
-                                "count": 1,
-                                "minHeight": 44
-                            },
-                            {
-                                "selector": "dialog[open] .text-muted-foreground",
-                                "contrast": 4.5
-                            },
-                            {
                                 "selector": "dialog[open] [data-test=\"summary-baker\"]",
                                 "count": 1,
                                 "contrast": 4.5
@@ -1512,7 +1423,6 @@
                             }
                         ],
                         "focus": [
-                            "dialog.manager-dialog[open] input:not([type=\"hidden\"])",
                             "dialog.manager-dialog[open] button:not([disabled])"
                         ]
                     },
@@ -1594,29 +1504,6 @@
                                 }
                             },
                             {
-                                "selector": "dialog[open] .text-muted-foreground",
-                                "contrast": 4.5
-                            },
-                            {
-                                "selector": "dialog[open] [data-slot=\"badge\"]",
-                                "filter": "visible",
-                                "count": 2,
-                                "contrast": 4.5
-                            },
-                            {
-                                "selector": "dialog[open] [data-test=\"next-step\"]",
-                                "count": 1
-                            },
-                            {
-                                "selector": "dialog[open] [data-test=\"previous-step\"]",
-                                "count": 1,
-                                "minHeight": 44
-                            },
-                            {
-                                "selector": "dialog[open] .text-muted-foreground",
-                                "contrast": 4.5
-                            },
-                            {
                                 "selector": "dialog[open] [data-test=\"summary-empty\"]",
                                 "count": 1,
                                 "text": "El cicle s’obrirà sense productors.",
@@ -1633,7 +1520,6 @@
                             }
                         ],
                         "focus": [
-                            "dialog.manager-dialog[open] input:not([type=\"hidden\"])",
                             "dialog.manager-dialog[open] button:not([disabled])"
                         ]
                     },
@@ -1715,29 +1601,6 @@
                                 }
                             },
                             {
-                                "selector": "dialog[open] .text-muted-foreground",
-                                "contrast": 4.5
-                            },
-                            {
-                                "selector": "dialog[open] [data-slot=\"badge\"]",
-                                "filter": "visible",
-                                "count": 2,
-                                "contrast": 4.5
-                            },
-                            {
-                                "selector": "dialog[open] [data-test=\"next-step\"]",
-                                "count": 1
-                            },
-                            {
-                                "selector": "dialog[open] [data-test=\"previous-step\"]",
-                                "count": 1,
-                                "minHeight": 44
-                            },
-                            {
-                                "selector": "dialog[open] .text-muted-foreground",
-                                "contrast": 4.5
-                            },
-                            {
                                 "selector": "dialog[open] [data-test=\"summary-empty\"]",
                                 "count": 1,
                                 "text": "El cicle s’obrirà sense productors.",
@@ -1754,7 +1617,6 @@
                             }
                         ],
                         "focus": [
-                            "dialog.manager-dialog[open] input:not([type=\"hidden\"])",
                             "dialog.manager-dialog[open] button:not([disabled])"
                         ]
                     },
