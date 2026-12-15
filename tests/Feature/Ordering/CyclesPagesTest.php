@@ -320,6 +320,26 @@ it('makes a producer participate in an existing cycle (R4a, S51)', function () {
     expect(DB::table('cycle_producers')->where('cycle_id', $cycleId)->where('producer_id', $baker->id)->exists())->toBeTrue();
 });
 
+it('records the chosen products when a producer is added to a cycle (R4a, S51)', function () {
+    pickupOnSaturdays();
+    $manager = accountWith(Role::Manager);
+    $baker = cyclesBaker();
+    $bread = cycleChoice($baker, 'Bread');
+    $roll = cycleChoice($baker, 'Roll');
+    $cake = cycleChoice($baker, 'Cake', active: false);
+    $this->actingAs($manager)->post('/manage/cycles', ['pickup_date' => upcoming()->toDateString()]);
+    $cycleId = DB::table('cycles')->value('id');
+
+    $this->actingAs($manager)->post("/manage/cycles/{$cycleId}/producers/{$baker->id}", [
+        'included_product_ids' => [$cake], 'excluded_product_ids' => [$roll],
+    ])->assertRedirect()->assertSessionHasNoErrors();
+
+    expect(DB::table('cycle_producer_offers')->where('cycle_id', $cycleId)->pluck('product_id')->all())
+        ->toEqualCanonicalizing([$bread, $cake]);
+    $this->actingAs(accountWith(Role::Member))->get("/cycles/{$cycleId}/order")->assertInertia(fn (Assert $page) => $page
+        ->has('order.producers.0.products', 2));
+});
+
 it('answers with the domain error when the cycle is unknown', function () {
     $baker = cyclesBaker();
 
