@@ -837,6 +837,24 @@
                                 "contrast": 4.5
                             },
                             {
+                                "selector": "dialog[open] #cycle-product-search",
+                                "count": 1,
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"select-all-products\"]",
+                                "count": 1,
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"select-no-products\"]",
+                                "count": 1,
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
                                 "selector": "dialog[open] [data-test=\"next-step\"]",
                                 "count": 1
                             },
@@ -970,6 +988,24 @@
                                 "selector": "dialog[open] [data-slot=\"badge\"]",
                                 "filter": "visible",
                                 "count": 2,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] #cycle-product-search",
+                                "count": 1,
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"select-all-products\"]",
+                                "count": 1,
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"select-no-products\"]",
+                                "count": 1,
+                                "minHeight": 44,
                                 "contrast": 4.5
                             },
                             {
