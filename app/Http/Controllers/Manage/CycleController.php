@@ -19,17 +19,20 @@ use Guixa\Ordering\Application\GetPickupWeekday;
 use Guixa\Ordering\Application\ListCycles;
 use Guixa\Ordering\Application\OpenCycle;
 use Guixa\Ordering\Application\PrepareCycleOpening;
+use Guixa\Ordering\Application\PrepareParticipant;
 use Guixa\Ordering\Application\SuggestPickupDate;
 use Guixa\Ordering\Domain\Error\CycleNotFound;
 use Guixa\Shared\Application\Actor;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class CycleController extends Controller
 {
     public function index(
+        Request $request,
         Actor $actor,
         ListCycles $listCycles,
         ListProducers $listProducers,
@@ -38,6 +41,7 @@ class CycleController extends Controller
         SuggestPickupDate $suggestPickupDate,
         CountPendingCollectionsByCycle $pendingCollections,
         PrepareCycleOpening $prepareCycleOpening,
+        PrepareParticipant $prepareParticipant,
     ): Response {
         $cycles = $listCycles($actor);
         $weekday = $getPickupWeekday($actor);
@@ -59,6 +63,14 @@ class CycleController extends Controller
                 $weekday,
                 $suggestedPickupDate,
             ))),
+            // The producer being added to an open cycle, read when its dialog asks: the cycle is never its own reference (R4a).
+            'participant' => Inertia::optional(function () use ($request, $actor, $prepareParticipant, $activeProducerNames) {
+                $cycle = $request->query('participant_cycle');
+                $producer = $request->query('participant_producer');
+                abort_unless(is_string($cycle) && is_string($producer) && Str::isUuid($cycle) && isset($activeProducerNames[$producer]), 404);
+
+                return $prepareParticipant($actor, $cycle, $producer);
+            }),
             'pendingCollections' => $pendingCollections($actor),
         ]);
     }
