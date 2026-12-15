@@ -1341,7 +1341,7 @@
             "root": ".material-auth",
             "panels": ".pilot-panel",
             "content": ".material-auth h1,.material-auth p,.material-auth label,.material-auth a,.material-auth button:not([role=\"checkbox\"])",
-            "fonts": ["16px Nunito Variable", "700 16px Fraunces Variable"],
+            "fonts": ["16px Nunito Variable"],
             "focus": [],
             "noFocusReason": "Transition colours only; focus is covered by the owning page manifests.",
             "states": [
@@ -1438,7 +1438,7 @@
             "root": ".reference-style",
             "panels": ".pilot-layout-panel",
             "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content li,#main-content span",
-            "fonts": ["16px Nunito Variable", "700 16px Fraunces Variable"],
+            "fonts": ["16px Nunito Variable"],
             "focus": [],
             "noFocusReason": "Transition colours only; focus is covered by the owning page manifests.",
             "states": [
