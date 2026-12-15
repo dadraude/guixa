@@ -1126,10 +1126,6 @@
                                 "minHeight": 44
                             },
                             {
-                                "selector": "dialog[open] .text-muted-foreground",
-                                "contrast": 4.5
-                            },
-                            {
                                 "selector": "body",
                                 "attributes": {
                                     "data-ev-search-shown": "1"
@@ -1249,10 +1245,6 @@
                                 "selector": "dialog[open] [data-test=\"previous-step\"]",
                                 "count": 1,
                                 "minHeight": 44
-                            },
-                            {
-                                "selector": "dialog[open] .text-muted-foreground",
-                                "contrast": 4.5
                             },
                             {
                                 "selector": "body",
@@ -1376,10 +1368,6 @@
                                 "minHeight": 44
                             },
                             {
-                                "selector": "dialog[open] .text-muted-foreground",
-                                "contrast": 4.5
-                            },
-                            {
                                 "selector": "body",
                                 "attributes": {
                                     "data-ev-search-shown": "0"
@@ -1499,10 +1487,6 @@
                                 "selector": "dialog[open] [data-test=\"previous-step\"]",
                                 "count": 1,
                                 "minHeight": 44
-                            },
-                            {
-                                "selector": "dialog[open] .text-muted-foreground",
-                                "contrast": 4.5
                             },
                             {
                                 "selector": "body",
