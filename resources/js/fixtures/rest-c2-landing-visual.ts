@@ -301,6 +301,22 @@ const cycleProducers: App.Http.ProducerOptionRow[] = [
     },
     { id: 'honey', name: 'Mel de Muntanya', products: [] },
 ];
+// The lazy `opening` prop (T88) the stepper renders: weekly products preselected, the cake inactive, one new roll.
+const cycleOpening = (): App.Http.CycleOpeningRow => ({
+    referenceCycleId: null,
+    suggestedPickupDate: state === 'create-weekday' ? null : '2026-11-12',
+    weekday: state === 'create-weekday' ? null : 4,
+    producers: (state === 'empty' ? [] : cycleProducers).map((producer) => ({
+        id: producer.id,
+        name: producer.name,
+        preselected: false,
+        products: producer.products.map((product) => ({
+            ...product,
+            selected: product.active,
+            new: product.id === 'roll-6',
+        })),
+    })),
+});
 const cycleRows = () => {
     if (state === 'empty') return [];
     if (state === 'long-content')
@@ -360,6 +376,7 @@ const cycleIndexProps = () => ({
     producers: state === 'empty' ? [] : cycleProducers,
     pickupWeekday: state === 'create-weekday' ? null : 4,
     suggestedPickupDate: state === 'create-weekday' ? null : '2026-11-12',
+    opening: cycleOpening(),
     pendingCollections: state === 'empty' ? {} : { 'cycle-2': 3 },
 });
 const cycleShowProps = () => ({
@@ -892,7 +909,18 @@ const runCycleDialog = async (openerSelector: string, close: boolean) => {
     set('dialog-requests', String(requests.length));
     set('dialog-focus-returned', String(document.activeElement === opener));
 };
-// Submits the create dialog with a date, so busy (button disabled) and error come from the request the page sends.
+// Clicks a dialog button of the opening stepper and lets the next step render.
+const stepDialog = async (test: string) => {
+    (
+        await waitFor(() =>
+            cycleDialog()?.querySelector<HTMLElement>(
+                `[data-test="${test}"]:not([disabled])`,
+            ),
+        )
+    ).click();
+    await settle();
+};
+// Submits the create dialog through its steps with a date, so busy (button disabled) and error come from the request the page sends.
 const runCycleRequest = async () => {
     (
         await waitFor(() =>
@@ -905,6 +933,9 @@ const runCycleRequest = async () => {
         document.querySelector<HTMLInputElement>('#pickup-date'),
     );
     date.value = '2026-11-14';
+    date.dispatchEvent(new Event('input', { bubbles: true }));
+    // No producer is selected, so the first step leads straight to the summary and its confirm button.
+    await stepDialog('next-step');
     document.querySelector<HTMLElement>('[data-test="open-cycle"]')!.click();
     await awaitRequestOutcome(state !== 'busy');
 };
@@ -1135,11 +1166,18 @@ void createInertiaApp({
                 '[data-test="open-create-cycle"]',
                 state.endsWith('-escape'),
             );
-        if (state === 'create-dialog') {
+        if (state.startsWith('create-') && !state.endsWith('-escape')) {
             const dialog = cycleDialog()!;
-            dialog
-                .querySelector<HTMLElement>('[data-test="toggle-producers"]')!
-                .click();
+            const baker = dialog.querySelector<HTMLInputElement>(
+                'fieldset input[type="checkbox"]',
+            )!;
+            if (state !== 'create-empty-summary' && state !== 'create-weekday')
+                baker.click();
+            if (state === 'create-empty-summary') await stepDialog('next-step');
+        }
+        if (['create-dialog', 'create-summary'].includes(state)) {
+            const dialog = cycleDialog()!;
+            await stepDialog('next-step');
             const cake = await waitFor(() =>
                 dialog.querySelector<HTMLInputElement>(
                     '[data-test="product-cake"]',
@@ -1164,6 +1202,7 @@ void createInertiaApp({
                 typeof exclusion === 'string' ? exclusion : '',
             );
             set('dialog-requests', String(requests.length));
+            if (state === 'create-summary') await stepDialog('next-step');
         }
         if (state.startsWith('manage-'))
             await runCycleDialog(
