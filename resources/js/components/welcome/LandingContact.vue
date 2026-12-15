@@ -74,11 +74,11 @@ const instagram = 'https://www.instagram.com/la_guixa/';
 
 .welcome-contact::before {
     position: absolute;
-    inset: -1px 0 auto;
-    height: clamp(1.25rem, 3vw, 3rem);
+    inset: 0 0 auto;
+    height: 48px;
     background: var(--welcome-paper);
-    mask: url('../../../images/welcome/hills.svg') center / 100% 100% no-repeat;
-    transform: rotate(180deg);
+    mask: url('../../../images/welcome/hero-wear-subtle-mask.png') left top /
+        max(200%, 72rem) 250px no-repeat;
     pointer-events: none;
     content: '';
 }
@@ -90,7 +90,7 @@ const instagram = 'https://www.instagram.com/la_guixa/';
     gap: 2rem;
     width: var(--welcome-width);
     margin-inline: auto;
-    padding-block: calc(var(--welcome-spacing) + 1.5rem) var(--welcome-spacing);
+    padding-block: calc(var(--welcome-spacing) + 1rem) var(--welcome-spacing);
 }
 
 .welcome-contact p {
@@ -127,7 +127,8 @@ const instagram = 'https://www.instagram.com/la_guixa/';
     width: 1.25em;
     height: 1.25em;
     flex: none;
-    color: var(--welcome-sun);
+    color: var(--welcome-feature-cream);
+    opacity: 0.8;
 }
 
 .welcome-contact-link:hover {

@@ -1078,6 +1078,14 @@ navigation. Member access stays visible without opening the menu. These
 choices supersede the earlier illustration, texture, button and navigation
 details for Welcome only. The route and the app-wide theme stay the same.
 
+**2026-12-16 hand-drawn refresh.** The [request to restore the rustic touch](history/2026-12-15T23-38-25.537Z-no-task-073b7e44-9f1f-49cd-bad3-3bc8957884a5.md)
+supersedes the illustration, edge and action details of the 2026-12-15 refresh. Keep its layout,
+header, menu, copy and sections. Use the line-drawn basket and Lucide stroke icons instead of the
+painted basket, value and Bages illustrations. Use the worn stamp edge instead of field contours,
+grain and curved edges, and drop the sun rays, sprigs and brush underline. Headings and the footer
+wordmark use Fraunces (soft axis), scoped to Welcome; body copy stays Nunito. Actions are cream with
+small radii instead of yellow pills. Steps are plain numerals without dashed connectors.
+
 T40 extends the same reactive opt-in to Dashboard, Wallet/Statement and the five existing producer
 pages. Their current page components retain their props, actions and form contracts. Shared page,
 panel, empty-state and mobile table presentation classes live under the pilot theme, so the two

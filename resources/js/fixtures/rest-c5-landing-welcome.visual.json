@@ -13,8 +13,8 @@
             "path": "/resources/visual/welcome.html",
             "root": "[data-visual-root]",
             "panels": "[data-visual-panel]",
-            "content": "h1,h2,h3,p,a,button,li,strong,.welcome-step-number,.welcome-basket,.welcome-farm",
-            "fonts": ["16px Nunito Variable"],
+            "content": "h1,h2,h3,p,a,button,li,strong,.welcome-step-number,.welcome-basket",
+            "fonts": ["16px Nunito Variable", "700 16px Fraunces Variable"],
             "tabOrder": {
                 "regions": [
                     ".welcome-header",
