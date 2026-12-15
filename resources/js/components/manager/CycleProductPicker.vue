@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { trans } from 'laravel-vue-i18n';
+import { Badge } from '@/components/ui/badge';
 
 type Product =
     App.Http.CycleOpeningRow['producers'][number]['products'][number];
@@ -40,11 +41,13 @@ const emit = defineEmits<{ toggle: [productId: string, selected: boolean] }>();
                         · {{ product.unit }}</span
                     >
                 </span>
-                <span
-                    v-if="!product.active"
-                    class="text-xs font-medium text-muted-foreground"
-                >
-                    {{ trans('Inactive in the catalogue') }}
+                <span class="flex flex-wrap gap-1">
+                    <Badge v-if="product.new" variant="secondary">{{
+                        trans('New')
+                    }}</Badge>
+                    <Badge v-if="!product.active" variant="outline">{{
+                        trans('Inactive in the catalogue')
+                    }}</Badge>
                 </span>
             </span>
         </label>

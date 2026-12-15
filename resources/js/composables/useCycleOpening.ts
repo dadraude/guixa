@@ -22,6 +22,7 @@ export function useCycleOpening(
     const selectedIds = ref<string[]>([]);
     const choices = reactive(new Map<string, Set<string>>());
 
+    const ready = computed(() => Boolean(toValue(source)));
     const producers = computed(() => toValue(source)?.producers ?? []);
     const pickupDate = computed({
         get: () =>
@@ -145,6 +146,7 @@ export function useCycleOpening(
     });
 
     return {
+        ready,
         producers,
         pickupDate,
         weekday: computed(() => toValue(source)?.weekday ?? null),

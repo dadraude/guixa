@@ -81,6 +81,14 @@ async function showErrors() {
                     :message="message"
                 />
             </div>
+            <p
+                v-if="!cycleOpening.ready.value"
+                role="status"
+                class="text-sm text-muted-foreground"
+                data-test="opening-loading"
+            >
+                {{ trans('Loading the cycle opening…') }}
+            </p>
             <div
                 v-show="cycleOpening.step.value.kind === 'date'"
                 class="space-y-4"
@@ -167,6 +175,7 @@ async function showErrors() {
                 <button
                     type="button"
                     class="manager-button manager-button-secondary"
+                    data-test="cancel-opening"
                     @click="emit('close')"
                 >
                     {{ trans('Cancel') }}
@@ -184,6 +193,7 @@ async function showErrors() {
                     v-if="!cycleOpening.isLast.value"
                     type="button"
                     class="manager-button"
+                    :disabled="!cycleOpening.ready.value"
                     data-test="next-step"
                     @click="cycleOpening.next"
                 >

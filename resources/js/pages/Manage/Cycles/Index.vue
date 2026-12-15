@@ -21,7 +21,6 @@ const props = defineProps<{
     cycles: App.Http.CycleRow[];
     producers: App.Http.ProducerOptionRow[];
     pickupWeekday: number | null;
-    suggestedPickupDate: string | null;
     opening?: App.Http.CycleOpeningRow;
     pendingCollections: Record<string, number>;
 }>();

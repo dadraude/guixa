@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { trans } from 'laravel-vue-i18n';
+import { Badge } from '@/components/ui/badge';
 
 type Producer = App.Http.CycleOpeningRow['producers'][number];
 
@@ -15,8 +16,14 @@ defineProps<{
         <h3 id="cycle-summary-title" class="font-semibold">
             {{ trans('Summary') }}
         </h3>
-        <p class="text-sm">{{ trans('Pickup date') }}: {{ pickupDate }}</p>
-        <p v-if="producers.length === 0" class="text-sm text-muted-foreground">
+        <p class="text-sm" data-test="summary-date">
+            {{ trans('Pickup date') }}: {{ pickupDate }}
+        </p>
+        <p
+            v-if="producers.length === 0"
+            class="text-sm text-muted-foreground"
+            data-test="summary-empty"
+        >
             {{ trans('The cycle will open with no producers.') }}
         </p>
         <ul class="space-y-2">
@@ -24,20 +31,32 @@ defineProps<{
                 v-for="producer in producers"
                 :key="producer.id"
                 class="text-sm"
+                :data-test="'summary-' + producer.id"
             >
                 <span class="font-medium wrap-anywhere">{{
                     producer.name
                 }}</span>
+                <p
+                    v-if="producer.products.length === 0"
+                    class="text-muted-foreground"
+                >
+                    {{ trans('This producer has no weekly products.') }}
+                </p>
                 <ul class="text-muted-foreground">
-                    <li
-                        v-for="product in producer.products.filter(
-                            (candidate) =>
-                                isSelected(producer.id, candidate.id),
-                        )"
+                    <template
+                        v-for="product in producer.products"
                         :key="product.id"
                     >
-                        {{ product.name }}
-                    </li>
+                        <li
+                            v-if="isSelected(producer.id, product.id)"
+                            class="flex flex-wrap items-center gap-1"
+                        >
+                            {{ product.name }}
+                            <Badge v-if="!product.active" variant="outline">{{
+                                trans('Inactive in the catalogue')
+                            }}</Badge>
+                        </li>
+                    </template>
                 </ul>
             </li>
         </ul>

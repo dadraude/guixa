@@ -27,6 +27,7 @@ const emit = defineEmits<{ toggle: [producer: Producer, selected: boolean] }>();
                 :aria-describedby="invalid ? 'cycle-errors' : undefined"
                 required
                 autofocus
+                @keydown.enter.prevent
             />
         </div>
         <fieldset class="min-w-0 space-y-2">

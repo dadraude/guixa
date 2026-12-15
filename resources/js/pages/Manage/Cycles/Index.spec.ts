@@ -6,7 +6,10 @@ import { installTranslations } from '@/lib/i18n';
 import { renderToString } from 'vue/server-renderer';
 import Index from './Index.vue';
 
+const reload = vi.hoisted(() => vi.fn());
+
 vi.mock('@inertiajs/vue3', () => ({
+    router: { reload },
     Head: () => null,
     Link: defineComponent({
         setup:
@@ -23,6 +26,44 @@ vi.mock('@inertiajs/vue3', () => ({
 }));
 
 describe('manager cycles', () => {
+    it('reads the cycle opening only when the dialog opens and hands it to the dialog', async () => {
+        HTMLDialogElement.prototype.showModal = function () {
+            this.open = true;
+        };
+        const wrapper = mount(Index, {
+            props: {
+                cycles: [],
+                producers: [],
+                pickupWeekday: 4,
+                pendingCollections: {},
+            },
+            global: { plugins: [{ install: installTranslations }] },
+        });
+        try {
+            expect(reload).not.toHaveBeenCalled();
+            await wrapper
+                .get('[data-test="open-create-cycle"]')
+                .trigger('click');
+            expect(reload).toHaveBeenCalledWith({ only: ['opening'] });
+            const dialog = () =>
+                wrapper.getComponent({ name: 'CycleCreateDialog' });
+            expect(dialog().props('opening')).toBeUndefined();
+            await wrapper.setProps({
+                opening: {
+                    referenceCycleId: null,
+                    suggestedPickupDate: '2026-11-12',
+                    weekday: 4,
+                    producers: [],
+                },
+            });
+            expect(dialog().props('opening')?.suggestedPickupDate).toBe(
+                '2026-11-12',
+            );
+        } finally {
+            wrapper.unmount();
+        }
+    });
+
     it('keeps cycle cancellation separate from producer cutoff management', async () => {
         HTMLDialogElement.prototype.showModal = function () {
             this.open = true;
@@ -51,7 +92,6 @@ describe('manager cycles', () => {
                 ],
                 producers: [{ id: 'baker', name: 'Forn', products: [] }],
                 pickupWeekday: 6,
-                suggestedPickupDate: '2026-11-14',
                 pendingCollections: {},
             },
             global: { plugins: [{ install: installTranslations }] },
@@ -119,7 +159,6 @@ describe('manager cycles', () => {
             ],
             producers: [{ id: 'grower', name: 'Hort', products: [] }],
             pickupWeekday: 6,
-            suggestedPickupDate: '2026-11-14',
             pendingCollections: { cycle: 2 },
         });
         installTranslations(app);
@@ -160,7 +199,6 @@ describe('manager cycles', () => {
                 { id: 'grower', name: 'Hort', products: [] },
             ],
             pickupWeekday: 6,
-            suggestedPickupDate: '2026-11-14',
             pendingCollections: {},
         });
         installTranslations(app);
@@ -194,7 +232,6 @@ describe('manager cycles', () => {
             ],
             producers: [{ id: 'grower', name: 'Hort', products: [] }],
             pickupWeekday: 6,
-            suggestedPickupDate: '2026-11-14',
             pendingCollections: {},
         });
         installTranslations(app);
@@ -235,7 +272,6 @@ describe('manager cycles', () => {
             ],
             producers: [],
             pickupWeekday: 6,
-            suggestedPickupDate: '2026-11-14',
             pendingCollections: {},
         });
         installTranslations(app);
