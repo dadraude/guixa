@@ -309,7 +309,7 @@ const cycleOpening = (): App.Http.CycleOpeningRow => ({
     producers: (state === 'empty' ? [] : cycleProducers).map((producer) => ({
         id: producer.id,
         name: producer.name,
-        // The baker takes part in the reference cycle, as in S96; the request states and the empty summary start with none.
+        // The baker takes part in the reference cycle, as in S96; the error state keeps its choices across the reply; busy, invalid, the weekday and the empty summary start with none.
         preselected:
             producer.id === 'baker' &&
             (state === 'error' ||
