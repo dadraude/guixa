@@ -145,6 +145,7 @@ return [
         'order_lines' => 'Ordering',
         'product_unavailabilities' => 'Ordering',
         'cycle_product_inclusions' => 'Ordering',
+        'cycle_producer_offers' => 'Ordering',
         'received_totals' => 'Ordering',
         'baskets' => 'Sales',
         'basket_lines' => 'Sales',

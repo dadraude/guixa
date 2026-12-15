@@ -47,6 +47,7 @@ use Guixa\Membership\Infrastructure\Sales\SalesHouseholdBaskets;
 use Guixa\Membership\Infrastructure\Wallet\WalletHouseholdBalances;
 use Guixa\Ordering\Application\SalesBaskets;
 use Guixa\Ordering\Domain\CooperativeSettings;
+use Guixa\Ordering\Domain\CycleOfferRepository;
 use Guixa\Ordering\Domain\CycleRepository;
 use Guixa\Ordering\Domain\Households;
 use Guixa\Ordering\Domain\OrderRepository;
@@ -65,6 +66,7 @@ use Guixa\Ordering\Infrastructure\Membership\MembershipHouseholds;
 use Guixa\Ordering\Infrastructure\Membership\MembershipProducerNotifier;
 use Guixa\Ordering\Infrastructure\Membership\MembershipReceptionHouseholds;
 use Guixa\Ordering\Infrastructure\Persistence\EloquentCooperativeSettings;
+use Guixa\Ordering\Infrastructure\Persistence\EloquentCycleOfferRepository;
 use Guixa\Ordering\Infrastructure\Persistence\EloquentCycleRepository;
 use Guixa\Ordering\Infrastructure\Persistence\EloquentOrderRepository;
 use Guixa\Ordering\Infrastructure\Persistence\EloquentProductAvailabilityRepository;
@@ -179,6 +181,7 @@ class AppServiceProvider extends ServiceProvider
 
         $this->app->bind(CooperativeSettings::class, EloquentCooperativeSettings::class);
         $this->app->bind(CycleRepository::class, EloquentCycleRepository::class);
+        $this->app->bind(CycleOfferRepository::class, EloquentCycleOfferRepository::class);
         $this->app->bind(ProducerCutoffRules::class, CatalogProducerCutoffRules::class);
         $this->app->bind(OrderRepository::class, EloquentOrderRepository::class);
         $this->app->bind(ProductCatalog::class, CatalogProductCatalog::class);

@@ -340,7 +340,8 @@ validate/distribute through the scheduler and common settlement (D10).
 #### 2026-12-14 Step-by-step cycle opening
 
 Covers the amended R4a and S94, S96–S99 (`history/2026-12-14T11-56-10.598Z-*.md`). Keep the
-`OpenCycle` command, its transaction and `validateProducts` unchanged; the change adds a read model,
+`OpenCycle` command and its transaction unchanged and its validation behaving the same (it moves into the
+shared `CycleProductSelection` in Ordering's Domain so `AddParticipant` reuses it); the change adds a read model,
 one persisted fact and a stepped UI over the existing exclusions/inclusions.
 
 **Choice record (the gap).** R4a preselects the products *chosen* for a producer in the reference cycle,

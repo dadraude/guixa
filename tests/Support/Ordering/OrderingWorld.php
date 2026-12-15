@@ -33,6 +33,7 @@ use Guixa\Ordering\Application\SetProductAvailability;
 use Guixa\Ordering\Application\SetReceivedTotal;
 use Guixa\Ordering\Application\StopParticipating;
 use Guixa\Ordering\Application\StopParticipatingWhereNotSent;
+use Guixa\Ordering\Domain\CycleProductSelection;
 use Guixa\Ordering\Domain\ProducerNotifier;
 use Guixa\Ordering\Domain\ReceptionLoader;
 use Guixa\Ordering\Domain\ValueObject\PickupWeekday;
@@ -44,6 +45,7 @@ use Tests\Support\InMemory\FakeProductCatalog;
 use Tests\Support\InMemory\FakeSalesBaskets;
 use Tests\Support\InMemory\ImmediateTransactionRunner;
 use Tests\Support\InMemory\InMemoryCooperativeSettings;
+use Tests\Support\InMemory\InMemoryCycleOfferRepository;
 use Tests\Support\InMemory\InMemoryCycleRepository;
 use Tests\Support\InMemory\InMemoryOrderRepository;
 use Tests\Support\InMemory\InMemoryProductAvailabilityRepository;
@@ -69,6 +71,8 @@ final class OrderingWorld
     public readonly FakeProductCatalog $catalog;
 
     public readonly InMemoryProductAvailabilityRepository $availability;
+
+    public readonly InMemoryCycleOfferRepository $offers;
 
     public readonly InMemoryReceivedTotalRepository $receivedTotals;
 
@@ -148,6 +152,8 @@ final class OrderingWorld
         $this->orders = new InMemoryOrderRepository;
         $this->catalog = new FakeProductCatalog;
         $this->availability = new InMemoryProductAvailabilityRepository;
+        $this->offers = new InMemoryCycleOfferRepository;
+        $selection = new CycleProductSelection($this->catalog, $this->availability);
         $this->receivedTotals = new InMemoryReceivedTotalRepository;
         $this->households = new FakeHouseholds;
         $this->baskets = new FakeSalesBaskets;
@@ -160,8 +166,8 @@ final class OrderingWorld
 
         $this->setPickupWeekday = new SetPickupWeekday($this->settings);
         $this->getPickupWeekday = new GetPickupWeekday($this->settings);
-        $this->openCycle = new OpenCycle($this->cycles, $this->settings, $this->rules, $transactions, $this->clock, $this->catalog, $this->availability);
-        $this->addParticipant = new AddParticipant($this->cycles, $this->rules, $transactions, $this->clock);
+        $this->openCycle = new OpenCycle($this->cycles, $this->settings, $this->rules, $transactions, $this->clock, $selection, $this->offers);
+        $this->addParticipant = new AddParticipant($this->cycles, $this->rules, $transactions, $this->clock, $selection, $this->offers);
         $this->stopParticipating = new StopParticipating($this->cycles, $transactions);
         $this->participateAgain = new ParticipateAgain($this->cycles, $this->rules, $transactions);
         $this->stopParticipatingWhereNotSent = new StopParticipatingWhereNotSent($this->cycles);
