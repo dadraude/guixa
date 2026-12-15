@@ -159,6 +159,37 @@ it('requires lists of distinct product ids for the cycle exceptions (S95)', func
     $this->assertDatabaseCount('cycles', 0);
 });
 
+it('prepares the opening from the reference cycle only when the page asks for it (R4a, S96)', function () {
+    $this->app->instance(Clock::class, new FrozenClock('2026-10-22 10:00'));
+    pickupOnSaturdays();
+    $baker = cyclesBaker();
+    $bread = cycleChoice($baker, 'Bread');
+    $roll = cycleChoice($baker, 'Roll');
+    $stopped = cyclesBaker(['name' => 'Dairy']);
+    $manager = accountWith(Role::Manager);
+    $this->actingAs($manager)->post('/manage/cycles', [
+        'pickup_date' => '2026-10-31', 'producer_ids' => [$baker->id, $stopped->id], 'excluded_product_ids' => [$roll],
+    ])->assertRedirect('/manage/cycles');
+    $stopped->update(['active' => false]); // Took part in the reference cycle, but only active producers are offered (R4a).
+    $cycle = DB::table('cycles')->sole()->id;
+
+    $this->actingAs($manager)->get('/manage/cycles')->assertInertia(fn (Assert $page) => $page
+        ->has('producers')
+        ->missing('opening')
+        ->reloadOnly('opening', fn (Assert $reload) => $reload
+            ->where('opening.referenceCycleId', $cycle)
+            ->where('opening.weekday', 6)
+            ->where('opening.suggestedPickupDate', '2026-10-24')
+            ->has('opening.producers', 1)
+            ->where('opening.producers.0.id', $baker->id)
+            ->where('opening.producers.0.name', 'Baker')
+            ->where('opening.producers.0.preselected', true)
+            ->where('opening.producers.0.products.0', ['id' => $bread, 'name' => 'Bread', 'unit' => 'piece', 'active' => true, 'selected' => true, 'new' => false])
+            ->where('opening.producers.0.products.1.id', $roll)
+            ->where('opening.producers.0.products.1.selected', false)
+            ->where('opening.producers.0.products.1.new', true)));
+});
+
 it('keeps the cycle and settings pages to managers', function (string $method, string $uri) {
     $baker = cyclesBaker();
     $cycleId = (string) fake()->uuid();

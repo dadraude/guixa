@@ -89,6 +89,19 @@ final class EloquentCycleRepository implements CycleRepository
         return array_values($cycles);
     }
 
+    public function latestNotCancelled(?string $excludeCycleId = null): ?Cycle
+    {
+        $model = CycleModel::query()
+            ->with('producers')
+            ->whereNull('cancelled_at')
+            ->when($excludeCycleId !== null, fn ($query) => $query->whereKeyNot($excludeCycleId))
+            ->orderByDesc('pickup_date')
+            ->orderByDesc('id')
+            ->first();
+
+        return $model === null ? null : $this->toDomain($model);
+    }
+
     public function existsOnPickupDate(DateTimeInterface $pickupDate): bool
     {
         return CycleModel::query()

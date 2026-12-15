@@ -45,6 +45,13 @@ final class InMemoryCycleRepository extends InMemoryRepository implements CycleR
         return $cycles;
     }
 
+    public function latestNotCancelled(?string $excludeCycleId = null): ?Cycle
+    {
+        $cycles = array_filter($this->list(), fn (Cycle $cycle) => ! $cycle->isCancelled() && $cycle->id !== $excludeCycleId);
+
+        return $cycles === [] ? null : end($cycles);
+    }
+
     public function existsOnPickupDate(DateTimeInterface $pickupDate): bool
     {
         foreach ($this->all() as $cycle) {

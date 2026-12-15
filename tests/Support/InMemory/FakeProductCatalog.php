@@ -103,7 +103,7 @@ final class FakeProductCatalog implements ProductCatalog
             [...$this->orderable, ...$this->deactivated],
             fn (OrderableProduct $product) => $product->producerId === $producerId,
         );
-        usort($products, fn (OrderableProduct $a, OrderableProduct $b) => $a->name <=> $b->name);
+        usort($products, fn (OrderableProduct $a, OrderableProduct $b) => mb_strtolower($a->name) <=> mb_strtolower($b->name));
 
         return $products;
     }

@@ -124,6 +124,24 @@ export type CutoffRuleRow = {
 readonly daysBefore: number,
 readonly time: string,
 };
+export type CycleOpeningRow = {
+readonly referenceCycleId: string | null,
+readonly suggestedPickupDate: string | null,
+readonly weekday: number | null,
+readonly producers: {
+id: string,
+name: string,
+preselected: boolean,
+products: {
+id: string,
+name: string,
+unit: string,
+active: boolean,
+selected: boolean,
+new: boolean,
+}[],
+}[],
+};
 export type CycleOptionRow = {
 readonly id: string,
 readonly pickupDate: string,
