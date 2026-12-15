@@ -56,18 +56,21 @@ describe('manager cycles', () => {
             ).toBe(true);
             const dialog = () =>
                 wrapper.getComponent({ name: 'CycleCreateDialog' });
-            expect(dialog().props('opening')).toBeUndefined();
-            await wrapper.setProps({
-                opening: {
-                    referenceCycleId: null,
-                    suggestedPickupDate: '2026-11-12',
-                    weekday: 4,
-                    producers: [],
-                },
+            expect(dialog().props('opening')).toBeNull();
+            const delivered = {
+                referenceCycleId: null,
+                suggestedPickupDate: '2026-11-12',
+                weekday: 4,
+                producers: [],
+            };
+            reload.mock.calls[0][0].onSuccess({
+                props: { opening: delivered },
             });
-            expect(dialog().props('opening')?.suggestedPickupDate).toBe(
-                '2026-11-12',
-            );
+            await nextTick();
+            expect(dialog().props('opening')).toStrictEqual(delivered);
+            await dialog().vm.$emit('close');
+            await nextTick();
+            expect(dialog().props('opening')).toBeNull();
         } finally {
             wrapper.unmount();
         }

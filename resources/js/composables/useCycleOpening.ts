@@ -32,6 +32,8 @@ export function useCycleOpening(
 ) {
     const snapshot = ref<Opening | null>(null);
     const seeded = ref(false);
+    // The object the page still held when the opening started: it belongs to an earlier opening.
+    let stale: Opening | null = null;
     const stepIndex = ref(0);
     const pickupDateInput = ref<string | null>(null);
     const pickupWeekday = ref('1');
@@ -129,7 +131,7 @@ export function useCycleOpening(
 
     // Preselection applies once per opening: a later snapshot must not undo the manager's choices.
     function take(opening: Opening | null | undefined) {
-        if (!opening) {
+        if (!opening || opening === stale) {
             return;
         }
         snapshot.value = opening;
@@ -165,7 +167,7 @@ export function useCycleOpening(
         choices.clear();
         seeded.value = false;
         snapshot.value = null;
-        take(toValue(source));
+        stale = toValue(source) ?? null;
     }
 
     // The server revalidates every id; this is what the summary shows and what is posted.

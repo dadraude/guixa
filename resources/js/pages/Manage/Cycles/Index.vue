@@ -21,7 +21,6 @@ const props = defineProps<{
     cycles: App.Http.CycleRow[];
     producers: App.Http.ProducerOptionRow[];
     pickupWeekday: number | null;
-    opening?: App.Http.CycleOpeningRow;
     pendingCollections: Record<string, number>;
 }>();
 const weekdays = [
@@ -35,6 +34,8 @@ const weekdays = [
 ];
 const createOpen = shallowRef(false);
 const openingFailed = shallowRef(false);
+// The opening is read when the dialog opens and kept for that opening only; the page prop is never reused.
+const loadedOpening = shallowRef<App.Http.CycleOpeningRow | null>(null);
 const manageOpen = shallowRef(false);
 const selectedCycle = shallowRef<App.Http.CycleRow | null>(null);
 const selectedParticipant = shallowRef<
@@ -53,17 +54,26 @@ const pageDescription = computed(() =>
 function openCreate(event: MouseEvent) {
     dialogTrigger.value = event.currentTarget as HTMLElement;
     createOpen.value = true;
-    // The opening is a lazy prop: read the reference cycle only when the dialog opens.
+    loadedOpening.value = null;
     openingFailed.value = false;
     const failed = () => {
         openingFailed.value = true;
     };
     router.reload({
         only: ['opening'],
+        onSuccess: (page) => {
+            loadedOpening.value =
+                (page.props.opening as App.Http.CycleOpeningRow | undefined) ??
+                null;
+        },
         onError: failed,
         onHttpException: failed,
         onNetworkError: failed,
     });
+}
+function closeCreate() {
+    createOpen.value = false;
+    loadedOpening.value = null;
 }
 function openManage(
     cycle: App.Http.CycleRow,
@@ -311,9 +321,9 @@ function cutoffLabel(value: string | null) {
         <CycleCreateDialog
             :open="createOpen"
             :return-focus-to="dialogTrigger"
-            :opening="opening"
+            :opening="loadedOpening"
             :load-failed="openingFailed"
-            @close="createOpen = false"
+            @close="closeCreate"
         />
         <CycleManageDialog
             :open="manageOpen"

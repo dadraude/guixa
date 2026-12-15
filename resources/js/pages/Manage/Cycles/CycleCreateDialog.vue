@@ -41,11 +41,19 @@ async function focusStep() {
               : summary;
     target.value?.focusHeading();
 }
-watch(cycleOpening.stepIndex, focusStep);
+// A date error moves the manager to the date step, but the alert keeps the focus.
+let alertTakesFocus = false;
+watch(cycleOpening.stepIndex, () => {
+    if (alertTakesFocus) {
+        return;
+    }
+    void focusStep();
+});
 
 async function showErrors() {
     // Let Inertia remove inert from the form before moving focus.
     await nextTick();
+    alertTakesFocus = false;
     errorSummary.value?.focus({ preventScroll: true });
     errorSummary.value?.scrollIntoView({ block: 'center' });
 }
@@ -53,6 +61,7 @@ async function showErrors() {
 // The date can only be fixed on its own step.
 function showDateError(errors: Record<string, string>) {
     if (errors.pickup_date) {
+        alertTakesFocus = true;
         cycleOpening.toDate();
     }
 }

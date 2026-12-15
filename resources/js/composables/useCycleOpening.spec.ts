@@ -25,28 +25,18 @@ const opening = (preselected: boolean): App.Http.CycleOpeningRow => ({
     ],
 });
 
-// The dialog spec proves the screens; this proves the ordering the screens cannot reach.
+// The dialog spec proves the screens; this proves the lifetime rules of a snapshot across openings.
 describe('useCycleOpening', () => {
-    it('applies the preselection once per opening, so a later snapshot keeps the manager’s choice', () => {
-        const source = ref<App.Http.CycleOpeningRow | undefined>(undefined);
+    it('ignores the snapshot an earlier opening left behind and seeds from the first new one', () => {
+        const source = ref<App.Http.CycleOpeningRow | undefined>(opening(true));
         const state = useCycleOpening(source);
-        source.value = opening(true);
         expect(state.payload.value.producerIds).toEqual(['baker']);
-        state.setProducer(state.producers.value[0], false);
-        source.value = opening(true);
-        expect(state.payload.value.producerIds).toEqual([]);
-        state.reset();
-        expect(state.payload.value.producerIds).toEqual(['baker']);
-    });
 
-    it('keeps its snapshot when the source disappears and takes a new one on reset', () => {
-        const source = ref<App.Http.CycleOpeningRow | undefined>(
-            opening(false),
-        );
-        const state = useCycleOpening(source);
-        source.value = undefined;
-        expect(state.ready.value).toBe(true);
         state.reset();
         expect(state.ready.value).toBe(false);
+        expect(state.payload.value.producerIds).toEqual([]);
+        source.value = opening(false);
+        expect(state.ready.value).toBe(true);
+        expect(state.payload.value.producerIds).toEqual([]);
     });
 });

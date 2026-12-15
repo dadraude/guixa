@@ -173,8 +173,8 @@ describe('cycle create dialog', () => {
         ).toBe(true);
         await wrapper.get('#pickup-date').setValue('2026-12-03');
         await wrapper.setProps({ open: false });
+        await wrapper.setProps({ open: true });
         await wrapper.setProps({
-            open: true,
             opening: { ...opening, suggestedPickupDate: '2026-11-19' },
         });
         expect(
@@ -261,6 +261,44 @@ describe('cycle create dialog', () => {
         );
         expect(data().getAll('producer_ids[]')).toEqual(['baker']);
         expect(data().getAll('included_product_ids[]')).toEqual(['cake']);
+    });
+
+    it('starts every opening from the snapshot its reload delivers, never from the one the page still holds (A7)', async () => {
+        const fresh: App.Http.CycleOpeningRow = {
+            ...opening,
+            producers: [
+                { ...opening.producers[0], preselected: true },
+                opening.producers[1],
+            ],
+        };
+        const wrapper = mountDialog();
+        const data = () =>
+            new FormData(
+                wrapper.get<HTMLFormElement>('form:not([method="dialog"])')
+                    .element,
+            );
+        await wrapper.setProps({ open: false });
+        await wrapper.setProps({ open: true });
+        expect(wrapper.get('[data-test="opening-status"]').text()).toContain(
+            'S’està preparant',
+        );
+        expect(
+            wrapper.get('[data-test="next-step"]').attributes('disabled'),
+        ).toBeDefined();
+
+        await wrapper.setProps({ opening: fresh });
+        expect(
+            wrapper
+                .findAll<HTMLInputElement>('fieldset input[type="checkbox"]')
+                .map((box) => box.element.checked),
+        ).toEqual([true, false]);
+        expect(data().getAll('producer_ids[]')).toEqual(['baker']);
+
+        await wrapper.setProps({ open: false });
+        await wrapper.setProps({ open: true, loadFailed: true });
+        expect(wrapper.get('[role="alert"]').text()).toContain(
+            'No s’ha pogut preparar',
+        );
     });
 
     it('makes an empty weekly catalogue explicit and shows indexed product errors', async () => {
@@ -414,6 +452,25 @@ describe('cycle create dialog', () => {
         );
     });
 
+    it('leaves the focus on the alert when the date error also returns to the date step', async () => {
+        form.errors = { pickup_date: 'Data incorrecta.' };
+        const wrapper = mountDialog({ open: false, opening: undefined });
+        await wrapper.setProps({ open: true });
+        await wrapper.setProps({ opening });
+        await wrapper.get('[data-test="next-step"]').trigger('click');
+        wrapper.get<HTMLElement>('[role="alert"]').element.scrollIntoView =
+            vi.fn();
+        const form_ = wrapper.getComponent({ name: 'Form' });
+        form_.vm.$emit('error', form.errors);
+        form_.vm.$emit('finish');
+        await nextTick();
+        await nextTick();
+
+        expect(document.activeElement).toBe(
+            wrapper.get('[role="alert"]').element,
+        );
+    });
+
     it('says when a selected producer has nothing chosen for the cycle', async () => {
         const wrapper = mountDialog();
         await wrapper.get('input[value="baker"]').setValue(true);
@@ -515,8 +572,9 @@ describe('cycle create dialog', () => {
             pickup_date: 'El camp data és obligatori.',
             'included_product_ids.0': 'Producte incorrecte.',
         };
-        const wrapper = mountDialog({ open: false });
+        const wrapper = mountDialog({ open: false, opening: undefined });
         await wrapper.setProps({ open: true });
+        await wrapper.setProps({ opening });
         await wrapper.get('input[value="baker"]').setValue(true);
         await wrapper.get('[data-test="next-step"]').trigger('click');
         await wrapper.get('[data-test="product-cake"]').setValue(true);

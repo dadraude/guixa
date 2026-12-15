@@ -312,8 +312,11 @@ const cycleOpening = (): App.Http.CycleOpeningRow => ({
         // The baker takes part in the reference cycle, as in S96; the request states and the empty summary start with none.
         preselected:
             producer.id === 'baker' &&
-            state.startsWith('create-') &&
-            !['create-empty-summary', 'create-weekday'].includes(state),
+            (state === 'error' ||
+                (state.startsWith('create-') &&
+                    !['create-empty-summary', 'create-weekday'].includes(
+                        state,
+                    ))),
         products: producer.products.map((product) => ({
             ...product,
             selected: product.active,
@@ -943,8 +946,9 @@ const runCycleRequest = async () => {
     );
     date.value = '2026-11-14';
     date.dispatchEvent(new Event('input', { bubbles: true }));
-    // No producer is selected, so the first step leads straight to the summary and its confirm button.
-    await stepDialog('next-step');
+    // Step on to the summary: with the baker preselected (error state) that passes its product step.
+    while (!document.querySelector('[data-test="open-cycle"]'))
+        await stepDialog('next-step');
     document.querySelector<HTMLElement>('[data-test="open-cycle"]')!.click();
     await awaitRequestOutcome(state !== 'busy');
 };
