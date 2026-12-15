@@ -43,6 +43,7 @@ class CycleController extends Controller
         $producers = $listProducers($actor);
         $names = array_column(array_map(fn (ProducerData $producer) => ['id' => $producer->id, 'name' => $producer->name], $producers), 'name', 'id');
         $cycleProducers = $listCycleProducers($actor);
+        $activeProducerNames = array_column(array_map(fn ($producer) => ['id' => $producer->id, 'name' => $producer->name], $cycleProducers), 'name', 'id');
         $suggestedPickupDate = $suggestPickupDate($actor, $weekday, $cycles);
 
         return Inertia::render('Manage/Cycles/Index', [
@@ -53,7 +54,7 @@ class CycleController extends Controller
             // Read once when the dialog asks for it, so the reference cycle cannot change during the opening (R4a).
             'opening' => Inertia::optional(fn () => CycleOpeningRow::from($prepareCycleOpening(
                 $actor,
-                array_column(array_map(fn ($producer) => ['id' => $producer->id, 'name' => $producer->name], $cycleProducers), 'name', 'id'),
+                $activeProducerNames,
                 $weekday,
                 $suggestedPickupDate,
             ))),

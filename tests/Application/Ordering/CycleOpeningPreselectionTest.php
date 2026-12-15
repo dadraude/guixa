@@ -24,9 +24,11 @@ it('starts from the reference cycle: participants preselected, choices kept desp
     $catalog = $this->world->catalog;
     $breadA = $catalog->offer($this->baker, 'Bread A', 'loaf', 300, false);
     $apple = $catalog->offer($this->grower, 'Apple', 'kg', 200, true);
+    $breadC = $catalog->offer($this->baker, 'Bread C', 'loaf', 330, false);
     $catalog->offer(DAIRY, 'Milk', 'l', 100, false);
     $cycle = ($this->world->openCycle)($this->world->manager, '2026-11-07', [$this->baker, $this->grower], excludedProductIds: [$apple]);
     ($this->world->setProductAvailability)($this->world->manager, $cycle, $breadA, false);
+    ($this->world->setProductAvailability)($this->world->manager, $cycle, $breadC, false); // Still active: chosen stays chosen despite R3c.
     $catalog->offer($this->baker, 'Bread B', 'loaf', 350, false);
     $catalog->deactivate($breadA);
 
@@ -36,7 +38,7 @@ it('starts from the reference cycle: participants preselected, choices kept desp
         ->and($opening->suggestedPickupDate)->toBe('2026-10-24')
         ->and($opening->weekday)->toBe(6)
         ->and(array_column($opening->producers, 'preselected', 'name'))->toBe(['Baker' => true, 'Dairy' => false, 'Grower' => true])
-        ->and(($this->selection)(($this->producer)($this->baker)))->toBe([['Bread A', false, false, false], ['Bread B', false, true, true]])
+        ->and(($this->selection)(($this->producer)($this->baker)))->toBe([['Bread A', false, false, false], ['Bread B', false, true, true], ['Bread C', true, true, false]])
         ->and(($this->selection)(($this->producer)($this->grower)))->toBe([['Apple', false, true, true]])
         ->and(($this->selection)(($this->producer)(DAIRY)))->toBe([['Milk', true, true, false]]);
 });
@@ -100,15 +102,17 @@ it('never takes the cycle itself as the reference of a producer being added (R4a
         ->and(($this->world->prepareCycleOpening)($this->world->manager, $this->producers, 6, null)->referenceCycleId)->toBe($current);
 });
 
-it('orders producers and products with the same name by id (R4a)', function () {
+it('orders producers and products by name ignoring case, then by id (R4a)', function () {
     $catalog = $this->world->catalog;
     $first = $catalog->offer($this->baker, 'Bread', 'loaf', 300, false);
     $second = $catalog->offer($this->baker, 'Bread', 'loaf', 320, false);
+    $lower = $catalog->offer($this->baker, 'apple pie', 'piece', 400, false);
     $catalog->deactivate($first); // The fake lists inactive products last, so only the id tie-break puts $first before $second.
     $other = '00000000-0000-7000-8000-0000000000a0';
+    $producers = [$this->baker => 'Bakery', $other => 'Bakery', DAIRY => 'ecoHorta', $this->grower => 'Forn'];
 
-    $opening = ($this->world->prepareCycleOpening)($this->world->manager, [$this->baker => 'Bakery', $other => 'Bakery'], 6, null);
+    $opening = ($this->world->prepareCycleOpening)($this->world->manager, $producers, 6, null);
 
-    expect(array_column($opening->producers, 'id'))->toBe([$other, $this->baker])
-        ->and(array_column($opening->producers[1]['products'], 'id'))->toBe([$first, $second]);
+    expect(array_column($opening->producers, 'id'))->toBe([$other, $this->baker, DAIRY, $this->grower])
+        ->and(array_column($opening->producers[1]['products'], 'id'))->toBe([$lower, $first, $second]);
 });

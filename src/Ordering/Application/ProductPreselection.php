@@ -52,7 +52,7 @@ final class ProductPreselection
     {
         $active = array_flip(array_map(fn (OrderableProduct $product) => $product->id, $this->catalog->orderableOf($producerId)));
         $products = $this->catalog->allOf($producerId);
-        usort($products, fn (OrderableProduct $a, OrderableProduct $b) => [$a->name, $a->id] <=> [$b->name, $b->id]);
+        usort($products, fn (OrderableProduct $a, OrderableProduct $b) => [mb_strtolower($a->name), $a->id] <=> [mb_strtolower($b->name), $b->id]);
 
         return array_map(function (OrderableProduct $product) use ($active, $participated, $chosen) {
             $isActive = isset($active[$product->id]);

@@ -19,7 +19,7 @@ final class PrepareCycleOpening
         Gate::forUser($actor)->authorize('manage');
 
         $ids = array_keys($activeProducers);
-        usort($ids, fn (string $a, string $b) => [$activeProducers[$a], $a] <=> [$activeProducers[$b], $b]);
+        usort($ids, fn (string $a, string $b) => [mb_strtolower($activeProducers[$a]), $a] <=> [mb_strtolower($activeProducers[$b]), $b]);
         $preselection = ($this->preselection)($ids);
 
         return new CycleOpeningData(
