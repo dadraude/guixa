@@ -864,6 +864,16 @@
                             "width": 1024,
                             "mode": "light",
                             "text": 200
+                        },
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 200
                         }
                     ]
                 },

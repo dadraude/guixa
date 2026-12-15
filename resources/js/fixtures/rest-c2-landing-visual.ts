@@ -309,7 +309,11 @@ const cycleOpening = (): App.Http.CycleOpeningRow => ({
     producers: (state === 'empty' ? [] : cycleProducers).map((producer) => ({
         id: producer.id,
         name: producer.name,
-        preselected: false,
+        // The baker takes part in the reference cycle, as in S96; the request states and the empty summary start with none.
+        preselected:
+            producer.id === 'baker' &&
+            state.startsWith('create-') &&
+            !['create-empty-summary', 'create-weekday'].includes(state),
         products: producer.products.map((product) => ({
             ...product,
             selected: product.active,
@@ -671,10 +675,12 @@ http.setClient({
             requests.push(`${method} ${url.pathname}`);
             // Busy: the request never answers, so the page stays in `processing`.
             if (state === 'busy') return new Promise(() => {});
+            // The redirect after an error is a full visit: the lazy `opening` prop is not part of it.
+            const { opening: _lazy, ...stable } = page.props;
             return reply({
                 ...page,
                 props: {
-                    ...page.props,
+                    ...stable,
                     errors:
                         state === 'invalid'
                             ? (invalidErrors[pageName] ?? invalidErrors.default)
@@ -1166,15 +1172,7 @@ void createInertiaApp({
                 '[data-test="open-create-cycle"]',
                 state.endsWith('-escape'),
             );
-        if (state.startsWith('create-') && !state.endsWith('-escape')) {
-            const dialog = cycleDialog()!;
-            const baker = dialog.querySelector<HTMLInputElement>(
-                'fieldset input[type="checkbox"]',
-            )!;
-            if (state !== 'create-empty-summary' && state !== 'create-weekday')
-                baker.click();
-            if (state === 'create-empty-summary') await stepDialog('next-step');
-        }
+        if (state === 'create-empty-summary') await stepDialog('next-step');
         if (['create-dialog', 'create-summary'].includes(state)) {
             const dialog = cycleDialog()!;
             await stepDialog('next-step');

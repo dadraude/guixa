@@ -3,8 +3,6 @@ import { trans } from 'laravel-vue-i18n';
 import { Form } from '@inertiajs/vue3';
 import { nextTick, useTemplateRef, watch } from 'vue';
 import CycleController from '@/actions/App/Http/Controllers/Manage/CycleController';
-import FormSelect from '@/components/FormSelect.vue';
-import { Label } from '@/components/ui/label';
 import InputError from '@/components/InputError.vue';
 import NativeDialog from '@/components/manager/NativeDialog.vue';
 import { useCycleOpening } from '@/composables/useCycleOpening';
@@ -16,21 +14,9 @@ const props = defineProps<{
     open: boolean;
     returnFocusTo: HTMLElement | null;
     opening?: App.Http.CycleOpeningRow | null;
+    loadFailed?: boolean;
 }>();
 const emit = defineEmits<{ close: [] }>();
-const weekdays = [
-    trans('Monday'),
-    trans('Tuesday'),
-    trans('Wednesday'),
-    trans('Thursday'),
-    trans('Friday'),
-    trans('Saturday'),
-    trans('Sunday'),
-];
-const weekdayOptions = weekdays.map((label, index) => ({
-    value: String(index + 1),
-    label,
-}));
 
 const cycleOpening = useCycleOpening(() => props.opening);
 watch(
@@ -38,13 +24,37 @@ watch(
     (open) => open && cycleOpening.reset(),
 );
 
+const dateStep = useTemplateRef('dateStep');
+const producerStep = useTemplateRef('producerStep');
+const summary = useTemplateRef('summary');
 const errorSummary = useTemplateRef('errorSummary');
+
+// A step swaps the content under the manager's focus: move it to the new step's heading.
+async function focusStep() {
+    await nextTick();
+    const kind = cycleOpening.step.value.kind;
+    const target =
+        kind === 'date'
+            ? dateStep
+            : kind === 'producer'
+              ? producerStep
+              : summary;
+    target.value?.focusHeading();
+}
+watch(cycleOpening.stepIndex, focusStep);
 
 async function showErrors() {
     // Let Inertia remove inert from the form before moving focus.
     await nextTick();
     errorSummary.value?.focus({ preventScroll: true });
     errorSummary.value?.scrollIntoView({ block: 'center' });
+}
+
+// The date can only be fixed on its own step.
+function showDateError(errors: Record<string, string>) {
+    if (errors.pickup_date) {
+        cycleOpening.toDate();
+    }
 }
 </script>
 
@@ -64,6 +74,7 @@ async function showErrors() {
             disable-while-processing
             novalidate
             @success="emit('close')"
+            @error="showDateError"
             @finish="showErrors"
             v-slot="{ errors, processing }"
         >
@@ -81,61 +92,50 @@ async function showErrors() {
                     :message="message"
                 />
             </div>
+            <div role="status" data-test="opening-status">
+                <p
+                    v-if="!cycleOpening.ready.value && !loadFailed"
+                    class="text-sm text-muted-foreground"
+                >
+                    {{ trans('Loading the cycle opening…') }}
+                </p>
+                <span v-if="cycleOpening.ready.value" class="sr-only">
+                    {{
+                        trans('Step :current of :total', {
+                            current: String(
+                                cycleOpening.position.value.current,
+                            ),
+                            total: String(cycleOpening.position.value.total),
+                        })
+                    }}
+                </span>
+            </div>
             <p
-                v-if="!cycleOpening.ready.value"
-                role="status"
-                class="text-sm text-muted-foreground"
-                data-test="opening-loading"
+                v-if="loadFailed && !cycleOpening.ready.value"
+                role="alert"
+                class="text-sm text-destructive"
             >
-                {{ trans('Loading the cycle opening…') }}
+                {{ trans('The cycle opening could not be loaded.') }}
             </p>
-            <div
-                v-show="cycleOpening.step.value.kind === 'date'"
-                class="space-y-4"
-            >
+            <div v-show="cycleOpening.step.value.kind === 'date'">
                 <CycleOpeningDateStep
+                    ref="dateStep"
                     v-model:pickup-date="cycleOpening.pickupDate.value"
+                    v-model:pickup-weekday="cycleOpening.pickupWeekday.value"
+                    v-model:permanent="cycleOpening.permanent.value"
                     :producers="cycleOpening.producers.value"
                     :is-selected="cycleOpening.isProducerSelected"
                     :invalid="Boolean(errors.pickup_date)"
+                    :ask-weekday="cycleOpening.askWeekday.value"
                     @toggle="cycleOpening.setProducer"
+                    @next="
+                        cycleOpening.canContinue.value && cycleOpening.next()
+                    "
                 />
-                <template v-if="cycleOpening.weekday.value === null">
-                    <div class="grid gap-2">
-                        <Label for="cycle-weekday">{{
-                            trans('Pickup weekday')
-                        }}</Label>
-                        <FormSelect
-                            id="cycle-weekday"
-                            name="pickup_weekday"
-                            required
-                            :options="weekdayOptions"
-                            :default-value="weekdayOptions[0]?.value"
-                            class="w-full"
-                        />
-                    </div>
-                    <fieldset class="grid gap-1">
-                        <legend class="text-sm font-medium">
-                            {{ trans('Will this weekday be permanent?') }}
-                        </legend>
-                        <label class="flex items-center gap-2"
-                            ><input
-                                type="radio"
-                                name="permanent"
-                                value="1"
-                                required
-                            />
-                            {{ trans('Yes, for the cooperative') }}</label
-                        >
-                        <label class="flex items-center gap-2"
-                            ><input type="radio" name="permanent" value="0" />
-                            {{ trans('Only for this cycle') }}</label
-                        >
-                    </fieldset>
-                </template>
             </div>
             <CycleOpeningProducerStep
                 v-if="cycleOpening.currentProducer.value"
+                ref="producerStep"
                 :key="cycleOpening.currentProducer.value.id"
                 :producer="cycleOpening.currentProducer.value"
                 :is-selected="cycleOpening.isCurrentProductSelected"
@@ -143,9 +143,14 @@ async function showErrors() {
             />
             <CycleOpeningSummary
                 v-if="cycleOpening.step.value.kind === 'summary'"
+                ref="summary"
                 :pickup-date="cycleOpening.pickupDate.value"
+                :ask-weekday="cycleOpening.askWeekday.value"
+                :pickup-weekday="cycleOpening.pickupWeekday.value"
+                :permanent="cycleOpening.permanent.value"
                 :producers="cycleOpening.selectedProducers.value"
                 :is-selected="cycleOpening.isProductSelected"
+                @edit="cycleOpening.toDate"
             />
             <!-- Posted from state: the steps that hold the choices are not always mounted. -->
             <input
@@ -193,7 +198,7 @@ async function showErrors() {
                     v-if="!cycleOpening.isLast.value"
                     type="button"
                     class="manager-button"
-                    :disabled="!cycleOpening.ready.value"
+                    :disabled="!cycleOpening.canContinue.value"
                     data-test="next-step"
                     @click="cycleOpening.next"
                 >
@@ -203,7 +208,7 @@ async function showErrors() {
                     v-else
                     type="submit"
                     class="manager-button"
-                    :disabled="processing"
+                    :disabled="processing || !cycleOpening.canContinue.value"
                     data-test="open-cycle"
                 >
                     {{ trans('Start cycle') }}

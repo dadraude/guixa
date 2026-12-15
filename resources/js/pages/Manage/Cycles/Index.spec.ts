@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi } from 'vite-plus/test';
-import { createSSRApp, defineComponent, h } from 'vue';
+import { createSSRApp, defineComponent, h, nextTick } from 'vue';
 import { mount } from '@vue/test-utils';
 import { installTranslations } from '@/lib/i18n';
 import { renderToString } from 'vue/server-renderer';
@@ -44,7 +44,16 @@ describe('manager cycles', () => {
             await wrapper
                 .get('[data-test="open-create-cycle"]')
                 .trigger('click');
-            expect(reload).toHaveBeenCalledWith({ only: ['opening'] });
+            expect(reload).toHaveBeenCalledWith(
+                expect.objectContaining({ only: ['opening'] }),
+            );
+            reload.mock.calls[0][0].onNetworkError();
+            await nextTick();
+            expect(
+                wrapper
+                    .getComponent({ name: 'CycleCreateDialog' })
+                    .props('loadFailed'),
+            ).toBe(true);
             const dialog = () =>
                 wrapper.getComponent({ name: 'CycleCreateDialog' });
             expect(dialog().props('opening')).toBeUndefined();

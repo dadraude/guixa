@@ -1,6 +1,6 @@
-import { computed, reactive, ref } from 'vue';
+import { trans } from 'laravel-vue-i18n';
+import { computed, reactive, ref, toValue, watch } from 'vue';
 import type { MaybeRefOrGetter } from 'vue';
-import { toValue } from 'vue';
 
 type Opening = App.Http.CycleOpeningRow;
 type OpeningProducer = Opening['producers'][number];
@@ -10,25 +10,52 @@ export type OpeningStep =
     | { kind: 'producer'; producer: OpeningProducer }
     | { kind: 'summary' };
 
+export const weekdayOptions = () =>
+    [
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+        'Sunday',
+    ].map((day, index) => ({ value: String(index + 1), label: trans(day) }));
+
 /**
- * State machine of the step-by-step opening. The `opening` snapshot is only read,
- * never mutated, so a producer that is removed and selected again reseeds from it.
+ * State machine of the step-by-step opening. It keeps its own copy of the `opening`
+ * snapshot: the prop is lazy, so the redirect after a server error drops it while the
+ * manager still needs the summary. The snapshot is only read, never mutated, so a
+ * producer that is removed and selected again reseeds from it.
  */
 export function useCycleOpening(
     source: MaybeRefOrGetter<Opening | null | undefined>,
 ) {
+    const snapshot = ref<Opening | null>(null);
+    const seeded = ref(false);
     const stepIndex = ref(0);
     const pickupDateInput = ref<string | null>(null);
+    const pickupWeekday = ref('1');
+    const permanent = ref<string | null>(null);
     const selectedIds = ref<string[]>([]);
     const choices = reactive(new Map<string, Set<string>>());
 
-    const ready = computed(() => Boolean(toValue(source)));
-    const producers = computed(() => toValue(source)?.producers ?? []);
+    const ready = computed(() => snapshot.value !== null);
+    const producers = computed(() => snapshot.value?.producers ?? []);
+    const askWeekday = computed(
+        () => snapshot.value !== null && snapshot.value.weekday === null,
+    );
     const pickupDate = computed({
         get: () =>
-            pickupDateInput.value ?? toValue(source)?.suggestedPickupDate ?? '',
+            pickupDateInput.value ?? snapshot.value?.suggestedPickupDate ?? '',
         set: (value: string) => (pickupDateInput.value = value),
     });
+    // The server revalidates; this only keeps the manager from confirming an unanswered question.
+    const canContinue = computed(
+        () =>
+            ready.value &&
+            pickupDate.value !== '' &&
+            (!askWeekday.value || permanent.value !== null),
+    );
     const selectedProducers = computed(() =>
         producers.value.filter((producer) =>
             selectedIds.value.includes(producer.id),
@@ -49,6 +76,10 @@ export function useCycleOpening(
         step.value.kind === 'producer' ? step.value.producer : null,
     );
     const isLast = computed(() => step.value.kind === 'summary');
+    const position = computed(() => ({
+        current: Math.min(stepIndex.value, steps.value.length - 1) + 1,
+        total: steps.value.length,
+    }));
 
     function isProducerSelected(producerId: string) {
         return selectedIds.value.includes(producerId);
@@ -80,12 +111,8 @@ export function useCycleOpening(
         return choices.get(producerId)?.has(productId) ?? false;
     }
 
-    function setProduct(
-        producerId: string,
-        productId: string,
-        selected: boolean,
-    ) {
-        const chosen = choices.get(producerId);
+    function setCurrentProduct(productId: string, selected: boolean) {
+        const chosen = choices.get(currentProducer.value?.id ?? '');
         if (!chosen) {
             return;
         }
@@ -97,16 +124,25 @@ export function useCycleOpening(
     }
 
     function isCurrentProductSelected(productId: string) {
-        const producer = currentProducer.value;
-        return producer ? isProductSelected(producer.id, productId) : false;
+        return isProductSelected(currentProducer.value?.id ?? '', productId);
     }
 
-    function setCurrentProduct(productId: string, selected: boolean) {
-        const producer = currentProducer.value;
-        if (producer) {
-            setProduct(producer.id, productId, selected);
+    // Preselection applies once per opening: a later snapshot must not undo the manager's choices.
+    function take(opening: Opening | null | undefined) {
+        if (!opening) {
+            return;
         }
+        snapshot.value = opening;
+        if (seeded.value) {
+            return;
+        }
+        seeded.value = true;
+        opening.producers
+            .filter((producer) => producer.preselected)
+            .forEach((producer) => setProducer(producer, true));
     }
+
+    watch(() => toValue(source), take, { immediate: true, flush: 'sync' });
 
     function next() {
         stepIndex.value = Math.min(stepIndex.value + 1, steps.value.length - 1);
@@ -116,11 +152,20 @@ export function useCycleOpening(
         stepIndex.value = Math.max(stepIndex.value - 1, 0);
     }
 
+    function toDate() {
+        stepIndex.value = 0;
+    }
+
     function reset() {
         stepIndex.value = 0;
         pickupDateInput.value = null;
+        pickupWeekday.value = '1';
+        permanent.value = null;
         selectedIds.value = [];
         choices.clear();
+        seeded.value = false;
+        snapshot.value = null;
+        take(toValue(source));
     }
 
     // The server revalidates every id; this is what the summary shows and what is posted.
@@ -149,9 +194,13 @@ export function useCycleOpening(
         ready,
         producers,
         pickupDate,
-        weekday: computed(() => toValue(source)?.weekday ?? null),
+        pickupWeekday,
+        permanent,
+        askWeekday,
+        canContinue,
         selectedProducers,
         step,
+        position,
         currentProducer,
         isLast,
         stepIndex,
@@ -160,9 +209,9 @@ export function useCycleOpening(
         isProductSelected,
         isCurrentProductSelected,
         setCurrentProduct,
-        setProduct,
         next,
         previous,
+        toDate,
         reset,
         payload,
     };

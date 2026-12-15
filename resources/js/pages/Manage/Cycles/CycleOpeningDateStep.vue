@@ -1,23 +1,38 @@
 <script setup lang="ts">
 import { trans } from 'laravel-vue-i18n';
+import { useTemplateRef } from 'vue';
+import FormSelect from '@/components/FormSelect.vue';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { weekdayOptions } from '@/composables/useCycleOpening';
 
 type Producer = App.Http.CycleOpeningRow['producers'][number];
 
 const pickupDate = defineModel<string>('pickupDate', { required: true });
+const pickupWeekday = defineModel<string>('pickupWeekday', { required: true });
+const permanent = defineModel<string | null>('permanent', { required: true });
 defineProps<{
     producers: Producer[];
     isSelected: (producerId: string) => boolean;
     invalid: boolean;
+    askWeekday: boolean;
 }>();
-const emit = defineEmits<{ toggle: [producer: Producer, selected: boolean] }>();
+const emit = defineEmits<{
+    toggle: [producer: Producer, selected: boolean];
+    next: [];
+}>();
+const heading = useTemplateRef('heading');
+defineExpose({ focusHeading: () => heading.value?.focus() });
 </script>
 
 <template>
     <div class="space-y-4">
+        <h3 ref="heading" tabindex="-1" class="font-semibold outline-none">
+            {{ trans('Date and producers') }}
+        </h3>
         <div class="grid gap-2">
             <Label for="pickup-date">{{ trans('Pickup date') }}</Label>
+            <!-- The date is the form's only implicit-submission field: Enter must step forward, not post early. -->
             <Input
                 id="pickup-date"
                 name="pickup_date"
@@ -27,9 +42,45 @@ const emit = defineEmits<{ toggle: [producer: Producer, selected: boolean] }>();
                 :aria-describedby="invalid ? 'cycle-errors' : undefined"
                 required
                 autofocus
-                @keydown.enter.prevent
+                @keydown.enter.prevent="emit('next')"
             />
         </div>
+        <template v-if="askWeekday">
+            <div class="grid gap-2">
+                <Label for="cycle-weekday">{{ trans('Pickup weekday') }}</Label>
+                <FormSelect
+                    id="cycle-weekday"
+                    v-model="pickupWeekday"
+                    name="pickup_weekday"
+                    required
+                    :options="weekdayOptions()"
+                    class="w-full"
+                />
+            </div>
+            <fieldset class="grid gap-1">
+                <legend class="text-sm font-medium">
+                    {{ trans('Will this weekday be permanent?') }}
+                </legend>
+                <label class="flex min-h-11 items-center gap-2"
+                    ><input
+                        v-model="permanent"
+                        type="radio"
+                        name="permanent"
+                        value="1"
+                    />
+                    {{ trans('Yes, for the cooperative') }}</label
+                >
+                <label class="flex min-h-11 items-center gap-2"
+                    ><input
+                        v-model="permanent"
+                        type="radio"
+                        name="permanent"
+                        value="0"
+                    />
+                    {{ trans('Only for this cycle') }}</label
+                >
+            </fieldset>
+        </template>
         <fieldset class="min-w-0 space-y-2">
             <legend class="text-sm font-semibold">
                 {{ trans('Participating producers') }}

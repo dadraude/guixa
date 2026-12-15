@@ -34,6 +34,7 @@ const weekdays = [
     trans('Sunday'),
 ];
 const createOpen = shallowRef(false);
+const openingFailed = shallowRef(false);
 const manageOpen = shallowRef(false);
 const selectedCycle = shallowRef<App.Http.CycleRow | null>(null);
 const selectedParticipant = shallowRef<
@@ -53,7 +54,16 @@ function openCreate(event: MouseEvent) {
     dialogTrigger.value = event.currentTarget as HTMLElement;
     createOpen.value = true;
     // The opening is a lazy prop: read the reference cycle only when the dialog opens.
-    router.reload({ only: ['opening'] });
+    openingFailed.value = false;
+    const failed = () => {
+        openingFailed.value = true;
+    };
+    router.reload({
+        only: ['opening'],
+        onError: failed,
+        onHttpException: failed,
+        onNetworkError: failed,
+    });
 }
 function openManage(
     cycle: App.Http.CycleRow,
@@ -302,6 +312,7 @@ function cutoffLabel(value: string | null) {
             :open="createOpen"
             :return-focus-to="dialogTrigger"
             :opening="opening"
+            :load-failed="openingFailed"
             @close="createOpen = false"
         />
         <CycleManageDialog
