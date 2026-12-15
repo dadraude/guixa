@@ -106,14 +106,14 @@ describe('public cooperative landing', () => {
         }
     });
 
-    it('reserves space for the decorative, responsive basket before it loads', async () => {
+    it('reserves space for the decorative line-drawn basket before it loads', async () => {
         const page = document.createElement('div');
         page.innerHTML = await render('/login');
         const basket = page.querySelector<HTMLImageElement>('main img')!;
         expect(basket.getAttribute('alt')).toBe('');
         expect(basket.width).toBeGreaterThan(0);
         expect(basket.height).toBeGreaterThan(0);
-        expect(basket.srcset).toContain('.webp');
+        expect(basket.getAttribute('src')).toContain('cooperative-basket');
         expect(basket.getAttribute('fetchpriority')).toBe('high');
     });
 

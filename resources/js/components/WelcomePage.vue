@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import '@fontsource-variable/fraunces/soft.css';
 import { ArrowUp } from '@lucide/vue';
 import { trans } from 'laravel-vue-i18n';
 import LandingContact from '@/components/welcome/LandingContact.vue';
@@ -43,9 +44,9 @@ defineProps<{ actionHref: string }>();
 .welcome-page {
     --welcome-logo-surface: #ecd9aa;
     --welcome-step: #8b4e10;
-    --welcome-sun: #ffce63;
     --welcome-deep-blue: #153f54;
-    --welcome-width: min(100% - clamp(32px, 12vw, 10rem), 77rem);
+    --welcome-serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+    --welcome-width: min(100% - clamp(32px, 12vw, 10rem), 72rem);
     --welcome-spacing: clamp(3rem, 6vw, 5.5rem);
     color: var(--welcome-ink);
     background: var(--welcome-paper);
@@ -63,6 +64,7 @@ defineProps<{ actionHref: string }>();
     container-type: inline-size;
 }
 
+/* A worn, stamped edge: the paper shows through the blue band like ink on a sack. */
 .welcome-hero-band {
     --welcome-focus: var(--welcome-feature-cream);
     position: relative;
@@ -71,38 +73,48 @@ defineProps<{ actionHref: string }>();
     background: var(--welcome-feature-surface);
 }
 
-.welcome-hero-band::before,
-.welcome-hero-band::after {
+.welcome-hero-band::before {
     position: absolute;
     z-index: -1;
-    inset: auto 0 0;
+    inset: 0;
+    background: var(--welcome-paper);
+    mask: url('../../images/welcome/hero-wear-subtle-mask.png') center / 100%
+        100% no-repeat;
     pointer-events: none;
     content: '';
 }
 
-.welcome-hero-band::before {
-    top: 0;
-    background:
-        url('../../images/welcome/fields.svg') center bottom / 100%
-            clamp(7rem, 16vw, 18rem) no-repeat,
-        url('../../images/welcome/grain.svg');
-    opacity: 0.24;
+@media (max-width: 47.999rem) {
+    .welcome-hero-band::before,
+    .welcome-hero-band::after {
+        position: absolute;
+        z-index: -1;
+        inset: 0 0 auto;
+        height: 48px;
+        background: var(--welcome-paper);
+        mask: url('../../images/welcome/hero-wear-subtle-mask.png') left top /
+            200% 250px no-repeat;
+        pointer-events: none;
+        content: '';
+    }
+
+    .welcome-hero-band::after {
+        inset: auto 0 0;
+        mask-position: left bottom;
+    }
 }
 
-.welcome-hero-band::after {
-    bottom: -1px;
-    height: clamp(1.5rem, 3.5vw, 4rem);
-    background: var(--welcome-paper);
-    mask: url('../../images/welcome/hills.svg') center bottom / 100% 100%
-        no-repeat;
+.welcome-page :deep(:is(h1, h2)) {
+    font-family: var(--welcome-serif);
+    font-variation-settings: 'SOFT' 100;
 }
 
 .welcome-page :deep(h2) {
     margin: 0;
-    font-size: min(16cqi, clamp(2.125rem, 1.5rem + 2.5vw, 3.75rem));
-    font-weight: 950;
-    letter-spacing: -0.012em;
-    line-height: 1.06;
+    font-size: min(14cqi, clamp(2rem, 1.4rem + 2.4vw, 3.25rem));
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    line-height: 1.08;
     text-wrap: balance;
 }
 
@@ -110,31 +122,36 @@ defineProps<{ actionHref: string }>();
     display: inline-flex;
     width: fit-content;
     max-width: 100%;
-    min-height: 3.375rem;
+    min-height: 3rem;
     height: auto;
-    gap: 1rem;
-    border-radius: 3rem;
-    padding: 0.875rem 1.625rem;
-    background: var(--welcome-sun);
+    gap: 0.75rem;
+    border: 0;
+    border-radius: 0.375rem;
+    padding: 0.75rem 1.375rem;
+    background: var(--welcome-feature-cream);
     color: var(--welcome-deep-blue);
     font-size: 1.0625rem;
-    font-weight: 900;
+    font-weight: 800;
     line-height: 1.3;
     text-align: center;
     text-decoration: none;
     white-space: normal;
     text-wrap: balance;
-    transition: background-color 160ms ease;
+    box-shadow: 0 3px 0 rgb(21 63 84 / 35%);
+    transition:
+        background-color 160ms ease,
+        transform 160ms ease;
 }
 
 .welcome-page :deep(.welcome-call svg) {
-    width: 1.25em;
-    height: 1.25em;
-    stroke-width: 2.5;
+    width: 1.125em;
+    height: 1.125em;
+    stroke-width: 2.25;
 }
 
 .welcome-page :deep(.welcome-call:hover) {
-    background: var(--welcome-feature-cream);
+    background: #fff9eb;
+    transform: translateY(-1px);
 }
 
 @container (max-width: 16rem) {
@@ -162,11 +179,18 @@ defineProps<{ actionHref: string }>();
     align-items: center;
     gap: 0.5em;
     color: var(--welcome-blue);
-    font-size: 1.875rem;
-    font-weight: 1000;
-    letter-spacing: -0.015em;
+    font-family: var(--welcome-serif);
+    font-size: 1.75rem;
+    font-weight: 700;
+    font-variation-settings: 'SOFT' 100;
+    letter-spacing: -0.01em;
     line-height: 1;
     text-decoration: none;
+}
+
+.welcome-footer-brand svg {
+    width: 0.75em;
+    height: 0.75em;
 }
 
 .welcome-footer-brand:hover {
@@ -187,6 +211,10 @@ defineProps<{ actionHref: string }>();
 @media (prefers-reduced-motion: reduce) {
     .welcome-page :deep(.welcome-call) {
         transition: none;
+    }
+
+    .welcome-page :deep(.welcome-call:hover) {
+        transform: none;
     }
 }
 </style>

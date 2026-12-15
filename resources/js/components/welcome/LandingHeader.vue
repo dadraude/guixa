@@ -120,7 +120,7 @@ function dismissMenu() {
 .welcome-access {
     gap: 0.5em;
     border: 2px solid currentColor;
-    border-radius: 2em;
+    border-radius: 0.375rem;
     padding: 0.625em 1em;
     font-size: 0.9375rem;
     font-weight: 850;
