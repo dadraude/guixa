@@ -97,9 +97,9 @@ Catalog, cycles and cutoffs, ordering, sending orders to producers and what prod
   by cancelling the cycle.
 - **R4c** The cooperative has one pickup weekday, set by a manager; until one is set there is none. A
   cycle cannot be opened without a weekday: opening a cycle when the cooperative has none asks the
-  manager for it, and on confirming they choose whether it is permanent (it becomes the cooperative's
-  weekday) or provisional (it applies only to this cycle; the cooperative stays without one and the
-  next opening asks again). Changing it affects only cycles opened afterwards; cycles already open keep
+  manager for it in the opening's first step (R4a), where they also choose whether it is permanent (it
+  becomes the cooperative's weekday) or provisional (it applies only to this cycle; the cooperative
+  stays without one and the next opening asks again); the summary shows the choice before confirming. Changing it affects only cycles opened afterwards; cycles already open keep
   their pickup date.
 - **R5** Each producer has a default cutoff, expressed relative to the pickup date: 1 to 6 days before,
   at a time (e.g. "3 days before, at 20:00"). When a producer starts participating, its cutoff in the cycle
