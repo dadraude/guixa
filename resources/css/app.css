@@ -2192,8 +2192,10 @@ html.dark:has(.reference-style)
 
 /* The mobile drawer is portalled to body. In both drawers the current
  * destination echoes the landing's cream call to action on deep blue. */
-html:has(.coop-manager-shell) [data-sidebar='sidebar'] {
-    background: var(--welcome-deep-blue);
+.coop-manager-shell [data-sidebar='sidebar'],
+html:has(.coop-manager-shell)
+    [data-sidebar='sidebar'][data-mobile='true'].landing {
+    --sidebar-background: var(--welcome-deep-blue);
 
     & a[aria-current] {
         background: var(--welcome-feature-cream);
