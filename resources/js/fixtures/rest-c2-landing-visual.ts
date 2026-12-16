@@ -947,6 +947,64 @@ const stepDialog = async (test: string) => {
     ).click();
     await settle();
 };
+// WCAG 2.4.11: a focused control must not sit under the sticky producer name or the sticky footer. Records, per focus move, whether the control is clear of both.
+const probeLongList = async (dialog: HTMLDialogElement, last: Element) => {
+    const heading = dialog.querySelector<HTMLElement>('#cycle-producer-title')!;
+    const footer = dialog.querySelector<HTMLElement>(
+        '[data-test="next-step"]',
+    )!.parentElement!;
+    const boxes = () => ({
+        heading: heading.getBoundingClientRect(),
+        footer: footer.getBoundingClientRect(),
+        dialog: dialog.getBoundingClientRect(),
+    });
+    const clear = (control: HTMLElement) => {
+        const box = control.getBoundingClientRect();
+        const { heading: top, footer: bottom } = boxes();
+        return box.top >= top.bottom && box.bottom <= bottom.top;
+    };
+    const boxesOf = (selector: string) =>
+        [...dialog.querySelectorAll<HTMLElement>(selector)].map((control) => ({
+            control,
+            box: control.getBoundingClientRect(),
+        }));
+    set(
+        'step-heading-at-dialog-top',
+        String(boxes().heading.top === boxes().dialog.top),
+    );
+    // Backward Tab: the row just above the first one that is clear of the heading.
+    const rows = boxesOf('[data-test^="product-"]');
+    const firstClear = rows.findIndex(
+        ({ box }) => box.top >= boxes().heading.bottom,
+    );
+    rows[firstClear - 1].control.focus();
+    await settle();
+    set('step-focused-row-clear', String(clear(rows[firstClear - 1].control)));
+    // The controls above the list, reached while the heading is stuck.
+    const controls = [
+        '#cycle-product-search',
+        '[data-test="select-all-products"]',
+        '[data-test="select-no-products"]',
+    ].map((selector) => dialog.querySelector<HTMLElement>(selector)!);
+    const results: boolean[] = [];
+    for (const control of controls) {
+        control.focus();
+        await settle();
+        results.push(clear(control));
+    }
+    set('step-controls-clear', String(results.every(Boolean)));
+    // Forward Tab from the top: the first row that reaches under the footer.
+    dialog.scrollTop = 0;
+    await settle();
+    const hidden = boxesOf('[data-test^="product-"]').find(
+        ({ box }) => box.bottom > boxes().footer.top,
+    )!;
+    hidden.control.focus();
+    await settle();
+    set('step-forward-row-clear', String(clear(hidden.control)));
+    last.scrollIntoView({ block: 'end' });
+    await settle();
+};
 // R4a/S99: what a phone-sized step must keep: no sideways overflow in the sheet or its list, and the footer within the viewport.
 const recordStepFit = () => {
     const dialog = cycleDialog();
@@ -1299,6 +1357,7 @@ void createInertiaApp({
             // S99: the last row of the long list is the riskiest scroll position for the producer's name and the footer.
             last.scrollIntoView({ block: 'end' });
             await settle();
+            await probeLongList(cycleDialog()!, last);
         }
         if (['create-dialog', 'create-summary'].includes(state)) {
             const dialog = cycleDialog()!;
