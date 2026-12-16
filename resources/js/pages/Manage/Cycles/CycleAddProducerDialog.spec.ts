@@ -107,7 +107,7 @@ describe('cycle add-producer dialog', () => {
         expect(posted(wrapper, 'included_product_ids[]')).toEqual(['cake']);
     });
 
-    it('starts clean when it reopens for another producer: its own preselection and no search or choices carried over (R4a)', async () => {
+    it('starts clean when it reopens, for another producer or the same one again: its own preselection and no search or choices carried over (R4a)', async () => {
         const wrapper = mountDialog();
         await nextTick();
         await wrapper.get('[data-test="product-rye"]').setValue(false);
@@ -139,6 +139,24 @@ describe('cycle add-producer dialog', () => {
         expect(checked(wrapper, 'cow')).toBe(false);
         expect(posted(wrapper, 'excluded_product_ids[]')).toEqual(['cow']);
         expect(posted(wrapper, 'included_product_ids[]')).toEqual([]);
+
+        // Back to the first producer: the search and the unticked rye from the first time are gone.
+        await wrapper.setProps({ open: false, products: null });
+        await wrapper.setProps({
+            open: true,
+            producer: { id: 'baker', name: 'Forn', products: [] },
+            products: null,
+        });
+        await wrapper.setProps({ products });
+        await nextTick();
+
+        expect(wrapper.get('#cycle-producer-title').text()).toBe('Forn');
+        expect(
+            (wrapper.get('#cycle-product-search').element as HTMLInputElement)
+                .value,
+        ).toBe('');
+        expect(checked(wrapper, 'rye')).toBe(true);
+        expect(posted(wrapper, 'excluded_product_ids[]')).toEqual(['seeds']);
     });
 
     it('shows loading, then the failure, and does not allow confirming before the products arrive', async () => {
