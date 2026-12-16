@@ -43,13 +43,13 @@
                                     "data-ev-nav-requests": "get /dashboard,get /manage/roles",
                                     "data-ev-s1-shell-landing": "true",
                                     "data-ev-s1-sheet-landing": "true",
-                                    "data-ev-s1-sheet-bg": "rgb(40, 101, 133)",
+                                    "data-ev-s1-sheet-bg": "rgb(21, 63, 84)",
                                     "data-ev-s2-shell-landing": "true",
                                     "data-ev-s2-sheet-landing": "true",
                                     "data-ev-s2-sheet-bg": "rgb(40, 101, 133)",
                                     "data-ev-s3-shell-landing": "true",
                                     "data-ev-s3-sheet-landing": "true",
-                                    "data-ev-s3-sheet-bg": "rgb(40, 101, 133)"
+                                    "data-ev-s3-sheet-bg": "rgb(21, 63, 84)"
                                 }
                             }
                         ]
@@ -84,13 +84,13 @@
                                     "data-ev-nav-requests": "get /dashboard,get /manage/roles",
                                     "data-ev-s1-shell-landing": "true",
                                     "data-ev-s1-sheet-landing": "true",
-                                    "data-ev-s1-sheet-bg": "rgb(35, 72, 92)",
+                                    "data-ev-s1-sheet-bg": "rgb(21, 63, 84)",
                                     "data-ev-s2-shell-landing": "true",
                                     "data-ev-s2-sheet-landing": "true",
                                     "data-ev-s2-sheet-bg": "rgb(35, 72, 92)",
                                     "data-ev-s3-shell-landing": "true",
                                     "data-ev-s3-sheet-landing": "true",
-                                    "data-ev-s3-sheet-bg": "rgb(35, 72, 92)"
+                                    "data-ev-s3-sheet-bg": "rgb(21, 63, 84)"
                                 }
                             }
                         ]

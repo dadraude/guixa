@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { trans } from 'laravel-vue-i18n';
+import FormInput from '@/components/FormInput.vue';
 import InputError from '@/components/InputError.vue';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 
 defineProps<{
     item?: App.Http.ReturnItemRow;
@@ -11,32 +10,26 @@ defineProps<{
 </script>
 
 <template>
-    <InputError :message="errors.domain" />
+    <InputError v-if="errors.domain" role="alert" :message="errors.domain" />
 
-    <div class="grid gap-2">
-        <Label for="name">{{ trans('Name') }}</Label>
-        <Input
-            id="name"
-            name="name"
-            :default-value="item?.name"
-            required
-            :placeholder="trans('Glass jar')"
-        />
-        <InputError :message="errors.name" />
-    </div>
+    <FormInput
+        id="name"
+        name="name"
+        :default-value="item?.name"
+        required
+        :placeholder="trans('Glass jar')"
+        :label="trans('Name')"
+        :error="errors.name"
+    />
 
-    <div class="grid gap-2">
-        <Label for="amount">{{
-            trans('Amount credited per unit (EUR)')
-        }}</Label>
-        <Input
-            id="amount"
-            name="amount"
-            inputmode="decimal"
-            :default-value="item?.amount"
-            required
-            placeholder="0.50"
-        />
-        <InputError :message="errors.amount" />
-    </div>
+    <FormInput
+        id="amount"
+        name="amount"
+        inputmode="decimal"
+        :default-value="item?.amount"
+        required
+        placeholder="0.50"
+        :label="trans('Amount credited per unit (EUR)')"
+        :error="errors.amount"
+    />
 </template>

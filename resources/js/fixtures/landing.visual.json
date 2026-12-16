@@ -214,14 +214,23 @@
                                 "selector": "[data-sidebar=\"sidebar\"]:not([data-mobile])",
                                 "count": 1,
                                 "styles": {
-                                    "background-color": "rgb(40, 101, 133)"
+                                    "background-color": "rgb(21, 63, 84)"
                                 }
                             },
                             {
-                                "selector": "[data-sidebar=\"sidebar\"]:not([data-mobile]) [data-sidebar=\"menu-button\"][data-active=\"true\"]",
-                                "count": 2,
+                                "selector": "[data-sidebar=\"sidebar\"]:not([data-mobile]) button[data-sidebar=\"menu-button\"][data-active=\"true\"]",
+                                "count": 1,
                                 "styles": {
                                     "background-color": "rgb(29, 82, 111)"
+                                },
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"]:not([data-mobile]) a[data-active=\"true\"][aria-current]",
+                                "count": 1,
+                                "styles": {
+                                    "background-color": "rgb(250, 241, 220)",
+                                    "color": "rgb(21, 63, 84)"
                                 },
                                 "contrast": 4.5
                             },
@@ -256,14 +265,23 @@
                                 "selector": "[data-sidebar=\"sidebar\"]:not([data-mobile])",
                                 "count": 1,
                                 "styles": {
-                                    "background-color": "rgb(35, 72, 92)"
+                                    "background-color": "rgb(21, 63, 84)"
                                 }
                             },
                             {
-                                "selector": "[data-sidebar=\"sidebar\"]:not([data-mobile]) [data-sidebar=\"menu-button\"][data-active=\"true\"]",
-                                "count": 2,
+                                "selector": "[data-sidebar=\"sidebar\"]:not([data-mobile]) button[data-sidebar=\"menu-button\"][data-active=\"true\"]",
+                                "count": 1,
                                 "styles": {
                                     "background-color": "rgb(65, 96, 110)"
+                                },
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"]:not([data-mobile]) a[data-active=\"true\"][aria-current]",
+                                "count": 1,
+                                "styles": {
+                                    "background-color": "rgb(250, 241, 220)",
+                                    "color": "rgb(21, 63, 84)"
                                 },
                                 "contrast": 4.5
                             },
@@ -678,7 +696,7 @@
                                     "data-s1-shell-primary": "rgb(40, 101, 133)",
                                     "data-s1-shell-bg": "rgb(250, 241, 220)",
                                     "data-s1-sheet-primary": "rgb(40, 101, 133)",
-                                    "data-s1-sheet-bg": "rgb(40, 101, 133)",
+                                    "data-s1-sheet-bg": "rgb(21, 63, 84)",
                                     "data-s2-shell-primary": "rgb(40, 101, 133)",
                                     "data-s2-shell-bg": "rgb(250, 241, 220)",
                                     "data-s2-sheet-primary": "rgb(40, 101, 133)",
@@ -686,7 +704,7 @@
                                     "data-s3-shell-primary": "rgb(40, 101, 133)",
                                     "data-s3-shell-bg": "rgb(250, 241, 220)",
                                     "data-s3-sheet-primary": "rgb(40, 101, 133)",
-                                    "data-s3-sheet-bg": "rgb(40, 101, 133)",
+                                    "data-s3-sheet-bg": "rgb(21, 63, 84)",
                                     "data-nav-requests": "get /dashboard,get /manage/stock,get /,get /",
                                     "data-s4-shell-primary": "rgb(40, 101, 133)",
                                     "data-s4-shell-bg": "rgb(250, 241, 220)",
@@ -724,7 +742,7 @@
                                     "data-s1-shell-primary": "rgb(143, 197, 223)",
                                     "data-s1-shell-bg": "rgb(28, 32, 31)",
                                     "data-s1-sheet-primary": "rgb(143, 197, 223)",
-                                    "data-s1-sheet-bg": "rgb(35, 72, 92)",
+                                    "data-s1-sheet-bg": "rgb(21, 63, 84)",
                                     "data-s2-shell-primary": "rgb(143, 197, 223)",
                                     "data-s2-shell-bg": "rgb(28, 32, 31)",
                                     "data-s2-sheet-primary": "rgb(143, 197, 223)",
@@ -732,7 +750,7 @@
                                     "data-s3-shell-primary": "rgb(143, 197, 223)",
                                     "data-s3-shell-bg": "rgb(28, 32, 31)",
                                     "data-s3-sheet-primary": "rgb(143, 197, 223)",
-                                    "data-s3-sheet-bg": "rgb(35, 72, 92)",
+                                    "data-s3-sheet-bg": "rgb(21, 63, 84)",
                                     "data-nav-requests": "get /dashboard,get /manage/stock,get /,get /",
                                     "data-s4-shell-primary": "rgb(143, 197, 223)",
                                     "data-s4-shell-bg": "rgb(28, 32, 31)",
@@ -886,7 +904,7 @@
                                     "data-now-shell-primary": "rgb(143, 197, 223)",
                                     "data-now-shell-bg": "rgb(28, 32, 31)",
                                     "data-now-sheet-primary": "rgb(143, 197, 223)",
-                                    "data-now-sheet-bg": "rgb(35, 72, 92)"
+                                    "data-now-sheet-bg": "rgb(21, 63, 84)"
                                 }
                             }
                         ]
@@ -922,7 +940,7 @@
                                     "data-now-shell-primary": "rgb(40, 101, 133)",
                                     "data-now-shell-bg": "rgb(250, 241, 220)",
                                     "data-now-sheet-primary": "rgb(40, 101, 133)",
-                                    "data-now-sheet-bg": "rgb(40, 101, 133)"
+                                    "data-now-sheet-bg": "rgb(21, 63, 84)"
                                 }
                             }
                         ]
@@ -1118,7 +1136,7 @@
                                     "data-s3-shell-primary": "rgb(40, 101, 133)",
                                     "data-s3-shell-bg": "rgb(250, 241, 220)",
                                     "data-s3-sheet-primary": "rgb(40, 101, 133)",
-                                    "data-s3-sheet-bg": "rgb(40, 101, 133)",
+                                    "data-s3-sheet-bg": "rgb(21, 63, 84)",
                                     "data-nav-requests": "get /dashboard,get /manage/stock,get /,get /",
                                     "data-s4-shell-primary": "rgb(40, 101, 133)",
                                     "data-s4-shell-bg": "rgb(250, 241, 220)",
@@ -1164,7 +1182,7 @@
                                     "data-s3-shell-primary": "rgb(143, 197, 223)",
                                     "data-s3-shell-bg": "rgb(28, 32, 31)",
                                     "data-s3-sheet-primary": "rgb(143, 197, 223)",
-                                    "data-s3-sheet-bg": "rgb(35, 72, 92)",
+                                    "data-s3-sheet-bg": "rgb(21, 63, 84)",
                                     "data-nav-requests": "get /dashboard,get /manage/stock,get /,get /",
                                     "data-s4-shell-primary": "rgb(143, 197, 223)",
                                     "data-s4-shell-bg": "rgb(28, 32, 31)",
@@ -1318,7 +1336,7 @@
                                     "data-s3-shell-primary": "rgb(40, 101, 133)",
                                     "data-s3-shell-bg": "rgb(250, 241, 220)",
                                     "data-s3-sheet-primary": "rgb(40, 101, 133)",
-                                    "data-s3-sheet-bg": "rgb(40, 101, 133)",
+                                    "data-s3-sheet-bg": "rgb(21, 63, 84)",
                                     "data-nav-requests": "get /dashboard,get /manage/stock,get /,get /cycles/cycle-1/order",
                                     "data-s4-shell-primary": "rgb(40, 101, 133)",
                                     "data-s4-shell-bg": "rgb(250, 241, 220)",
@@ -1364,7 +1382,7 @@
                                     "data-s3-shell-primary": "rgb(143, 197, 223)",
                                     "data-s3-shell-bg": "rgb(28, 32, 31)",
                                     "data-s3-sheet-primary": "rgb(143, 197, 223)",
-                                    "data-s3-sheet-bg": "rgb(35, 72, 92)",
+                                    "data-s3-sheet-bg": "rgb(21, 63, 84)",
                                     "data-nav-requests": "get /dashboard,get /manage/stock,get /,get /cycles/cycle-1/order",
                                     "data-s4-shell-primary": "rgb(143, 197, 223)",
                                     "data-s4-shell-bg": "rgb(28, 32, 31)",
@@ -1502,7 +1520,7 @@
                                     "data-s3-shell-primary": "rgb(143, 197, 223)",
                                     "data-s3-shell-bg": "rgb(28, 32, 31)",
                                     "data-s3-sheet-primary": "rgb(143, 197, 223)",
-                                    "data-s3-sheet-bg": "rgb(35, 72, 92)",
+                                    "data-s3-sheet-bg": "rgb(21, 63, 84)",
                                     "data-nav-requests": "get /dashboard,get /manage/stock,get /,get /cycles/cycle-1/order",
                                     "data-s4-shell-primary": "rgb(143, 197, 223)",
                                     "data-s4-shell-bg": "rgb(28, 32, 31)",

@@ -44,7 +44,6 @@ defineProps<{ actionHref: string }>();
 .welcome-page {
     --welcome-logo-surface: #ecd9aa;
     --welcome-step: #8b4e10;
-    --welcome-deep-blue: #153f54;
     --welcome-serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
     --welcome-width: min(100% - clamp(32px, 12vw, 10rem), 72rem);
     --welcome-spacing: clamp(3rem, 6vw, 5.5rem);

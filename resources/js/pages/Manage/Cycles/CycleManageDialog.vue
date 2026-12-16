@@ -103,6 +103,10 @@ const target = computed(() => ({
                         }}</Label
                         ><Input
                             id="cutoff-date"
+                            :aria-invalid="errors.cutoff ? true : undefined"
+                            :aria-describedby="
+                                errors.cutoff ? 'cutoff-error' : undefined
+                            "
                             v-model="cutoffDate"
                             type="date"
                             required
@@ -116,6 +120,10 @@ const target = computed(() => ({
                         }}</Label
                         ><Input
                             id="cutoff-time"
+                            :aria-invalid="errors.cutoff ? true : undefined"
+                            :aria-describedby="
+                                errors.cutoff ? 'cutoff-error' : undefined
+                            "
                             v-model="cutoffTime"
                             type="time"
                             required
@@ -124,7 +132,11 @@ const target = computed(() => ({
                     </div>
                 </div>
                 <input type="hidden" name="cutoff" :value="cutoffValue" />
-                <InputError :message="errors.cutoff ?? errors.domain" />
+                <InputError
+                    id="cutoff-error"
+                    role="alert"
+                    :message="errors.cutoff ?? errors.domain"
+                />
                 <div class="flex flex-wrap justify-end gap-2">
                     <button
                         type="button"
