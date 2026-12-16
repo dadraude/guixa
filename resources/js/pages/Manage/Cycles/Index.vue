@@ -356,7 +356,7 @@ function cutoffLabel(value: string | null) {
                             type="button"
                             variant="outline"
                             size="sm"
-                            class="min-h-11"
+                            class="h-auto min-h-11 max-w-full whitespace-normal"
                             :data-test="`add-${cycle.id}-${producer.id}`"
                             @click="openAdd(cycle, producer, $event)"
                             >{{ producer.name }}</Button
