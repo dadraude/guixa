@@ -3010,7 +3010,7 @@ html:has(.coop-manager-shell)
 /*
  * The cycle-opening dialog is a full-height bottom sheet below `sm` (R4a, S99). The sheet is the existing native dialog:
  * the class is set only by CycleCreateDialog, so the other manager dialogs and `sm` and wider keep T89's layout. The
- * dialog itself scrolls, so the sticky footer stays reachable above the home indicator.
+ * dialog itself scrolls: the footer is sticky and the producer's name sticks to the top while its product list scrolls.
  */
 @media (max-width: 639px) {
     .manager-dialog.cycle-opening-dialog {
@@ -3021,18 +3021,18 @@ html:has(.coop-manager-shell)
         margin: 0;
         border-width: 0;
         border-radius: 0;
-        padding-inline: 1rem;
     }
 
-    .cycle-opening-dialog .cycle-opening-footer {
-        padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
+    .cycle-opening-dialog #cycle-producer-title {
+        position: sticky;
+        top: 0;
+        background: var(--card);
+        padding-block: 0.5rem;
     }
 
     .cycle-opening-dialog .cycle-opening-footer .manager-button {
         flex: 1 1 auto;
-        height: auto;
         max-width: 100%;
-        white-space: normal;
         text-align: center;
     }
 }
