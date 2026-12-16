@@ -149,6 +149,14 @@ const displayRole = (role: string) =>
                     >
                         <FormSelect
                             name="household_id"
+                            :aria-invalid="
+                                errors.household_id ? true : undefined
+                            "
+                            :aria-describedby="
+                                errors.household_id
+                                    ? `household-error-${account.accountId}`
+                                    : undefined
+                            "
                             required
                             :options="householdOptions"
                             :default-value="
@@ -176,6 +184,8 @@ const displayRole = (role: string) =>
                         </Button>
                         <InputError
                             v-if="errors.household_id || errors.domain"
+                            :id="`household-error-${account.accountId}`"
+                            role="alert"
                             class="col-span-full"
                             :message="errors.household_id || errors.domain"
                         />

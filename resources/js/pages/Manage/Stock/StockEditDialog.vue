@@ -4,9 +4,8 @@ import { Link, router } from '@inertiajs/vue3';
 import { shallowRef, watch } from 'vue';
 import StockMovementController from '@/actions/App/Http/Controllers/Manage/StockMovementController';
 import StockProductController from '@/actions/App/Http/Controllers/Catalogue/StockProductController';
+import FormInput from '@/components/FormInput.vue';
 import InputError from '@/components/InputError.vue';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import NativeDialog from '@/components/manager/NativeDialog.vue';
 import { formatEuroAmount } from '@/lib/formatEuroAmount';
 
@@ -18,6 +17,7 @@ const props = defineProps<{
 const emit = defineEmits<{ close: [] }>();
 const available = shallowRef('');
 const error = shallowRef('');
+const quantityError = shallowRef('');
 const processing = shallowRef(false);
 const confirmStatus = shallowRef(false);
 watch(
@@ -26,13 +26,16 @@ watch(
         if (!props.open) return;
         available.value = props.product?.available ?? '';
         error.value = '';
+        quantityError.value = '';
         confirmStatus.value = false;
     },
 );
 function saveAvailable() {
     if (!props.product) return;
+    error.value = '';
+    quantityError.value = '';
     if (!/^\d{1,7}(?:[.,]\d{1,3})?$/.test(available.value.trim())) {
-        error.value = trans(
+        quantityError.value = trans(
             'Enter a valid quantity with at most three decimal places.',
         );
         return;
@@ -53,10 +56,12 @@ function saveAvailable() {
                 processing.value = false;
             },
             onError: (errors) => {
+                if (errors.available) {
+                    quantityError.value = errors.available;
+                    return;
+                }
                 error.value =
-                    errors.available ??
-                    errors.domain ??
-                    trans('Could not save the count.');
+                    errors.domain ?? trans('Could not save the count.');
             },
             onSuccess: () => emit('close'),
         },
@@ -117,23 +122,22 @@ function changeStatus() {
                 {{ product.active ? trans('Active') : trans('Inactive') }}
             </p>
             <form class="mt-4 space-y-4" @submit.prevent="saveAvailable">
-                <div class="grid gap-2">
-                    <Label for="stock-available">{{
+                <FormInput
+                    id="stock-available"
+                    v-model="available"
+                    :label="
                         trans('Available quantity (:unit)', {
                             unit: product.unit,
                         })
-                    }}</Label>
-                    <Input
-                        id="stock-available"
-                        v-model="available"
-                        inputmode="decimal"
-                        pattern="[0-9]+([.,][0-9]{1,3})?"
-                        required
-                        autofocus
-                        data-test="stock-available"
-                    />
-                </div>
-                <InputError :message="error" />
+                    "
+                    :error="quantityError"
+                    inputmode="decimal"
+                    pattern="[0-9]+([.,][0-9]{1,3})?"
+                    required
+                    autofocus
+                    data-test="stock-available"
+                />
+                <InputError role="alert" :message="error" />
                 <div class="flex flex-wrap justify-end gap-2">
                     <button
                         type="button"

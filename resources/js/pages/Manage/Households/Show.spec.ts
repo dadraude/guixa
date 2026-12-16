@@ -85,6 +85,9 @@ describe('household page', () => {
         expect(deactivate.text()).toBe('Deactivate household');
         expect(deactivate.classes()).toContain('min-h-11');
         expect(wrapper.text()).toContain('Invitation pending');
+        const email = wrapper.get<HTMLInputElement>('#new-email-pau');
+        expect(email.element.labels?.[0].textContent).toBe('New email');
+        expect(email.element.name).toBe('email');
     });
 
     it('inactive: says so as text and offers reactivation, not deactivation', () => {

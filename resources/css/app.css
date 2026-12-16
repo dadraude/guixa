@@ -2107,6 +2107,7 @@ html.dark:has(.reference-style) [data-sidebar='sidebar'][data-mobile='true'] {
     --welcome-paper: #faf1dc;
     --welcome-ink: #2c2c2b;
     --welcome-blue: #286585;
+    --welcome-deep-blue: #153f54;
     --welcome-blue-hover: #1d526f;
     --welcome-blue-soft: #e7f0f3;
     --welcome-feature-surface: #286585;
@@ -2187,6 +2188,153 @@ html:has(.reference-style)
 html.dark:has(.reference-style)
     [data-sidebar='sidebar'][data-mobile='true'].landing {
     --sidebar-accent: #41606e;
+}
+
+/* The mobile drawer is portalled to body. In both drawers the current
+ * destination echoes the landing's cream call to action on deep blue. */
+html:has(.coop-manager-shell) [data-sidebar='sidebar'] {
+    background: var(--welcome-deep-blue);
+
+    & a[aria-current] {
+        background: var(--welcome-feature-cream);
+        color: var(--welcome-deep-blue);
+        font-weight: 800;
+    }
+}
+
+.coop-manager-shell {
+    --manager-ink: var(--welcome-deep-blue);
+    --manager-field: #fff;
+}
+
+.dark .coop-manager-shell {
+    --manager-ink: var(--welcome-ink);
+    --manager-field: var(--welcome-paper);
+}
+
+.coop-manager-shell [data-slot='breadcrumb-page'] {
+    color: var(--welcome-ochre);
+    font-weight: 700;
+}
+
+.coop-manager-shell .pilot-manager-page {
+    color: var(--manager-ink);
+
+    & > :is(form, section, ul) {
+        color: inherit;
+    }
+
+    & > header {
+        margin-bottom: 0;
+    }
+
+    & > header > p {
+        margin-top: 0.5rem;
+    }
+
+    & h2 {
+        font-weight: 700;
+    }
+
+    & thead {
+        color: var(--secondary-foreground);
+        background: var(--secondary);
+    }
+
+    & :is(label[for], legend) {
+        font-weight: 700;
+        line-height: 1.4;
+    }
+
+    & :is(input[data-slot='input'], button[data-slot='select-trigger']) {
+        background: var(--manager-field);
+        color: var(--manager-ink);
+
+        &:is([readonly], :disabled) {
+            color: var(--muted-foreground);
+            background: var(--muted);
+        }
+
+        &[aria-invalid='true'] {
+            border-color: var(--destructive);
+        }
+    }
+
+    & :is(input[type='radio'], input[type='checkbox']) {
+        accent-color: var(--primary);
+    }
+
+    & [data-slot='button'].bg-primary,
+    & .manager-button:not(.manager-button-secondary, .manager-button-danger) {
+        font-weight: 700;
+
+        &:not(:disabled):hover {
+            background: var(--welcome-blue-hover);
+        }
+    }
+
+    & .manager-button-secondary:not(:disabled):hover {
+        background: var(--secondary);
+    }
+
+    &
+        :is(
+            [data-slot='button'],
+            [data-slot='input'],
+            [data-slot='select-trigger']
+        ):focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+        box-shadow: none;
+    }
+}
+
+/* Share label, control and optional error rows so validation never moves the
+ * submit button below its field. Stack when the page itself runs out of space. */
+.manager-form-row {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+@container manager-page (max-width: 30rem) {
+    .coop-manager-shell .pilot-manager-page > form > button[type='submit'] {
+        width: 100%;
+    }
+}
+
+@container manager-page (min-width: 40rem) {
+    .manager-form-row {
+        grid-template-columns: repeat(
+                var(--field-count, 1),
+                minmax(0, 1fr)
+            ) auto;
+        grid-template-rows: auto auto;
+        row-gap: 0.5rem;
+    }
+
+    .manager-form-row:has([aria-invalid='true']) {
+        grid-template-rows: auto auto auto;
+    }
+
+    .manager-form-row > .form-field {
+        grid-row: 1 / -1;
+        grid-template-rows: subgrid;
+    }
+
+    .manager-form-row label {
+        align-self: end;
+    }
+
+    .manager-form-row > button {
+        grid-column: -2;
+        grid-row: 2;
+        align-self: center;
+    }
+
+    .manager-form-row.stock-movement-fields {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
 }
 
 /*

@@ -5,12 +5,11 @@ import ProducerAccountController from '@/actions/App/Http/Controllers/Manage/Pro
 import ProducerController from '@/actions/App/Http/Controllers/Manage/ProducerController';
 import StockProductController from '@/actions/App/Http/Controllers/Catalogue/StockProductController';
 import ProducerProductController from '@/actions/App/Http/Controllers/Catalogue/ProducerProductController';
+import FormInput from '@/components/FormInput.vue';
 import Heading from '@/components/Heading.vue';
 import InputError from '@/components/InputError.vue';
 import StatusIndicator from '@/components/StatusIndicator.vue';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 
 defineOptions({
     layout: {
@@ -43,44 +42,36 @@ const daysLabel = (days: number) =>
             <Form
                 v-bind="ProducerController.store.form()"
                 :reset-on-success="['name']"
-                class="flex flex-wrap items-end gap-6"
+                class="manager-form-row [--field-count:3]"
                 v-slot="{ errors, processing }"
             >
-                <div class="grid gap-2">
-                    <Label for="producer-name">{{ trans('Name') }}</Label>
-                    <Input id="producer-name" name="name" required />
-                    <InputError :message="errors.name" />
-                </div>
-                <div class="grid gap-2">
-                    <Label for="producer-days">{{
-                        trans('Cutoff: days before pickup')
-                    }}</Label>
-                    <Input
-                        id="producer-days"
-                        name="cutoff_days_before"
-                        type="number"
-                        min="1"
-                        max="6"
-                        default-value="3"
-                        required
-                    />
-                    <InputError :message="errors.cutoff_days_before" />
-                </div>
-                <div class="grid gap-2">
-                    <Label for="producer-time">{{
-                        trans('Cutoff time')
-                    }}</Label>
-                    <Input
-                        id="producer-time"
-                        name="cutoff_time"
-                        type="time"
-                        default-value="20:00"
-                        required
-                    />
-                    <InputError
-                        :message="errors.cutoff_time || errors.domain"
-                    />
-                </div>
+                <FormInput
+                    id="producer-name"
+                    name="name"
+                    required
+                    :label="trans('Name')"
+                    :error="errors.name"
+                />
+                <FormInput
+                    id="producer-days"
+                    name="cutoff_days_before"
+                    type="number"
+                    min="1"
+                    max="6"
+                    default-value="3"
+                    required
+                    :label="trans('Cutoff: days before pickup')"
+                    :error="errors.cutoff_days_before"
+                />
+                <FormInput
+                    id="producer-time"
+                    name="cutoff_time"
+                    type="time"
+                    default-value="20:00"
+                    required
+                    :label="trans('Cutoff time')"
+                    :error="errors.cutoff_time"
+                />
                 <Button
                     type="submit"
                     :disabled="processing"
@@ -88,6 +79,12 @@ const daysLabel = (days: number) =>
                 >
                     {{ trans('Create') }}
                 </Button>
+                <InputError
+                    v-if="errors.domain"
+                    class="col-span-full"
+                    role="alert"
+                    :message="errors.domain"
+                />
             </Form>
         </section>
 
@@ -182,32 +179,24 @@ const daysLabel = (days: number) =>
                     v-else
                     v-bind="ProducerAccountController.store.form(producer.id)"
                     :reset-on-success="['name', 'email']"
-                    class="flex flex-wrap items-end gap-6"
+                    class="manager-form-row [--field-count:2]"
                     v-slot="{ errors, processing }"
                 >
-                    <div class="grid gap-2">
-                        <Label :for="`account-name-${producer.id}`">
-                            {{ trans('Account name') }}
-                        </Label>
-                        <Input
-                            :id="`account-name-${producer.id}`"
-                            name="name"
-                            required
-                        />
-                        <InputError :message="errors.name" />
-                    </div>
-                    <div class="grid gap-2">
-                        <Label :for="`account-email-${producer.id}`">
-                            {{ trans('Account email') }}
-                        </Label>
-                        <Input
-                            :id="`account-email-${producer.id}`"
-                            name="email"
-                            type="email"
-                            required
-                        />
-                        <InputError :message="errors.email || errors.domain" />
-                    </div>
+                    <FormInput
+                        :id="`account-name-${producer.id}`"
+                        name="name"
+                        required
+                        :label="trans('Account name')"
+                        :error="errors.name"
+                    />
+                    <FormInput
+                        :id="`account-email-${producer.id}`"
+                        name="email"
+                        type="email"
+                        required
+                        :label="trans('Account email')"
+                        :error="errors.email"
+                    />
                     <Button
                         type="submit"
                         variant="outline"
@@ -217,6 +206,12 @@ const daysLabel = (days: number) =>
                     >
                         {{ trans('Invite account') }}
                     </Button>
+                    <InputError
+                        v-if="errors.domain"
+                        class="col-span-full"
+                        role="alert"
+                        :message="errors.domain"
+                    />
                 </Form>
             </li>
         </ul>

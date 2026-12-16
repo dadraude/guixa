@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { trans } from 'laravel-vue-i18n';
+import FormInput from '@/components/FormInput.vue';
 import InputError from '@/components/InputError.vue';
-import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
 defineProps<{
@@ -15,33 +15,29 @@ defineProps<{
 </script>
 
 <template>
-    <InputError :message="errors.domain" />
+    <InputError role="alert" :message="errors.domain" />
 
-    <div class="grid gap-2">
-        <Label for="name">{{ trans('Name') }}</Label>
-        <Input
-            id="name"
-            name="name"
-            :default-value="product?.name"
-            required
-            :placeholder="trans('Honey')"
-        />
-        <InputError :message="errors.name" />
-    </div>
+    <FormInput
+        id="name"
+        name="name"
+        :default-value="product?.name"
+        required
+        :placeholder="trans('Honey')"
+        :label="trans('Name')"
+        :error="errors.name"
+    />
 
-    <div class="grid gap-2">
-        <Label for="unit">{{ trans('Unit') }}</Label>
-        <Input
-            id="unit"
-            name="unit"
-            :default-value="product?.unit"
-            required
-            :readonly="lockStockUnit"
-            :aria-describedby="
-                lockStockUnit ? 'stock-unit-lock-hint' : undefined
-            "
-            :placeholder="trans('jar, kg, bottle')"
-        />
+    <FormInput
+        id="unit"
+        name="unit"
+        :default-value="product?.unit"
+        required
+        :readonly="lockStockUnit"
+        :described-by="lockStockUnit ? 'stock-unit-lock-hint' : undefined"
+        :placeholder="trans('jar, kg, bottle')"
+        :label="trans('Unit')"
+        :error="errors.unit"
+    >
         <p
             v-if="lockStockUnit"
             id="stock-unit-lock-hint"
@@ -49,21 +45,18 @@ defineProps<{
         >
             {{ trans('Unit and variable quantity are fixed after stock use.') }}
         </p>
-        <InputError :message="errors.unit" />
-    </div>
+    </FormInput>
 
-    <div class="grid gap-2">
-        <Label for="price">{{ trans('Price per unit (EUR)') }}</Label>
-        <Input
-            id="price"
-            name="price"
-            inputmode="decimal"
-            :default-value="product?.price"
-            required
-            placeholder="6.50"
-        />
-        <InputError :message="errors.price" />
-    </div>
+    <FormInput
+        id="price"
+        name="price"
+        inputmode="decimal"
+        :default-value="product?.price"
+        required
+        placeholder="6.50"
+        :label="trans('Price per unit (EUR)')"
+        :error="errors.price"
+    />
 
     <div class="flex items-center gap-2">
         <input
@@ -87,17 +80,13 @@ defineProps<{
         }}</Label>
     </div>
 
-    <div class="grid gap-2">
-        <Label for="containers_per_unit">{{
-            trans('Containers per unit (optional)')
-        }}</Label>
-        <Input
-            id="containers_per_unit"
-            name="containers_per_unit"
-            inputmode="decimal"
-            :default-value="product?.containersPerUnit ?? ''"
-            placeholder="2"
-        />
-        <InputError :message="errors.containers_per_unit" />
-    </div>
+    <FormInput
+        id="containers_per_unit"
+        name="containers_per_unit"
+        inputmode="decimal"
+        :default-value="product?.containersPerUnit ?? ''"
+        placeholder="2"
+        :label="trans('Containers per unit (optional)')"
+        :error="errors.containers_per_unit"
+    />
 </template>

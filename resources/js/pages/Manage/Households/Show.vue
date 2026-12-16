@@ -8,13 +8,12 @@ import HouseholdController from '@/actions/App/Http/Controllers/Manage/Household
 import HouseholdMemberController from '@/actions/App/Http/Controllers/Manage/HouseholdMemberController';
 import HouseholdWalletController from '@/actions/App/Http/Controllers/Finance/HouseholdWalletController';
 import InvitationController from '@/actions/App/Http/Controllers/Manage/InvitationController';
+import FormInput from '@/components/FormInput.vue';
 import FormSelect from '@/components/FormSelect.vue';
 import Heading from '@/components/Heading.vue';
 import InputError from '@/components/InputError.vue';
 import StatusIndicator from '@/components/StatusIndicator.vue';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 
 const props = defineProps<{
     household: App.Http.HouseholdRow;
@@ -58,22 +57,26 @@ const expiry = (iso: string | null) =>
 
         <Form
             v-bind="HouseholdController.update.form(household.id)"
-            class="flex items-end gap-2"
+            class="manager-form-row"
             v-slot="{ errors, processing }"
         >
-            <div class="grid gap-2">
-                <Label for="rename">{{ trans('Name') }}</Label>
-                <Input
-                    id="rename"
-                    name="name"
-                    :default-value="household.name"
-                    required
-                />
-                <InputError :message="errors.name || errors.domain" />
-            </div>
+            <FormInput
+                id="rename"
+                name="name"
+                :default-value="household.name"
+                required
+                :label="trans('Name')"
+                :error="errors.name"
+            />
             <Button type="submit" variant="secondary" :disabled="processing">
                 {{ trans('Rename') }}
             </Button>
+            <InputError
+                v-if="errors.domain"
+                class="col-span-full"
+                role="alert"
+                :message="errors.domain"
+            />
         </Form>
 
         <section class="flex flex-col gap-4">
@@ -124,6 +127,14 @@ const expiry = (iso: string | null) =>
                         >
                             <FormSelect
                                 name="household_id"
+                                :aria-invalid="
+                                    errors.household_id ? true : undefined
+                                "
+                                :aria-describedby="
+                                    errors.household_id
+                                        ? `household-error-${member.accountId}`
+                                        : undefined
+                                "
                                 required
                                 :options="otherHouseholdOptions"
                                 :default-value="otherHouseholdOptions[0]?.value"
@@ -142,7 +153,11 @@ const expiry = (iso: string | null) =>
                             >
                                 {{ trans('Move') }}
                             </Button>
-                            <InputError :message="errors.domain" />
+                            <InputError
+                                :id="`household-error-${member.accountId}`"
+                                role="alert"
+                                :message="errors.household_id || errors.domain"
+                            />
                         </Form>
 
                         <Form
@@ -205,7 +220,7 @@ const expiry = (iso: string | null) =>
                             >
                                 {{ trans('Resend invitation') }}
                             </Button>
-                            <InputError :message="errors.domain" />
+                            <InputError role="alert" :message="errors.domain" />
                         </Form>
 
                         <Form
@@ -214,21 +229,17 @@ const expiry = (iso: string | null) =>
                                     member.accountId,
                                 )
                             "
-                            class="flex items-end gap-2"
+                            class="manager-form-row w-full"
                             v-slot="{ errors, processing }"
                         >
-                            <div class="grid gap-1">
-                                <Input
-                                    name="email"
-                                    type="email"
-                                    required
-                                    :placeholder="trans('New email')"
-                                    class="h-8"
-                                />
-                                <InputError
-                                    :message="errors.email || errors.domain"
-                                />
-                            </div>
+                            <FormInput
+                                :id="`new-email-${member.accountId}`"
+                                :label="trans('New email')"
+                                name="email"
+                                type="email"
+                                required
+                                :error="errors.email"
+                            />
                             <Button
                                 type="submit"
                                 variant="outline"
@@ -237,6 +248,12 @@ const expiry = (iso: string | null) =>
                             >
                                 {{ trans('Change email') }}
                             </Button>
+                            <InputError
+                                v-if="errors.domain"
+                                class="col-span-full"
+                                role="alert"
+                                :message="errors.domain"
+                            />
                         </Form>
                     </div>
                 </li>
@@ -249,27 +266,33 @@ const expiry = (iso: string | null) =>
             <Form
                 v-bind="HouseholdMemberController.store.form(household.id)"
                 :reset-on-success="['name', 'email']"
-                class="flex flex-wrap items-end gap-6"
+                class="manager-form-row [--field-count:2]"
                 v-slot="{ errors, processing }"
             >
-                <div class="grid gap-2">
-                    <Label for="member-name">{{ trans('Name') }}</Label>
-                    <Input id="member-name" name="name" required />
-                    <InputError :message="errors.name" />
-                </div>
-                <div class="grid gap-2">
-                    <Label for="member-email">{{ trans('Email') }}</Label>
-                    <Input
-                        id="member-email"
-                        name="email"
-                        type="email"
-                        required
-                    />
-                    <InputError :message="errors.email || errors.domain" />
-                </div>
+                <FormInput
+                    id="member-name"
+                    name="name"
+                    required
+                    :label="trans('Name')"
+                    :error="errors.name"
+                />
+                <FormInput
+                    id="member-email"
+                    name="email"
+                    type="email"
+                    required
+                    :label="trans('Email')"
+                    :error="errors.email"
+                />
                 <Button type="submit" :disabled="processing">
                     {{ trans('Send invitation') }}
                 </Button>
+                <InputError
+                    v-if="errors.domain"
+                    class="col-span-full"
+                    role="alert"
+                    :message="errors.domain"
+                />
             </Form>
         </section>
 

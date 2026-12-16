@@ -99,6 +99,31 @@ describe('stock edit dialog', () => {
         expect(router.put).not.toHaveBeenCalled();
     });
 
+    it('distinguishes a quantity error from a refused action on retry', async () => {
+        const wrapper = mountDialog();
+        const field = wrapper.get('#stock-available');
+        await setQuantity(wrapper, '15');
+        await submit(wrapper);
+        router.put.mock.calls[0][2].onError({ available: 'Invalid count' });
+        await wrapper.vm.$nextTick();
+        expect(field.attributes('aria-invalid')).toBe('true');
+        expect(field.attributes('aria-describedby')).toBe(
+            'stock-available-error',
+        );
+        expect(wrapper.get('#stock-available-error').text()).toBe(
+            'Invalid count',
+        );
+
+        await setQuantity(wrapper, '14');
+        await submit(wrapper);
+        router.put.mock.calls[1][2].onError({ domain: 'Stock locked' });
+        await wrapper.vm.$nextTick();
+        expect(field.attributes('aria-invalid')).toBeUndefined();
+        expect(field.attributes('aria-describedby')).toBeUndefined();
+        expect(wrapper.text()).toContain('Stock locked');
+        expect(wrapper.text()).not.toContain('Invalid count');
+    });
+
     it('sends the new count and disables saving while the request runs', async () => {
         const wrapper = mountDialog();
         await setQuantity(wrapper, '15');

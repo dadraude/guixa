@@ -44,10 +44,10 @@ const weekdayOptions = weekdays.map((label, index) => ({
 
         <Form
             v-bind="SettingsController.updatePickupWeekday.form()"
-            class="flex flex-wrap items-end gap-2"
+            class="manager-form-row"
             v-slot="{ errors, processing }"
         >
-            <div class="grid gap-2">
+            <div class="form-field grid min-w-0 gap-2">
                 <Label for="pickup-weekday">{{
                     trans('Pickup weekday')
                 }}</Label>
@@ -57,9 +57,19 @@ const weekdayOptions = weekdays.map((label, index) => ({
                     :options="weekdayOptions"
                     :default-value="pickupWeekday?.toString()"
                     :placeholder="trans('Not set')"
-                    class="w-full min-w-0 sm:w-fit sm:min-w-44"
+                    class="w-full"
+                    :aria-invalid="errors.pickup_weekday ? true : undefined"
+                    :aria-describedby="
+                        errors.pickup_weekday
+                            ? 'pickup-weekday-error'
+                            : 'pickup-weekday-hint'
+                    "
                 />
-                <InputError :message="errors.pickup_weekday || errors.domain" />
+                <InputError
+                    id="pickup-weekday-error"
+                    role="alert"
+                    :message="errors.pickup_weekday"
+                />
             </div>
             <Button
                 type="submit"
@@ -68,11 +78,17 @@ const weekdayOptions = weekdays.map((label, index) => ({
             >
                 {{ trans('Save') }}
             </Button>
+            <InputError
+                v-if="errors.domain"
+                class="col-span-full"
+                role="alert"
+                :message="errors.domain"
+            />
         </Form>
         <p v-if="pickupWeekday === null" class="text-sm text-muted-foreground">
             {{ trans('Not set: opening a cycle will ask for it.') }}
         </p>
-        <p class="text-sm text-muted-foreground">
+        <p id="pickup-weekday-hint" class="text-sm text-muted-foreground">
             {{
                 trans(
                     'Changing it affects only cycles opened afterwards; cycles already open keep their pickup date.',

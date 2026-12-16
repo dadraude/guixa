@@ -3,12 +3,11 @@ import { Form, Head, Link } from '@inertiajs/vue3';
 import { trans } from 'laravel-vue-i18n';
 import SettlementDetails from './SettlementDetails.vue';
 import HouseholdController from '@/actions/App/Http/Controllers/Manage/HouseholdController';
+import FormInput from '@/components/FormInput.vue';
 import Heading from '@/components/Heading.vue';
 import InputError from '@/components/InputError.vue';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { formatQuantity } from '@/lib/locale';
 
 defineOptions({
@@ -37,22 +36,26 @@ defineProps<{
         <Form
             v-bind="HouseholdController.store.form()"
             :reset-on-success="['name']"
-            class="flex items-end gap-2"
+            class="manager-form-row"
             v-slot="{ errors, processing }"
         >
-            <div class="grid gap-2">
-                <Label for="name">{{ trans('New household') }}</Label>
-                <Input
-                    id="name"
-                    name="name"
-                    required
-                    :placeholder="trans('Name')"
-                />
-                <InputError :message="errors.name || errors.domain" />
-            </div>
+            <FormInput
+                id="name"
+                name="name"
+                required
+                :placeholder="trans('Name')"
+                :label="trans('New household')"
+                :error="errors.name"
+            />
             <Button type="submit" :disabled="processing">{{
                 trans('Create')
             }}</Button>
+            <InputError
+                v-if="errors.domain"
+                class="col-span-full"
+                role="alert"
+                :message="errors.domain"
+            />
         </Form>
 
         <section
