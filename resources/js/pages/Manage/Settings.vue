@@ -66,6 +66,7 @@ const weekdayOptions = weekdays.map((label, index) => ({
                     "
                 />
                 <InputError
+                    v-if="errors.pickup_weekday"
                     id="pickup-weekday-error"
                     role="alert"
                     :message="errors.pickup_weekday"
