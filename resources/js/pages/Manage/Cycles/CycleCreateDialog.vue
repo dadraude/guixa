@@ -147,8 +147,12 @@ function showDateError(errors: Record<string, string>) {
                 ref="producerStep"
                 :key="cycleOpening.currentProducer.value.id"
                 :producer="cycleOpening.currentProducer.value"
+                v-model:search="cycleOpening.currentSearch.value"
+                :visible-products="cycleOpening.visibleProducts.value"
                 :is-selected="cycleOpening.isCurrentProductSelected"
                 @toggle="cycleOpening.setCurrentProduct"
+                @select-all="cycleOpening.selectAllCurrent"
+                @select-none="cycleOpening.selectNoneCurrent"
             />
             <CycleOpeningSummary
                 v-if="cycleOpening.isLast.value"

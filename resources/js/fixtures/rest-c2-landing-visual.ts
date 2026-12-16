@@ -1180,6 +1180,24 @@ void createInertiaApp({
                 state.endsWith('-escape'),
             );
         if (state === 'create-empty-summary') await stepDialog('next-step');
+        if (['create-search', 'create-search-empty'].includes(state)) {
+            await stepDialog('next-step');
+            const search = await waitFor(() =>
+                cycleDialog()?.querySelector<HTMLInputElement>(
+                    '#cycle-product-search',
+                ),
+            );
+            search.value = state === 'create-search' ? 'pagès' : 'zzz';
+            search.dispatchEvent(new Event('input', { bubbles: true }));
+            await settle();
+            set(
+                'search-shown',
+                String(
+                    cycleDialog()!.querySelectorAll('[data-test^="product-"]')
+                        .length,
+                ),
+            );
+        }
         if (['create-dialog', 'create-summary'].includes(state)) {
             const dialog = cycleDialog()!;
             await stepDialog('next-step');

@@ -802,5 +802,8 @@
     "Out of date": "Desfasat",
     "Try again": "Torna-ho a provar",
     "Refresh": "Actualitza",
-    "Updating pending work…": "S’està actualitzant la feina pendent…"
+    "Updating pending work…": "S’està actualitzant la feina pendent…",
+    "Search by name or id": "Cerca pel nom o l’id",
+    "Select all": "Selecciona-ho tot",
+    "Select none": "No en seleccionis cap"
 }

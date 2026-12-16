@@ -837,6 +837,24 @@
                                 "contrast": 4.5
                             },
                             {
+                                "selector": "dialog[open] #cycle-product-search",
+                                "count": 1,
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"select-all-products\"]",
+                                "count": 1,
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"select-no-products\"]",
+                                "count": 1,
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
                                 "selector": "dialog[open] [data-test=\"next-step\"]",
                                 "count": 1
                             },
@@ -973,6 +991,24 @@
                                 "contrast": 4.5
                             },
                             {
+                                "selector": "dialog[open] #cycle-product-search",
+                                "count": 1,
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"select-all-products\"]",
+                                "count": 1,
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"select-no-products\"]",
+                                "count": 1,
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
                                 "selector": "dialog[open] [data-test=\"next-step\"]",
                                 "count": 1
                             },
@@ -988,6 +1024,490 @@
                             {
                                 "selector": "dialog[open] .text-muted-foreground",
                                 "contrast": 4.5
+                            }
+                        ],
+                        "focus": [
+                            "dialog.manager-dialog[open] input:not([type=\"hidden\"])",
+                            "dialog.manager-dialog[open] button:not([disabled])"
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "create-search-light",
+                    "query": {
+                        "state": "create-search"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "checks": {
+                        "root": "dialog.manager-dialog[open]",
+                        "panels": "dialog.manager-dialog[open]",
+                        "content": "h2,h3,p,label,input:not([type=\"hidden\"]),legend,summary,button,.text-destructive,.text-muted-foreground",
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog.manager-dialog[open]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "dialog.manager-dialog[open] button",
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog.manager-dialog[open] h2",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] .text-muted-foreground",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] #cycle-product-search",
+                                "count": 1,
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"select-all-products\"]",
+                                "count": 1,
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"select-no-products\"]",
+                                "count": 1,
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"previous-step\"]",
+                                "count": 1,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-search-shown": "1"
+                                }
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"next-step\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"no-products-match\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "dialog[open] label:has(input[type=\"checkbox\"])",
+                                "filter": "visible",
+                                "count": 1,
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            }
+                        ],
+                        "focus": [
+                            "dialog.manager-dialog[open] input:not([type=\"hidden\"])",
+                            "dialog.manager-dialog[open] button:not([disabled])"
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "create-search-dark",
+                    "query": {
+                        "state": "create-search"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "checks": {
+                        "root": "dialog.manager-dialog[open]",
+                        "panels": "dialog.manager-dialog[open]",
+                        "content": "h2,h3,p,label,input:not([type=\"hidden\"]),legend,summary,button,.text-destructive,.text-muted-foreground",
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog.manager-dialog[open]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "dialog.manager-dialog[open] button",
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog.manager-dialog[open] h2",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] .text-muted-foreground",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] #cycle-product-search",
+                                "count": 1,
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"select-all-products\"]",
+                                "count": 1,
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"select-no-products\"]",
+                                "count": 1,
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"previous-step\"]",
+                                "count": 1,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-search-shown": "1"
+                                }
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"next-step\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"no-products-match\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "dialog[open] label:has(input[type=\"checkbox\"])",
+                                "filter": "visible",
+                                "count": 1,
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            }
+                        ],
+                        "focus": [
+                            "dialog.manager-dialog[open] input:not([type=\"hidden\"])",
+                            "dialog.manager-dialog[open] button:not([disabled])"
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "create-search-empty-light",
+                    "query": {
+                        "state": "create-search-empty"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "checks": {
+                        "root": "dialog.manager-dialog[open]",
+                        "panels": "dialog.manager-dialog[open]",
+                        "content": "h2,h3,p,label,input:not([type=\"hidden\"]),legend,summary,button,.text-destructive,.text-muted-foreground",
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog.manager-dialog[open]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "dialog.manager-dialog[open] button",
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog.manager-dialog[open] h2",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] .text-muted-foreground",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] #cycle-product-search",
+                                "count": 1,
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"select-all-products\"]",
+                                "count": 1,
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"select-no-products\"]",
+                                "count": 1,
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"previous-step\"]",
+                                "count": 1,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-search-shown": "0"
+                                }
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"next-step\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"no-products-match\"]",
+                                "count": 1,
+                                "text": "No hi ha productes que coincideixin amb la cerca.",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] label:has(input[type=\"checkbox\"])",
+                                "filter": "visible",
+                                "count": 0
+                            }
+                        ],
+                        "focus": [
+                            "dialog.manager-dialog[open] input:not([type=\"hidden\"])",
+                            "dialog.manager-dialog[open] button:not([disabled])"
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "create-search-empty-dark",
+                    "query": {
+                        "state": "create-search-empty"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "checks": {
+                        "root": "dialog.manager-dialog[open]",
+                        "panels": "dialog.manager-dialog[open]",
+                        "content": "h2,h3,p,label,input:not([type=\"hidden\"]),legend,summary,button,.text-destructive,.text-muted-foreground",
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog.manager-dialog[open]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "dialog.manager-dialog[open] button",
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog.manager-dialog[open] h2",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] .text-muted-foreground",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] #cycle-product-search",
+                                "count": 1,
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"select-all-products\"]",
+                                "count": 1,
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"select-no-products\"]",
+                                "count": 1,
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"previous-step\"]",
+                                "count": 1,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-search-shown": "0"
+                                }
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"next-step\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"no-products-match\"]",
+                                "count": 1,
+                                "text": "No hi ha productes que coincideixin amb la cerca.",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] label:has(input[type=\"checkbox\"])",
+                                "filter": "visible",
+                                "count": 0
                             }
                         ],
                         "focus": [
