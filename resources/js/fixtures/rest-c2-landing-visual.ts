@@ -1054,6 +1054,45 @@ const recordStepFit = () => {
         ),
     );
 };
+// Every control of the step, focused in turn, must stay off the sticky producer name and the sticky footer (WCAG 2.4.11).
+const sweepFocus = async () => {
+    const dialog = cycleDialog();
+    if (!dialog) return;
+    const covers = [
+        dialog.querySelector<HTMLElement>('#cycle-producer-title'),
+        dialog.querySelector<HTMLElement>(
+            '[data-test="next-step"],[data-test="open-cycle"]',
+        )?.parentElement,
+    ].filter(
+        (element): element is HTMLElement =>
+            element !== null && element !== undefined,
+    );
+    const stuck = (control: HTMLElement) => {
+        const box = control.getBoundingClientRect();
+        return covers.some((cover) => {
+            const other = cover.getBoundingClientRect();
+            return (
+                box.bottom > other.top &&
+                box.top < other.bottom &&
+                !cover.contains(control)
+            );
+        });
+    };
+    const controls = [
+        ...dialog.querySelectorAll<HTMLElement>(
+            'input:not([type="hidden"]):not([disabled]),button:not([disabled]),summary,a[href]',
+        ),
+    ].filter((control) => control.getClientRects().length > 0);
+    const covered: string[] = [];
+    for (const control of controls) {
+        control.focus();
+        await settle();
+        if (stuck(control))
+            covered.push(control.dataset.test ?? control.id ?? control.tagName);
+    }
+    set('step-focus-sweep-covered', covered.join(',') || 'none');
+    set('step-focus-sweep-count', String(controls.length));
+};
 // Submits the create dialog through its steps with a date, so busy (button disabled) and error come from the request the page sends.
 const runCycleRequest = async () => {
     (
@@ -1388,7 +1427,10 @@ void createInertiaApp({
             set('dialog-requests', String(requests.length));
             if (state === 'create-summary') await stepDialog('next-step');
         }
-        if (state.startsWith('create-')) recordStepFit();
+        if (state.startsWith('create-')) {
+            recordStepFit();
+            await sweepFocus();
+        }
         if (state.startsWith('manage-'))
             await runCycleDialog(
                 `[data-test="${state.startsWith('manage-producer') ? 'manage-cycle-1-baker' : 'manage-cycle-1'}"]`,

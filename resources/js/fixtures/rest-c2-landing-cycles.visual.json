@@ -1603,7 +1603,8 @@
                                     "data-ev-step-focused-row-clear": "true",
                                     "data-ev-step-controls-clear": "true",
                                     "data-ev-step-forward-row-clear": "true",
-                                    "data-ev-step-heading-at-dialog-top": "true"
+                                    "data-ev-step-heading-at-dialog-top": "true",
+                                    "data-ev-step-focus-sweep-covered": "none"
                                 }
                             },
                             {
@@ -1710,7 +1711,8 @@
                                     "data-ev-step-focused-row-clear": "true",
                                     "data-ev-step-controls-clear": "true",
                                     "data-ev-step-forward-row-clear": "true",
-                                    "data-ev-step-heading-at-dialog-top": "true"
+                                    "data-ev-step-heading-at-dialog-top": "true",
+                                    "data-ev-step-focus-sweep-covered": "none"
                                 }
                             },
                             {
@@ -1810,7 +1812,8 @@
                                     "data-ev-dialog-ink": "rgb(44, 44, 43)",
                                     "data-ev-dialog-border": "rgb(216, 215, 209)",
                                     "data-ev-step-dialog-overflow": "0",
-                                    "data-ev-step-footer-in-view": "true"
+                                    "data-ev-step-footer-in-view": "true",
+                                    "data-ev-step-focus-sweep-covered": "none"
                                 }
                             },
                             {
@@ -2047,7 +2050,8 @@
                                     "data-ev-cycle-inclusion": "cake",
                                     "data-ev-cycle-exclusion": "bread",
                                     "data-ev-step-dialog-overflow": "0",
-                                    "data-ev-step-footer-in-view": "true"
+                                    "data-ev-step-footer-in-view": "true",
+                                    "data-ev-step-focus-sweep-covered": "none"
                                 }
                             },
                             {
