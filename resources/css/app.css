@@ -3021,13 +3021,22 @@ html:has(.coop-manager-shell)
         margin: 0;
         border-width: 0;
         border-radius: 0;
+        /* Room for the stuck producer name (two lines plus padding), so a focused control scrolls out from under it. */
+        scroll-padding-top: 5rem;
+        /* The sticky footer wraps to three rows at 200% text (about 10rem); the utility's 8rem left Select none under it. */
+        scroll-padding-bottom: 11rem;
     }
 
+    /* The name sticks at the dialog's top edge (the dialog pads 1rem), two lines at most so the room above stays exact. */
     .cycle-opening-dialog #cycle-producer-title {
         position: sticky;
-        top: 0;
+        top: -1rem;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
         background: var(--card);
-        padding-block: 0.5rem;
+        padding-block: 1.5rem 0.5rem;
     }
 
     .cycle-opening-dialog .cycle-opening-footer .manager-button {
