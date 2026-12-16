@@ -38,8 +38,8 @@ it('seeds a usable cooperative with accounts, orders, reception and pickups', fu
 
     expect(User::count())->toBe(12);
     $this->assertDatabaseCount('households', 5);
-    $this->assertDatabaseCount('producers', 5);
-    $this->assertDatabaseCount('products', 14);
+    $this->assertDatabaseCount('producers', 6);
+    $this->assertDatabaseCount('products', 17);
     $this->assertDatabaseCount('cycles', 3);
     $this->assertDatabaseCount('orders', 12);
     expect(DB::table('order_lines')->count())->toBeGreaterThan(50);
@@ -193,6 +193,15 @@ it('starts the next opening from the demo reference: baker preselected with one 
         ->and(collect($byName['La Formatgeria']['products'])->where('selected', true))->toBeEmpty()
         ->and(collect($byName['La Formatgeria']['products'])->every(fn ($row) => $row['new'] && $row['active']))->toBeTrue()
         ->and($byName['Ramaderia Nova']['preselected'])->toBeFalse();
+});
+
+it('seeds an active producer with weekly products that is in no cycle, so a cycle offers to add it (R4a)', function () {
+    $this->seed(DemoSeeder::class);
+    $late = DB::table('producers')->where('name', 'Verdures de l’Horta')->first();
+
+    expect($late->active)->toBeTrue()
+        ->and(DB::table('products')->where('producer_id', $late->id)->where('active', true)->where('stock', false)->count())->toBe(3)
+        ->and(DB::table('cycle_producers')->where('producer_id', $late->id)->count())->toBe(0);
 });
 
 it('seeds the Catalogue states', function () {

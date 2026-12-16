@@ -287,6 +287,12 @@ final class DemoSeeder extends Seeder
         // Added after the latest cycle opened, so the next opening shows it as new next to the unchecked croissants (S96).
         app(CreateProduct::class)($manager, $catalog['producers'][1], 'Pa de sègol', 'peça', 420, false, null);
 
+        // Active with weekly products but in no cycle, so the open cycle offers to add it with its step (R4a, T91).
+        $lateProducerId = app(CreateProducer::class)($manager, 'Verdures de l’Horta', 2, '20:00');
+        app(CreateProduct::class)($manager, $lateProducerId, 'Bròquil', 'kg', 340, true, null);
+        app(CreateProduct::class)($manager, $lateProducerId, 'Cogombre', 'kg', 280, true, null);
+        app(CreateProduct::class)($manager, $lateProducerId, 'Espinacs', 'manat', 250, false, null);
+
         app(SetProductAvailability::class)($manager, $unsentCycleId, $catalog['products'][1]['id'], false);
 
         app(CreateReturnItem::class)($manager, 'Caixa de fruita', 150);

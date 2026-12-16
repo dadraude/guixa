@@ -347,7 +347,10 @@ const cycleRows = () => {
             closed: false,
             settled: false,
             participants: [
-                cycleParticipant('baker', 'Forn de Pa'),
+                // The add-producer states start with the baker not yet in the cycle (T91).
+                ...(state.startsWith('add-')
+                    ? []
+                    : [cycleParticipant('baker', 'Forn de Pa')]),
                 cycleParticipant('dairy', 'Formatges de la Vall', {
                     sent: true,
                     canSendManually: false,
@@ -378,12 +381,20 @@ const cycleRows = () => {
         },
     ];
 };
+// The lazy `participant` prop (T91): the baker as it joins a cycle after one where it left the bread out, with the cake inactive.
+const cycleParticipantProducts = () =>
+    cycleProducers[0].products.map((product) => ({
+        ...product,
+        selected: product.active && product.id !== 'bread',
+        new: product.id === 'roll-6',
+    }));
 const cycleIndexProps = () => ({
     cycles: cycleRows(),
     producers: state === 'empty' ? [] : cycleProducers,
     pickupWeekday: state === 'create-weekday' ? null : 4,
     suggestedPickupDate: state === 'create-weekday' ? null : '2026-11-12',
     opening: cycleOpening(),
+    participant: cycleParticipantProducts(),
     pendingCollections: state === 'empty' ? {} : { 'cycle-2': 3 },
 });
 const cycleShowProps = () => ({
@@ -678,11 +689,12 @@ http.setClient({
             requests.push(`${method} ${url.pathname}`);
             // Busy: the request never answers, so the page stays in `processing`.
             if (state === 'busy') return new Promise(() => {});
-            // The redirect after an error is a full visit: the lazy `opening` prop is not part of it.
-            const { opening: _lazy, ...stable } = page.props as Record<
-                string,
-                unknown
-            >;
+            // The redirect after an error is a full visit: the lazy `opening` and `participant` props are not part of it.
+            const {
+                opening: _lazy,
+                participant: _lazyParticipant,
+                ...stable
+            } = page.props as Record<string, unknown>;
             return reply({
                 ...page,
                 props: {
@@ -951,6 +963,35 @@ const runCycleRequest = async () => {
         await stepDialog('next-step');
     document.querySelector<HTMLElement>('[data-test="open-cycle"]')!.click();
     await awaitRequestOutcome(state !== 'busy');
+};
+
+// Add-producer dialog (T91): opened from the missing producer's button; `add-error` confirms it and the real request answers with
+// the domain error, which the dialog lists in its alert.
+const runAddProducer = async () => {
+    const opener = await waitFor(() =>
+        document.querySelector<HTMLElement>('[data-test="add-cycle-1-baker"]'),
+    );
+    opener.closest('details')!.open = true;
+    await runCycleDialog('[data-test="add-cycle-1-baker"]', false);
+    const dialog = cycleDialog()!;
+    const bread = await waitFor(() =>
+        dialog.querySelector<HTMLInputElement>('[data-test="product-bread"]'),
+    );
+    const form = new FormData(bread.form!);
+    set('add-bread-unchecked', String(!bread.checked));
+    const exclusion = form.get('excluded_product_ids[]');
+    set('add-exclusion', typeof exclusion === 'string' ? exclusion : '');
+    set('add-date-step', String(dialog.querySelector('#pickup-date') !== null));
+    if (state === 'add-error') {
+        dialog
+            .querySelector<HTMLElement>('[data-test="confirm-add-producer"]')!
+            .click();
+        await waitFor(() =>
+            dialog.querySelector('#add-producer-errors .text-destructive'),
+        );
+        await sleep(400);
+        set('requests', requests.join(' ; '));
+    }
 };
 
 // Stock edit dialog (S22): opens from the product row, then `status` opens the status section and asks to deactivate, so the
@@ -1232,6 +1273,7 @@ void createInertiaApp({
                 `[data-test="${state.startsWith('manage-producer') ? 'manage-cycle-1-baker' : 'manage-cycle-1'}"]`,
                 state.endsWith('-escape'),
             );
+        if (state.startsWith('add-')) await runAddProducer();
         if (state.startsWith('edit-')) await runStockDialog();
         if (state === 'nav-sheet') await runNavSheet();
         if (state === 'account-menu') await runAccountMenu();

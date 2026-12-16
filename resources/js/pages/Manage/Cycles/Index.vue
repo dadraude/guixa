@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { Form, Head, Link, router } from '@inertiajs/vue3';
+import { Head, Link, router } from '@inertiajs/vue3';
 import { Settings } from '@lucide/vue';
 import { trans } from 'laravel-vue-i18n';
 import { computed, shallowRef } from 'vue';
 import CycleController from '@/actions/App/Http/Controllers/Manage/CycleController';
-import CycleParticipantController from '@/actions/App/Http/Controllers/Manage/CycleParticipantController';
+import CycleAddProducerDialog from './CycleAddProducerDialog.vue';
 import CycleCreateDialog from './CycleCreateDialog.vue';
 import CycleManageDialog from './CycleManageDialog.vue';
 import { Button } from '@/components/ui/button';
@@ -17,6 +17,8 @@ defineOptions({
         breadcrumbs: [{ title: 'Cycles', href: CycleController.index() }],
     },
 });
+type ParticipantProducts =
+    App.Http.CycleOpeningRow['producers'][number]['products'];
 const props = defineProps<{
     cycles: App.Http.CycleRow[];
     producers: App.Http.ProducerOptionRow[];
@@ -36,6 +38,13 @@ const createOpen = shallowRef(false);
 const openingFailed = shallowRef(false);
 // The only owner of the opening: cleared on open and close, filled by the reload, so a reopen never sees the last one.
 const loadedOpening = shallowRef<App.Http.CycleOpeningRow | null>(null);
+// Each dialog opening takes a number; a read that finishes after a close or a newer opening is ignored.
+let reading = 0;
+const addOpen = shallowRef(false);
+const addCycle = shallowRef<App.Http.CycleRow | null>(null);
+const addProducer = shallowRef<App.Http.ProducerOptionRow | null>(null);
+const loadedParticipant = shallowRef<ParticipantProducts | null>(null);
+const participantFailed = shallowRef(false);
 const manageOpen = shallowRef(false);
 const selectedCycle = shallowRef<App.Http.CycleRow | null>(null);
 const selectedParticipant = shallowRef<
@@ -56,15 +65,21 @@ function openCreate(event: MouseEvent) {
     createOpen.value = true;
     loadedOpening.value = null;
     openingFailed.value = false;
+    const mine = ++reading;
     const failed = () => {
-        openingFailed.value = true;
+        if (mine === reading) {
+            openingFailed.value = true;
+        }
     };
     router.reload({
         only: ['opening'],
         onSuccess: (page) => {
-            loadedOpening.value =
-                (page.props.opening as App.Http.CycleOpeningRow | undefined) ??
-                null;
+            if (mine === reading) {
+                loadedOpening.value =
+                    (page.props.opening as
+                        | App.Http.CycleOpeningRow
+                        | undefined) ?? null;
+            }
         },
         onError: failed,
         onHttpException: failed,
@@ -72,8 +87,52 @@ function openCreate(event: MouseEvent) {
     });
 }
 function closeCreate() {
+    reading++;
     createOpen.value = false;
     loadedOpening.value = null;
+}
+function openAdd(
+    cycle: App.Http.CycleRow,
+    producer: App.Http.ProducerOptionRow,
+    event: MouseEvent,
+) {
+    dialogTrigger.value = event.currentTarget as HTMLElement;
+    addCycle.value = cycle;
+    addProducer.value = producer;
+    addOpen.value = true;
+    loadedParticipant.value = null;
+    participantFailed.value = false;
+    const mine = ++reading;
+    const failed = () => {
+        if (mine === reading) {
+            participantFailed.value = true;
+        }
+    };
+    router.reload({
+        only: ['participant'],
+        // The query only tells the server which producer; it must not stay in the address bar.
+        preserveUrl: true,
+        data: {
+            participant_cycle: cycle.id,
+            participant_producer: producer.id,
+        },
+        onSuccess: (page) => {
+            if (mine === reading) {
+                loadedParticipant.value =
+                    (page.props.participant as
+                        | ParticipantProducts
+                        | undefined) ?? null;
+            }
+        },
+        onError: failed,
+        onHttpException: failed,
+        onNetworkError: failed,
+    });
+}
+function closeAdd() {
+    reading++;
+    addOpen.value = false;
+    loadedParticipant.value = null;
 }
 function openManage(
     cycle: App.Http.CycleRow,
@@ -293,27 +352,17 @@ function cutoffLabel(value: string | null) {
                         {{ trans('Add a producer') }}
                     </summary>
                     <div class="pilot-action-row mt-2">
-                        <Form
+                        <Button
                             v-for="producer in missingProducers(cycle)"
                             :key="producer.id"
-                            v-bind="
-                                CycleParticipantController.store.form({
-                                    cycle: cycle.id,
-                                    producer: producer.id,
-                                })
-                            "
-                            v-slot="{ processing }"
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            class="h-auto min-h-11 max-w-full whitespace-normal"
+                            :data-test="`add-${cycle.id}-${producer.id}`"
+                            @click="openAdd(cycle, producer, $event)"
+                            >{{ producer.name }}</Button
                         >
-                            <Button
-                                type="submit"
-                                variant="outline"
-                                size="sm"
-                                class="min-h-11"
-                                :disabled="processing"
-                                :data-test="`add-${cycle.id}-${producer.id}`"
-                                >{{ producer.name }}</Button
-                            >
-                        </Form>
                     </div>
                 </details>
             </li>
@@ -324,6 +373,15 @@ function cutoffLabel(value: string | null) {
             :opening="loadedOpening"
             :load-failed="openingFailed"
             @close="closeCreate"
+        />
+        <CycleAddProducerDialog
+            :open="addOpen"
+            :cycle="addCycle"
+            :producer="addProducer"
+            :products="loadedParticipant"
+            :load-failed="participantFailed"
+            :return-focus-to="dialogTrigger"
+            @close="closeAdd"
         />
         <CycleManageDialog
             :open="manageOpen"

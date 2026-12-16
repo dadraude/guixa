@@ -320,6 +320,126 @@ it('makes a producer participate in an existing cycle (R4a, S51)', function () {
     expect(DB::table('cycle_producers')->where('cycle_id', $cycleId)->where('producer_id', $baker->id)->exists())->toBeTrue();
 });
 
+it('records the chosen products when a producer is added to a cycle (R4a, S51)', function () {
+    pickupOnSaturdays();
+    $manager = accountWith(Role::Manager);
+    $baker = cyclesBaker();
+    $bread = cycleChoice($baker, 'Bread');
+    $roll = cycleChoice($baker, 'Roll');
+    $cake = cycleChoice($baker, 'Cake', active: false);
+    $this->actingAs($manager)->post('/manage/cycles', ['pickup_date' => upcoming()->toDateString()]);
+    $cycleId = DB::table('cycles')->value('id');
+
+    $this->actingAs($manager)->post("/manage/cycles/{$cycleId}/producers/{$baker->id}", [
+        'included_product_ids' => [$cake], 'excluded_product_ids' => [$roll],
+    ])->assertRedirect()->assertSessionHasNoErrors();
+
+    expect(DB::table('cycle_producer_offers')->where('cycle_id', $cycleId)->pluck('product_id')->all())
+        ->toEqualCanonicalizing([$bread, $cake]);
+    $this->actingAs(accountWith(Role::Member))->get("/cycles/{$cycleId}/order")->assertInertia(fn (Assert $page) => $page
+        ->has('order.producers.0.products', 2)
+        ->where('order.producers.0.products.0.id', $bread)
+        ->where('order.producers.0.products.1.id', $cake));
+});
+
+it('prepares the added producer from the latest other cycle only when the page asks for it (R4a, S96)', function () {
+    $this->app->instance(Clock::class, new FrozenClock('2026-10-22 10:00'));
+    pickupOnSaturdays();
+    $baker = cyclesBaker();
+    $bread = cycleChoice($baker, 'Bread');
+    $roll = cycleChoice($baker, 'Roll');
+    $manager = accountWith(Role::Manager);
+    $this->actingAs($manager)->post('/manage/cycles', [
+        'pickup_date' => '2026-10-24', 'producer_ids' => [$baker->id], 'excluded_product_ids' => [$roll],
+    ]);
+    $this->actingAs($manager)->post('/manage/cycles', ['pickup_date' => '2026-10-31']);
+    $older = DB::table('cycles')->where('pickup_date', '2026-10-24')->value('id');
+    $newer = DB::table('cycles')->where('pickup_date', '2026-10-31')->value('id');
+    $cake = cycleChoice($baker, 'Cake');
+    $query = ['participant_cycle' => $newer, 'participant_producer' => $baker->id];
+
+    $this->actingAs($manager)->get('/manage/cycles')->assertInertia(fn (Assert $page) => $page->missing('participant'));
+    $this->actingAs($manager)->get('/manage/cycles?'.http_build_query($query))->assertInertia(fn (Assert $page) => $page
+        ->reloadOnly('participant', fn (Assert $reload) => $reload
+            ->has('participant', 3)
+            ->where('participant.0', ['id' => $bread, 'name' => 'Bread', 'unit' => 'piece', 'active' => true, 'selected' => true, 'new' => false])
+            ->where('participant.1.id', $cake)
+            ->where('participant.1.selected', false)
+            ->where('participant.1.new', true)
+            ->where('participant.2.id', $roll)
+            ->where('participant.2.selected', false)
+            ->where('participant.2.new', true)));
+});
+
+it('refuses to prepare a participant for an unknown or invalid cycle or producer (R4a)', function (string $cycle, string $producer) {
+    $baker = cyclesBaker();
+    $known = (string) fake()->uuid();
+    DB::table('cycles')->insert(['id' => $known, 'pickup_date' => upcoming()->toDateString()]);
+    $ids = ['known' => $known, 'baker' => $baker->id];
+    $manager = accountWith(Role::Manager);
+    $version = $this->actingAs($manager)->get('/manage/cycles')->viewData('page')['version'];
+
+    $this->actingAs($manager)
+        ->get('/manage/cycles?'.http_build_query(['participant_cycle' => $ids[$cycle] ?? $cycle, 'participant_producer' => $ids[$producer] ?? $producer]), [
+            'X-Inertia' => 'true', 'X-Inertia-Partial-Component' => 'Manage/Cycles/Index',
+            'X-Inertia-Partial-Data' => 'participant', 'X-Inertia-Version' => $version,
+        ])->assertNotFound();
+})->with([
+    'producer not a uuid' => ['known', 'nope'],
+    'unknown producer' => ['known', '00000000-0000-7000-8000-000000000001'],
+    'cycle not a uuid' => ['nope', 'baker'],
+    'unknown cycle' => ['00000000-0000-7000-8000-000000000002', 'baker'],
+]);
+
+it('starts the added producer with no history when its cycle is the only one (R4a)', function () {
+    pickupOnSaturdays();
+    $manager = accountWith(Role::Manager);
+    $baker = cyclesBaker();
+    cycleChoice($baker, 'Bread');
+    cycleChoice($baker, 'Roll');
+    $this->actingAs($manager)->post('/manage/cycles', ['pickup_date' => upcoming()->toDateString()]);
+    $query = ['participant_cycle' => DB::table('cycles')->value('id'), 'participant_producer' => $baker->id];
+
+    $this->actingAs($manager)->get('/manage/cycles?'.http_build_query($query))->assertInertia(fn (Assert $page) => $page
+        ->reloadOnly('participant', fn (Assert $reload) => $reload
+            ->has('participant', 2)
+            ->where('participant.0.selected', true)
+            ->where('participant.0.new', false)
+            ->where('participant.1.selected', true)
+            ->where('participant.1.new', false)));
+});
+
+it('adds nothing when the added producer has an invalid product (R4a, S95)', function () {
+    pickupOnSaturdays();
+    $manager = accountWith(Role::Manager);
+    $baker = cyclesBaker();
+    cycleChoice($baker, 'Bread');
+    $invalid = cycleChoice($baker, 'Cake', active: false); // Leaving out an inactive product is not a weekly exception.
+    $this->actingAs($manager)->post('/manage/cycles', ['pickup_date' => upcoming()->toDateString()]);
+    $cycleId = DB::table('cycles')->value('id');
+
+    $this->actingAs($manager)->from('/manage/cycles')->post("/manage/cycles/{$cycleId}/producers/{$baker->id}", ['excluded_product_ids' => [$invalid]])
+        ->assertSessionHasErrors(['domain' => __('errors.InvalidCycleProductSelection')]);
+
+    $this->assertDatabaseCount('cycle_producers', 0);
+    $this->assertDatabaseCount('cycle_producer_offers', 0);
+    $this->assertDatabaseCount('product_unavailabilities', 0);
+});
+
+it('requires lists of distinct product ids for an added producer (S95)', function () {
+    pickupOnSaturdays();
+    $manager = accountWith(Role::Manager);
+    $baker = cyclesBaker();
+    $this->actingAs($manager)->post('/manage/cycles', ['pickup_date' => upcoming()->toDateString()]);
+    $cycleId = DB::table('cycles')->value('id');
+    $id = fake()->uuid();
+
+    $this->actingAs($manager)->post("/manage/cycles/{$cycleId}/producers/{$baker->id}", [
+        'included_product_ids' => ['not-an-id'], 'excluded_product_ids' => [$id, $id],
+    ])->assertSessionHasErrors(['included_product_ids.0', 'excluded_product_ids.1']);
+    $this->assertDatabaseCount('cycle_producers', 0);
+});
+
 it('answers with the domain error when the cycle is unknown', function () {
     $baker = cyclesBaker();
 
@@ -514,10 +634,11 @@ it('refuses to add a producer to a settled cycle and shows the domain error (R4a
     $cycleId = DB::table('cycles')->value('id');
     DB::table('cycles')->where('id', $cycleId)->update(['settled_at' => now()]);
 
-    $this->actingAs($manager)->from('/manage/cycles')->post("/manage/cycles/{$cycleId}/producers/{$baker->id}")
+    $this->actingAs($manager)->from('/manage/cycles')->post("/manage/cycles/{$cycleId}/producers/{$baker->id}", ['excluded_product_ids' => [cycleChoice($baker, 'Bread')]])
         ->assertSessionHasErrors(['domain' => __('errors.CycleSettled')]);
 
-    expect(DB::table('cycle_producers')->where('cycle_id', $cycleId)->exists())->toBeFalse();
+    expect(DB::table('cycle_producers')->where('cycle_id', $cycleId)->exists())->toBeFalse()
+        ->and(DB::table('cycle_producer_offers')->exists())->toBeFalse();
 });
 
 it('refuses to make a stopped producer participate again in a settled cycle (R4a, S51)', function () {

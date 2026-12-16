@@ -79,6 +79,139 @@ describe('manager cycles', () => {
         }
     });
 
+    it('ignores a late reading of a closed or replaced opening (A12)', async () => {
+        reload.mockClear();
+        HTMLDialogElement.prototype.showModal = function () {
+            this.open = true;
+        };
+        HTMLDialogElement.prototype.close = function () {
+            this.open = false;
+        };
+        const wrapper = mount(Index, {
+            props: {
+                cycles: [],
+                producers: [],
+                pickupWeekday: 4,
+                pendingCollections: {},
+            },
+            global: { plugins: [{ install: installTranslations }] },
+        });
+        const dialog = () =>
+            wrapper.getComponent({ name: 'CycleCreateDialog' });
+        const stale = {
+            referenceCycleId: null,
+            suggestedPickupDate: '2026-11-05',
+            weekday: 4,
+            producers: [],
+        };
+        const fresh = { ...stale, suggestedPickupDate: '2026-11-12' };
+        try {
+            await wrapper
+                .get('[data-test="open-create-cycle"]')
+                .trigger('click');
+            await dialog().vm.$emit('close');
+            await wrapper
+                .get('[data-test="open-create-cycle"]')
+                .trigger('click');
+            expect(reload).toHaveBeenCalledTimes(2);
+
+            reload.mock.calls[0][0].onSuccess({ props: { opening: stale } });
+            reload.mock.calls[0][0].onNetworkError();
+            await nextTick();
+            expect(dialog().props('opening')).toBeNull();
+            expect(dialog().props('loadFailed')).toBe(false);
+
+            reload.mock.calls[1][0].onSuccess({ props: { opening: fresh } });
+            await nextTick();
+            expect(dialog().props('opening')).toStrictEqual(fresh);
+
+            // A reading that ends after the dialog closed does not seed the next one either.
+            await dialog().vm.$emit('close');
+            reload.mock.calls[1][0].onSuccess({ props: { opening: stale } });
+            await nextTick();
+            expect(dialog().props('opening')).toBeNull();
+        } finally {
+            wrapper.unmount();
+        }
+    });
+
+    it('asks for the producer being added only when its dialog opens, and ignores a stale answer', async () => {
+        reload.mockClear();
+        HTMLDialogElement.prototype.showModal = function () {
+            this.open = true;
+        };
+        HTMLDialogElement.prototype.close = function () {
+            this.open = false;
+        };
+        const cycle = {
+            id: 'cycle',
+            pickupDate: '2026-11-07',
+            cancelled: false,
+            closed: false,
+            settled: false,
+            participants: [],
+        };
+        const wrapper = mount(Index, {
+            props: {
+                cycles: [cycle],
+                producers: [{ id: 'grower', name: 'Hort', products: [] }],
+                pickupWeekday: 6,
+                pendingCollections: {},
+            },
+            global: { plugins: [{ install: installTranslations }] },
+        });
+        const dialog = () =>
+            wrapper.getComponent({ name: 'CycleAddProducerDialog' });
+        const stale = [
+            {
+                id: 'a',
+                name: 'A',
+                unit: 'kg',
+                active: true,
+                selected: true,
+                new: false,
+            },
+        ];
+        const fresh = [{ ...stale[0], id: 'b' }];
+        try {
+            expect(reload).not.toHaveBeenCalled();
+            await wrapper
+                .get('[data-test="add-cycle-grower"]')
+                .trigger('click');
+            expect(reload).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    only: ['participant'],
+                    preserveUrl: true,
+                    data: {
+                        participant_cycle: 'cycle',
+                        participant_producer: 'grower',
+                    },
+                }),
+            );
+            await dialog().vm.$emit('close');
+            await wrapper
+                .get('[data-test="add-cycle-grower"]')
+                .trigger('click');
+
+            reload.mock.calls[0][0].onSuccess({
+                props: { participant: stale },
+            });
+            reload.mock.calls[0][0].onHttpException();
+            await nextTick();
+            expect(dialog().props('products')).toBeNull();
+            expect(dialog().props('loadFailed')).toBe(false);
+
+            reload.mock.calls[1][0].onSuccess({
+                props: { participant: fresh },
+            });
+            await nextTick();
+            expect(dialog().props('products')).toStrictEqual(fresh);
+            expect(dialog().props('open')).toBe(true);
+        } finally {
+            wrapper.unmount();
+        }
+    });
+
     it('keeps cycle cancellation separate from producer cutoff management', async () => {
         HTMLDialogElement.prototype.showModal = function () {
             this.open = true;
@@ -189,7 +322,7 @@ describe('manager cycles', () => {
         );
     });
 
-    it('offers per-producer management and a real add-producer form for open cycles', async () => {
+    it('offers per-producer management and an add-producer button that opens its dialog for open cycles', async () => {
         const app = createSSRApp(Index, {
             cycles: [
                 {
