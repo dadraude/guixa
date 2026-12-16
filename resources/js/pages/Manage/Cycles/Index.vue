@@ -110,6 +110,8 @@ function openAdd(
     };
     router.reload({
         only: ['participant'],
+        // The query only tells the server which producer; it must not stay in the address bar.
+        preserveUrl: true,
         data: {
             participant_cycle: cycle.id,
             participant_producer: producer.id,

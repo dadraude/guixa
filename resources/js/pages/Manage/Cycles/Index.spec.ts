@@ -181,6 +181,7 @@ describe('manager cycles', () => {
             expect(reload).toHaveBeenCalledWith(
                 expect.objectContaining({
                     only: ['participant'],
+                    preserveUrl: true,
                     data: {
                         participant_cycle: 'cycle',
                         participant_producer: 'grower',
