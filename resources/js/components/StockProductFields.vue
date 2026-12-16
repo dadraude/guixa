@@ -15,7 +15,7 @@ defineProps<{
 </script>
 
 <template>
-    <InputError role="alert" :message="errors.domain" />
+    <InputError v-if="errors.domain" role="alert" :message="errors.domain" />
 
     <FormInput
         id="name"
