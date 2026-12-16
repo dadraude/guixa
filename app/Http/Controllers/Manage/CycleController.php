@@ -13,6 +13,7 @@ use Guixa\Catalog\Application\ListCycleProducers;
 use Guixa\Catalog\Application\ListProducers;
 use Guixa\Catalog\Application\ProducerData;
 use Guixa\Ordering\Application\CountPendingCollectionsByCycle;
+use Guixa\Ordering\Application\CycleData;
 use Guixa\Ordering\Application\GetContainerCount;
 use Guixa\Ordering\Application\GetCycleSummary;
 use Guixa\Ordering\Application\GetPickupWeekday;
@@ -64,15 +65,28 @@ class CycleController extends Controller
                 $suggestedPickupDate,
             ))),
             // The producer being added to an open cycle, read when its dialog asks: the cycle is never its own reference (R4a).
-            'participant' => Inertia::optional(function () use ($request, $actor, $prepareParticipant, $activeProducerNames) {
-                $cycle = $request->query('participant_cycle');
-                $producer = $request->query('participant_producer');
-                abort_unless(is_string($cycle) && is_string($producer) && Str::isUuid($cycle) && isset($activeProducerNames[$producer]), 404);
-
-                return $prepareParticipant($actor, $cycle, $producer);
-            }),
+            'participant' => Inertia::optional(fn () => $this->participantProducts($request, $actor, $prepareParticipant, $cycles, $activeProducerNames)),
             'pendingCollections' => $pendingCollections($actor),
         ]);
+    }
+
+    /**
+     * @param  list<CycleData>  $cycles
+     * @param  array<string, string>  $activeProducerNames
+     * @return list<array{id: string, name: string, unit: string, active: bool, selected: bool, new: bool}>
+     */
+    private function participantProducts(Request $request, Actor $actor, PrepareParticipant $prepareParticipant, array $cycles, array $activeProducerNames): array
+    {
+        $cycle = $request->query('participant_cycle');
+        $producer = $request->query('participant_producer');
+        abort_unless(
+            is_string($cycle) && is_string($producer) && Str::isUuid($cycle)
+                && in_array($cycle, array_map(fn (CycleData $row) => $row->id, $cycles), true)
+                && isset($activeProducerNames[$producer]),
+            404,
+        );
+
+        return $prepareParticipant($actor, $cycle, $producer);
     }
 
     public function show(string $cycle, Actor $actor, GetCycleSummary $getCycleSummary, GetContainerCount $getContainerCount, ListProducers $listProducers, CountPendingCollectionsByCycle $pendingCollections): Response
