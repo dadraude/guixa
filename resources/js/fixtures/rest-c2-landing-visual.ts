@@ -975,6 +975,17 @@ const recordStepFit = () => {
                 box.width === window.innerWidth,
         ),
     );
+    const heading = dialog.querySelector<HTMLElement>('#cycle-producer-title');
+    const name = heading?.getBoundingClientRect();
+    set(
+        'step-producer-name-in-view',
+        String(
+            !!name &&
+                name.top >= 0 &&
+                name.bottom <= window.innerHeight &&
+                name.height > 0,
+        ),
+    );
     set(
         'step-footer-in-view',
         String(
@@ -1282,9 +1293,12 @@ void createInertiaApp({
         }
         if (state === 'create-many') {
             await stepDialog('next-step');
-            await waitFor(() =>
+            const last = await waitFor(() =>
                 cycleDialog()?.querySelector('[data-test="product-roll-27"]'),
             );
+            // S99: the last row of the long list is the riskiest scroll position for the producer's name and the footer.
+            last.scrollIntoView({ block: 'end' });
+            await settle();
         }
         if (['create-dialog', 'create-summary'].includes(state)) {
             const dialog = cycleDialog()!;

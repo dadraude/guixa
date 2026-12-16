@@ -1598,7 +1598,8 @@
                                     "data-ev-step-dialog-overflow": "0",
                                     "data-ev-step-list-overflow": "0",
                                     "data-ev-step-footer-in-view": "true",
-                                    "data-ev-step-sheet-fills-viewport": "true"
+                                    "data-ev-step-sheet-fills-viewport": "true",
+                                    "data-ev-step-producer-name-in-view": "true"
                                 }
                             },
                             {
@@ -1698,7 +1699,6 @@
                                     "data-ev-dialog-ink": "rgb(44, 44, 43)",
                                     "data-ev-dialog-border": "rgb(216, 215, 209)",
                                     "data-ev-step-dialog-overflow": "0",
-                                    "data-ev-step-list-overflow": "0",
                                     "data-ev-step-footer-in-view": "true"
                                 }
                             },
@@ -1936,7 +1936,6 @@
                                     "data-ev-cycle-inclusion": "cake",
                                     "data-ev-cycle-exclusion": "bread",
                                     "data-ev-step-dialog-overflow": "0",
-                                    "data-ev-step-list-overflow": "0",
                                     "data-ev-step-footer-in-view": "true"
                                 }
                             },
