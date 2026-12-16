@@ -70,7 +70,7 @@ function showDateError(errors: Record<string, string>) {
 <template>
     <NativeDialog
         :open="open"
-        class="scroll-pb-32"
+        class="cycle-opening-dialog scroll-pb-32"
         :title="trans('Open a cycle')"
         title-id="create-cycle-title"
         :return-focus-to="returnFocusTo"
@@ -188,7 +188,7 @@ function showDateError(errors: Record<string, string>) {
                 :value="id"
             />
             <div
-                class="sticky bottom-0 flex flex-wrap justify-end gap-2 border-t bg-card py-2"
+                class="cycle-opening-footer sticky bottom-0 flex flex-wrap justify-end gap-2 border-t bg-card py-2"
             >
                 <button
                     type="button"

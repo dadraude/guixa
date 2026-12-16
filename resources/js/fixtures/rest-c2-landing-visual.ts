@@ -279,12 +279,15 @@ const cycleProducers: App.Http.ProducerOptionRow[] = [
                 active: false,
             },
             { id: 'bread', name: 'Pa de pagès', unit: 'peça', active: true },
-            ...Array.from({ length: 7 }, (_, index) => ({
-                id: 'roll-' + index,
-                name: 'Panet de cereals ' + (index + 1),
-                unit: 'peça',
-                active: true,
-            })),
+            ...Array.from(
+                { length: state === 'create-many' ? 28 : 7 },
+                (_, index) => ({
+                    id: 'roll-' + index,
+                    name: 'Panet de cereals ' + (index + 1),
+                    unit: 'peça',
+                    active: true,
+                }),
+            ),
         ],
     },
     {
@@ -944,6 +947,152 @@ const stepDialog = async (test: string) => {
     ).click();
     await settle();
 };
+// WCAG 2.4.11: a focused control must not sit under the sticky producer name or the sticky footer. Records, per focus move, whether the control is clear of both.
+const probeLongList = async (dialog: HTMLDialogElement, last: Element) => {
+    const heading = dialog.querySelector<HTMLElement>('#cycle-producer-title')!;
+    const footer = dialog.querySelector<HTMLElement>(
+        '[data-test="next-step"]',
+    )!.parentElement!;
+    const boxes = () => ({
+        heading: heading.getBoundingClientRect(),
+        footer: footer.getBoundingClientRect(),
+        dialog: dialog.getBoundingClientRect(),
+    });
+    const clear = (control: HTMLElement) => {
+        const box = control.getBoundingClientRect();
+        const { heading: top, footer: bottom } = boxes();
+        return box.top >= top.bottom && box.bottom <= bottom.top;
+    };
+    const boxesOf = (selector: string) =>
+        [...dialog.querySelectorAll<HTMLElement>(selector)].map((control) => ({
+            control,
+            box: control.getBoundingClientRect(),
+        }));
+    set(
+        'step-heading-at-dialog-top',
+        String(boxes().heading.top === boxes().dialog.top),
+    );
+    // Backward Tab: the row just above the first one that is clear of the heading.
+    const rows = boxesOf('[data-test^="product-"]');
+    const firstClear = rows.findIndex(
+        ({ box }) => box.top >= boxes().heading.bottom,
+    );
+    rows[firstClear - 1].control.focus();
+    await settle();
+    set('step-focused-row-clear', String(clear(rows[firstClear - 1].control)));
+    // The controls above the list, reached while the heading is stuck.
+    const controls = [
+        '#cycle-product-search',
+        '[data-test="select-all-products"]',
+        '[data-test="select-no-products"]',
+    ].map((selector) => dialog.querySelector<HTMLElement>(selector)!);
+    const results: boolean[] = [];
+    for (const control of controls) {
+        control.focus();
+        await settle();
+        results.push(clear(control));
+    }
+    set('step-controls-clear', String(results.every(Boolean)));
+    // Forward Tab from the top: the first row that reaches under the footer.
+    dialog.scrollTop = 0;
+    await settle();
+    const hidden = boxesOf('[data-test^="product-"]').find(
+        ({ box }) => box.bottom > boxes().footer.top,
+    )!;
+    hidden.control.focus();
+    await settle();
+    set('step-forward-row-clear', String(clear(hidden.control)));
+    last.scrollIntoView({ block: 'end' });
+    await settle();
+};
+// R4a/S99: what a phone-sized step must keep: no sideways overflow in the sheet or its list, and the footer within the viewport.
+const recordStepFit = () => {
+    const dialog = cycleDialog();
+    if (!dialog) return;
+    const list = dialog
+        .querySelector<HTMLElement>('[data-test^="product-"]')
+        ?.closest('label')?.parentElement;
+    const next = dialog.querySelector<HTMLElement>(
+        '[data-test="next-step"],[data-test="open-cycle"]',
+    );
+    const rect = next?.getBoundingClientRect();
+    set(
+        'step-dialog-overflow',
+        String(dialog.scrollWidth - dialog.clientWidth),
+    );
+    set(
+        'step-list-overflow',
+        String(list ? list.scrollWidth - list.clientWidth : 0),
+    );
+    const box = dialog.getBoundingClientRect();
+    set(
+        'step-sheet-fills-viewport',
+        String(
+            box.top === 0 &&
+                box.bottom === window.innerHeight &&
+                box.width === window.innerWidth,
+        ),
+    );
+    const heading = dialog.querySelector<HTMLElement>('#cycle-producer-title');
+    const name = heading?.getBoundingClientRect();
+    set(
+        'step-producer-name-in-view',
+        String(
+            !!name &&
+                name.top >= 0 &&
+                name.bottom <= window.innerHeight &&
+                name.height > 0,
+        ),
+    );
+    set(
+        'step-footer-in-view',
+        String(
+            !!rect &&
+                rect.top >= 0 &&
+                rect.bottom <= window.innerHeight &&
+                rect.right <= window.innerWidth,
+        ),
+    );
+};
+// Every control of the step, focused in turn, must stay off the sticky producer name and the sticky footer (WCAG 2.4.11).
+const sweepFocus = async () => {
+    const dialog = cycleDialog();
+    if (!dialog) return;
+    const covers = [
+        dialog.querySelector<HTMLElement>('#cycle-producer-title'),
+        dialog.querySelector<HTMLElement>(
+            '[data-test="next-step"],[data-test="open-cycle"]',
+        )?.parentElement,
+    ].filter(
+        (element): element is HTMLElement =>
+            element !== null && element !== undefined,
+    );
+    const stuck = (control: HTMLElement) => {
+        const box = control.getBoundingClientRect();
+        return covers.some((cover) => {
+            const other = cover.getBoundingClientRect();
+            return (
+                box.bottom > other.top &&
+                box.top < other.bottom &&
+                !cover.contains(control)
+            );
+        });
+    };
+    const controls = [
+        ...dialog.querySelectorAll<HTMLElement>(
+            'input:not([type="hidden"]):not([disabled]),button:not([disabled]),summary,a[href]',
+        ),
+    ].filter((control) => control.getClientRects().length > 0);
+    const covered: string[] = [];
+    for (const control of controls) {
+        control.focus();
+        await settle();
+        if (stuck(control))
+            covered.push(control.dataset.test ?? control.id ?? control.tagName);
+    }
+    set('step-focus-sweep-covered', covered.join(',') || 'none');
+    set('step-focus-sweep-count', String(controls.length));
+};
 // Submits the create dialog through its steps with a date, so busy (button disabled) and error come from the request the page sends.
 const runCycleRequest = async () => {
     (
@@ -1239,6 +1388,16 @@ void createInertiaApp({
                 ),
             );
         }
+        if (state === 'create-many') {
+            await stepDialog('next-step');
+            const last = await waitFor(() =>
+                cycleDialog()?.querySelector('[data-test="product-roll-27"]'),
+            );
+            // S99: the last row of the long list is the riskiest scroll position for the producer's name and the footer.
+            last.scrollIntoView({ block: 'end' });
+            await settle();
+            await probeLongList(cycleDialog()!, last);
+        }
         if (['create-dialog', 'create-summary'].includes(state)) {
             const dialog = cycleDialog()!;
             await stepDialog('next-step');
@@ -1267,6 +1426,10 @@ void createInertiaApp({
             );
             set('dialog-requests', String(requests.length));
             if (state === 'create-summary') await stepDialog('next-step');
+        }
+        if (state.startsWith('create-')) {
+            recordStepFit();
+            await sweepFocus();
         }
         if (state.startsWith('manage-'))
             await runCycleDialog(
