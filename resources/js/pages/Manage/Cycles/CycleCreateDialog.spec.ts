@@ -126,6 +126,19 @@ describe('cycle create dialog', () => {
         expect(wrapper.find('input[name="permanent"]').exists()).toBe(false);
     });
 
+    // R4a/S99 (T92): the phone sheet rules apply only to this dialog, through the class and the footer hook the stylesheet reads.
+    it('marks the dialog and its footer for the phone bottom sheet (S99)', () => {
+        const wrapper = mountDialog();
+
+        expect(wrapper.get('dialog').classes()).toContain(
+            'cycle-opening-dialog',
+        );
+        expect(
+            wrapper.get('[data-test="next-step"]').element.parentElement
+                ?.classList,
+        ).toContain('cycle-opening-footer');
+    });
+
     it('baker step starts from the preselection, confirm posts the derived exclusions (S94, S96)', async () => {
         const wrapper = mountDialog({ opening });
         const data = () =>

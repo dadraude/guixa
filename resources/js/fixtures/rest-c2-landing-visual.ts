@@ -279,12 +279,15 @@ const cycleProducers: App.Http.ProducerOptionRow[] = [
                 active: false,
             },
             { id: 'bread', name: 'Pa de pagès', unit: 'peça', active: true },
-            ...Array.from({ length: 7 }, (_, index) => ({
-                id: 'roll-' + index,
-                name: 'Panet de cereals ' + (index + 1),
-                unit: 'peça',
-                active: true,
-            })),
+            ...Array.from(
+                { length: state === 'create-many' ? 28 : 7 },
+                (_, index) => ({
+                    id: 'roll-' + index,
+                    name: 'Panet de cereals ' + (index + 1),
+                    unit: 'peça',
+                    active: true,
+                }),
+            ),
         ],
     },
     {
@@ -944,6 +947,44 @@ const stepDialog = async (test: string) => {
     ).click();
     await settle();
 };
+// R4a/S99: what a phone-sized step must keep: no sideways overflow in the sheet or its list, and the footer within the viewport.
+const recordStepFit = () => {
+    const dialog = cycleDialog();
+    if (!dialog) return;
+    const list = dialog
+        .querySelector<HTMLElement>('[data-test^="product-"]')
+        ?.closest('label')?.parentElement;
+    const next = dialog.querySelector<HTMLElement>(
+        '[data-test="next-step"],[data-test="open-cycle"]',
+    );
+    const rect = next?.getBoundingClientRect();
+    set(
+        'step-dialog-overflow',
+        String(dialog.scrollWidth - dialog.clientWidth),
+    );
+    set(
+        'step-list-overflow',
+        String(list ? list.scrollWidth - list.clientWidth : 0),
+    );
+    const box = dialog.getBoundingClientRect();
+    set(
+        'step-sheet-fills-viewport',
+        String(
+            box.top === 0 &&
+                box.bottom === window.innerHeight &&
+                box.width === window.innerWidth,
+        ),
+    );
+    set(
+        'step-footer-in-view',
+        String(
+            !!rect &&
+                rect.top >= 0 &&
+                rect.bottom <= window.innerHeight &&
+                rect.right <= window.innerWidth,
+        ),
+    );
+};
 // Submits the create dialog through its steps with a date, so busy (button disabled) and error come from the request the page sends.
 const runCycleRequest = async () => {
     (
@@ -1239,6 +1280,12 @@ void createInertiaApp({
                 ),
             );
         }
+        if (state === 'create-many') {
+            await stepDialog('next-step');
+            await waitFor(() =>
+                cycleDialog()?.querySelector('[data-test="product-roll-27"]'),
+            );
+        }
         if (['create-dialog', 'create-summary'].includes(state)) {
             const dialog = cycleDialog()!;
             await stepDialog('next-step');
@@ -1268,6 +1315,7 @@ void createInertiaApp({
             set('dialog-requests', String(requests.length));
             if (state === 'create-summary') await stepDialog('next-step');
         }
+        if (state.startsWith('create-')) recordStepFit();
         if (state.startsWith('manage-'))
             await runCycleDialog(
                 `[data-test="${state.startsWith('manage-producer') ? 'manage-cycle-1-baker' : 'manage-cycle-1'}"]`,

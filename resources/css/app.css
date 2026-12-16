@@ -3005,3 +3005,34 @@ html:has(.coop-manager-shell)
 .landing .pilot-settings [data-slot='card'] .font-mono {
     overflow-wrap: anywhere;
 }
+
+/* 001 T92 */
+/*
+ * The cycle-opening dialog is a full-height bottom sheet below `sm` (R4a, S99). The sheet is the existing native dialog:
+ * the class is set only by CycleCreateDialog, so the other manager dialogs and `sm` and wider keep T89's layout. The
+ * dialog itself scrolls, so the sticky footer stays reachable above the home indicator.
+ */
+@media (max-width: 639px) {
+    .manager-dialog.cycle-opening-dialog {
+        width: 100vw;
+        max-width: 100vw;
+        height: 100dvh;
+        max-height: 100dvh;
+        margin: 0;
+        border-width: 0;
+        border-radius: 0;
+        padding-inline: 1rem;
+    }
+
+    .cycle-opening-dialog .cycle-opening-footer {
+        padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
+    }
+
+    .cycle-opening-dialog .cycle-opening-footer .manager-button {
+        flex: 1 1 auto;
+        height: auto;
+        max-width: 100%;
+        white-space: normal;
+        text-align: center;
+    }
+}
