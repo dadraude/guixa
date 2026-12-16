@@ -70,13 +70,14 @@ Catalog, cycles and cutoffs, ordering, sending orders to producers and what prod
   is used even when its pickup date is later than the new one, and it and its choices are read when the
   opening starts and do not change during it. Each selected producer then
   gets its own step, even with no weekly products, reached with next and previous, listing its weekly products by name, then id,
-  with a search by name or id that only filters the list and keeps every selection. Inactive weekly
+  with a search that only filters the list and keeps every selection: it matches part of the name ignoring case and
+  accents, or the whole id. Inactive weekly
   products are identified and start unchecked. If the producer participates in the reference cycle,
   the active weekly products chosen for it there start selected, regardless of their later availability
   (R3c), and its other active weekly products start unchecked and marked *new*; otherwise every active
   weekly product starts selected. A product chosen there that is no longer a weekly product of the
-  producer is not listed. *Select all* selects every active weekly product of the producer and
-  *select none* clears its selection, both regardless of the search. A final summary lists each selected producer with its chosen
+  producer is not listed. *Select all* selects every active weekly product of the producer and leaves any inactive
+  product the manager included checked, and *select none* clears its selection, both regardless of the search. A final summary lists each selected producer with its chosen
   products before confirming; with no producer selected it shows an empty cycle. The manager can return to any step, remove or restore any selection and
   include inactive weekly products just for this cycle. Changing the date or the producers keeps the
   choices of producers still selected; a producer removed and selected again starts from its preselection. Stock products are never offered or accepted.
