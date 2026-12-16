@@ -87,7 +87,9 @@ Catalog, cycles and cutoffs, ordering, sending orders to producers and what prod
   producer at confirmation. Exceptions leave the catalogue and other cycles unchanged. Products
   without exceptions follow the live catalogue (R3b, R3c). Until the cycle is
   settled (R18), a manager can make more producers participate, each through the same producer
-  step and preselection, with a reference cycle other than this one. A cycle is *open* for members while at
+  step and preselection, with a reference cycle other than this one. Confirming records the participant's
+  checked weekly products, and its included inactive ones, for this cycle only; an invalid product refuses
+  the addition and saves nothing. A cycle is *open* for members while at
   least one participating producer in it is open (R8).
 - **R4b** A manager can cancel a cycle while no producer order of the cycle has been sent. Its weekly
   orders leave current contents/totals and members see the cycle as cancelled; retain the cancelled
