@@ -179,6 +179,7 @@ preserves; implement changed behavior through T52–T68; T69–T76 are the 2026-
 | T91 | <a id="t91"></a>[Add a producer to an open cycle with its preselection](#t91) | R4a (later participants); S51 (regression), S96 (screen) | T87, T88, T89 |
 | T92 | <a id="t92"></a>[Open a cycle on a phone](#t92) | R4a (phone-sized steps); S99 | T89, T90 |
 | T93 | <a id="t93"></a>[Demo the reference cycle choices](#t93) | R4a (demo data); S96 | T87, T88 |
+| T94 | <a id="t94"></a>[Use the add-producer dialog on a phone](#t94) | R4a (phone-sized steps, add-producer); S99 (add-producer) | T91, T92 |
 
 ## Step-by-step cycle opening — task details (accepted 2026-12-14)
 
@@ -390,7 +391,7 @@ serializes them; coordinate with 005 T27's owner (T27 is already on main).
   bottom sheet whose steps, search, select all/none, next and previous and summary work with no horizontal scroll,
   and the producer's name and the navigation stay visible. Parent: none.
 - **Requirements and scenarios.** R4a (each step usable on a phone-sized screen). S99. Remainder: none for
-  R4a once T87–T93 are done.
+  R4a once T87–T94 are done.
 - **Dependencies.** T89: the steps and summary to lay out. T90: search and select all/none, also covered by S99.
 - **Files/surfaces reserved.** `resources/js/pages/Manage/Cycles/CycleCreateDialog.vue`,
   `resources/js/pages/Manage/Cycles/CycleCreateDialog.spec.ts`,
@@ -431,11 +432,35 @@ serializes them; coordinate with 005 T27's owner (T27 is already on main).
 - **Size and rollout.** Small. Estimate 60–120 authored lines, high confidence.
 - **Limits and allocation.** No production data. Existing demo assertions stay.
 
+### T94
+
+- **Identity and outcome.** Use the add-producer dialog on a phone. Below `sm`, tabbing forward or backward never
+  leaves the focused control under the dialog's footer or heading, and the producer's name and the navigation stay
+  visible, as T92 does for the opening dialog. Parent: none.
+- **Requirements and scenarios.** R4a (each step usable on a phone-sized screen) for the add-producer dialog; S99
+  applied to it. Remainder: none for R4a once T87–T94 are done.
+- **Dependencies.** T91: the dialog. T92: the phone rules and focus checks to reuse.
+- **Files/surfaces reserved.** `resources/js/pages/Manage/Cycles/CycleAddProducerDialog.vue`,
+  `resources/js/pages/Manage/Cycles/CycleAddProducerDialog.spec.ts`, `resources/css/app.css`,
+  `resources/js/fixtures/rest-c2-landing-cycles.visual.json`, `resources/js/fixtures/rest-c2-landing-visual.ts`.
+- **Scope and path.** Reuse T92's rules below `sm`: scroll padding sized to the wrapped footer, plus a sticky
+  producer heading if the list scrolls past it. Extend the `add-dialog` visual state with T92's focus sweep at
+  375 px, 100% and 200% text, light and dark. Measurement mode only.
+- **Done when.**
+  - Given 375 px wide at 100% and 200% text, light and dark, when the manager tabs forward and backward through a long product list in the add-producer dialog, then no focused control is under the footer or the heading (measured; fails on the current base).
+  - Given 375 px wide, then the dialog has no horizontal overflow, controls are at least 44 px and the footer is reachable.
+  - Given a width of at least `sm`, then the dialog is unchanged from T91.
+- **First checkpoint.** The focus sweep on `add-dialog` at 375 px with 200% text fails, then passes.
+- **Size and rollout.** Small. Estimate 40–120 authored lines, medium confidence. No new visual approval unless a
+  measurement forces a layout change.
+- **Limits and allocation.** No change to choices or the request payload. `CycleOpeningProducerStep` and
+  `NativeDialog` stay unchanged. Found in T92's final review (PR #564).
+
 ### Coverage check — R4a and S94–S99
 
 | Source | Owner |
 | --- | --- |
-| R4a steps usable on a phone | T89 (flow), T92 (phone, S99) |
+| R4a steps usable on a phone | T89 (flow), T92 (phone, create, S99), T94 (phone, add-producer) |
 | R4a first step: date, weekday suggestion or request (R4c), producer selection | T88 (suggested date, weekday), T89 |
 | R4a reference producers preselected, stopped included, still active; none without reference; later-dated reference; snapshot read once | T88 (rules, snapshot), T89 (screen) |
 | R4a one step per selected producer, even with none; next, previous; name then id | T88 (order), T89 |
@@ -449,7 +474,7 @@ serializes them; coordinate with 005 T27's owner (T27 is already on main).
 | S96 | T88 (Application), T89 and T91 (screens), T93 (demo) |
 | S97 | T90 |
 | S98 | T89 |
-| S99 | T92 |
+| S99 | T92 (create), T94 (add-producer) |
 | S51 | T91 (regression) |
 
 ## Linear mapping — 2026-12-14 step-by-step cycle opening
@@ -467,6 +492,7 @@ relations; `ready-for-agent` waits for the stepper's visual approval on T89–T9
 | [T91](#t91) | [DRA-366](https://linear.app/draude/issue/DRA-366) | T87, T88, T89 | no: visual approval |
 | [T92](#t92) | [DRA-367](https://linear.app/draude/issue/DRA-367) | T89, T90 | no: visual approval |
 | [T93](#t93) | [DRA-368](https://linear.app/draude/issue/DRA-368) | T87, T88 | yes |
+| [T94](#t94) | [DRA-369](https://linear.app/draude/issue/DRA-369) | T91, T92 | yes |
 
 ## Linear mapping — 2026-11-05 audit tasks
 
