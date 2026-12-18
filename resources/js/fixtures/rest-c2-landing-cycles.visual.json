@@ -1,5 +1,5 @@
 {
-    "baseUrl": "http://127.0.0.1:5367",
+    "baseUrl": "http://127.0.0.1:5369",
     "rootFontPx": 16,
     "darkSelector": "html.dark",
     "maxTabs": 120,
@@ -3178,6 +3178,288 @@
                             "width": 1024,
                             "mode": "dark",
                             "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "add-many-light",
+                    "query": {
+                        "state": "add-many"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog.manager-dialog[open]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "dialog.manager-dialog[open] button",
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog.manager-dialog[open] h2",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-primary": "rgb(40, 101, 133)",
+                                    "data-ev-background": "rgb(250, 241, 220)",
+                                    "data-ev-error": null,
+                                    "data-ev-dialog-modal": "true",
+                                    "data-ev-dialog-focus-inside": "true",
+                                    "data-ev-dialog-outside-inert": "true",
+                                    "data-ev-dialog-requests": "0",
+                                    "data-ev-dialog-bg": "rgb(255, 250, 240)",
+                                    "data-ev-dialog-ink": "rgb(44, 44, 43)",
+                                    "data-ev-dialog-border": "rgb(216, 215, 209)",
+                                    "data-ev-add-bread-unchecked": "true",
+                                    "data-ev-add-exclusion": "bread",
+                                    "data-ev-add-date-step": "false",
+                                    "data-ev-step-dialog-overflow": "0",
+                                    "data-ev-step-list-overflow": "0",
+                                    "data-ev-step-footer-in-view": "true",
+                                    "data-ev-step-producer-name-in-view": "true",
+                                    "data-ev-step-focused-row-clear": "true",
+                                    "data-ev-step-controls-clear": "true",
+                                    "data-ev-step-forward-row-clear": "true",
+                                    "data-ev-step-focus-sweep-covered": "none"
+                                }
+                            },
+                            {
+                                "selector": "dialog[open] #cycle-producer-title",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] label:has(input[type=\"checkbox\"])",
+                                "filter": "visible",
+                                "minHeight": 44,
+                                "minWidth": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"confirm-add-producer\"]",
+                                "count": 1,
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"cancel-add-producer\"]",
+                                "count": 1,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"next-step\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "dialog[open] #pickup-date",
+                                "count": 0
+                            },
+                            {
+                                "selector": "dialog[open] .text-muted-foreground",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] [data-slot=\"badge\"]",
+                                "filter": "visible",
+                                "count": 2,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] label:has([data-test^=\"product-\"])",
+                                "minHeight": 44,
+                                "minWidth": 44,
+                                "count": 30
+                            }
+                        ],
+                        "focus": [
+                            "dialog.manager-dialog[open] input:not([type=\"hidden\"])",
+                            "dialog.manager-dialog[open] button:not([disabled])"
+                        ],
+                        "root": "dialog.manager-dialog[open]",
+                        "panels": "dialog.manager-dialog[open]",
+                        "content": "h2,h3,p,label,input:not([type=\"hidden\"]),summary,button,.text-destructive,.text-muted-foreground"
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "add-many-dark",
+                    "query": {
+                        "state": "add-many"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog.manager-dialog[open]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "dialog.manager-dialog[open] button",
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog.manager-dialog[open] h2",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-primary": "rgb(143, 197, 223)",
+                                    "data-ev-background": "rgb(28, 32, 31)",
+                                    "data-ev-error": null,
+                                    "data-ev-dialog-modal": "true",
+                                    "data-ev-dialog-focus-inside": "true",
+                                    "data-ev-dialog-outside-inert": "true",
+                                    "data-ev-dialog-requests": "0",
+                                    "data-ev-dialog-bg": "rgb(36, 42, 41)",
+                                    "data-ev-dialog-ink": "rgb(242, 240, 233)",
+                                    "data-ev-dialog-border": "rgb(79, 90, 93)",
+                                    "data-ev-add-bread-unchecked": "true",
+                                    "data-ev-add-exclusion": "bread",
+                                    "data-ev-add-date-step": "false",
+                                    "data-ev-step-dialog-overflow": "0",
+                                    "data-ev-step-list-overflow": "0",
+                                    "data-ev-step-footer-in-view": "true",
+                                    "data-ev-step-producer-name-in-view": "true",
+                                    "data-ev-step-focused-row-clear": "true",
+                                    "data-ev-step-controls-clear": "true",
+                                    "data-ev-step-forward-row-clear": "true",
+                                    "data-ev-step-focus-sweep-covered": "none"
+                                }
+                            },
+                            {
+                                "selector": "dialog[open] #cycle-producer-title",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] label:has(input[type=\"checkbox\"])",
+                                "filter": "visible",
+                                "minHeight": 44,
+                                "minWidth": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"confirm-add-producer\"]",
+                                "count": 1,
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"cancel-add-producer\"]",
+                                "count": 1,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "dialog[open] [data-test=\"next-step\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "dialog[open] #pickup-date",
+                                "count": 0
+                            },
+                            {
+                                "selector": "dialog[open] .text-muted-foreground",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] [data-slot=\"badge\"]",
+                                "filter": "visible",
+                                "count": 2,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "dialog[open] label:has([data-test^=\"product-\"])",
+                                "minHeight": 44,
+                                "minWidth": 44,
+                                "count": 30
+                            }
+                        ],
+                        "focus": [
+                            "dialog.manager-dialog[open] input:not([type=\"hidden\"])",
+                            "dialog.manager-dialog[open] button:not([disabled])"
+                        ],
+                        "root": "dialog.manager-dialog[open]",
+                        "panels": "dialog.manager-dialog[open]",
+                        "content": "h2,h3,p,label,input:not([type=\"hidden\"]),summary,button,.text-destructive,.text-muted-foreground"
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 200
                         }
                     ]
                 },

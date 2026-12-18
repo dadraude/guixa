@@ -3011,6 +3011,7 @@ html:has(.coop-manager-shell)
  * The cycle-opening dialog is a full-height bottom sheet below `sm` (R4a, S99). The sheet is the existing native dialog:
  * the class is set only by CycleCreateDialog, so the other manager dialogs and `sm` and wider keep T89's layout. The
  * dialog itself scrolls: the footer is sticky and the producer's name sticks to the top while its product list scrolls.
+ * The add-producer dialog (T94) keeps its own size and shares the scrolling rules: the same producer step and footer.
  */
 @media (max-width: 639px) {
     .manager-dialog.cycle-opening-dialog {
@@ -3021,6 +3022,9 @@ html:has(.coop-manager-shell)
         margin: 0;
         border-width: 0;
         border-radius: 0;
+    }
+
+    .manager-dialog:is(.cycle-opening-dialog, .add-producer-dialog) {
         /* Room for the stuck producer name (two lines plus padding), so a focused control scrolls out from under it. */
         scroll-padding-top: 5rem;
         /* The sticky footer wraps to three rows at 200% text (about 10rem); the utility's 8rem left Select none under it. */
@@ -3028,7 +3032,7 @@ html:has(.coop-manager-shell)
     }
 
     /* The name sticks at the dialog's top edge (the dialog pads 1rem), two lines at most so the room above stays exact. */
-    .cycle-opening-dialog #cycle-producer-title {
+    :is(.cycle-opening-dialog, .add-producer-dialog) #cycle-producer-title {
         position: sticky;
         top: -1rem;
         display: -webkit-box;
@@ -3039,7 +3043,9 @@ html:has(.coop-manager-shell)
         padding-block: 1.5rem 0.5rem;
     }
 
-    .cycle-opening-dialog .cycle-opening-footer .manager-button {
+    :is(.cycle-opening-dialog, .add-producer-dialog)
+        .cycle-opening-footer
+        .manager-button {
         flex: 1 1 auto;
         max-width: 100%;
         text-align: center;

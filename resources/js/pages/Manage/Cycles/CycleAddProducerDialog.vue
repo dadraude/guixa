@@ -77,7 +77,7 @@ async function showErrors() {
 <template>
     <NativeDialog
         :open="open"
-        class="scroll-pb-32"
+        class="add-producer-dialog scroll-pb-32"
         :title="trans('Add a producer')"
         title-id="add-producer-title"
         :return-focus-to="returnFocusTo"
@@ -155,7 +155,7 @@ async function showErrors() {
                 :value="id"
             />
             <div
-                class="sticky bottom-0 flex flex-wrap justify-end gap-2 border-t bg-card py-2"
+                class="cycle-opening-footer sticky bottom-0 flex flex-wrap justify-end gap-2 border-t bg-card py-2"
             >
                 <button
                     type="button"

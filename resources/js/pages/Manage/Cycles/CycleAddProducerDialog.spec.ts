@@ -93,6 +93,20 @@ describe('cycle add-producer dialog', () => {
         ).not.toContain('Nou');
     });
 
+    // T94: the phone rules in app.css (scroll padding, sticky producer name, wrapped footer) key on these two hooks.
+    it('carries the hooks the phone rules style: the dialog class and the footer around its actions', async () => {
+        const wrapper = mountDialog();
+        await nextTick();
+
+        expect(wrapper.get('dialog').classes()).toContain(
+            'add-producer-dialog',
+        );
+        expect(
+            wrapper.get('[data-test="confirm-add-producer"]').element
+                .parentElement?.classList,
+        ).toContain('cycle-opening-footer');
+    });
+
     it('posts the checked set as exceptions to the weekly products', async () => {
         const wrapper = mountDialog();
         await nextTick();

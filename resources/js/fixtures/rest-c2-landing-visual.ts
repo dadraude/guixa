@@ -280,7 +280,11 @@ const cycleProducers: App.Http.ProducerOptionRow[] = [
             },
             { id: 'bread', name: 'Pa de pagès', unit: 'peça', active: true },
             ...Array.from(
-                { length: state === 'create-many' ? 28 : 7 },
+                {
+                    length: ['create-many', 'add-many'].includes(state)
+                        ? 28
+                        : 7,
+                },
                 (_, index) => ({
                     id: 'roll-' + index,
                     name: 'Panet de cereals ' + (index + 1),
@@ -947,12 +951,14 @@ const stepDialog = async (test: string) => {
     ).click();
     await settle();
 };
+// The footer's primary action in the open-cycle steps and in the add-producer dialog.
+const footerAction =
+    '[data-test="next-step"],[data-test="open-cycle"],[data-test="confirm-add-producer"]';
 // WCAG 2.4.11: a focused control must not sit under the sticky producer name or the sticky footer. Records, per focus move, whether the control is clear of both.
 const probeLongList = async (dialog: HTMLDialogElement, last: Element) => {
     const heading = dialog.querySelector<HTMLElement>('#cycle-producer-title')!;
-    const footer = dialog.querySelector<HTMLElement>(
-        '[data-test="next-step"]',
-    )!.parentElement!;
+    const footer =
+        dialog.querySelector<HTMLElement>(footerAction)!.parentElement!;
     const boxes = () => ({
         heading: heading.getBoundingClientRect(),
         footer: footer.getBoundingClientRect(),
@@ -977,9 +983,11 @@ const probeLongList = async (dialog: HTMLDialogElement, last: Element) => {
     const firstClear = rows.findIndex(
         ({ box }) => box.top >= boxes().heading.bottom,
     );
-    rows[firstClear - 1].control.focus();
+    // Without a stuck heading every row is already clear of it: fall back to the first row.
+    const above = rows[Math.max(firstClear - 1, 0)].control;
+    above.focus();
     await settle();
-    set('step-focused-row-clear', String(clear(rows[firstClear - 1].control)));
+    set('step-focused-row-clear', String(clear(above)));
     // The controls above the list, reached while the heading is stuck.
     const controls = [
         '#cycle-product-search',
@@ -1012,9 +1020,7 @@ const recordStepFit = () => {
     const list = dialog
         .querySelector<HTMLElement>('[data-test^="product-"]')
         ?.closest('label')?.parentElement;
-    const next = dialog.querySelector<HTMLElement>(
-        '[data-test="next-step"],[data-test="open-cycle"]',
-    );
+    const next = dialog.querySelector<HTMLElement>(footerAction);
     const rect = next?.getBoundingClientRect();
     set(
         'step-dialog-overflow',
@@ -1060,9 +1066,7 @@ const sweepFocus = async () => {
     if (!dialog) return;
     const covers = [
         dialog.querySelector<HTMLElement>('#cycle-producer-title'),
-        dialog.querySelector<HTMLElement>(
-            '[data-test="next-step"],[data-test="open-cycle"]',
-        )?.parentElement,
+        dialog.querySelector<HTMLElement>(footerAction)?.parentElement,
     ].filter(
         (element): element is HTMLElement =>
             element !== null && element !== undefined,
@@ -1131,6 +1135,16 @@ const runAddProducer = async () => {
     const exclusion = form.get('excluded_product_ids[]');
     set('add-exclusion', typeof exclusion === 'string' ? exclusion : '');
     set('add-date-step', String(dialog.querySelector('#pickup-date') !== null));
+    if (state === 'add-many') {
+        const last = await waitFor(() =>
+            dialog.querySelector('[data-test="product-roll-27"]'),
+        );
+        last.scrollIntoView({ block: 'end' });
+        await settle();
+        await probeLongList(dialog, last);
+        recordStepFit();
+        await sweepFocus();
+    }
     if (state === 'add-error') {
         dialog
             .querySelector<HTMLElement>('[data-test="confirm-add-producer"]')!
