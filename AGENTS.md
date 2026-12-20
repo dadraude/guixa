@@ -1,5 +1,8 @@
 # Guixa agent rules
 
+When the user explicitly invokes [`$guixa`](.agents/skills/guixa/SKILL.md), follow that skill even if
+the client delivered the invocation as plain text. A quoted example alone does not invoke it.
+
 ## Worktrees
 
 Every change (code, specs, docs, tooling) happens in its own worktree, branched from `origin/main`. The

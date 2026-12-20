@@ -1,0 +1,6 @@
+interface:
+    display_name: 'Guixa'
+    short_description: 'De la idea al canvi verificat a Guixa'
+    default_prompt: "$guixa Vull millorar la gestió de productors. Ajuda'm a definir el primer canvi."
+policy:
+    allow_implicit_invocation: false

@@ -76,6 +76,20 @@ skipping dates already occupied by live cycles. Demo setup sends no invitation o
 Creation is transactional, and rerunning the seeder leaves the existing demo and any manual edits
 intact. Existing application data is preserved. To start the demo over, use a separate empty database.
 
+## Working with Codex
+
+Open the repository in Codex and invoke [`$guixa`](.agents/skills/guixa/SKILL.md) with the
+outcome you want. Include any boundary, such as advice only or a local patch.
+
+- `$guixa Vull importar productes des d’un Excel. Defineix primer què passa amb els duplicats.`
+- `$guixa Quan desactivo un productor es perd l’estoc actiu. Reprodueix l’error i obre una PR amb la correcció.`
+- `$guixa Revisa DRA-123 sense fer canvis.`
+- `$guixa Implementa DRA-123 i comprova la CI.`
+
+Replace the example ID with your issue. The skill picks the relevant workflow and uses
+[compact checks](.agent-workflow/references/guixa.md) where applicable. Existing specialist
+skills remain available.
+
 ## Tests and checks
 
 Use the [testing and CI reproduction guide](docs/testing.md) for isolated task setup, focused

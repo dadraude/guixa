@@ -20,6 +20,41 @@ def local_links(path):
 
 
 class ProjectWorkflowTest(unittest.TestCase):
+    def test_guixa_is_explicit_and_discoverable(self):
+        skill = ROOT / ".agents/skills/guixa"
+        entry = skill / "SKILL.md"
+        policy = skill / "agents/openai.yaml"
+        self.assertTrue(entry.is_file())
+        metadata = entry.read_text().split("---")[1]
+        self.assertRegex(metadata, r"(?m)^name: guixa$")
+        self.assertRegex(metadata, r"(?m)^description: .+")
+        self.assertRegex(policy.read_text(), r"policy:\s+allow_implicit_invocation: false")
+        for name in ("README.md", "AGENTS.md"):
+            self.assertIn(entry, set(local_links(ROOT / name)))
+        ignored = subprocess.run(
+            ["git", "check-ignore", "--no-index", "--", str(entry), str(policy),
+             str(skill / "private.txt"), str(skill / "agents/private.yaml")],
+            cwd=ROOT, capture_output=True, text=True, check=True,
+        )
+        self.assertEqual(ignored.stdout.splitlines(),
+                         [str(skill / "private.txt"), str(skill / "agents/private.yaml")])
+
+    def test_guixa_routes_use_the_existing_workflows(self):
+        entry = ROOT / ".agents/skills/guixa/SKILL.md"
+        links = set(local_links(entry))
+        for path in links:
+            self.assertTrue(path.is_file(), path)
+        for path in [
+            ROOT / "AGENTS.md", ROOT / "specs/README.md",
+            ROOT / ".agent-workflow/profile.md", ROOT / ".agent-workflow/references/guixa.md",
+            WORKFLOW / "adapters/codex.md", WORKFLOW / "core/effort.md",
+        ]:
+            self.assertIn(path, links)
+        for route in ("spec-flow", "spec-gaps", "spec-readiness", "to-tickets",
+                      "implement-task", "implement-session"):
+            with self.subTest(route=route):
+                self.assertIn(ROOT / f".agents/skills/agent-workflow-{route}/SKILL.md", links)
+
     def test_legacy_briefs_are_forwarders(self):
         aliases = {"implement-session/scheduling.md": "scheduling",
                    "implement-task/implementer.md": "implementer",
