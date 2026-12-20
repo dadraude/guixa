@@ -21,11 +21,11 @@ const filtering = computed(
         filters.value.mode !== 'all' ||
         filters.value.activity !== 'all',
 );
-const modes = [
-    { value: 'all', label: 'All types' },
-    { value: 'weekly', label: 'Pre-order' },
-    { value: 'stock', label: 'Stock' },
-] as const;
+const modes = computed(() => [
+    { value: 'all' as const, label: trans('All types') },
+    { value: 'weekly' as const, label: trans('Pre-order') },
+    { value: 'stock' as const, label: trans('Stock') },
+]);
 
 function clearFilters() {
     filters.value = initialFilters();
@@ -65,7 +65,7 @@ function clearFilters() {
                     v-model="filters.activity"
                     class="w-full"
                     :options="[
-                        { value: 'all', label: trans('All') },
+                        { value: 'all' as const, label: trans('All') },
                         { value: 'active', label: trans('Active only') },
                         { value: 'inactive', label: trans('Deactivated only') },
                     ]"
@@ -88,7 +88,7 @@ function clearFilters() {
                     :data-test="'mode-' + mode.value"
                     @click="filters.mode = mode.value"
                 >
-                    {{ trans(mode.label) }}
+                    {{ mode.label }}
                 </Button>
             </div>
         </div>
