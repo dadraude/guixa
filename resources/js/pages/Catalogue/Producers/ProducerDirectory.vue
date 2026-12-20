@@ -101,9 +101,11 @@ function activeCount(
                     <div
                         class="mr-auto flex min-w-0 flex-wrap items-center gap-2"
                     >
-                        <span class="font-semibold wrap-anywhere">{{
-                            producer.name
-                        }}</span>
+                        <span
+                            :id="'producer-name-' + producer.id"
+                            class="font-semibold wrap-anywhere"
+                            >{{ producer.name }}</span
+                        >
                         <StatusIndicator
                             :label="
                                 producer.active
@@ -120,6 +122,7 @@ function activeCount(
                     type="button"
                     class="flex min-h-11 min-w-0 flex-wrap items-center gap-x-4 gap-y-1 justify-self-start py-2 text-left text-sm font-medium"
                     :aria-expanded="open"
+                    :aria-describedby="'producer-name-' + producer.id"
                     :aria-controls="
                         open ? 'products-' + producer.id : undefined
                     "
@@ -133,7 +136,6 @@ function activeCount(
                             aria-hidden="true"
                         />
                         {{ trans('Active products') }}
-                        <span class="sr-only">{{ producer.name }}</span>
                     </span>
                     <span
                         v-if="weeklyCount"

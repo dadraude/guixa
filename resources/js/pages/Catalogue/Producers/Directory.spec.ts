@@ -151,6 +151,10 @@ describe('Producer and product status controls', () => {
         expect(wrapper.text()).toContain('Pa de sègol');
         expect(wrapper.text()).not.toContain('Mel de romaní');
         const summary = wrapper.get('[data-test="quick-products-baker"]');
+        expect(summary.attributes('aria-describedby')).toBe(
+            'producer-name-baker',
+        );
+        expect(wrapper.get('#producer-name-baker').text()).toBe(baker.name);
         expect(summary.text()).toContain('1/1');
         expect(summary.text()).not.toContain('0/0');
         const toggle = wrapper.get('[data-test="deactivate-bread"]');
