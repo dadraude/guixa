@@ -181,12 +181,12 @@ behavior and verify its regression through the new final contracts, not that the
 | [S91 — Successive late arrivals share one open draft](../pickup.md) | — | [T59](../tasks.md#t59) |
 | [S92 — Container balance accumulates per household](../reception.md) | — | [T60](../tasks.md#t60) |
 | [S93 — Stock movement history](../stock-wallet.md) | — | [T76](../tasks.md#t76) |
-| [S94 — Choose the weekly offer at opening](../ordering.md) | — | [T86](../tasks.md#t86); [T88](../tasks.md#t88) (start state), [T89](../tasks.md#t89) (steps) |
+| [S94 — Choose the weekly offer at opening](../ordering.md) | — | [T86](../tasks.md#t86); [T87](../tasks.md#t87) (record), [T88](../tasks.md#t88) (start state), [T89](../tasks.md#t89) (steps) |
 | [S95 — Reject an invalid opening as a whole](../ordering.md) | — | [T86](../tasks.md#t86); [T87](../tasks.md#t87)/[T89](../tasks.md#t89) (regression) |
 | [S96 — Start from the reference cycle](../ordering.md) | — | [T88](../tasks.md#t88); [T89](../tasks.md#t89)/[T91](../tasks.md#t91) (screen), [T93](../tasks.md#t93) (demo) |
 | [S97 — Review one producer at a time](../ordering.md) | — | [T90](../tasks.md#t90) |
 | [S98 — Confirm from the summary](../ordering.md) | — | [T89](../tasks.md#t89) |
-| [S99 — Open on a phone](../ordering.md) | — | [T92](../tasks.md#t92) |
+| [S99 — Open on a phone](../ordering.md) | — | [T92](../tasks.md#t92); [T94](../tasks.md#t94) (add-producer) |
 
 ## Required checks beyond scenario identifiers
 
