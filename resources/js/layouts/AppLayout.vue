@@ -10,6 +10,8 @@ const { breadcrumbs = [] } = defineProps<{
 const page = usePage();
 const managerTheme = computed(
     () =>
+        page.component === 'Dashboard' ||
+        page.component.startsWith('Receptions/') ||
         page.component.startsWith('Manage/') ||
         page.component.startsWith('Finance/Baskets/'),
 );
