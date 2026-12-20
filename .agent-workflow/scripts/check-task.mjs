@@ -30,7 +30,7 @@ const glob = (path, pattern) =>
             '$',
     ).test(path);
 
-export function checkPlan(cwd, base, plan) {
+export function checkInputs(cwd, base) {
     base = execFileSync('git', ['rev-parse', '--verify', base + '^{commit}'], {
         cwd,
         encoding: 'utf8',
@@ -49,6 +49,36 @@ export function checkPlan(cwd, base, plan) {
     ].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
     const existing = changed.filter((path) => existsSync(resolve(cwd, path)));
     const removed = changed.filter((path) => !existing.includes(path));
+    const fingerprint = createHash('sha256');
+    for (const path of changed) {
+        fingerprint.update(path + '\0');
+        if (removed.includes(path)) fingerprint.update('removed\0');
+        else {
+            fingerprint.update('file\0');
+            fingerprint.update(readFileSync(resolve(cwd, path)));
+        }
+    }
+    return {
+        inputHash: fingerprint.digest('hex'),
+        dirty: !!execFileSync(
+            'git',
+            ['status', '--porcelain', '--untracked-files=no'],
+            { cwd, encoding: 'utf8' },
+        ).trim(),
+        head: execFileSync('git', ['rev-parse', 'HEAD'], {
+            cwd,
+            encoding: 'utf8',
+        }).trim(),
+        base,
+        changed,
+        removed,
+    };
+}
+
+export function checkPlan(cwd, base, plan) {
+    const inputs = checkInputs(cwd, base);
+    const { changed, removed } = inputs;
+    const existing = changed.filter((path) => !removed.includes(path));
     if (!Array.isArray(plan.changedContracts) || !Array.isArray(plan.tests))
         throw new Error('Declare changedContracts and focused tests');
     if (!plan.changedContracts.length && !plan.noContractChangesReason?.trim())
@@ -142,29 +172,8 @@ export function checkPlan(cwd, base, plan) {
             '-p',
             path.split('/').at(-1),
         ]);
-    const fingerprint = createHash('sha256');
-    for (const path of changed) {
-        fingerprint.update(path + '\0');
-        if (removed.includes(path)) fingerprint.update('removed\0');
-        else {
-            fingerprint.update('file\0');
-            fingerprint.update(readFileSync(resolve(cwd, path)));
-        }
-    }
     return {
-        inputHash: fingerprint.digest('hex'),
-        dirty: !!execFileSync(
-            'git',
-            ['status', '--porcelain', '--untracked-files=no'],
-            { cwd, encoding: 'utf8' },
-        ).trim(),
-        head: execFileSync('git', ['rev-parse', 'HEAD'], {
-            cwd,
-            encoding: 'utf8',
-        }).trim(),
-        base,
-        changed,
-        removed,
+        ...inputs,
         tests: [...tests].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)),
         formatting: {
             selected: [...formatted, ...php],
@@ -183,9 +192,14 @@ if (
 ) {
     try {
         const [number, base, path, option] = process.argv.slice(2);
-        if (!number || !base || !path || (option && option !== '--plan'))
+        if (
+            !number ||
+            !base ||
+            !path ||
+            (option && !['--plan', '--json'].includes(option))
+        )
             throw new Error(
-                'Usage: node check-task.mjs <task-number> <base-sha> <check-plan.json> [--plan]',
+                'Usage: node check-task.mjs <task-number> <base-sha> <check-plan.json> [--plan|--json]',
             );
         const plan = checkPlan(
             process.cwd(),
@@ -200,7 +214,7 @@ if (
                 const start = Date.now();
                 const result = spawnSync(executable, args, {
                     env,
-                    stdio: 'inherit',
+                    stdio: option === '--json' ? ['inherit', 2, 2] : 'inherit',
                     shell: false,
                 });
                 results.push({

@@ -154,6 +154,10 @@ feature's grouping parents (format at the top of `next-task.mjs`; `task` is the 
 worktrees and owner records itself. Limits: 3 pipelines, at most 2 L-tier tasks. Add `--json` for full
 reasons; `--working-tree` previews an uncommitted plan and never authorizes dispatch.
 
+Use [compact checks](references/guixa.md) for repeated visual batches, focused checks and
+resuming from local logs. Keep the same fixed base, guarded environment and review evidence.
+The producer briefing and reusable switch probes are available there for applicable changes.
+
 For visual tasks, use the [shared visual workflow](../skills/agent-workflow/references/visual.md).
 Start the task-owned fixture server separately in the isolated worktree after the guarded task
 environment is prepared. The installed package script is `dev: vp dev`; the installed `vp dev --help`
