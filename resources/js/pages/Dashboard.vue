@@ -21,6 +21,7 @@ import type { LucideIcon } from '@lucide/vue';
 import { trans, transChoice } from 'laravel-vue-i18n';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { Alert, AlertDescription } from '@/components/ui/alert';
+import Heading from '@/components/Heading.vue';
 import { Button } from '@/components/ui/button';
 import { formatQuantity } from '@/lib/locale';
 import type { NavItem } from '@/types';
@@ -296,29 +297,31 @@ const isProducer = computed(() => props.roles.includes('producer'));
 <template>
     <Head :title="trans('Dashboard')" />
 
-    <div class="pilot-layout-page pilot-t44-page" style="max-width: 64rem">
-        <header class="flex flex-col gap-2">
-            <h1 class="pilot-heading text-2xl font-semibold tracking-tight">
-                {{ trans('Dashboard') }}
-            </h1>
-            <p class="text-sm text-muted-foreground">
-                {{ userName }}
-            </p>
-            <nav
-                v-if="areaShortcuts?.length"
-                class="flex flex-wrap gap-2"
-                :aria-label="trans('Your areas')"
+    <div
+        class="pilot-page pilot-layout-page pilot-manager-page"
+        style="max-width: 64rem"
+    >
+        <Heading :title="trans('Dashboard')" :description="userName" />
+
+        <nav
+            v-if="areaShortcuts?.length"
+            class="flex flex-wrap gap-2"
+            :aria-label="trans('Your areas')"
+        >
+            <Button
+                v-for="area in areaShortcuts"
+                :key="area.role"
+                as-child
+                variant="secondary"
+                class="min-h-11"
             >
                 <Link
-                    v-for="area in areaShortcuts"
-                    :key="area.role"
                     :href="area.href"
-                    class="manager-button inline-flex min-h-11 items-center rounded-xl bg-[var(--secondary)] px-4 text-sm font-medium text-[var(--secondary-foreground)] transition-colors hover:bg-[var(--accent)]"
                     :data-test="`area-shortcut-${area.role}`"
                     >{{ trans(area.label) }}</Link
                 >
-            </nav>
-        </header>
+            </Button>
+        </nav>
 
         <section
             v-if="hasFreshness"
@@ -536,19 +539,22 @@ const isProducer = computed(() => props.roles.includes('producer'));
                 </h2>
             </div>
             <div class="pilot-action-row">
-                <Link
+                <Button
                     v-for="link in memberLinks"
                     :key="link.title"
-                    :href="link.href"
-                    class="manager-button inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--secondary)] px-4 text-sm font-medium text-[var(--secondary-foreground)] transition-colors hover:bg-[var(--accent)]"
+                    as-child
+                    variant="secondary"
+                    class="min-h-11"
                 >
-                    <component
-                        :is="link.icon"
-                        class="size-4"
-                        aria-hidden="true"
-                    />
-                    {{ link.title }}
-                </Link>
+                    <Link :href="link.href">
+                        <component
+                            :is="link.icon"
+                            class="size-4"
+                            aria-hidden="true"
+                        />
+                        {{ link.title }}
+                    </Link>
+                </Button>
             </div>
         </section>
 
@@ -563,19 +569,22 @@ const isProducer = computed(() => props.roles.includes('producer'));
                 </h2>
             </div>
             <div class="pilot-action-row">
-                <Link
+                <Button
                     v-for="link in producerLinks"
                     :key="link.title"
-                    :href="link.href"
-                    class="manager-button inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--secondary)] px-4 text-sm font-medium text-[var(--secondary-foreground)] transition-colors hover:bg-[var(--accent)]"
+                    as-child
+                    variant="secondary"
+                    class="min-h-11"
                 >
-                    <component
-                        :is="link.icon"
-                        class="size-4"
-                        aria-hidden="true"
-                    />
-                    {{ link.title }}
-                </Link>
+                    <Link :href="link.href">
+                        <component
+                            :is="link.icon"
+                            class="size-4"
+                            aria-hidden="true"
+                        />
+                        {{ link.title }}
+                    </Link>
+                </Button>
             </div>
         </section>
 
@@ -590,19 +599,22 @@ const isProducer = computed(() => props.roles.includes('producer'));
                 </h2>
             </div>
             <div class="pilot-action-row">
-                <Link
+                <Button
                     v-for="link in managerLinks"
                     :key="link.title"
-                    :href="link.href"
-                    class="manager-button inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--secondary)] px-4 text-sm font-medium text-[var(--secondary-foreground)] transition-colors hover:bg-[var(--accent)]"
+                    as-child
+                    variant="secondary"
+                    class="min-h-11"
                 >
-                    <component
-                        :is="link.icon"
-                        class="size-4"
-                        aria-hidden="true"
-                    />
-                    {{ link.title }}
-                </Link>
+                    <Link :href="link.href">
+                        <component
+                            :is="link.icon"
+                            class="size-4"
+                            aria-hidden="true"
+                        />
+                        {{ link.title }}
+                    </Link>
+                </Button>
             </div>
         </section>
     </div>
