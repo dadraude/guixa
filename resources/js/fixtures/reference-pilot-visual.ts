@@ -58,6 +58,7 @@ const catalogueProps: Record<string, Record<string, unknown>> = {
                 cutoffTime: '20:00',
                 accountEmail: null,
                 accountInvitationPending: false,
+                products: [],
             },
             {
                 id: 'producer-2',
@@ -67,11 +68,12 @@ const catalogueProps: Record<string, Record<string, unknown>> = {
                 cutoffTime: '12:00',
                 accountEmail: null,
                 accountInvitationPending: false,
+                products: [],
             },
         ],
     },
     'catalogue-products': {
-        producer: { id: 'producer-1', name: 'La Figuera' },
+        producer: { id: 'producer-1', name: 'La Figuera', active: true },
         canCreateStock: catalogueRole === 'manager',
         products: emptyState
             ? []
@@ -262,6 +264,7 @@ const page = {
                                       cutoffTime: '20:00',
                                       accountEmail: null,
                                       accountInvitationPending: false,
+                                      products: [],
                                   },
                               ],
                 }),

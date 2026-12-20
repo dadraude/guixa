@@ -146,10 +146,11 @@ No new aggregates or rules: R3–R5 reuse the 001 rules under a wider gate.
   basket links are returned only to `manage-sales` (Manager, Finance); a Catalogue-only actor gets
   `basketId = null`, because the basket pages would refuse it (R14; D5). `RecordStockEntry`,
   `RecordStockAdjustment` and `SetStockAvailable` stay `manage` (001 R26, R27).
-- **Producers (R5, S6, S13).** `ListProducers` authorizes `view-producers`; it already lists deactivated
-  producers with their active flag. `ListProductsOfProducer` authorizes `administer-catalogue` and adds
-  `canEdit`, `canChangeClassification` and `canDelete` per product (A13); the page-level create-stock flag is
-  `canCreateStock` (`manage`) until T04. Producer creation,
+- **Producers (R5, S6, S13).** `ListProducers` authorizes `view-producers` and lists deactivated
+  producers with their active flag. `ListProductStatuses` authorizes `administer-catalogue` and supplies
+  both directories with product choices grouped by producer. Only the Manager directory loads accounts.
+  `ListProductsOfProducer` authorizes `administer-catalogue` and adds `canEdit`, `canChangeClassification`
+  and `canDelete` per product (A13). The page-level `canCreateStock` checks `administer-catalogue`. Producer creation,
   deactivation, reactivation and account invitation stay `manage`. A deactivated producer's products are
   administrable; ordering them is still refused by `GetOrderableProduct` (001 R3).
 - **Return items (R5).** The four return-item commands move to `administer-catalogue`; `ListReturnItems`
@@ -228,8 +229,8 @@ New `/catalogue` prefix *(planned)*, `role:manager,catalogue`. The manager reach
 
 | Route | Page/action |
 | --- | --- |
-| `GET /catalogue/producers` | `Catalogue/Producers/Index` *(planned)*: `ListProducers`, deactivated marked; no administration actions. |
-| `GET /catalogue/producers/{producer}/products` | Moved from `/manage/producers/{producer}/products` (`Manage/Producers/Products.vue` → `Catalogue/Producers/Products.vue`): both modes with available quantity for stock, actions from `can` flags. |
+| `GET /catalogue/producers` | `Catalogue/Producers/Index` shows producer status read-only. Search by producer or product, filter by producer status and purchase mode, and expand a producer to change individual product states. |
+| `GET /catalogue/producers/{producer}/products` | `Catalogue/Producers/Products` shows the producer’s active flag, both modes, stock quantities and actions from `can` flags. Search and filter by product status and mode. |
 | `…/products/weekly/create`, `POST …/products/weekly`, `…/weekly/{product}/edit`, `PUT`, deactivation, reactivation, unused delete | Weekly product CRUD for any producer, reusing the fields and submit button extracted from `Producer/Products/{Create,Edit}.vue` into `components/WeeklyProductFields.vue`; each page keeps its own Inertia `<Form>` (A9). |
 | `…/products/stock/...` | Stock product CRUD moved from `/manage/producers/{producer}/products/...` (`StockProductController`). |
 | `PUT /catalogue/products/{product}/classification` | Moved from `/manage/products/{product}/classification`. |
@@ -238,8 +239,9 @@ New `/catalogue` prefix *(planned)*, `role:manager,catalogue`. The manager reach
 | `/catalogue/return-items` and its commands | Moved from `/manage/return-items`. |
 
 Manager-only inventory stays where it is: `/manage/stock` and `/manage/stock/{product}/movements` with entry,
-adjustment and set-available forms. Producer administration stays on `/manage/producers`, which links each
-producer to its Catàleg products page.
+adjustment and set-available forms. Producer administration stays on `/manage/producers`. Both directories
+link to the Catàleg product page and use the same weekly and stock status commands. A status change returns
+to the originating list with the current filters.
 
 ### Recepció area (R6–R8, R14)
 

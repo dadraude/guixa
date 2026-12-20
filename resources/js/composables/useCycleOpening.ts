@@ -1,6 +1,7 @@
 import { trans } from 'laravel-vue-i18n';
 import { computed, reactive, ref, toValue, watch } from 'vue';
 import type { MaybeRefOrGetter } from 'vue';
+import { foldSearch, matchesName } from '@/lib/catalogueFilters';
 
 type Opening = App.Http.CycleOpeningRow;
 type OpeningProducer = Opening['producers'][number];
@@ -141,19 +142,10 @@ export function useCycleOpening(
         },
     });
 
-    // Case and accents do not matter, on the query and on the name alike.
-    const fold = (text: string) =>
-        text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase();
-
-    // The id is not shown in the list, so only an exact id counts: a substring of a UUID matches unrelated products.
     const visibleProducts = computed(() => {
-        const needle = fold(currentSearch.value.trim());
+        const needle = foldSearch(currentSearch.value);
         const products = currentProducer.value?.products ?? [];
-        return products.filter(
-            (product) =>
-                fold(product.name).includes(needle) ||
-                product.id.toLocaleLowerCase() === needle,
-        );
+        return products.filter((product) => matchesName(product, needle));
     });
 
     // Both ignore the search: they act on every product of the producer, not on the visible ones. Select all only adds, so an inactive product the manager included stays.

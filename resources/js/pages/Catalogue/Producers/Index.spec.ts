@@ -22,6 +22,7 @@ const producer = {
     cutoffTime: '20:00',
     accountEmail: null,
     accountInvitationPending: false,
+    products: [],
 };
 
 async function render(producers: (typeof producer)[]) {

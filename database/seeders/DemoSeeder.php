@@ -279,6 +279,9 @@ final class DemoSeeder extends Seeder
     private function createCatalogueStates(Actor $manager, string $unsentCycleId, array $catalog): void
     {
         $formerProducerId = app(CreateProducer::class)($manager, 'Cooperativa Tancada', 2, '20:00');
+        // The last jars can still be sold at pickup after the producer leaves (S75).
+        $honey = app(CreateStockProduct::class)($manager, $formerProducerId, 'Mel de romaní', 'pot', 650, false, null);
+        app(RecordStockEntry::class)($manager, $honey, '4.000', 'Demo opening stock');
         app(DeactivateProducer::class)($manager, $formerProducerId);
 
         $retiredProductId = app(CreateProduct::class)($manager, $catalog['producers'][1], 'Coca de recapte', 'peça', 420, false, null);

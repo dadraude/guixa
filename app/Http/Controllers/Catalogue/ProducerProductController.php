@@ -23,7 +23,7 @@ class ProducerProductController extends Controller
         $available = collect($listStock($actor, includeInactive: true))->pluck('available', 'id');
 
         return Inertia::render('Catalogue/Producers/Products', [
-            'producer' => ['id' => $record->id, 'name' => $record->name],
+            'producer' => ['id' => $record->id, 'name' => $record->name, 'active' => $record->active],
             'products' => array_map(fn (ProductAdministrationData $product) => $this->row($product, $available->get($product->id)), $list($actor, $producer)),
             'canCreateStock' => Gate::forUser($actor)->allows('administer-catalogue'),
         ]);

@@ -38,6 +38,7 @@ const producer = {
     cutoffTime: '20:00',
     accountEmail: null,
     accountInvitationPending: false,
+    products: [],
 };
 const weekly = {
     id: '0198f0a0-0000-7000-8000-000000000003',

@@ -10,6 +10,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 #[TypeScript]
 final readonly class ProducerRow
 {
+    /** @param list<array{id: string, name: string, unit: string, stock: bool, active: bool}> $products */
     public function __construct(
         public string $id,
         public string $name,
@@ -18,9 +19,11 @@ final readonly class ProducerRow
         public string $cutoffTime,
         public ?string $accountEmail,
         public bool $accountInvitationPending,
+        public array $products = [],
     ) {}
 
-    public static function from(ProducerData $producer, ?ProducerAccountView $account): self
+    /** @param list<array{id: string, name: string, unit: string, stock: bool, active: bool}> $products */
+    public static function from(ProducerData $producer, ?ProducerAccountView $account, array $products = []): self
     {
         return new self(
             $producer->id,
@@ -30,6 +33,7 @@ final readonly class ProducerRow
             $producer->cutoffTime,
             $account?->email,
             $account !== null && $account->invitationPending,
+            $products,
         );
     }
 }

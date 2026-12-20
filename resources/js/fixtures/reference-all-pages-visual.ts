@@ -55,6 +55,7 @@ const producer = {
     cutoffTime: '20:00',
     accountEmail: null,
     accountInvitationPending: false,
+    products: [],
 };
 const product = {
     id: productId,

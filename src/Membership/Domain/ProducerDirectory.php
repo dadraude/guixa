@@ -2,8 +2,9 @@
 
 namespace Guixa\Membership\Domain;
 
-/** Port to the Catalog context: which producers exist. */
+/** Port to the Catalog context for producer invitations. */
 interface ProducerDirectory
 {
-    public function exists(string $producerId): bool;
+    /** Null when the producer does not exist. */
+    public function isActive(string $producerId): ?bool;
 }

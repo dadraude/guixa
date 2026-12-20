@@ -5,9 +5,11 @@ use Guixa\Catalog\Application\DeactivateProducer;
 use Guixa\Catalog\Domain\ProducerCycles;
 use Guixa\Catalog\Infrastructure\Persistence\ProducerModel;
 use Guixa\Membership\Application\CanLogIn;
+use Guixa\Membership\Infrastructure\Mail\InvitationMail;
 use Guixa\Shared\Application\Actor;
 use Guixa\Shared\Domain\Role;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 
 function deactivationJordi(): ProducerModel
 {
@@ -89,6 +91,35 @@ it('keeps the other roles of a deactivated producer account, which can still log
 
     expect(DB::table('account_roles')->where('user_id', $account->id)->pluck('role')->all())->toBe([Role::Manager->value])
         ->and(app(CanLogIn::class)($account->id))->toBeTrue();
+});
+
+it('does not re-enable a deactivated producer by inviting their first account (R3a, R36)', function () {
+    Mail::fake();
+    app()->setLocale('ca');
+    $jordi = deactivationJordi();
+    $manager = accountWith(Role::Manager);
+    $this->actingAs($manager)->post("/manage/producers/{$jordi->id}/deactivation");
+    $this->post("/manage/producers/{$jordi->id}/account", ['name' => 'Jordi', 'email' => 'jordi@example.org'])
+        ->assertRedirect()->assertSessionHasNoErrors();
+
+    $account = User::query()->where('producer_id', $jordi->id)->sole();
+    $role = ['user_id' => $account->id, 'role' => Role::Producer->value];
+    $this->assertDatabaseMissing('account_roles', $role);
+    $url = null;
+    Mail::assertSent(InvitationMail::class, function (InvitationMail $mail) use (&$url) {
+        $url = $mail->acceptUrl;
+
+        return $mail->hasTo('jordi@example.org');
+    });
+    auth()->logout();
+    $this->post($url, ['password' => 'a-new-password', 'password_confirmation' => 'a-new-password'])
+        ->assertRedirect(route('login'))
+        ->assertSessionHas('status', 'La contrasenya ja està establerta. Encara no tens accés. Parla amb l’equip gestor de la cooperativa.');
+    expect(app(CanLogIn::class)($account->id))->toBeFalse();
+
+    $this->actingAs($manager)->delete("/manage/producers/{$jordi->id}/deactivation")->assertRedirect();
+    $this->assertDatabaseHas('account_roles', $role);
+    expect(app(CanLogIn::class)($account->id))->toBeTrue();
 });
 
 it('does not touch the cycles of another producer, nor a cancelled cycle (R3a)', function () {

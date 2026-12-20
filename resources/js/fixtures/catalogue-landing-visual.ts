@@ -47,6 +47,22 @@ const makeProducer = (id: string, name: string, active = true) => ({
     cutoffTime: '20:00',
     accountEmail: null,
     accountInvitationPending: false,
+    products: [
+        {
+            id: id + '-bread',
+            name: 'Pa de sègol',
+            unit: 'peça',
+            active: true,
+            stock: false,
+        },
+        {
+            id: id + '-jam',
+            name: 'Melmelada de préssec',
+            unit: 'pot',
+            active: false,
+            stock: true,
+        },
+    ],
 });
 const producersByState: Record<string, ReturnType<typeof makeProducer>[]> = {
     default: [
@@ -367,7 +383,7 @@ const pageProps: Record<string, Record<string, unknown>> = {
         producers: producersByState[state] ?? producersByState.default,
     },
     'Catalogue/Producers/Products': {
-        producer: { id: 'producer-1', name: 'Hort de la Vall' },
+        producer: { id: 'producer-1', name: 'Hort de la Vall', active: true },
         products: productRows,
         canCreateStock: state !== 'read-only',
     },
@@ -1051,9 +1067,9 @@ const recordControlContrast = (scope: string, prefix: string) => {
             );
         }),
     );
-    const focusable = nodes('a, button, input[type="checkbox"]').filter(
-        (node) => visible(node),
-    );
+    const focusable = nodes(
+        'a, button, input[type="checkbox"], #catalogue-search',
+    ).filter((node) => visible(node));
     report(
         'focus',
         focusable.flatMap((node) => {

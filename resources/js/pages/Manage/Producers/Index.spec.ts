@@ -37,6 +37,7 @@ const producer = (id: string, over: Record<string, unknown> = {}) => ({
     cutoffTime: '20:00',
     accountEmail: null,
     accountInvitationPending: false,
+    products: [],
     ...over,
 });
 
@@ -73,7 +74,7 @@ describe('producers page', () => {
         expect(rows[1].text()).toContain('Cutoff 1 day before pickup');
     });
 
-    it('shows the account with its invitation state, or the invitation form when there is none', () => {
+    it('shows each account state and mounts only the requested invitation form', async () => {
         wrapper = mountPage([
             producer('a', { accountEmail: 'a@example.test' }),
             producer('b', {
@@ -81,6 +82,8 @@ describe('producers page', () => {
                 accountInvitationPending: true,
             }),
             producer('c'),
+            producer('d', { active: false, accountEmail: 'd@example.test' }),
+            producer('e', { active: false }),
         ]);
         expect(
             wrapper.get('[data-test="account-a"]').text().replace(/\s+/g, ' '),
@@ -89,7 +92,17 @@ describe('producers page', () => {
             '(invitation pending)',
         );
         expect(wrapper.find('[data-test="invite-a"]').exists()).toBe(false);
+        expect(wrapper.get('[data-test="account-d"]').text()).toContain(
+            '(producer access suspended)',
+        );
+        expect(wrapper.find('[data-test="invite-c"]').exists()).toBe(false);
+        await wrapper.get('[data-test="show-invite-c"]').trigger('click');
         expect(wrapper.find('[data-test="invite-c"]').exists()).toBe(true);
+        await wrapper.get('[data-test="show-invite-e"]').trigger('click');
+        expect(wrapper.find('[data-test="invite-c"]').exists()).toBe(false);
+        expect(wrapper.get('#invite-panel-e').text()).toContain(
+            'The account will only get producer access when you reactivate this producer.',
+        );
     });
 
     it('says there are no producers, and keeps the new-producer form', () => {

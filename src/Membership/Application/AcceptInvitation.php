@@ -24,9 +24,10 @@ final class AcceptInvitation
         private readonly Clock $clock,
     ) {}
 
-    public function __invoke(string $token, string $password): void
+    /** Returns whether the account can sign in after accepting the invitation. */
+    public function __invoke(string $token, string $password): bool
     {
-        $this->transactions->run(function () use ($token, $password): void {
+        return $this->transactions->run(function () use ($token, $password): bool {
             $this->households->lockMembershipChanges();
             $invitation = $this->invitations->findByTokenHash(Invitation::hash($token)) ?? throw InvitationNotValid::link();
             $now = $this->clock->now();
@@ -40,6 +41,8 @@ final class AcceptInvitation
             $this->accounts->save($account);
             $this->passwords->change($account->id, $password);
             $this->invitations->deleteForAccount($account->id);
+
+            return $account->canLogIn();
         });
     }
 }
