@@ -66,7 +66,7 @@ Stock    -> Catalog       StockProductRepository (stock identity/metadata and pr
 Stock    -> Membership    AccountNames (author names of movements, deactivated accounts included)
 Stock    -> Ordering      CyclePickupDates (pickup date shown for a movement's cycle)
 Catalog  -> Ordering      ProducerCycles / ProductUsage (weekly rules and retained references)
-Catalog  -> Ordering/Sales/Stock   ProductUsage (retained use: Ordering `CheckProductUsage`, Sales `HasProductHistory`, Stock `CheckProductUsage`) / StockAvailability (pure quantity query)
+Catalog  -> Ordering/Sales/Stock   ProductUsage (individual guards and each module's `ReadUsedProductIds` batch query) / StockAvailability (pure quantity query)
 Catalog  -> Membership    ProducerAccess
 Membership -> Catalog     ProducerDirectory
 Wallet   -> Membership    AccountNames (author names of movements, deactivated accounts included)
@@ -208,6 +208,9 @@ reads them afterwards, in a new statement, so a waiting transaction sees the oth
   Adapters ask Ordering, Sales and Stock's internal history queries. These queries intentionally
   include removed/cancelled history. No usage bool, timestamp or independent usage ledger is added.
   The existing unsettled-line query continues to exclude removed/cancelled lines.
+- The producer detail uses `ProductUsage::usedAmong` once for all displayed products. Each owning module
+  exposes `ReadUsedProductIds` to Catalog. Ordering checks order lines and reception totals, Sales checks
+  basket lines, and Stock checks movements. The existing per-product checks under lock still guard writes.
 - Every operation that first references a product acquires the same Catalog product-row lock before
   eligibility checks and persisting that reference. Reclassification, protected unit/variable edits
   and unused deletion acquire that lock before checking history. Commands run in one transaction;
@@ -234,8 +237,9 @@ reads them afterwards, in a new statement, so a waiting transaction sees the oth
 | `CreateProducer`, `ListProducers`, `DeactivateProducer`, `ReactivateProducer` | Existing Manager permissions |
 | `GetProducer`, `GetProducerCutoffRule`, `SetDefaultCutoff`, `GetDefaultCutoff` | Existing internal/own-producer rules |
 
-`StockAvailability` maps product ids to Stock's pure quantity query in one batch; do not query one
-product at a time. The Stock metadata queries above do not call that composition query back.
+`StockAvailability` maps product ids to Stock's pure quantity query in one batch. The catalogue detail
+requests only the selected producer's stock ids. The aggregation filters by those ids and defaults to
+zero where a product has no movements. The Stock metadata queries above do not call that composition query back.
 The producer products HTTP page composes the weekly-only and own-stock queries. Its stock section
 has no edit actions; Manager's cross-producer catalogue remains a separate interface.
 The product lock is exposed through a Catalog Application interface and a caller-owned port;

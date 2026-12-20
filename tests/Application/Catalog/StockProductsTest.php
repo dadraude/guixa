@@ -5,7 +5,6 @@ use Guixa\Catalog\Application\CreateStockProduct;
 use Guixa\Catalog\Application\DeactivateStockProduct;
 use Guixa\Catalog\Application\DeleteUnusedProduct;
 use Guixa\Catalog\Application\IsProductUsed;
-use Guixa\Catalog\Application\ListProductsOfProducer;
 use Guixa\Catalog\Application\ListStockProducts;
 use Guixa\Catalog\Application\ReactivateStockProduct;
 use Guixa\Catalog\Application\UpdateStockProduct;
@@ -209,13 +208,16 @@ it('shows a manager both modes and whether each product has any retained use (R1
     $weeklyId = ($world->createProduct)($world->producerActor($producerId), $producerId, 'Bread', 'loaf', 350, false, null);
     $stockId = (new CreateStockProduct($world->products, $world->producers))($world->manager, $producerId, 'Honey', 'jar', 650, false, null);
     $world->usage->any[$weeklyId] = true;
-    $list = new ListProductsOfProducer($world->products, $world->usage);
+    $list = $world->listProductsOfProducer;
 
     $rows = $list($world->manager, $producerId);
     expect(collect($rows)->firstWhere('id', $weeklyId)->stock)->toBeFalse()
         ->and(collect($rows)->firstWhere('id', $weeklyId)->used)->toBeTrue()
         ->and(collect($rows)->firstWhere('id', $stockId)->stock)->toBeTrue()
         ->and(collect($rows)->firstWhere('id', $stockId)->used)->toBeFalse()
+        ->and(collect($rows)->firstWhere('id', $weeklyId)->available)->toBeNull()
+        ->and(collect($rows)->firstWhere('id', $stockId)->available)->toBe('0.000')
+        ->and($world->availability->requests)->toBe([[$stockId]])
         ->and(fn () => $list($world->producerActor($producerId), $producerId))->toThrow(AuthorizationException::class);
 });
 
@@ -268,9 +270,13 @@ it('shows Catalogue the stock classification and edit flags on a producer\'s pro
     $producerId = ($world->createProducer)($world->manager, 'Beekeeper', 3, '20:00');
     $stockId = (new CreateStockProduct($world->products, $world->producers))($world->manager, $producerId, 'Honey', 'jar', 650, false, null);
 
-    $row = collect((new ListProductsOfProducer($world->products, $world->usage))($world->catalogueActor(), $producerId))->firstWhere('id', $stockId);
+    $world->usage->stock[$stockId] = true;
+    $world->availability->quantities[$stockId] = '4.000';
+    $row = collect(($world->listProductsOfProducer)($world->catalogueActor(), $producerId))->firstWhere('id', $stockId);
 
     expect($row->canEdit)->toBeTrue()
+        ->and($row->available)->toBe('4.000')
+        ->and($row->used)->toBeTrue()
         ->and($row->canChangeClassification)->toBeTrue()
         ->and($row->canDelete)->toBeTrue();
 });

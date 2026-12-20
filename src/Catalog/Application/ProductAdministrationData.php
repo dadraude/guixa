@@ -20,14 +20,15 @@ final readonly class ProductAdministrationData
         public bool $canEdit = false,
         public bool $canChangeClassification = false,
         public bool $canDelete = false,
+        public ?string $available = null,
     ) {}
 
-    public static function of(Product $product, bool $used, bool $canEdit = false, bool $canChangeClassification = false, bool $canDelete = false): self
+    public static function of(Product $product, bool $used, bool $canEdit = false, bool $canChangeClassification = false, bool $canDelete = false, ?string $available = null): self
     {
         return new self(
             $product->id, $product->producerId, $product->name(), $product->unit(),
             $product->price()->cents, $product->isVariable(), $product->containersPerUnit()?->toString(),
-            $product->isActive(), $product->isStock(), $used, $canEdit, $canChangeClassification, $canDelete,
+            $product->isActive(), $product->isStock(), $used, $canEdit, $canChangeClassification, $canDelete, $available,
         );
     }
 }

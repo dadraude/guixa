@@ -167,6 +167,29 @@ it('reads product statuses in one query regardless of producer count', function 
         ->and($queries->filter(fn ($query) => preg_match('/from "(order_lines|stock_movements|basket_lines|received_totals)"/', $query)))->toBeEmpty();
 });
 
+it('loads the usage and availability of a whole producer without queries per product', function () {
+    $producer = areaProducer();
+    $bread = areaProduct($producer, ['name' => 'Bread']);
+    areaUnsettledLine($producer, $bread);
+    foreach (range(1, 10) as $index) {
+        areaProduct($producer, ['name' => 'Other '.$index, 'stock' => $index % 2 === 0]);
+    }
+
+    $this->actingAs(accountWith(Role::Catalogue));
+    DB::enableQueryLog();
+    $this->get("/catalogue/producers/{$producer->id}/products")->assertInertia(fn (Assert $page) => $page
+        ->has('products', 11)
+        ->where('products.0.used', true)
+        ->where('products.1.used', false)
+        ->where('products.2.available', '0.000'));
+    $queries = collect(DB::getQueryLog())->pluck('query');
+    DB::disableQueryLog();
+    foreach (['order_lines', 'received_totals', 'basket_lines', 'products'] as $table) {
+        expect($queries->filter(fn ($query) => str_contains($query, 'from "'.$table.'"')))->toHaveCount(1);
+    }
+    expect($queries->filter(fn ($query) => str_contains($query, 'from "stock_movements"'))->count())->toBeLessThanOrEqual(2);
+});
+
 it('keeps producer administration routes closed to Catalogue (R5)', function (string $method, string $uri) {
     $producer = areaProducer();
     $uri = str_replace('{producer}', $producer->id, $uri);

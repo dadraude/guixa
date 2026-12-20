@@ -47,6 +47,18 @@ final class EloquentStockMovementRepository implements StockMovementRepository
         return array_values($movements);
     }
 
+    public function referencedProductIds(array $productIds): array
+    {
+        $ids = StockMovementModel::query()
+            ->whereIn('product_id', $productIds)
+            ->distinct()
+            ->pluck('product_id')
+            ->map(fn (mixed $id) => (string) $id)
+            ->all();
+
+        return array_values($ids);
+    }
+
     public function hasProductReference(string $productId): bool
     {
         return StockMovementModel::query()->where('product_id', $productId)->exists();
@@ -62,9 +74,10 @@ final class EloquentStockMovementRepository implements StockMovementRepository
         return $this->sum($total);
     }
 
-    public function availableByProduct(): array
+    public function availableByProduct(?array $productIds = null): array
     {
         $totals = StockMovementModel::query()
+            ->when($productIds !== null, fn ($query) => $query->whereIn('product_id', $productIds))
             ->selectRaw('product_id, sum(quantity * 1000)::bigint as total')
             ->groupBy('product_id')
             ->pluck('total', 'product_id');

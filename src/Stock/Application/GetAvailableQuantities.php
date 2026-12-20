@@ -17,7 +17,7 @@ final class GetAvailableQuantities
             return [];
         }
 
-        $available = $this->movements->availableByProduct();
+        $available = $this->movements->availableByProduct($productIds);
         $result = [];
         foreach ($productIds as $id) {
             $result[$id] = ($available[$id] ?? null)?->toString() ?? '0.000';

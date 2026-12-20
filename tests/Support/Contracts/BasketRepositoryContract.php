@@ -258,11 +258,14 @@ trait BasketRepositoryContract
         $archived = $first->removedAt(new DateTimeImmutable('2026-10-30T11:00:00+00:00'));
         $repository->save($basket->withLines([$archived]));
         $this->assertTrue($repository->hasProductHistory($product));
+        $this->assertSame([$product], $repository->referencedProductIds([$product]));
         $this->assertCount(0, $repository->get($basket->id)->activeLines());
 
         $second = $this->line($repository, $basket->id, $product, 1500);
         $repository->save($basket->withLines([$archived, $second]));
         $this->assertCount(2, $repository->get($basket->id)->lines);
+        $this->assertSame([$product], $repository->referencedProductIds([$product]));
+        $this->assertSame([], $repository->referencedProductIds([]));
         $this->assertSame(1500, $repository->get($basket->id)->activeLineFor($product)->priceCents);
     }
 

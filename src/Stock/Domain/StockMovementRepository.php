@@ -17,8 +17,17 @@ interface StockMovementRepository
     /** Any movement is permanent first-use evidence, even when net quantity is zero. */
     public function hasProductReference(string $productId): bool;
 
+    /**
+     * @param  list<string>  $productIds
+     * @return list<string> Requested ids with retained references, including removed or zero-quantity records.
+     */
+    public function referencedProductIds(array $productIds): array;
+
     public function available(string $productId): SignedQuantity;
 
-    /** @return array<string, SignedQuantity> available stock by stock product id; products without movements are absent */
-    public function availableByProduct(): array;
+    /**
+     * @param  list<string>|null  $productIds  Null selects the whole inventory.
+     * @return array<string, SignedQuantity> Available stock by product id. Products without movements are absent.
+     */
+    public function availableByProduct(?array $productIds = null): array;
 }

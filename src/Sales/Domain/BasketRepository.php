@@ -55,4 +55,10 @@ interface BasketRepository
     public function drafts(): array;
 
     public function hasProductHistory(string $productId): bool;
+
+    /**
+     * @param  list<string>  $productIds
+     * @return list<string> Requested ids with retained references, including removed or zero-quantity records.
+     */
+    public function referencedProductIds(array $productIds): array;
 }

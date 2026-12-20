@@ -23,6 +23,18 @@ final class EloquentReceivedTotalRepository implements ReceivedTotalRepository
         );
     }
 
+    public function referencedProductIds(array $productIds): array
+    {
+        $ids = DB::table('received_totals')
+            ->whereIn('product_id', $productIds)
+            ->distinct()
+            ->pluck('product_id')
+            ->map(fn (mixed $id) => (string) $id)
+            ->all();
+
+        return array_values($ids);
+    }
+
     public function hasProductReference(string $productId): bool
     {
         return DB::table('received_totals')->where('product_id', $productId)->exists();

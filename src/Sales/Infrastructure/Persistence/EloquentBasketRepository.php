@@ -305,6 +305,18 @@ final class EloquentBasketRepository implements BasketRepository
             ->map(fn (BasketModel $model) => $this->toDomain($model))->all());
     }
 
+    public function referencedProductIds(array $productIds): array
+    {
+        $ids = BasketLineModel::query()
+            ->whereIn('product_id', $productIds)
+            ->distinct()
+            ->pluck('product_id')
+            ->map(fn (mixed $id) => (string) $id)
+            ->all();
+
+        return array_values($ids);
+    }
+
     public function hasProductHistory(string $productId): bool
     {
         return BasketLineModel::query()->where('product_id', $productId)->exists();

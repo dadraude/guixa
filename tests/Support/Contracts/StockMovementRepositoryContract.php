@@ -46,6 +46,8 @@ trait StockMovementRepositoryContract
         $repository->add(StockMovement::adjustment($repository->nextId(), $productId, SignedQuantity::fromString('-1'), new DateTimeImmutable('2026-10-22T11:00:00+00:00'), self::ACCOUNT, 'returned', null));
         $this->assertSame('0.000', $repository->available($productId)->toString());
         $this->assertTrue($repository->hasProductReference($productId));
+        $this->assertSame([$productId], $repository->referencedProductIds([$productId, $productId]));
+        $this->assertSame('0.000', $repository->availableByProduct([$productId])[$productId]->toString());
     }
 
     #[Test]
@@ -161,6 +163,9 @@ trait StockMovementRepositoryContract
 
         $this->assertSame('7.000', $available[$honey]->toString());
         $this->assertSame('1.500', $available[$oil]->toString());
+        $this->assertSame([$oil], array_keys($repository->availableByProduct([$oil])));
+        $this->assertSame([], $repository->availableByProduct([]));
+        $this->assertSame([$honey], $repository->referencedProductIds([$honey]));
     }
 
     #[Test]

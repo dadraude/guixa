@@ -5,6 +5,7 @@ namespace Tests\Integration\Catalog;
 use App\Models\User;
 use Guixa\Catalog\Application\ChangeProductClassification;
 use Guixa\Catalog\Application\DeleteUnusedProduct;
+use Guixa\Catalog\Application\ListProductsOfProducer;
 use Guixa\Catalog\Domain\Error\ProductUsed;
 use Guixa\Catalog\Infrastructure\Persistence\ProductModel;
 use Guixa\Ordering\Application\AddUnorderedProduct;
@@ -41,6 +42,7 @@ final class RetainedProductUsageTest extends TestCase
         $this->assertSame(0, DB::table('stock_movements')->where('product_id', $product)->count());
         $this->assertSame(0, DB::table('order_lines')->where('product_id', $product)->count());
         $manager = Actor::manager((string) Str::uuid7());
+        $this->assertTrue(app(ListProductsOfProducer::class)($manager, $producer)[0]->used);
 
         foreach ([
             'to weekly' => fn () => app(ChangeProductClassification::class)($manager, $product, false),
@@ -63,6 +65,7 @@ final class RetainedProductUsageTest extends TestCase
         $producer = $this->producer();
         [$reclassified, $deleted] = [$this->product($producer, stock: true), $this->product($producer, stock: true)];
         $manager = Actor::manager((string) Str::uuid7());
+        $this->assertSame([false, false], array_column(app(ListProductsOfProducer::class)($manager, $producer), 'used'));
 
         app(ChangeProductClassification::class)($manager, $reclassified, false);
         app(DeleteUnusedProduct::class)($manager, $deleted);
@@ -86,6 +89,7 @@ final class RetainedProductUsageTest extends TestCase
         $this->assertSame(1, DB::table('received_totals')->where('product_id', $product)->count());
         $this->assertSame(0, DB::table('order_lines')->where('product_id', $product)->count());
         $this->assertThrows(fn () => app(ChangeProductClassification::class)($manager, $product, true), ProductUsed::class);
+        $this->assertTrue(app(ListProductsOfProducer::class)($manager, $producer)[0]->used);
         $this->assertThrows(fn () => app(DeleteUnusedProduct::class)(Actor::producer((string) Str::uuid7(), $producer), $product), ProductUsed::class);
         $this->assertFalse(ProductModel::query()->find($product)->stock);
         $this->assertTrue(ProductModel::query()->whereKey($product)->exists());

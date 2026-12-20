@@ -47,6 +47,8 @@ trait ReceivedTotalRepositoryContract
         $repository->set($this->total(self::CYCLE_A, self::BAKER, self::BREAD, '0'));
         $this->assertTrue($repository->hasProductReference(self::BREAD));
         $this->assertFalse($repository->hasProductReference(self::APPLES));
+        $this->assertSame([self::BREAD], $repository->referencedProductIds([self::APPLES, self::BREAD]));
+        $this->assertSame([], $repository->referencedProductIds([self::APPLES]));
     }
 
     #[Test]

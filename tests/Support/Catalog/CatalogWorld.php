@@ -26,6 +26,7 @@ use Tests\Support\FrozenClock;
 use Tests\Support\InMemory\FakeProducerAccess;
 use Tests\Support\InMemory\FakeProducerCycles;
 use Tests\Support\InMemory\FakeProductUsage;
+use Tests\Support\InMemory\FakeStockAvailability;
 use Tests\Support\InMemory\ImmediateTransactionRunner;
 use Tests\Support\InMemory\InMemoryProducerRepository;
 use Tests\Support\InMemory\InMemoryProductRepository;
@@ -42,6 +43,8 @@ final class CatalogWorld
     public readonly FakeProducerCycles $cycles;
 
     public readonly FakeProductUsage $usage;
+
+    public readonly FakeStockAvailability $availability;
 
     public readonly ImmediateTransactionRunner $transactions;
 
@@ -95,6 +98,7 @@ final class CatalogWorld
         $transactions = new ImmediateTransactionRunner;
         $this->transactions = $transactions;
         $this->usage = new FakeProductUsage;
+        $this->availability = new FakeStockAvailability;
 
         $this->createProducer = new CreateProducer($this->producers);
         $this->deactivateProducer = new DeactivateProducer($this->producers, $this->access, $this->cycles, $transactions);
@@ -109,7 +113,7 @@ final class CatalogWorld
         $this->deactivateProduct = new DeactivateProduct($this->products, $this->transactions);
         $this->reactivateProduct = new ReactivateProduct($this->products, $this->transactions);
         $this->deleteUnusedProduct = new DeleteUnusedProduct($this->products, $this->usage, $this->transactions);
-        $this->listProductsOfProducer = new ListProductsOfProducer($this->products, $this->usage);
+        $this->listProductsOfProducer = new ListProductsOfProducer($this->products, $this->usage, $this->availability);
         $this->listProducerProducts = new ListProducerProducts($this->products);
         $this->getOrderableProduct = new GetOrderableProduct($this->products, $this->producers);
         $this->listOrderableProducts = new ListOrderableProducts($this->products, $this->producers);
