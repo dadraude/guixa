@@ -92,6 +92,7 @@ trait OrderRepositoryContract
 
         $this->assertSame([], $repository->ofHousehold(self::CYCLE, self::HOUSEHOLD)->lines());
         $this->assertTrue($repository->hasWeeklyReference(self::BREAD));
+        $this->assertSame([self::BREAD], $repository->referencedProductIds([self::APPLES, self::BREAD]));
         $this->assertFalse($repository->hasUnsettledLinesOf(self::BREAD));
 
         $order = $repository->lockFor(self::CYCLE, self::HOUSEHOLD);
@@ -117,6 +118,8 @@ trait OrderRepositoryContract
         $this->assertSame([], $repository->lineCountsOfHousehold(self::HOUSEHOLD));
         $this->assertFalse($repository->hasUnsettledLinesOf(self::BREAD));
         $this->assertTrue($repository->hasWeeklyReference(self::BREAD));
+        $this->assertSame([self::BREAD], $repository->referencedProductIds([self::BREAD]));
+        $this->assertSame([], $repository->referencedProductIds([]));
     }
 
     #[Test]

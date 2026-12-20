@@ -22,6 +22,29 @@ trait ProductRepositoryContract
     }
 
     #[Test]
+    public function it_groups_statuses_by_producer_in_name_and_id_order_including_inactive_stock(): void
+    {
+        $repository = $this->repository();
+        $first = $this->newProducerId();
+        $other = $this->newProducerId();
+        $apples = $this->product($repository, $first, 'apples');
+        $bread = $this->product($repository, $first, 'Bread');
+        $stock = Product::create($repository->nextId(), $first, 'Bread', 'pack', Money::ofCents(250), false, null, stock: true);
+        $stock->deactivate();
+        $cake = $this->product($repository, $other, 'Cake');
+        foreach ([$stock, $bread, $cake, $apples] as $product) {
+            $repository->add($product);
+        }
+
+        $rows = $repository->statusesByProducer();
+        $breadIds = [$bread->id, $stock->id];
+        sort($breadIds);
+        $this->assertSame([$apples->id, ...$breadIds], array_column($rows[$first], 'id'));
+        $this->assertSame([$cake->id], array_column($rows[$other], 'id'));
+        $this->assertContains(['id' => $stock->id, 'name' => 'Bread', 'unit' => 'pack', 'stock' => true, 'active' => false], $rows[$first]);
+    }
+
+    #[Test]
     public function it_reads_weekly_choices_for_the_requested_producers_in_name_and_id_order(): void
     {
         $repository = $this->repository();

@@ -49,6 +49,7 @@ return [
             'dependencies' => ['Catalog', 'Membership', 'Sales', 'Shared'],
             'exports' => [
                 'Application\CheckProductUsage' => ['Catalog'],
+                'Application\ReadUsedProductIds' => ['Catalog'],
                 'Application\LockWeeklyBasketSource' => ['Sales'],
                 'Application\ReadDashboardOrderWork' => ['Dashboard'],
                 'Application\DashboardReceptionWorkData' => ['Dashboard'],
@@ -89,6 +90,7 @@ return [
             'dependencies' => ['Catalog', 'Membership', 'Ordering', 'Shared', 'Stock', 'Wallet'],
             'exports' => [
                 'Application\HasProductHistory' => ['Catalog'],
+                'Application\ReadUsedProductIds' => ['Catalog'],
                 'Application\CreateWeeklyBasket' => ['Ordering'],
                 'Application\SyncWeeklyBasket' => ['Ordering'],
                 'Application\AddLateWeeklyLines' => ['Ordering'],
@@ -112,6 +114,7 @@ return [
             'dependencies' => ['Catalog', 'Membership', 'Ordering', 'Shared'],
             'exports' => [
                 'Application\CheckProductUsage' => ['Catalog'],
+                'Application\ReadUsedProductIds' => ['Catalog'],
                 'Application\GetAvailableQuantities' => ['Catalog', 'Sales'],
                 'Application\GetReturnItem' => ['Sales'],
                 'Application\ReturnItemData' => ['Sales'],

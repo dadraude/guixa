@@ -37,6 +37,11 @@ final class InMemoryStockMovementRepository extends InMemoryRepository implement
         return $movements;
     }
 
+    public function referencedProductIds(array $productIds): array
+    {
+        return array_values(array_unique(array_filter($productIds, $this->hasProductReference(...))));
+    }
+
     public function hasProductReference(string $productId): bool
     {
         return $this->forProduct($productId) !== [];
@@ -47,11 +52,14 @@ final class InMemoryStockMovementRepository extends InMemoryRepository implement
         return $this->availableByProduct()[$productId] ?? SignedQuantity::ofThousandths(0);
     }
 
-    public function availableByProduct(): array
+    public function availableByProduct(?array $productIds = null): array
     {
         $totals = [];
 
         foreach ($this->all() as $movement) {
+            if ($productIds !== null && ! in_array($movement->productId, $productIds, true)) {
+                continue;
+            }
             $totals[$movement->productId] = ($totals[$movement->productId] ?? SignedQuantity::ofThousandths(0))->plus($movement->quantity);
         }
 

@@ -158,6 +158,18 @@ final class EloquentOrderRepository implements OrderRepository
         return $this->toDomain($row);
     }
 
+    public function referencedProductIds(array $productIds): array
+    {
+        $ids = DB::table('order_lines')
+            ->whereIn('product_id', $productIds)
+            ->distinct()
+            ->pluck('product_id')
+            ->map(fn (mixed $id) => (string) $id)
+            ->all();
+
+        return array_values($ids);
+    }
+
     public function hasWeeklyReference(string $productId): bool
     {
         return DB::table('order_lines')->where('product_id', $productId)->exists();

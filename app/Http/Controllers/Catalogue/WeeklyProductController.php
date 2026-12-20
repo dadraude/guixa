@@ -82,7 +82,7 @@ class WeeklyProductController extends Controller
         $this->ensureBelongs($producer, $product, $producerOf);
         $deactivate($actor, $product);
 
-        return $this->backToProducts($producer);
+        return $this->backAfterStatusChange($producer);
     }
 
     public function reactivate(string $producer, string $product, Actor $actor, ReactivateProduct $reactivate, GetProductProducer $producerOf): RedirectResponse
@@ -90,7 +90,7 @@ class WeeklyProductController extends Controller
         $this->ensureBelongs($producer, $product, $producerOf);
         $reactivate($actor, $product);
 
-        return $this->backToProducts($producer);
+        return $this->backAfterStatusChange($producer);
     }
 
     public function deleteUnused(string $producer, string $product, Actor $actor, DeleteUnusedProduct $delete, GetProductProducer $producerOf): RedirectResponse
@@ -118,6 +118,17 @@ class WeeklyProductController extends Controller
         abort_if($record === null, 404);
 
         return ['id' => $record->id, 'name' => $record->name];
+    }
+
+    private function backAfterStatusChange(string $producer): RedirectResponse
+    {
+        foreach (['manage.producers.index', 'catalogue.producers.index'] as $directory) {
+            if (url()->previous() === route($directory)) {
+                return to_route($directory);
+            }
+        }
+
+        return $this->backToProducts($producer);
     }
 
     private function backToProducts(string $producer): RedirectResponse

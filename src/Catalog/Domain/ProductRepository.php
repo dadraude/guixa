@@ -24,6 +24,13 @@ interface ProductRepository
     public function listByProducer(string $producerId): array;
 
     /**
+     * Both modes, including inactive products, in name and id order within each producer.
+     *
+     * @return array<string, list<array{id: string, name: string, unit: string, stock: bool, active: bool}>>
+     */
+    public function statusesByProducer(): array;
+
+    /**
      * @param  list<string>  $producerIds
      * @return list<Product> weekly products, including inactive ones, ordered by name then id
      */

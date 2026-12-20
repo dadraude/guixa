@@ -131,6 +131,11 @@ final class InMemoryOrderRepository extends InMemoryRepository implements OrderR
         return $order;
     }
 
+    public function referencedProductIds(array $productIds): array
+    {
+        return array_values(array_unique(array_filter($productIds, $this->hasWeeklyReference(...))));
+    }
+
     public function hasWeeklyReference(string $productId): bool
     {
         if (isset($this->weeklyHistory[$productId])) {

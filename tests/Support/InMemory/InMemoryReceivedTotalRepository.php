@@ -13,6 +13,11 @@ final class InMemoryReceivedTotalRepository extends InMemoryRepository implement
         $this->save($total);
     }
 
+    public function referencedProductIds(array $productIds): array
+    {
+        return array_values(array_unique(array_filter($productIds, $this->hasProductReference(...))));
+    }
+
     public function hasProductReference(string $productId): bool
     {
         foreach ($this->all() as $total) {

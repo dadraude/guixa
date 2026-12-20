@@ -1,5 +1,5 @@
 {
-    "baseUrl": "http://127.0.0.1:5326",
+    "baseUrl": "http://127.0.0.1:5273",
     "rootFontPx": 16,
     "darkSelector": "html.dark",
     "matrix": {
@@ -22,6 +22,180 @@
             "focus": [],
             "noFocusReason": "Each state names its own focus list or reason.",
             "states": [
+                {
+                    "id": "directory",
+                    "query": {
+                        "state": "directory"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "#catalogue-search",
+                                "count": 1,
+                                "borderContrast": 3,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "#catalogue-activity",
+                                "minWidth": 44,
+                                "minHeight": 44,
+                                "contrast": 4.5,
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content [data-test^=\"mode-\"]",
+                                "minWidth": 44,
+                                "minHeight": 44,
+                                "contrast": 4.5,
+                                "count": 3
+                            },
+                            {
+                                "selector": "#main-content [data-test=\"open-create-producer\"]",
+                                "minWidth": 44,
+                                "minHeight": 44,
+                                "contrast": 4.5,
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-test^=\"quick-products-\"]",
+                                "minWidth": 44,
+                                "minHeight": 44,
+                                "contrast": 4.5,
+                                "count": 4
+                            },
+                            {
+                                "selector": "button[data-test^=\"reactivate-\"]",
+                                "minWidth": 44,
+                                "minHeight": 44,
+                                "contrast": 4.5,
+                                "count": 1
+                            },
+                            {
+                                "selector": "button[data-test^=\"deactivate-\"]",
+                                "minWidth": 44,
+                                "minHeight": 44,
+                                "contrast": 4.5,
+                                "count": 3
+                            },
+                            {
+                                "selector": "#create-producer-panel",
+                                "filter": "visible",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content .pilot-status-switch",
+                                "count": 2,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "#main-content .pilot-status-switch span",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "[data-test=\"reactivate-ous-bread\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-test=\"deactivate-ous-jam\"]",
+                                "count": 1
+                            }
+                        ],
+                        "focus": [
+                            "#catalogue-search",
+                            "#catalogue-activity",
+                            "#main-content [data-test^=\"mode-\"]",
+                            "[data-test=\"open-create-producer\"]",
+                            "[data-test^=\"quick-products-\"]",
+                            "#main-content .pilot-status-switch input",
+                            "button[data-test^=\"deactivate-\"]",
+                            "button[data-test^=\"reactivate-\"]"
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"deactivate-hortalisses\"]",
+                                "assertions": []
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "dialog.manager-dialog[open]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "dialog.manager-dialog[open] h2",
+                                        "text": "Vols desactivar Hortalisses Can Roca?",
+                                        "count": 1,
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "dialog.manager-dialog[open] p",
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "dialog.manager-dialog[open] button",
+                                        "minWidth": 44,
+                                        "minHeight": 44,
+                                        "contrast": 4.5,
+                                        "count": 3
+                                    }
+                                ],
+                                "layout": {
+                                    "root": "dialog.manager-dialog[open]",
+                                    "panels": "dialog.manager-dialog[open]",
+                                    "content": "dialog.manager-dialog[open] h2,dialog.manager-dialog[open] p,dialog.manager-dialog[open] button"
+                                }
+                            },
+                            {
+                                "press": "Escape",
+                                "assertions": [
+                                    {
+                                        "selector": "dialog.manager-dialog[open]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "[data-test=\"deactivate-hortalisses\"]:focus",
+                                        "count": 1
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                },
                 {
                     "id": "default-light",
                     "query": {
@@ -55,7 +229,7 @@
                                 "contrast": 4.5
                             },
                             {
-                                "selector": "#main-content h2",
+                                "selector": "#create-producer-panel > h2",
                                 "count": 1,
                                 "contrast": 4.5
                             },
@@ -80,7 +254,7 @@
                             },
                             {
                                 "selector": "#main-content ul.pilot-list a",
-                                "count": 8,
+                                "count": 12,
                                 "minHeight": 44,
                                 "contrast": 4.5
                             },
@@ -121,7 +295,9 @@
                         "focus": [
                             "#main-content input",
                             "#main-content [data-slot=\"button\"]:not([disabled])",
-                            "#main-content a"
+                            "#main-content a",
+                            "#catalogue-activity",
+                            "[data-test^=\"quick-products-\"]"
                         ]
                     },
                     "cases": [
@@ -185,7 +361,7 @@
                                 "contrast": 4.5
                             },
                             {
-                                "selector": "#main-content h2",
+                                "selector": "#create-producer-panel > h2",
                                 "count": 1,
                                 "contrast": 4.5
                             },
@@ -210,7 +386,7 @@
                             },
                             {
                                 "selector": "#main-content ul.pilot-list a",
-                                "count": 8,
+                                "count": 12,
                                 "minHeight": 44,
                                 "contrast": 4.5
                             },
@@ -251,7 +427,9 @@
                         "focus": [
                             "#main-content input",
                             "#main-content [data-slot=\"button\"]:not([disabled])",
-                            "#main-content a"
+                            "#main-content a",
+                            "#catalogue-activity",
+                            "[data-test^=\"quick-products-\"]"
                         ]
                     },
                     "cases": [
@@ -315,7 +493,7 @@
                             },
                             {
                                 "selector": "#main-content p.text-muted-foreground",
-                                "count": 2,
+                                "count": 1,
                                 "contrast": 4.5
                             },
                             {

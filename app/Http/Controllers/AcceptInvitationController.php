@@ -23,8 +23,10 @@ class AcceptInvitationController extends Controller
     {
         $data = $request->validate(['password' => ['required', 'string', 'confirmed', Password::defaults()]]);
 
-        $acceptInvitation($token, $data['password']);
+        $canLogIn = $acceptInvitation($token, $data['password']);
 
-        return to_route('login')->with('status', __('Your password is set. You can log in now.'));
+        return to_route('login')->with('status', $canLogIn
+            ? __('Your password is set. You can log in now.')
+            : __('Your password is set. You do not have access yet. Contact the cooperative managers.'));
     }
 }

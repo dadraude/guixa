@@ -66,7 +66,7 @@ Stock    -> Catalog       StockProductRepository (stock identity/metadata and pr
 Stock    -> Membership    AccountNames (author names of movements, deactivated accounts included)
 Stock    -> Ordering      CyclePickupDates (pickup date shown for a movement's cycle)
 Catalog  -> Ordering      ProducerCycles / ProductUsage (weekly rules and retained references)
-Catalog  -> Ordering/Sales/Stock   ProductUsage (retained use: Ordering `CheckProductUsage`, Sales `HasProductHistory`, Stock `CheckProductUsage`) / StockAvailability (pure quantity query)
+Catalog  -> Ordering/Sales/Stock   ProductUsage (individual guards and each module's `ReadUsedProductIds` batch query) / StockAvailability (pure quantity query)
 Catalog  -> Membership    ProducerAccess
 Membership -> Catalog     ProducerDirectory
 Wallet   -> Membership    AccountNames (author names of movements, deactivated accounts included)
@@ -137,8 +137,8 @@ Domain
   invalidates the previous link (R34). The plain token only exists in the email.
 - `Email` value object: trimmed, lowercased, validated.
 - Ports: `HouseholdRepository`, `AccountRepository`, `InvitationRepository`, `InvitationSender`, `AccountPasswords`
-  (`change(accountId, plainPassword)`, so hashing stays in Infrastructure), `ProducerDirectory` (`exists(producerId)`, implemented
-  by calling Catalog's `GetProducer`), `HouseholdBalances`, `HouseholdBaskets`.
+  (`change(accountId, plainPassword)`, so hashing stays in Infrastructure), `ProducerDirectory` (`isActive(producerId)`
+  returns Catalog's `GetProducer` active flag or null for an unknown producer), `HouseholdBalances`, `HouseholdBaskets`.
 
 Use cases
 | Use case | Actor | Covers |
@@ -146,14 +146,14 @@ Use cases
 | `CreateHousehold`, `RenameHousehold` | manager | R33, S56 |
 | `AddMember` → sends invitation (an inactive household is reactivated) | manager | R33, R34, R35a, S25 |
 | `ResendInvitation`, `ChangeInvitationEmail` | manager | R34, S25 |
-| `AcceptInvitation` (sets password, activates) | invitee | R34, S25 |
+| `AcceptInvitation` sets the password and returns whether the account can log in, including when a producer role is suspended. | invitee | R3a, R34, S25, S57 |
 | `MoveMember` (an inactive target household is reactivated; it also links an unlinked account; moving to the current household does nothing), `UnlinkMember` | manager | R35, R35a, S43 |
 | `GetHouseholdDeactivationWarning` (reads balance, unresolved basket drafts and pending collections before the action), `DeactivateHousehold` (unlinks members and deactivates atomically), `ReactivateHousehold` | manager | R35a, S58 |
 | `ListHouseholdsToSettle` | manager | R35a, S43, S58 |
 | `ListHouseholds`, `GetHousehold` (members with pending invitation and its expiry) | manager | R33, R34 (admin pages) |
 | `CanLogIn` (accepted invitation and not deactivated; the Fortify login adapter calls it after the password check) | — (login) | R34, R36b, S25 |
 | `SendInvitation` (issues the invitation and emails it after commit; used by `AddMember`, `ResendInvitation`, `ChangeInvitationEmail`) | — (internal) | R34 |
-| `InviteProducerAccount` (one per producer: an unknown producer throws `UnknownProducer`, a second account `ProducerAlreadyHasAccount`; creates a producer-role account and sends the usual invitation) | manager | R36, S57 |
+| `InviteProducerAccount` checks the producer under the membership lock. An unknown producer raises `UnknownProducer` and a second account raises `ProducerAlreadyHasAccount`. It sends the usual invitation and leaves the producer role suspended until reactivation if the producer is inactive. | manager | R3a, R36, S50, S57 |
 | `GrantManagerRole`, `RemoveManagerRole` | manager | R36a, S44 |
 | `GrantFinanceRole`, `RemoveFinanceRole` (existing accounts; role is effective independently of household membership) | manager | R36c, S84 |
 | `DeactivateAccount`, `ReactivateAccount` | manager | R36b, S59 |
@@ -208,6 +208,9 @@ reads them afterwards, in a new statement, so a waiting transaction sees the oth
   Adapters ask Ordering, Sales and Stock's internal history queries. These queries intentionally
   include removed/cancelled history. No usage bool, timestamp or independent usage ledger is added.
   The existing unsettled-line query continues to exclude removed/cancelled lines.
+- The producer detail uses `ProductUsage::usedAmong` once for all displayed products. Each owning module
+  exposes `ReadUsedProductIds` to Catalog. Ordering checks order lines and reception totals, Sales checks
+  basket lines, and Stock checks movements. The existing per-product checks under lock still guard writes.
 - Every operation that first references a product acquires the same Catalog product-row lock before
   eligibility checks and persisting that reference. Reclassification, protected unit/variable edits
   and unused deletion acquire that lock before checking history. Commands run in one transaction;
@@ -222,7 +225,8 @@ reads them afterwards, in a new statement, so a waiting transaction sees the oth
 | `DeleteUnusedProduct` | Current administrator; history check under lock |
 | `ListProducerProducts` | Own producer; editable weekly records only in T54 |
 | `ListProducerStockProducts` | Own producer in T54; read-only own stock including inactive records, with current availability |
-| `ListProductsOfProducer`, `IsProductUsed`, `GetProductProducer` | Manager catalogue read across both modes, retained-use flag for allowed actions and producer context |
+| `ListProductStatuses` | Manager and Catalogue directories (003 R3–R5). One query groups product id, name, unit, mode and active flag by producer, including deactivated records. |
+| `ListProductsOfProducer`, `IsProductUsed`, `GetProductProducer` | Manager and Catalogue detail across both modes, retained-use flag for allowed actions and producer context |
 | `ListStockOfferProducts` | Internal Sales read in T54; active stock metadata including products of inactive producers, without quantity |
 | `ListCycleProducers` | Manager. Load the active producers' weekly choices in one product query, including inactive records. |
 | `GetOrderableProduct`, `ListOrderableProducts` | Internal. Active producers' weekly products, active by default plus inactive ids explicitly included by Ordering for this cycle. |
@@ -233,8 +237,9 @@ reads them afterwards, in a new statement, so a waiting transaction sees the oth
 | `CreateProducer`, `ListProducers`, `DeactivateProducer`, `ReactivateProducer` | Existing Manager permissions |
 | `GetProducer`, `GetProducerCutoffRule`, `SetDefaultCutoff`, `GetDefaultCutoff` | Existing internal/own-producer rules |
 
-`StockAvailability` maps product ids to Stock's pure quantity query in one batch; do not query one
-product at a time. The Stock metadata queries above do not call that composition query back.
+`StockAvailability` maps product ids to Stock's pure quantity query in one batch. The catalogue detail
+requests only the selected producer's stock ids. The aggregation filters by those ids and defaults to
+zero where a product has no movements. The Stock metadata queries above do not call that composition query back.
 The producer products HTTP page composes the weekly-only and own-stock queries. Its stock section
 has no edit actions; Manager's cross-producer catalogue remains a separate interface.
 The product lock is exposed through a Catalog Application interface and a caller-owned port;
@@ -775,8 +780,8 @@ All route middleware is backed by Application gate/policy checks against the exp
 | `POST .../validation`, `PUT .../collection`, `POST .../corrections` | `ValidateBasket`, `MarkBasketCollected`, `CorrectBasket`; distinct actions with distinct effects |
 | `POST .../cancellation`, `POST .../collection-corrections` | Cancel a stock draft / justified staff correction of collection state |
 | `/finance/households/{household}/wallet` and receipt/correction posts | The only household wallet route (T72; the `/manage/households/{household}/wallet` copy is removed). Reuse `Wallet/Statement` and confirmed top-up/correction forms, gated Finance/Manager; a Manager also gets `householdReturnHref` to the manager household page, Finance-only gets none |
-| `/manage/producers/{producer}/products` | Manager catalogue page listing both modes and their allowed actions; entry from producer administration |
-| `/manage/producers/{producer}/products/...` | Stock product creation/edit/deactivate/reactivate/unused-delete from producer context; Manager only |
+| `/manage/producers` | Manager searches producers and products, confirms changes to producer status, creates producers, invites accounts and manages both product modes. Deactivation and reactivation preserve the individual product flags (R3a, S75). |
+| `/catalogue/producers`, `/catalogue/producers/{producer}/products` and product commands | Manager and Catalogue share product controls under the producer context. See the [003 plan](../003-role-management/plan.md) for role boundaries and routes. |
 | `/producer/products/...` | T54 index composes own weekly administration and read-only own stock with quantities; no stock-mode change by producer |
 | `/manage/products/{product}/classification` | Manager-only unused-mode change; no producer reassignment |
 | `/manage/stock/{product}/movements` and entries/adjustments | Existing inventory administration patterns; Catalog ids, Manager-only general inventory operations. The movements page adds the paged history (`?page=`, `ListStockMovements`) below the level and forms; sale and correction lines link to `/finance/baskets/{basket}` |

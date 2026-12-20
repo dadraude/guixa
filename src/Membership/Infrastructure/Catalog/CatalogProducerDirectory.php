@@ -10,8 +10,8 @@ final class CatalogProducerDirectory implements ProducerDirectory
 {
     public function __construct(private readonly GetProducer $getProducer) {}
 
-    public function exists(string $producerId): bool
+    public function isActive(string $producerId): ?bool
     {
-        return ($this->getProducer)($producerId) !== null;
+        return ($this->getProducer)($producerId)?->active;
     }
 }

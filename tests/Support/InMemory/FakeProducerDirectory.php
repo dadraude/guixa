@@ -6,16 +6,16 @@ use Guixa\Membership\Domain\ProducerDirectory;
 
 final class FakeProducerDirectory implements ProducerDirectory
 {
-    /** @var array<string, true> */
+    /** @var array<string, bool> */
     private array $known = [];
 
-    public function know(string $producerId): void
+    public function know(string $producerId, bool $active = true): void
     {
-        $this->known[$producerId] = true;
+        $this->known[$producerId] = $active;
     }
 
-    public function exists(string $producerId): bool
+    public function isActive(string $producerId): ?bool
     {
-        return isset($this->known[$producerId]);
+        return $this->known[$producerId] ?? null;
     }
 }

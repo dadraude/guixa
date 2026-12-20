@@ -1,6 +1,7 @@
 <?php
 
 use Guixa\Catalog\Application\CreateStockProduct;
+use Guixa\Catalog\Application\ListProductStatuses;
 use Guixa\Catalog\Domain\Error\InvalidContainersPerUnit;
 use Guixa\Catalog\Domain\Error\InvalidPrice;
 use Guixa\Catalog\Domain\Error\NameRequired;
@@ -278,6 +279,29 @@ it('lists the products of a producer with can flags to the manager and Catalogue
 
     foreach ([new Actor('f', [Role::Finance]), new Actor('r', [Role::Receiver]), Actor::memberOf('m', 'h1'), $this->bakerActor] as $actor) {
         expect(fn () => ($this->world->listProductsOfProducer)($actor, $this->baker))->toThrow(AuthorizationException::class);
+    }
+});
+
+it('groups both kinds of product for quick management, independently of producer status (R3a, R25, 003 R3–R5)', function () {
+    $list = new ListProductStatuses($this->world->products);
+    expect($list($this->world->manager))->toBe([]);
+
+    $weekly = bread($this);
+    $stock = (new CreateStockProduct($this->world->products, $this->world->producers))($this->world->manager, $this->baker, 'Apple jam', 'jar', 650, false, null);
+    $other = ($this->world->createProduct)($this->cheesemakerActor, $this->cheesemaker, 'Bread', 'pack', 200, false, null);
+    ($this->world->deactivateProduct)($this->bakerActor, $weekly);
+    ($this->world->deactivateProducer)($this->world->manager, $this->baker);
+
+    foreach ([$this->world->manager, $this->world->catalogueActor()] as $actor) {
+        $byProducer = $list($actor);
+        expect($byProducer[$this->baker])->toBe([
+            ['id' => $stock, 'name' => 'Apple jam', 'unit' => 'jar', 'stock' => true, 'active' => true],
+            ['id' => $weekly, 'name' => 'Bread', 'unit' => 'loaf', 'stock' => false, 'active' => false],
+        ])->and(array_column($byProducer[$this->cheesemaker], 'id'))->toBe([$other]);
+    }
+
+    foreach ([$this->bakerActor, new Actor('f', [Role::Finance]), new Actor('r', [Role::Receiver]), Actor::memberOf('m', 'h')] as $actor) {
+        expect(fn () => $list($actor))->toThrow(AuthorizationException::class);
     }
 });
 

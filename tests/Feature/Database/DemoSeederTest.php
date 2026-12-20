@@ -39,7 +39,7 @@ it('seeds a usable cooperative with accounts, orders, reception and pickups', fu
     expect(User::count())->toBe(12);
     $this->assertDatabaseCount('households', 5);
     $this->assertDatabaseCount('producers', 6);
-    $this->assertDatabaseCount('products', 17);
+    $this->assertDatabaseCount('products', 18);
     $this->assertDatabaseCount('cycles', 3);
     $this->assertDatabaseCount('orders', 12);
     expect(DB::table('order_lines')->count())->toBeGreaterThan(50);
@@ -48,7 +48,7 @@ it('seeds a usable cooperative with accounts, orders, reception and pickups', fu
     expect(DB::table('baskets')->where('kind', 'weekly')->where('state', 'validated')->count())->toBe(1);
     expect(DB::table('baskets')->where('kind', 'weekly')->where('state', 'collected')->count())->toBe(1);
     expect(DB::table('received_totals')->count())->toBeGreaterThan(0);
-    expect(DB::table('stock_movements')->count())->toBe(56);
+    expect(DB::table('stock_movements')->count())->toBe(57);
     expect(DB::table('wallet_movements')->count())->toBeGreaterThanOrEqual(5);
     Mail::assertNothingSent();
 });
@@ -212,6 +212,11 @@ it('seeds the Catalogue states', function () {
 
     expect($deactivated)->toHaveCount(1)
         ->and(DB::table('cycle_producers')->where('producer_id', $deactivated->first())->count())->toBe(0);
+
+    $remaining = DB::table('products')->where('producer_id', $deactivated->first())->where('stock', true)->sole();
+    expect($remaining->active)->toBeTrue()
+        ->and($remaining->name)->toBe('Mel de romaní')
+        ->and(DB::table('stock_movements')->where('product_id', $remaining->id)->sum('quantity'))->toEqual('4.000');
 
     $inactiveProducts = DB::table('products')->where('active', false)->where('stock', false)->pluck('id');
     expect($inactiveProducts)->toHaveCount(2)

@@ -7,6 +7,7 @@ use App\Http\ProducerRow;
 use Guixa\Catalog\Application\CreateProducer;
 use Guixa\Catalog\Application\DeactivateProducer;
 use Guixa\Catalog\Application\ListProducers;
+use Guixa\Catalog\Application\ListProductStatuses;
 use Guixa\Catalog\Application\ReactivateProducer;
 use Guixa\Membership\Application\ListProducerAccounts;
 use Guixa\Shared\Application\Actor;
@@ -17,13 +18,14 @@ use Inertia\Response;
 
 class ProducerController extends Controller
 {
-    public function index(Actor $actor, ListProducers $listProducers, ListProducerAccounts $listProducerAccounts): Response
+    public function index(Actor $actor, ListProducers $listProducers, ListProducerAccounts $listProducerAccounts, ListProductStatuses $listProducts): Response
     {
         $accounts = $listProducerAccounts($actor);
+        $products = $listProducts($actor);
 
         return Inertia::render('Manage/Producers/Index', [
             'producers' => array_map(
-                fn ($producer) => ProducerRow::from($producer, $accounts[$producer->id] ?? null),
+                fn ($producer) => ProducerRow::from($producer, $accounts[$producer->id] ?? null, $products[$producer->id] ?? []),
                 $listProducers($actor),
             ),
         ]);

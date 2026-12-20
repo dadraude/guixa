@@ -1,5 +1,5 @@
 {
-    "baseUrl": "http://127.0.0.1:5289",
+    "baseUrl": "http://127.0.0.1:5273",
     "rootFontPx": 16,
     "darkSelector": "html.dark",
     "matrix": {
@@ -17,9 +17,15 @@
             },
             "root": ".reference-style",
             "panels": "#main-content",
-            "content": "#main-content h1:not(.sr-only),#main-content p,#main-content a,#main-content .material-status,#main-content li",
+            "content": "#main-content h1:not(.sr-only),#main-content p,#main-content a,#main-content .material-status,#main-content li,#main-content label,#catalogue-search,#main-content button",
             "fonts": ["16px Nunito Variable"],
-            "focus": ["#main-content .pilot-list a"],
+            "focus": [
+                "#catalogue-search",
+                "#catalogue-activity",
+                "#main-content [data-test^=\"mode-\"]",
+                "[data-test^=\"quick-products-\"]",
+                "#main-content .pilot-list a"
+            ],
             "states": [
                 {
                     "id": "default",
@@ -130,6 +136,85 @@
                             {
                                 "selector": "#main-content .pilot-list > li .material-status",
                                 "count": 3
+                            },
+                            {
+                                "selector": "#catalogue-search",
+                                "count": 1,
+                                "borderContrast": 3,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "#catalogue-activity",
+                                "minWidth": 44,
+                                "minHeight": 44,
+                                "contrast": 4.5,
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content [data-test^=\"mode-\"]",
+                                "minWidth": 44,
+                                "minHeight": 44,
+                                "contrast": 4.5,
+                                "count": 3
+                            },
+                            {
+                                "selector": "[data-test^=\"quick-products-\"]",
+                                "minWidth": 44,
+                                "minHeight": 44,
+                                "contrast": 4.5,
+                                "count": 3
+                            },
+                            {
+                                "selector": "button[data-test^=\"deactivate-\"],button[data-test^=\"reactivate-\"]",
+                                "count": 0
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"quick-products-producer-1\"]",
+                                "assertions": []
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-test=\"quick-products-producer-1\"]",
+                                        "attributes": {
+                                            "aria-expanded": "true"
+                                        }
+                                    },
+                                    {
+                                        "selector": "#main-content .pilot-status-switch",
+                                        "count": 2,
+                                        "minHeight": 44
+                                    },
+                                    {
+                                        "selector": "#main-content .pilot-status-switch span",
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "[data-test=\"deactivate-producer-1-bread\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-test=\"reactivate-producer-1-jam\"]",
+                                        "count": 1
+                                    }
+                                ],
+                                "layout": {
+                                    "root": ".reference-style",
+                                    "panels": "#main-content",
+                                    "content": "#main-content h1:not(.sr-only),#main-content p,#main-content a,#main-content .material-status,#main-content li,#main-content label,#catalogue-search,#main-content button"
+                                }
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-test=\"deactivate-producer-1-bread\"]:focus",
+                                        "count": 1
+                                    }
+                                ]
                             }
                         ]
                     }

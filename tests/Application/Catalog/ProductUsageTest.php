@@ -2,11 +2,14 @@
 
 use Guixa\Catalog\Infrastructure\Ordering\RetainedProductUsage;
 use Guixa\Ordering\Application\CheckProductUsage as CheckOrderingProductUsage;
+use Guixa\Ordering\Application\ReadUsedProductIds as ReadOrderingProductIds;
 use Guixa\Sales\Application\HasProductHistory;
+use Guixa\Sales\Application\ReadUsedProductIds as ReadSalesProductIds;
 use Guixa\Sales\Domain\Basket;
 use Guixa\Sales\Domain\BasketRepository;
 use Guixa\Shared\Domain\Quantity;
 use Guixa\Stock\Application\CheckProductUsage as CheckStockProductUsage;
+use Guixa\Stock\Application\ReadUsedProductIds as ReadStockProductIds;
 use Guixa\Stock\Domain\StockMovement;
 use Tests\Support\InMemory\InMemoryOrderRepository;
 use Tests\Support\InMemory\InMemoryReceivedTotalRepository;
@@ -87,15 +90,25 @@ it('derives stock use from movements without relying on quantity on hand (R1b, R
             return array_values($pending);
         }
 
+        public function referencedProductIds(array $productIds): array
+        {
+            return array_values(array_unique(array_filter($productIds, $this->hasProductHistory(...))));
+        }
+
         public function hasProductHistory(string $productId): bool
         {
             return isset($this->used[$productId]);
         }
     };
+    $orders = new InMemoryOrderRepository;
+    $totals = new InMemoryReceivedTotalRepository;
     $usage = new RetainedProductUsage(
-        new CheckOrderingProductUsage(new InMemoryOrderRepository, new InMemoryReceivedTotalRepository),
+        new CheckOrderingProductUsage($orders, $totals),
         new CheckStockProductUsage($movements),
         new HasProductHistory($baskets),
+        new ReadOrderingProductIds($orders, $totals),
+        new ReadStockProductIds($movements),
+        new ReadSalesProductIds($baskets),
     );
     $productId = '00000000-0000-7000-8000-0000000000f3';
     expect($usage->hasAny($productId))->toBeFalse()
@@ -107,5 +120,8 @@ it('derives stock use from movements without relying on quantity on hand (R1b, R
     $salesOnlyProduct = '00000000-0000-7000-8000-0000000000f4';
     $baskets->used[$salesOnlyProduct] = true;
     expect($usage->hasAny($salesOnlyProduct))->toBeTrue()
-        ->and($usage->hasStockUse($salesOnlyProduct))->toBeTrue();
+        ->and($usage->hasStockUse($salesOnlyProduct))->toBeTrue()
+        ->and($usage->usedAmong([$productId, 'unused', $salesOnlyProduct]))->toEqual([$productId => true, $salesOnlyProduct => true])
+        ->and($usage->usedAmong([$salesOnlyProduct]))->toBe([$salesOnlyProduct => true])
+        ->and($usage->usedAmong([]))->toBe([]);
 });

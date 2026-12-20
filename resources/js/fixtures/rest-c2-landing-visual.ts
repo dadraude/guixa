@@ -222,6 +222,22 @@ const producer = (id: string, over: Record<string, unknown> = {}) => ({
     cutoffTime: '20:00',
     accountEmail: null,
     accountInvitationPending: false,
+    products: [
+        {
+            id: id + '-bread',
+            name: 'Pa de sègol',
+            unit: 'peça',
+            active: false,
+            stock: false,
+        },
+        {
+            id: id + '-jam',
+            name: 'Mel de romaní',
+            unit: 'pot',
+            active: true,
+            stock: true,
+        },
+    ],
     ...over,
 });
 const producerRows = () => {
@@ -1374,6 +1390,25 @@ void createInertiaApp({
 }).then(async () => {
     await settle();
     try {
+        // Keep the original creation and invitation form coverage now that both are collapsible.
+        if (pageName === 'Manage/Producers/Index' && state === 'directory') {
+            document
+                .querySelector<HTMLElement>('[data-test="quick-products-ous"]')
+                ?.click();
+            await settle();
+        } else if (pageName === 'Manage/Producers/Index') {
+            document
+                .querySelector<HTMLElement>(
+                    '[data-test="open-create-producer"]',
+                )
+                ?.click();
+            document
+                .querySelector<HTMLElement>(
+                    '[data-test="show-invite-mel"], [data-test="show-invite-long-open"]',
+                )
+                ?.click();
+            await settle();
+        }
         if (state === 'remove-dialog')
             await runRemoveDialog('Retira el rol «Economia» a Anna Puig');
         if (state === 'own-manager-dialog')

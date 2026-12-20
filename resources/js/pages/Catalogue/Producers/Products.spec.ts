@@ -12,16 +12,10 @@ vi.mock('@inertiajs/vue3', () => ({
             () =>
                 h('a', attrs, slots.default?.()),
     }),
-    Form: defineComponent({
-        setup:
-            (_, { slots }) =>
-            () =>
-                h('form', slots.default?.({ errors: {}, processing: false })),
-    }),
-    router: { put: vi.fn() },
+    router: { post: vi.fn(), put: vi.fn() },
 }));
 
-const producer = { id: 'producer-1', name: 'La Figuera' };
+const producer = { id: 'producer-1', name: 'La Figuera', active: true };
 const weekly = {
     id: 'weekly-1',
     producerId: producer.id,
@@ -86,6 +80,8 @@ describe('Producer products in the Catàleg area', () => {
     it('hides the stock edit, classification and create actions when the can flags are off (R14)', async () => {
         const html = await render([readOnlyStock], false);
         expect(html).not.toContain('Edita: Honey');
+        expect(html).not.toContain('data-test="deactivate-stock-1"');
+        expect(html).toContain('Actiu');
         expect(html).not.toContain('data-test="change-product-classification"');
         expect(html).not.toContain('Afegeix un producte d');
         expect(html).toContain('data-test="stock-available"');

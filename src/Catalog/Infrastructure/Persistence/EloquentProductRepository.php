@@ -74,6 +74,25 @@ final class EloquentProductRepository implements ProductRepository
         return array_values($items);
     }
 
+    public function statusesByProducer(): array
+    {
+        $rows = ProductModel::query()
+            ->orderByRaw('lower(name)')->orderBy('id')
+            ->get(['producer_id', 'id', 'name', 'unit', 'stock', 'active']);
+        $statuses = [];
+        foreach ($rows as $row) {
+            $statuses[$row->producer_id][] = [
+                'id' => $row->id,
+                'name' => $row->name,
+                'unit' => $row->unit,
+                'stock' => $row->stock,
+                'active' => $row->active,
+            ];
+        }
+
+        return $statuses;
+    }
+
     public function weeklyForProducers(array $producerIds): array
     {
         $products = ProductModel::query()

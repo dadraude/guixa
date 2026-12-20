@@ -40,6 +40,18 @@ it('lets the baker open the invitation, set a password and log in (S57)', functi
         ->and($this->world->accounts->get($accountId)->producerId)->toBe(BAKER);
 });
 
+it('keeps new invitations tied to an inactive producer without restoring access early (R3a, R36)', function () {
+    $this->world->producerDirectory->know(BAKER, false);
+    $accountId = activeProducerAccount($this);
+
+    expect($this->world->accounts->get($accountId)->producerId)->toBe(BAKER)
+        ->and($this->world->accounts->get($accountId)->roles)->toBe([])
+        ->and(($this->world->canLogIn)($accountId))->toBeFalse();
+
+    ($this->world->restoreProducerRole)(BAKER);
+    expect(($this->world->canLogIn)($accountId))->toBeTrue();
+});
+
 it('rejects a second account for the same producer and sends nothing (S57)', function () {
     ($this->world->inviteProducerAccount)($this->world->manager, BAKER, 'Baker', 'baker@example.org');
 

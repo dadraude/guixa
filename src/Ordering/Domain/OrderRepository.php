@@ -55,6 +55,12 @@ interface OrderRepository
     /** Whether retained or current weekly lines reference the product. */
     public function hasWeeklyReference(string $productId): bool;
 
+    /**
+     * @param  list<string>  $productIds
+     * @return list<string> Requested ids with retained references, including removed or zero-quantity records.
+     */
+    public function referencedProductIds(array $productIds): array;
+
     /** Whether any order has a line of this product in a cycle that is not settled (R1). */
     public function hasUnsettledLinesOf(string $productId): bool;
 }

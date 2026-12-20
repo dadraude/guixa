@@ -308,6 +308,13 @@ readonly cutoffDaysBefore: number,
 readonly cutoffTime: string,
 readonly accountEmail: string | null,
 readonly accountInvitationPending: boolean,
+readonly products: {
+id: string,
+name: string,
+unit: string,
+stock: boolean,
+active: boolean,
+}[],
 };
 export type ProducerStockRow = {
 readonly id: string,

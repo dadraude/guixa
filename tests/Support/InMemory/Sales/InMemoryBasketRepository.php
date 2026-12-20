@@ -181,6 +181,11 @@ final class InMemoryBasketRepository implements BasketRepository
         return array_values($pending);
     }
 
+    public function referencedProductIds(array $productIds): array
+    {
+        return array_values(array_unique(array_filter($productIds, $this->hasProductHistory(...))));
+    }
+
     public function hasProductHistory(string $productId): bool
     {
         foreach ($this->baskets as $basket) {

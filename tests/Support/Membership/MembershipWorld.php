@@ -151,6 +151,7 @@ final class MembershipWorld
         $this->addMember = new AddMember($this->households, $this->accounts, $sendInvitation, $this->transactions);
         $this->inviteProducerAccount = new InviteProducerAccount(
             $this->producerDirectory,
+            $this->households,
             $this->accounts,
             $sendInvitation,
             $this->transactions,
