@@ -76,10 +76,11 @@ skipping dates already occupied by live cycles. Demo setup sends no invitation o
 Creation is transactional, and rerunning the seeder leaves the existing demo and any manual edits
 intact. Existing application data is preserved. To start the demo over, use a separate empty database.
 
-## Working with Codex
+## Working with Codex or Claude Code
 
-Open the repository in Codex and invoke [`$guixa`](.agents/skills/guixa/SKILL.md) with the
-outcome you want. Include any boundary, such as advice only or a local patch.
+Open the repository in Codex and invoke [`$guixa`](.agents/skills/guixa/SKILL.md), or in Claude Code
+invoke [`/guixa`](.claude/skills/guixa/SKILL.md), with the outcome you want. Include any boundary,
+such as advice only or a local patch. Both follow the same routes.
 
 - `$guixa Vull importar productes des d’un Excel. Defineix primer què passa amb els duplicats.`
 - `$guixa Quan desactivo un productor es perd l’estoc actiu. Reprodueix l’error i obre una PR amb la correcció.`

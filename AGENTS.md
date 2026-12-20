@@ -1,7 +1,8 @@
 # Guixa agent rules
 
-When the user explicitly invokes [`$guixa`](.agents/skills/guixa/SKILL.md), follow that skill even if
-the client delivered the invocation as plain text. A quoted example alone does not invoke it.
+When the user explicitly invokes [`$guixa`](.agents/skills/guixa/SKILL.md) in Codex or
+[`/guixa`](.claude/skills/guixa/SKILL.md) in Claude Code, follow that skill even if the client delivered
+the invocation as plain text. A quoted example alone does not invoke it.
 
 ## Worktrees
 
