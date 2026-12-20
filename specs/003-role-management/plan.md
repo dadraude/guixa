@@ -241,7 +241,9 @@ New `/catalogue` prefix *(planned)*, `role:manager,catalogue`. The manager reach
 Manager-only inventory stays where it is: `/manage/stock` and `/manage/stock/{product}/movements` with entry,
 adjustment and set-available forms. Producer administration stays on `/manage/producers`. Both directories
 link to the Catàleg product page and use the same weekly and stock status commands. A status change returns
-to the originating list with the current filters.
+to the originating list with the current filters. Each list submits product changes in order because a second
+Inertia visit can interrupt the first. Only pending switches are disabled. They show the last server state,
+and an unsuccessful change reports its error next to the product so the user can retry.
 
 ### Recepció area (R6–R8, R14)
 

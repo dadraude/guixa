@@ -10,6 +10,7 @@ import WeeklyProductController from '@/actions/App/Http/Controllers/Catalogue/We
 import StockMovementController from '@/actions/App/Http/Controllers/Catalogue/StockMovementController';
 import StockProductController from '@/actions/App/Http/Controllers/Catalogue/StockProductController';
 import CatalogueFilters from '@/components/catalogue/CatalogueFilters.vue';
+import { useProductStatusChanges } from '@/composables/useProductStatusChanges';
 import StatusIndicator from '@/components/StatusIndicator.vue';
 import ProductStatusForm from './ProductStatusForm.vue';
 import {
@@ -37,6 +38,7 @@ const props = defineProps<{
     canCreateStock: boolean;
 }>();
 const filters = ref(initialFilters());
+const changes = useProductStatusChanges();
 const visibleProducts = computed(() => {
     const { search, activity, mode } = filters.value;
     const needle = foldSearch(search);
@@ -198,6 +200,7 @@ defineOptions({
                     <div class="flex flex-wrap items-center gap-2">
                         <ProductStatusForm
                             v-if="product.can.edit"
+                            :changes="changes"
                             :producer-id="product.producerId"
                             :product="product"
                         />

@@ -12,13 +12,7 @@ vi.mock('@inertiajs/vue3', () => ({
             () =>
                 h('a', attrs, slots.default?.()),
     }),
-    Form: defineComponent({
-        setup:
-            (_, { slots }) =>
-            () =>
-                h('form', slots.default?.({ errors: {}, processing: false })),
-    }),
-    router: { put: vi.fn() },
+    router: { post: vi.fn(), put: vi.fn() },
 }));
 
 const producer = { id: 'producer-1', name: 'La Figuera', active: true };

@@ -7,6 +7,7 @@ import ProducerProductController from '@/actions/App/Http/Controllers/Catalogue/
 import CatalogueFilters from '@/components/catalogue/CatalogueFilters.vue';
 import StatusIndicator from '@/components/StatusIndicator.vue';
 import { Button } from '@/components/ui/button';
+import { useProductStatusChanges } from '@/composables/useProductStatusChanges';
 import {
     foldSearch,
     initialFilters,
@@ -18,6 +19,7 @@ import ProductStatusForm from './ProductStatusForm.vue';
 
 const props = defineProps<{ producers: App.Http.ProducerRow[] }>();
 const filters = ref(initialFilters());
+const changes = useProductStatusChanges();
 const expanded = ref(new Map<string, boolean>());
 watch(filters, () => expanded.value.clear(), { deep: true });
 
@@ -190,6 +192,7 @@ function activeCount(
                                 </p>
                             </div>
                             <ProductStatusForm
+                                :changes="changes"
                                 :producer-id="producer.id"
                                 :product="product"
                             />

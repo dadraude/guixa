@@ -13,13 +13,9 @@ import FormSelect from '@/components/FormSelect.vue';
 import { installTranslations } from '@/lib/i18n';
 import Manager from '@/pages/Manage/Producers/Index.vue';
 import Catalogue from './Index.vue';
-import ProductStatusForm from './ProductStatusForm.vue';
 import Products from './Products.vue';
 
-const request = vi.hoisted(() => ({
-    errors: {} as Record<string, string>,
-    processing: false,
-}));
+const post = vi.hoisted(() => vi.fn());
 
 vi.mock('@inertiajs/vue3', () => ({
     Head: () => null,
@@ -35,25 +31,23 @@ vi.mock('@inertiajs/vue3', () => ({
                 ),
     }),
     Form: defineComponent({
-        name: 'Form',
         props: ['options'],
-        emits: ['success', 'error', 'before', 'finish'],
+        emits: ['success', 'error'],
         setup:
             (_, { slots }) =>
             () =>
                 h(
                     'form',
                     { onSubmit: (event: Event) => event.preventDefault() },
-                    slots.default?.(request),
+                    slots.default?.({ errors: {}, processing: false }),
                 ),
     }),
-    router: { put: vi.fn() },
+    router: { post, put: vi.fn() },
 }));
 
 enableAutoUnmount(afterEach);
 beforeEach(() => {
-    request.errors = {};
-    request.processing = false;
+    post.mockReset();
     HTMLDialogElement.prototype.showModal = function () {
         this.open = true;
     };
@@ -99,6 +93,7 @@ const directory = (page = Manager) =>
     mount(page, {
         props: { producers: [baker, dairy] },
         global,
+        attachTo: document.body,
     });
 const row = (product: typeof weekly) => ({
     ...product,
@@ -253,13 +248,10 @@ describe('Producer and product status controls', () => {
         const toggle = wrapper.get<HTMLInputElement>(
             '[data-test="reactivate-honey"]',
         );
-        const form = wrapper
-            .getComponent(ProductStatusForm)
-            .getComponent({ name: 'Form' });
         toggle.element.focus();
-        form.vm.$emit('before');
+        await toggle.setValue(true);
         toggle.element.blur();
-        form.vm.$emit('finish');
+        await post.mock.calls[0][2].onFinish();
         await nextTick();
         expect(document.activeElement).toBe(toggle.element);
         const clear = wrapper.get<HTMLButtonElement>(
@@ -268,6 +260,37 @@ describe('Producer and product status controls', () => {
         clear.element.focus();
         await clear.trigger('click');
         expect(document.activeElement).toBe(search.element);
+    });
+
+    it('saves quick changes in order even when the list is filtered during a request', async () => {
+        const wrapper = directory();
+        const search = wrapper.get('#catalogue-search');
+        await search.setValue('forn');
+        const bread = wrapper.get('[data-test="deactivate-bread"]');
+        const honey = wrapper.get('[data-test="reactivate-honey"]');
+        await bread.setValue(false);
+        await honey.setValue(true);
+        expect(post).toHaveBeenCalledTimes(1);
+        expect(post.mock.calls[0][0]).toBe(
+            '/catalogue/producers/baker/products/weekly/bread?_method=DELETE',
+        );
+        expect(bread.attributes('disabled')).toBeDefined();
+        expect(honey.attributes('disabled')).toBeDefined();
+        await search.setValue('formatgeria');
+        post.mock.calls[0][2].onError({ domain: 'Error al pa' });
+        await post.mock.calls[0][2].onFinish();
+        expect(post).toHaveBeenCalledTimes(2);
+        expect(post.mock.calls[1][0]).toBe(
+            '/catalogue/producers/baker/products/stock/honey/reactivation?_method=PUT',
+        );
+        await post.mock.calls[1][2].onFinish();
+        await search.setValue('forn');
+        expect(wrapper.get('[role="alert"]').text()).toBe('Error al pa');
+        expect(
+            wrapper
+                .get('[data-test="reactivate-honey"]')
+                .attributes('disabled'),
+        ).toBeUndefined();
     });
 
     it('offers product status and mode filters on the full page, including used stock of an inactive producer', async () => {
@@ -308,8 +331,7 @@ describe('Producer and product status controls', () => {
     });
 
     it('keeps the posted state, disables repeat submissions and surfaces the product error', async () => {
-        request.processing = true;
-        request.errors.domain = 'No s’ha pogut desar.';
+        const error = 'No s’ha pogut desar.';
         const wrapper = mount(Products, {
             props: {
                 producer: baker,
@@ -317,15 +339,39 @@ describe('Producer and product status controls', () => {
                 canCreateStock: true,
             },
             global,
+            attachTo: document.body,
         });
         const toggle = wrapper.get('[data-test="deactivate-honey"]');
+        await toggle.setValue(false);
         expect(toggle.attributes('disabled')).toBeDefined();
+        expect((toggle.element as HTMLInputElement).checked).toBe(true);
+        post.mock.calls[0][2].onError({ domain: error });
+        await post.mock.calls[0][2].onFinish();
+        await nextTick();
+        expect(toggle.attributes('disabled')).toBeUndefined();
         const form = toggle.element.closest('form')!;
         expect(form.getAttribute('action')).toBe(
             '/catalogue/producers/baker/products/stock/honey?_method=DELETE',
         );
         expect(form.querySelector('[role="alert"]')?.textContent).toContain(
-            request.errors.domain,
+            error,
         );
+    });
+
+    it('handles a connection failure next to the switch and clears it on retry', async () => {
+        const wrapper = directory(Catalogue);
+        await wrapper.get('#catalogue-search').setValue('segol');
+        const toggle = wrapper.get('[data-test="deactivate-bread"]');
+        await toggle.setValue(false);
+        const visit = post.mock.calls[0][2];
+        expect(visit.onNetworkError()).toBe(false);
+        await visit.onFinish();
+        expect(wrapper.get('[role="alert"]').text()).toBe(
+            'No s’ha pogut canviar l’estat.',
+        );
+        expect(toggle.attributes('disabled')).toBeUndefined();
+        await toggle.setValue(false);
+        expect(post).toHaveBeenCalledTimes(2);
+        expect(wrapper.find('[role="alert"]').exists()).toBe(false);
     });
 });
