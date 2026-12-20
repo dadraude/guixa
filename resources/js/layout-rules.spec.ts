@@ -104,10 +104,9 @@ const retainedT46Spacing: Record<string, readonly string[]> = {
     // (Index.vue:64), the producer row (:82) and its name group (:85), all 0.75rem. The manifest asserts them.
     'pages/Receptions/Index.vue': ['gap-3'],
     // 005 T17 exception, by file and class: gap-3 on the distribution header row (0.75rem) and on the
-    // product panel (0.75rem), and p-3 on the panel (computes to 1rem, the page CSS wins over p-3). The
-    // fixture asserts all three (data-ev-header-gap-rem, panel-gap-rem, panel-padding-rem); T17 does not
-    // change them.
-    'pages/Receptions/Show.vue': ['gap-3', 'p-3'],
+    // product panel (0.75rem). The panel padding (1rem) now comes from the manager-page CSS alone; the
+    // fixture still asserts all three (data-ev-header-gap-rem, panel-gap-rem, panel-padding-rem).
+    'pages/Receptions/Show.vue': ['gap-3'],
     // 005 T21 exception, by file and class: gap-3 on each stock row's action group (0.75rem). The manifest asserts it
     // (rest-c1-landing-stock, stock-list); T21 does not change it.
     'pages/Finance/Stock/Index.vue': ['gap-3'],
