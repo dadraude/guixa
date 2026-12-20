@@ -55,6 +55,34 @@ class ProjectWorkflowTest(unittest.TestCase):
             with self.subTest(route=route):
                 self.assertIn(ROOT / f".agents/skills/agent-workflow-{route}/SKILL.md", links)
 
+    def test_claude_guixa_mirrors_the_codex_routes(self):
+        entry = ROOT / ".claude/skills/guixa/SKILL.md"
+        text = entry.read_text()
+        metadata = text.split("---")[1]
+        self.assertRegex(metadata, r"(?m)^name: guixa$")
+        self.assertRegex(metadata, r"(?m)^disable-model-invocation: true$")
+        for name in ("README.md", "AGENTS.md"):
+            self.assertIn(entry, set(local_links(ROOT / name)))
+        ignored = subprocess.run(
+            ["git", "check-ignore", "--no-index", "--", str(entry),
+             str(entry.parent / "private.txt")],
+            cwd=ROOT, capture_output=True, text=True, check=True,
+        )
+        self.assertEqual(ignored.stdout.splitlines(), [str(entry.parent / "private.txt")])
+        links = set(local_links(entry))
+        for path in links:
+            self.assertTrue(path.is_file(), path)
+        self.assertIn(WORKFLOW / "adapters/claude-code.md", links)
+        self.assertNotIn(WORKFLOW / "adapters/codex.md", links)
+        codex = ROOT / ".agents/skills/guixa/SKILL.md"
+        for route in ("spec-flow", "spec-gaps", "spec-readiness", "to-tickets",
+                      "implement-task", "implement-session"):
+            with self.subTest(route=route):
+                self.assertIn(ROOT / f".claude/skills/{route}/SKILL.md", links)
+        shared = {p for p in local_links(codex)
+                  if ".agents/skills" not in str(p) and p.name != "codex.md"}
+        self.assertLessEqual(shared, links)
+
     def test_legacy_briefs_are_forwarders(self):
         aliases = {"implement-session/scheduling.md": "scheduling",
                    "implement-task/implementer.md": "implementer",
