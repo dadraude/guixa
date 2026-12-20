@@ -1,6 +1,6 @@
 # Claude Code adapter
 
-Entrypoints: `/guixa`, `/implement-session`, `/implement-task <issue>`, `/to-tickets` in `.claude/skills/`.
+Entrypoints: `/implement-session`, `/implement-task <issue>`, `/to-tickets` in `.claude/skills/`.
 Their `disable-model-invocation: true` preserves explicit-only invocation. The wrappers load this
 adapter, the [project profile](../../../.agent-workflow/profile.md) and the shared process, not a separate Claude workflow.
 
