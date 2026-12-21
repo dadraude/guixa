@@ -239,6 +239,20 @@ const basketRows: Record<string, () => App.Http.BasketRow> = {
             stockLines: [{ ...oil(), name: longHousehold }],
         }),
     negative: () => financeBasketRow({ ...basketBase, balanceCents: 500 }),
+    'large-amount': () =>
+        financeBasketRow({
+            ...basketBase,
+            stockLines: [
+                {
+                    ...oil(),
+                    unitPriceCents: 61728394,
+                    amountCents: 123456789,
+                },
+            ],
+            returnLines: [],
+            totalCents: 123456789,
+            balanceCents: -123456789,
+        }),
 };
 const basketProps = () => {
     const row = basketRows[state];

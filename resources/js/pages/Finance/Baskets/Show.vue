@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import { trans } from 'laravel-vue-i18n';
-import { computed, ref, useId } from 'vue';
+import { computed, ref, useId, useTemplateRef } from 'vue';
 import BasketCollectionController from '@/actions/App/Http/Controllers/Finance/BasketCollectionController';
 import BasketCollectionCorrectionController from '@/actions/App/Http/Controllers/Finance/BasketCollectionCorrectionController';
 import BasketCorrectionController from '@/actions/App/Http/Controllers/Finance/BasketCorrectionController';
@@ -19,14 +19,13 @@ import StockLines from '@/components/pickup/StockLines.vue';
 import ReturnLines from '@/components/pickup/ReturnLines.vue';
 import { euros } from '@/components/pickup/euros';
 import { formatQuantity } from '@/lib/locale';
+import ConfirmActionDialog from '@/components/detail/ConfirmActionDialog.vue';
+import DangerZone from '@/components/detail/DangerZone.vue';
 import DetailPageHeader from '@/components/detail/DetailPageHeader.vue';
 import KeyFigures from '@/components/detail/KeyFigures.vue';
 import type { KeyFigure } from '@/components/detail/KeyFigures.vue';
 import SectionCard from '@/components/detail/SectionCard.vue';
 import { Button } from '@/components/ui/button';
-import { useTemplateRef } from 'vue';
-import ConfirmActionDialog from '@/components/detail/ConfirmActionDialog.vue';
-import DangerZone from '@/components/detail/DangerZone.vue';
 import { useConfirmedAction } from '@/composables/useConfirmedAction';
 
 const props = defineProps<{
@@ -116,6 +115,7 @@ const cancelConsequence = trans(
 const removeConsequence = trans(
     "The line leaves this basket's total; it stays in the basket history.",
 );
+// A cancelled draft takes its danger zone with it, so focus lands on the page title.
 const pageHeading = () => document.querySelector<HTMLElement>('h1');
 type Removal = { kind: 'stock' | 'return'; id: string; name: string };
 const removal = ref<Removal | null>(null);
@@ -281,11 +281,6 @@ const statusLabels: Record<string, string> = {
             </template>
             <template v-else-if="basket.can.markCollected" #primary>
                 <div class="detail-primary" data-test="pending-collection">
-                    <p class="text-sm text-muted-foreground">
-                        {{
-                            trans('Validated and pending physical collection.')
-                        }}
-                    </p>
                     <Button
                         type="button"
                         class="min-h-11"
@@ -295,6 +290,11 @@ const statusLabels: Record<string, string> = {
                     >
                         {{ trans('Mark collected') }}
                     </Button>
+                    <p class="text-sm text-muted-foreground">
+                        {{
+                            trans('Validated and pending physical collection.')
+                        }}
+                    </p>
                 </div>
             </template>
         </DetailPageHeader>

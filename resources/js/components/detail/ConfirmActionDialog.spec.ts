@@ -86,6 +86,43 @@ describe('ConfirmActionDialog', () => {
         wrapper.unmount();
     });
 
+    it('cannot be dismissed while the request is in flight, by Cancel, Escape, overlay or ×', async () => {
+        const { wrapper, open, onConfirm } = mountDialog({ processing: true });
+        await settle();
+
+        dialogButton('Cancel·la').click();
+        document.dispatchEvent(
+            new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
+        );
+        document.body
+            .querySelector('[data-slot="dialog-overlay"]')!
+            .dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }));
+        document.body
+            .querySelector<HTMLElement>('[data-slot="dialog-close"]')!
+            .click();
+        await settle();
+
+        expect(open.value).toBe(true);
+        expect(document.body.querySelector('[role="dialog"]')).not.toBeNull();
+        expect(onConfirm).not.toHaveBeenCalled();
+        wrapper.unmount();
+    });
+
+    it('returns focus to the opener after an overlay click', async () => {
+        const opener = document.createElement('button');
+        document.body.append(opener);
+        const { wrapper } = mountDialog({ returnFocusTo: () => opener });
+        await settle();
+
+        document.body
+            .querySelector('[data-slot="dialog-overlay"]')!
+            .dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }));
+        await settle();
+
+        expect(document.activeElement).toBe(opener);
+        wrapper.unmount();
+    });
+
     it('disables the destructive button while processing', async () => {
         const { wrapper } = mountDialog({ processing: true });
         await settle();

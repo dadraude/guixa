@@ -137,4 +137,35 @@ describe('RowActionsMenu', () => {
         expect(document.activeElement).toBe(trigger());
         wrapper.unmount();
     });
+
+    it('moves between items with the arrow keys and styles a destructive item as such (R36)', async () => {
+        const wrapper = mount(RowActionsMenu, {
+            props: {
+                name: 'Olive oil',
+                items: [
+                    { key: 'edit', label: 'Edit' },
+                    { key: 'remove', label: 'Remove', destructive: true },
+                ],
+            },
+            attachTo: document.body,
+            global,
+        });
+        trigger().focus();
+        key(trigger(), 'Enter');
+        await settle();
+
+        const [first, second] = menuItems();
+        const at = () =>
+            menuItems().findIndex((item) => item === document.activeElement);
+        const seen = [at()];
+        for (const name of ['ArrowDown', 'ArrowDown', 'ArrowUp']) {
+            key(document.activeElement!, name);
+            await settle();
+            seen.push(at());
+        }
+        expect(seen).toEqual([0, 1, 1, 0]);
+        expect(first.getAttribute('data-variant')).toBe('default');
+        expect(second.getAttribute('data-variant')).toBe('destructive');
+        wrapper.unmount();
+    });
 });

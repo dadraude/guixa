@@ -64,7 +64,7 @@ const handOver = async (open: boolean) => {
             <DropdownMenuItem
                 v-for="item in items"
                 :key="item.key"
-                :class="item.destructive && 'text-destructive'"
+                :variant="item.destructive ? 'destructive' : 'default'"
                 :data-test="`row-action-${item.key}`"
                 @select="choose(item.key)"
             >

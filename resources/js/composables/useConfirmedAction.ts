@@ -8,6 +8,9 @@ import type { Ref } from 'vue';
 export function useConfirmedAction(run: () => void, processing: Ref<boolean>) {
     const open = ref(false);
     const opener = ref<HTMLElement | null>(null);
+    // Guards a double submit (Enter held down, a second click before the page reports `processing`).
+    // `processing` is the page-wide flag, so every instance on a page sees every request: `submitted`
+    // keeps this instance from closing when another action finishes, and resets when the dialog closes.
     let submitted = false;
 
     const ask = (from?: HTMLElement | null) => {
@@ -28,9 +31,14 @@ export function useConfirmedAction(run: () => void, processing: Ref<boolean>) {
         if (submitted || processing.value) return;
         submitted = true;
         run();
+        // Inertia flips `processing` synchronously on start; one tick tells a request in flight from one that never started.
         await nextTick();
         if (!processing.value) open.value = false;
     };
+
+    watch(open, (isOpen) => {
+        if (!isOpen) submitted = false;
+    });
 
     watch(processing, (isProcessing) => {
         if (!isProcessing && submitted) open.value = false;

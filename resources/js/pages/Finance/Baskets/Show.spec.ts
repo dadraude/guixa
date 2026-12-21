@@ -7,6 +7,8 @@ import { router } from '@inertiajs/vue3';
 import { installTranslations } from '@/lib/i18n';
 import { reset } from 'laravel-vue-i18n';
 import Show from './Show.vue';
+import HouseholdWalletController from '@/actions/App/Http/Controllers/Finance/HouseholdWalletController';
+import BasketController from '@/actions/App/Http/Controllers/Finance/BasketController';
 import { withServerFlags } from '@/testing/basketFlags';
 
 vi.mock('@inertiajs/vue3', async () => {
@@ -15,9 +17,9 @@ vi.mock('@inertiajs/vue3', async () => {
         Head: () => null,
         Link: defineComponent({
             setup:
-                (_, { slots }) =>
+                (_, { attrs, slots }) =>
                 () =>
-                    h('a', slots.default?.()),
+                    h('a', attrs, slots.default?.()),
         }),
         usePage: () => ({ props: { errors: {} } }),
         router: { post: vi.fn(), put: vi.fn(), delete: vi.fn() },
@@ -634,22 +636,56 @@ describe('Finance basket detail', () => {
             expect(validate.getAttribute('aria-describedby')).toBe(hint.id);
         });
 
-        it('shows total, current balance as a wallet link, and projected balance with «Below zero»', async () => {
+        it('shows the effective total, the current balance as a link to the wallet statement, and projected balance with «Below zero»', async () => {
             const page = await render({
                 balanceCents: 100,
-                totalCents: 400,
+                totalCents: 450,
                 effectiveTotalCents: 400,
             });
 
             const figure = (key: string) =>
                 page.querySelector(`[data-test="figure-${key}"]`);
             expect(figure('total')?.textContent).toContain('4,00');
+            expect(figure('total')?.textContent).not.toContain('4,50');
+            expect(figure('balance')?.textContent).toContain('1,00');
             expect(
-                figure('balance')?.querySelector('[data-test="wallet-link"]'),
-            ).not.toBeNull();
+                figure('balance')
+                    ?.querySelector('[data-test="wallet-link"]')
+                    ?.getAttribute('href'),
+            ).toBe(
+                HouseholdWalletController.show.url({
+                    household: 'household',
+                }),
+            );
             expect(figure('projected')?.textContent).toContain(
                 'Per sota de zero',
             );
+        });
+
+        it('replaces the back link with a breadcrumb trail ending at the basket (R32 item 6)', async () => {
+            const page = await render({});
+
+            const trail = page.querySelector('nav[aria-label]');
+            const links = [...(trail?.querySelectorAll('a') ?? [])];
+            expect(links.map((link) => link.getAttribute('href'))).toContain(
+                BasketController.index.url(),
+            );
+            expect(trail?.textContent).toContain('Household K');
+            expect(page.textContent).not.toContain('Totes les cistelles');
+        });
+
+        it('says a validated basket is pending physical collection next to Mark collected', async () => {
+            const page = await render({ state: 'validated' });
+
+            const pending = page.querySelector(
+                '[data-test="pending-collection"]',
+            );
+            expect(pending?.textContent).toContain(
+                'Validada i pendent de recollida física.',
+            );
+            expect(
+                pending?.querySelector('[data-test="collect-basket"]'),
+            ).not.toBeNull();
         });
 
         it('omits the projected balance once it no longer applies and keeps zero', async () => {

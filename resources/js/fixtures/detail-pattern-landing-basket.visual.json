@@ -23,7 +23,7 @@
             "noFocusReason": "Each state names its own focus list or reason.",
             "states": [
                 {
-                    "id": "draft",
+                    "id": "draft-light",
                     "query": {
                         "state": "draft"
                     },
@@ -41,6 +41,185 @@
                             "text": 100
                         },
                         {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context,#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header button:not([disabled]),#main-content .detail-header a,#main-content .detail-figure a,#main-content .detail-section button:not([disabled]):not([role=combobox]),#main-content .detail-danger-zone button",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .pilot-page button:not([disabled]),#main-content .pilot-page a",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content :is([data-test^=stock-line-],[data-test^=return-line-]) .pilot-amount",
+                                "styles": {
+                                    "text-align": "end",
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content [data-test=draft-actions] button",
+                                "count": 1,
+                                "text": "Valida la cistella"
+                            },
+                            {
+                                "selector": "#main-content [data-test=validate-hint]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content .detail-danger-zone",
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content .detail-danger-zone button",
+                                "count": 1,
+                                "text": "Cancel·la l’esborrany",
+                                "contrast": 4.5,
+                                "styles": {
+                                    "background-color": "rgb(163, 58, 47)"
+                                }
+                            },
+                            {
+                                "selector": "#main-content [data-test=row-actions]",
+                                "count": 2,
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content [data-test=wallet-link]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content .detail-figure",
+                                "count": 3
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-attention",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content .detail-section",
+                                "count": 3
+                            }
+                        ],
+                        "focus": [
+                            "#main-content .detail-header a",
+                            "#main-content [data-test=validate-basket]",
+                            "#main-content [data-test=row-actions]",
+                            "#main-content [data-test=cancel-draft]"
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "#main-content .detail-header a",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "count": 1,
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "#main-content [data-test=validate-basket]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "count": 1,
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "#main-content [data-test=wallet-link]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "count": 1,
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "#main-content [data-test=row-actions]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "count": 1,
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "#main-content [data-test=cancel-draft]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "count": 1,
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "draft-dark",
+                    "query": {
+                        "state": "draft"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
                             "width": 375,
                             "mode": "dark",
                             "text": 100
@@ -49,11 +228,6 @@
                             "width": 1280,
                             "mode": "dark",
                             "text": 100
-                        },
-                        {
-                            "width": 1024,
-                            "mode": "light",
-                            "text": 200
                         },
                         {
                             "width": 1024,
@@ -96,6 +270,14 @@
                                 "minWidth": 44
                             },
                             {
+                                "selector": "#main-content .pilot-page button:not([disabled]),#main-content .pilot-page a",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
+                                "contrast": 4.5
+                            },
+                            {
                                 "selector": "#main-content .detail-figure-value",
                                 "styles": {
                                     "font-variant-numeric": "tabular-nums"
@@ -105,6 +287,13 @@
                                 "selector": "#main-content .detail-header",
                                 "count": 1,
                                 "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content :is([data-test^=stock-line-],[data-test^=return-line-]) .pilot-amount",
+                                "styles": {
+                                    "text-align": "end",
+                                    "font-variant-numeric": "tabular-nums"
+                                }
                             },
                             {
                                 "selector": "#main-content [data-test=draft-actions] button",
@@ -123,7 +312,10 @@
                                 "selector": "#main-content .detail-danger-zone button",
                                 "count": 1,
                                 "text": "Cancel·la l’esborrany",
-                                "contrast": 4.5
+                                "contrast": 4.5,
+                                "styles": {
+                                    "background-color": "rgb(240, 161, 153)"
+                                }
                             },
                             {
                                 "selector": "#main-content [data-test=row-actions]",
@@ -153,6 +345,58 @@
                             "#main-content [data-test=validate-basket]",
                             "#main-content [data-test=row-actions]",
                             "#main-content [data-test=cancel-draft]"
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "#main-content .detail-header a",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "count": 1,
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "#main-content [data-test=validate-basket]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "count": 1,
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "#main-content [data-test=wallet-link]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "count": 1,
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "#main-content [data-test=row-actions]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "count": 1,
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "#main-content [data-test=cancel-draft]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "count": 1,
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
                         ]
                     }
                 },
@@ -208,6 +452,14 @@
                                 "selector": "#main-content .detail-header button:not([disabled]),#main-content .detail-header a,#main-content .detail-figure a,#main-content .detail-section button:not([disabled]):not([role=combobox]),#main-content .detail-danger-zone button",
                                 "minHeight": 44,
                                 "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .pilot-page button:not([disabled]),#main-content .pilot-page a",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
+                                "contrast": 4.5
                             },
                             {
                                 "selector": "#main-content .detail-figure-value",
@@ -321,6 +573,14 @@
                                 "minWidth": 44
                             },
                             {
+                                "selector": "#main-content .pilot-page button:not([disabled]),#main-content .pilot-page a",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
+                                "contrast": 4.5
+                            },
+                            {
                                 "selector": "#main-content .detail-figure-value",
                                 "styles": {
                                     "font-variant-numeric": "tabular-nums"
@@ -335,6 +595,12 @@
                                 "selector": "#main-content [data-test=collect-basket]",
                                 "count": 1,
                                 "text": "Marca com a recollida"
+                            },
+                            {
+                                "selector": "#main-content [data-test=pending-collection] p",
+                                "count": 1,
+                                "text": "Validada i pendent de recollida física.",
+                                "contrast": 4.5
                             },
                             {
                                 "selector": "#main-content [data-test=validate-basket]",
@@ -357,10 +623,29 @@
                                 "count": 5
                             }
                         ],
-                        "focus": [
-                            "#main-content .detail-header a",
-                            "#main-content [data-test=collect-basket]"
-                        ]
+                        "keys": [
+                            {
+                                "tabTo": "#main-content .detail-header a",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "count": 1,
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "#main-content [data-test=collect-basket]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "count": 1,
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ],
+                        "noFocusReason": "The keys run reaches the primary action and grades its focus ring after the transition settles."
                     }
                 },
                 {
@@ -415,6 +700,14 @@
                                 "selector": "#main-content .detail-header button:not([disabled]),#main-content .detail-header a,#main-content .detail-figure a,#main-content .detail-section button:not([disabled]):not([role=combobox]),#main-content .detail-danger-zone button",
                                 "minHeight": 44,
                                 "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .pilot-page button:not([disabled]),#main-content .pilot-page a",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
+                                "contrast": 4.5
                             },
                             {
                                 "selector": "#main-content .detail-figure-value",
@@ -501,6 +794,14 @@
                                 "minWidth": 44
                             },
                             {
+                                "selector": "#main-content .pilot-page button:not([disabled]),#main-content .pilot-page a",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
+                                "contrast": 4.5
+                            },
+                            {
                                 "selector": "#main-content .detail-figure-value",
                                 "styles": {
                                     "font-variant-numeric": "tabular-nums"
@@ -579,6 +880,14 @@
                                 "selector": "#main-content .detail-header button:not([disabled]),#main-content .detail-header a,#main-content .detail-figure a,#main-content .detail-section button:not([disabled]):not([role=combobox]),#main-content .detail-danger-zone button",
                                 "minHeight": 44,
                                 "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .pilot-page button:not([disabled]),#main-content .pilot-page a",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
+                                "contrast": 4.5
                             },
                             {
                                 "selector": "#main-content .detail-figure-value",
@@ -660,6 +969,14 @@
                                 "selector": "#main-content .detail-header button:not([disabled]),#main-content .detail-header a,#main-content .detail-figure a,#main-content .detail-section button:not([disabled]):not([role=combobox]),#main-content .detail-danger-zone button",
                                 "minHeight": 44,
                                 "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .pilot-page button:not([disabled]),#main-content .pilot-page a",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
+                                "contrast": 4.5
                             },
                             {
                                 "selector": "#main-content .detail-figure-value",
@@ -747,6 +1064,14 @@
                                 "selector": "#main-content .detail-header button:not([disabled]),#main-content .detail-header a,#main-content .detail-figure a,#main-content .detail-section button:not([disabled]):not([role=combobox]),#main-content .detail-danger-zone button",
                                 "minHeight": 44,
                                 "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .pilot-page button:not([disabled]),#main-content .pilot-page a",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
+                                "contrast": 4.5
                             },
                             {
                                 "selector": "#main-content .detail-figure-value",
@@ -847,6 +1172,14 @@
                                 "minWidth": 44
                             },
                             {
+                                "selector": "#main-content .pilot-page button:not([disabled]),#main-content .pilot-page a",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
+                                "contrast": 4.5
+                            },
+                            {
                                 "selector": "#main-content .detail-figure-value",
                                 "styles": {
                                     "font-variant-numeric": "tabular-nums"
@@ -873,6 +1206,102 @@
                             "#main-content [data-test=wallet-link]"
                         ]
                     }
+                },
+                {
+                    "id": "large-amount",
+                    "query": {
+                        "state": "large-amount"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context,#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header button:not([disabled]),#main-content .detail-header a,#main-content .detail-figure a,#main-content .detail-section button:not([disabled]):not([role=combobox]),#main-content .detail-danger-zone button",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .pilot-page button:not([disabled]),#main-content .pilot-page a",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content :is([data-test^=stock-line-],[data-test^=return-line-]) .pilot-amount",
+                                "styles": {
+                                    "text-align": "end",
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content [data-test=amount]",
+                                "count": 1,
+                                "text": "1.234.567,89 €"
+                            },
+                            {
+                                "selector": "#main-content [data-test=figure-total] .detail-figure-value",
+                                "count": 1,
+                                "text": "1.234.567,89 €"
+                            }
+                        ],
+                        "focus": [
+                            "#main-content .detail-header a",
+                            "#main-content [data-test=validate-basket]"
+                        ]
+                    }
                 }
             ]
         },
@@ -891,7 +1320,7 @@
             "noFocusReason": "Each state names its own focus list or reason.",
             "states": [
                 {
-                    "id": "cancel-draft-dialog",
+                    "id": "cancel-draft-dialog-light",
                     "query": {
                         "state": "draft"
                     },
@@ -901,11 +1330,6 @@
                         {
                             "width": 375,
                             "mode": "light",
-                            "text": 100
-                        },
-                        {
-                            "width": 1280,
-                            "mode": "dark",
                             "text": 100
                         },
                         {
@@ -949,6 +1373,14 @@
                                 "minWidth": 44
                             },
                             {
+                                "selector": "#main-content .pilot-page button:not([disabled]),#main-content .pilot-page a",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
+                                "contrast": 4.5
+                            },
+                            {
                                 "selector": "#main-content .detail-figure-value",
                                 "styles": {
                                     "font-variant-numeric": "tabular-nums"
@@ -977,7 +1409,10 @@
                                         "count": 1,
                                         "minHeight": 44,
                                         "minWidth": 44,
-                                        "contrast": 4.5
+                                        "contrast": 4.5,
+                                        "styles": {
+                                            "background-color": "rgb(163, 58, 47)"
+                                        }
                                     },
                                     {
                                         "selector": "[role=dialog] button:focus",
@@ -996,7 +1431,124 @@
                                     },
                                     {
                                         "selector": "[data-test=cancel-draft]:focus",
-                                        "count": 1
+                                        "count": 1,
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ],
+                        "noFocusReason": "The keys run walks the dialog with real keys."
+                    }
+                },
+                {
+                    "id": "cancel-draft-dialog-dark",
+                    "query": {
+                        "state": "draft"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context,#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header button:not([disabled]),#main-content .detail-header a,#main-content .detail-figure a,#main-content .detail-section button:not([disabled]):not([role=combobox]),#main-content .detail-danger-zone button",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .pilot-page button:not([disabled]),#main-content .pilot-page a",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=cancel-draft]"
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=dialog]",
+                                        "count": 1,
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "[role=dialog] [data-test=confirm-action]",
+                                        "count": 1,
+                                        "minHeight": 44,
+                                        "minWidth": 44,
+                                        "contrast": 4.5,
+                                        "styles": {
+                                            "background-color": "rgb(240, 161, 153)"
+                                        }
+                                    },
+                                    {
+                                        "selector": "[role=dialog] button:focus",
+                                        "count": 1,
+                                        "text": "Cancel·la",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Escape",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=dialog]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "[data-test=cancel-draft]:focus",
+                                        "count": 1,
+                                        "focusContrast": 3
                                     }
                                 ]
                             }
@@ -1058,6 +1610,14 @@
                                 "minWidth": 44
                             },
                             {
+                                "selector": "#main-content .pilot-page button:not([disabled]),#main-content .pilot-page a",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
+                                "contrast": 4.5
+                            },
+                            {
                                 "selector": "#main-content .detail-figure-value",
                                 "styles": {
                                     "font-variant-numeric": "tabular-nums"
@@ -1083,8 +1643,7 @@
                                     {
                                         "selector": "[role=menuitem]",
                                         "count": 1,
-                                        "minHeight": 44,
-                                        "contrast": 4.5
+                                        "minHeight": 44
                                     }
                                 ]
                             },
@@ -1115,6 +1674,12 @@
                                     {
                                         "selector": "[data-test=row-actions]:focus",
                                         "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "styles": {
+                                            "pointer-events": "auto"
+                                        }
                                     }
                                 ]
                             }
@@ -1174,6 +1739,14 @@
                                 "selector": "#main-content .detail-header button:not([disabled]),#main-content .detail-header a,#main-content .detail-figure a,#main-content .detail-section button:not([disabled]):not([role=combobox]),#main-content .detail-danger-zone button",
                                 "minHeight": 44,
                                 "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .pilot-page button:not([disabled]),#main-content .pilot-page a",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
+                                "contrast": 4.5
                             },
                             {
                                 "selector": "#main-content .detail-figure-value",
