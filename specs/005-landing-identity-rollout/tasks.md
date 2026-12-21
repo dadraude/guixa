@@ -8,6 +8,8 @@ IDs are local to 005 and start at T01; 001 items are cited as "001 T84". This do
 ticket publication and no Linear writes. Everything marked *unverified* was not run; this draft is from code reading
 of the plan and spec only (worktree `origin/main`).
 
+**Slice 8 (T52–T60): Accepted 2026-12-21; not mapped to Linear.** Drafted from the accepted slice 8 spec and plan (detail page pattern); see [Slice 8](#slice-8--detail-page-pattern-t52t60). It authorizes no implementation and no ticket publication.
+
 **Checkpoint C1 (T17–T23): approved (2026-11-19).** T23 (DRA-295) recorded the C1 acceptance and asked for visual approval (Q&A `history/2026-11-19T21-23-30.594Z-DRA-295-5b4045f8-9319-41c0-b8cc-a38da89b3c85.md`); the user approved the seven C1 pages and the received-total dialog in light and dark (Q&A `history/2026-11-19T22-22-49.544Z-DRA-295-18f726e1-6cd2-40fe-b0ff-b007f478fe5c.md`). C2 (T24) may start (S30).
 
 **Checkpoint C2 (T24–T30): approved (2026-11-22).** T30 (DRA-306) recorded the C2 acceptance and asked the user for visual approval of the nine C2 pages and their overlays in light and dark (Q&A `history/2026-11-20T18-10-46.715Z-DRA-306-0e4e1132-8fe4-4c97-a9fe-bdeeb42d8012.md`; multi-role case left open in Deviation `history/2026-11-20T18-07-42.179Z-DRA-306-680247b1-c5dc-4677-92e6-5fd01d7c1bbb.md`; variant-off decision in Deviation `history/2026-11-20T18-07-42.128Z-DRA-306-f00cf996-da33-4bfc-849f-3bdd7a509bd3.md`). The user approved C2 with no page or mode named for correction (Q&A `history/2026-11-22T22-08-22.798Z-DRA-306-f02f624c-0841-49ac-b6d5-e9e4806f03e6.md`). C3 (T31) may start (S30).
@@ -140,6 +142,15 @@ No Linear column: tickets are not published. "After" lists genuine prerequisites
 | T44 | <a id="t44"></a>[Promote the landing identity to the whole application](#t44-promote-the-landing-identity-to-the-whole-application) | R29 (promotion, inventory), R30; S29 | T40–T43; C1–C4 approved |
 | T45 | <a id="t45"></a>[Record checkpoint C5 closure and request feature acceptance](#t45-record-checkpoint-c5-closure-and-request-feature-acceptance) | R20, R27, R30 for C5; S27–S30 | T44 |
 | T51 | <a id="t51"></a>[Revalidate the 005 evidence on the current base](#t51-revalidate-the-005-evidence-on-the-current-base) | R9, R22, R28, R30; S22, S27, S28 | T45 |
+| T52 | <a id="t52"></a>[Show the reception detail with the page header, figure and section cards](#t52-show-the-reception-detail-with-the-page-header-figure-and-section-cards) | R31, R33, R35, R36, R37, R39 (reception part), R38 (containment of the new components); R32 item 5; S36 (reception, Receiver); S38 start | — |
+| T53 | <a id="t53"></a>[Confirm cancelling a draft and removing a line on the basket detail](#t53-confirm-cancelling-a-draft-and-removing-a-line-on-the-basket-detail) | R31, R33, R35, R36, R37, R39 (basket part) for `Finance/Baskets/Show`; R32 item 1 (Cancel draft, Remove line), item 6 (basket); S32 (cancel draft, remove line); S36 (basket) | T52 |
+| T54 | <a id="t54"></a>[Open the cycle dialogs from the cycle detail](#t54-open-the-cycle-dialogs-from-the-cycle-detail) | R31, R33, R35, R37, R39 (cycle prop and entry points) for `Manage/Cycles/Show`; R32 item 4, item 6 (cycle); S35; S38 (cycle) | T52 |
+| T55 | <a id="t55"></a>[Show the household detail with figures, tabs and a confirmed deactivation](#t55-show-the-household-detail-with-figures-tabs-and-a-confirmed-deactivation) | R31, R33, R35, R37 (complete for the four pages), R34 (household side), R39 (household part); R32 item 1 (Deactivate), items 6 and 7; S31, S32 (deactivate), S37 (household side); S38 | T52, T53 |
+| T56 | <a id="t56"></a>[Move the household member actions into the row menu](#t56-move-the-household-member-actions-into-the-row-menu) | R32 item 1 (Unlink), item 2; R36 (household rows, completes R36), R39 (row actions); S32 (unlink, last member), S33 | T55, T53 |
+| T57 | <a id="t57"></a>[Rename a household inline on its title](#t57-rename-a-household-inline-on-its-title) | R32 item 3; R39 (rename tests); S34 | T55 |
+| T58 | <a id="t58"></a>[Show the wallet statement tabs to a Manager](#t58-show-the-wallet-statement-tabs-to-a-manager) | R32 item 6 (statement), R34 (statement side, completes R34), R39 (statement tests); S37 (statement side, completes S37) | T55 |
+| T59 | <a id="t59"></a>[Show the slice 8 states in the demo seeder](#t59-show-the-slice-8-states-in-the-demo-seeder) | R39 (demo data); supports S31, S35, S36 | — |
+| T60 | <a id="t60"></a>[Record slice 8 acceptance and request visual approval](#t60-record-slice-8-acceptance-and-request-visual-approval) | R38 (evidence, approval request), R39 (closure); R31–R37 verified; S31–S38 confirmed | T52–T59 |
 
 **Current dependency frontier (nothing merged on this base): T01 and T02.** After T01 integrates: T03, T04, T07, T08
 (and T05/T06 once T03 integrates; confirmed hard dependency, Q&A 2026-11-13). T09 needs all of T02–T08.
@@ -148,6 +159,8 @@ No Linear column: tickets are not published. "After" lists genuine prerequisites
 After T10 integrates: T11, T12, T13, T14 (mutually independent). T16 needs all of T10–T15. Slice 2 tasks do not depend on
 slice 1 tasks being merged in code terms beyond the integrated base they start from (slice 1 T01–T09 are integrated and the
 visual approval of 2026-11-15 is logged); slice 1 outcomes they reuse are Deviations T03, T06 (D3 outcome), T07, T09.
+
+**Slice 8 dependency frontier (draft; nothing of slice 8 merged on this base): T52 and T59.** After T52 integrates: T53 and T54. T55 needs T52 and T53. After T55: T56 (also needs T53), T57 and T58. T60 needs T52–T59.
 
 Parallelism and hotspots (scheduling, not dependency edges): `resources/js/lib/pilotTheme.ts` (every task adds one
 or two array entries: serialize merges, rebase conflicts are mechanical); `resources/css/app.css` `.landing` block
@@ -1318,6 +1331,213 @@ PHP guards for C5: `tests/Feature/Dashboard/DashboardTest.php` (*path to confirm
 - **Acceptance record.** One result per item with the commit measured; nothing unmeasured is marked as passed. Demo seeder: no change.
 - **Status.** Measured at `957d28ac` (45 manifests) and `f5dc2f1d` (`rest-c5-landing-welcome`): results per item and what stays unmeasured in Deviation `history/2026-12-13T23-12-19.614Z-DRA-359-8d7b5acc-2336-4efb-ae83-99cfd6516ebc.md`, corrected by `history/2026-12-13T23-18-28.722Z-DRA-359-00379539-d649-4591-a42a-ddd0bc56e9b6.md`. `workflow.json` is left with stale stage pointers (user). `spec.md` status (spec-sync PR) and CI pending; nothing approved for the user.
 
+## Slice 8 — Detail page pattern (T52–T60)
+
+**Status: Accepted 2026-12-21; not mapped to Linear.** Drafted from the accepted [spec](spec.md) section "Slice 8 — Detail page pattern" (R31–R39, S31–S38; R33 amended 2026-12-21: zero figures show) and the [plan](plan.md) section of the same name (D29–D35, OQ-A to OQ-D, OQ-1, OQ-5 and OQ-6 resolved as recommended; "proposed slicing" T52–T60). This draft authorizes no implementation, no ticket publication and no Linear writes. Everything marked *unverified* was not run; this draft is code reading only (worktree `005-page-pattern`).
+
+**Architecture and safe sequence.** Nothing renders a page header with status, a figure strip, a section card or a «More» menu today. T52 is the tracer: `Receptions/Show` needs all of them and no destructive confirmation (primary action by state, Reopen in «More», one figure, product cards), and it creates the fixture family. T53 adds the destructive pieces (row menu, danger zone, confirm dialog) on the basket page. T54 (cycle, one backend prop) and T55 (household) reuse T52; T56 to T58 widen the household path. T59 (seeder) is independent; T60 closes. No feature flag: each page task is safe on its own, and the way back is reverting that page's change. The pattern changes behaviour on purpose (R32 lists every change); everything else stays under R10 and R25.
+
+**Common rules for T52–T60** (the Execution and evidence contract above applies, with these differences).
+
+- Slice 8 lifts, for its four pages and the Manager view of `Wallet/Statement` only, the no-new-component, no-new-copy and no-markup-change rules. All new CSS is keyed on new `detail-*` classes under the landing scope in `resources/css/app.css` (sub-block `/* 005 Tnn … */` per task); no rule is added to `pilot-manager-page`, `pilot-layout-*` or `Heading`. New components live in `resources/js/components/detail/` (D35), each with a `.spec.ts`.
+- Shared components used outside Scope (`StockLines`, `ReturnLines`, `WeeklyLines`, `AmountAdjustments`, `BasketCollectionHistory`, `Heading`) change only through opt-in props that default to `false`. Every task that touches shared markup or CSS runs the leak probe before and after on the integrated base: `Member/Baskets/Show`, one `Heading` page (`Manage/Households/Index`), and `Wallet/Statement` as Finance-only and as a member; computed values and markup must be equal.
+- Measurement first (`AGENTS.md`): DOM, `getComputedStyle`, `getBoundingClientRect` and `measure.mjs`; explicit `cases`, run bound to a base SHA in an ignored `.atl/<task>/visual`. Every page task asserts, for its page, in light and dark at 375 and 1280 px and at 1024 px and 200% text for the header, figures, danger zone and tabs compositions: `.reference-style.landing` count 1; one `h1:not(.sr-only)`; contrast of H1, status, context, figure values and attention text, buttons, menu items and dialog text (R5); `minWidth` and `minHeight` of 44 px on every control including the pencil, ⋯ and «More» (R6); `tabular-nums` on figure values and amounts; text, not colour alone, for every state and attention (R9); no `background-image` in `#main-content`; no horizontal overflow; real-Tab focus order (header, figure links, tabs, cards, danger zone last) and visible focus ring; the carrier class on the root of each portalled menu and dialog.
+- Existing page manifests that name the page (`rest-c1-landing-baskets|receptions`, `rest-c2-landing-cycles|households`, `rest-c3-landing-wallet|conditions|overlays|shell` `.visual.json`) assert the old structure; the page task re-points or retires only the cases that name its page, citing `run.mjs plan` output (*unverified which cases break*). The slice 1 and 2 manifests re-run only if `ui/*` or shared `app.css` rules change (R30; not expected).
+- Every new literal translation key gets a Catalan value in `lang/ca.json` in the task that introduces it; `resources/js/translation-coverage.spec.ts` is the gate. The wayfinder `actions/**` files are generated, not tracked: frontend tasks run the generator first (*unverified how the task environment does it*).
+- PHP is touched only by T54 (`CycleController::show`) and T59 (seeder). Every other task states "no PHP behaviour changed" and runs the PHP guards of its page unchanged. Moved actions keep their routes: a direct POST that worked before works the same (S38); add one POST assertion per moved action only if a gap is found (*unverified*).
+- Demo seeder: see T59. Every other task's handoff states "Demo seeder: see T59" and does not edit `DemoSeeder.php` (hotspot).
+- Hotspots (scheduling, not edges): `resources/css/app.css`, `lang/ca.json`, `resources/js/fixtures/detail-pattern-landing-visual.ts` (T52 creates; later tasks add only their states and their own manifest), `components/detail/*` (each component is created by exactly one task, see below). Rebase conflicts are mechanical.
+- Acceptance record per task as above: each allocated `R#`/`S#`, observable scenario, assertion and result, reviewed commit, verdict, named remainder owner. A partial allocation says what stays pending. Component ownership: T52 `DetailPageHeader`, `KeyFigures`, `SectionCard`; T53 `RowActionsMenu`, `DangerZone`, `ConfirmActionDialog`, `useConfirmedAction`; T55 `PageTabs`.
+
+### T52 Show the reception detail with the page header, figure and section cards
+
+- **Outcome.** `Receptions/Show` opens with a page header (breadcrumb, the only H1, Validated or Distributed status, context line, at most one primary action by state, «More» holding Reopen reception), a «n of m products balanced» figure and one section card per product. Tracer of slice 8: creates the shared header, figure strip and section card, and the fixture family.
+- **Requirements/scenarios.** R31, R33, R35, R36, R37, R39 (reception part), R38 (containment of the new components), R32 item 5 (Reopen to «More», primary by state); S36 (reception and Receiver); S38 start. Partial allocations, all completed at T55 unless noted: R31/R33/R35/R37 are owned here only for the reception (remainders T53, T54, T55); R36 here is "reception has no row menu, the allocation quantity form is the visible action" (remainder T53, T56); R38 here is the new components' containment (remainder T53, T55, T58; approval request T60); R39 here is the reception tests (remainder per page task, T59, T60).
+- **Plan sections.** R31, R37; R33; R35 (primary by state); Reception; R38; Test plan (reception row); Visual evidence plan (T52 checkpoint); D35.
+- **Files/surfaces reserved.** `resources/js/components/detail/DetailPageHeader.vue`, `resources/js/components/detail/DetailPageHeader.spec.ts`, `resources/js/components/detail/KeyFigures.vue`, `resources/js/components/detail/KeyFigures.spec.ts`, `resources/js/components/detail/SectionCard.vue`, `resources/js/components/detail/SectionCard.spec.ts`, `resources/js/pages/Receptions/Show.vue`, `resources/js/pages/Receptions/Show.spec.ts`, `resources/css/app.css` (`/* 005 T52 … */`), `lang/ca.json`, `resources/js/fixtures/detail-pattern-landing.html`, `resources/js/fixtures/detail-pattern-landing-visual.ts`, `resources/js/fixtures/detail-pattern-landing-shared.visual.json`, `resources/js/fixtures/detail-pattern-landing-reception.visual.json`, `resources/js/fixtures/rest-c1-landing-receptions.visual.json` (re-point only the cases that name the old structure).
+- **Dependencies.** None: the slice starts on the integrated base (T44, T51 integrated; global landing look).
+- **Done when.**
+  - Reception not validated: `[data-test=distribution]` holds exactly one primary «Validate reception»; before the change the same state shows two buttons (count recorded first). Validated and unbalanced: «Mark as distributed» is the primary, disabled, with the existing hint text in `aria-describedby` (S36). Distributed: no primary, «Reopen reception» only in «More», and only while `can.reopen` (R35). Receiver (both flags false): no primary, «More» absent, per-product forms still work.
+  - `KeyFigures`: a `null` value is omitted; a zero is shown (0 of 0 is omitted only because the reception has no products); attention is text («Not balanced») when balanced is below total; at most three figures; `DetailPageHeader` renders «More» only when it has items and holds at most one element in `#primary`.
+  - Each product is a `SectionCard` (H2 = product name, badges in `#meta`, product-level warnings stay at product level); the nothing-ordered notice renders under the header with today's copy; one H1; landmarks named.
+  - `Receptions/Show.spec.ts` rewritten for the new place (validate, distribute disabled while unbalanced, reopen in «More», Receiver has no primary) without relaxing the behaviour asserted; `translation-coverage.spec.ts` green.
+  - Leak probe equal before and after; shared measurement assertions of the common rules pass for the reception states (unvalidated unbalanced, validated unbalanced, validated balanced, distributed, Receiver, nothing ordered).
+  - `tests/Feature/Ordering/ReceptionPageTest.php` and `RolePermissionMatrixTest.php` pass unchanged.
+- **First checkpoint.** Failing `Receptions/Show.spec.ts` case "one primary for an unvalidated reception", then the measured button count at 375 px (before 2, after 1 plus the reason text).
+- **Size.** Large, ~450–650 authored lines (three components with specs, one page, CSS, fixture family; *estimate uncertain*). Named split if the first checkpoint shows more than 400 lines: fixture family and `Receptions/Show` stay here; further split would take the next free ID (T61), never renumber. Safe intermediate behaviour: the page is usable at every step.
+- **Limits.** No row menu, no confirmation dialog, no tabs (T53, T55). No change to `AllocationRow`, `ReceivedTotalForm` or their forms. No PHP. Demo seeder: see T59.
+- **Acceptance record.** R31/R33/R35/R37 reception part, R32 item 5, R36 reception part, S36 reception and Receiver; remainders T53, T54, T55, T56, T60.
+
+### T53 Confirm cancelling a draft and removing a line on the basket detail
+
+- **Outcome.** `Finance/Baskets/Show` follows the page pattern (status, context, state notices, primary Validate basket or Mark collected, three figures, section cards), «Cancel draft» sits only in the danger zone behind a confirmation, and removing a stock or return line goes through the row menu and a confirmation. Creates the row menu, danger zone and confirm dialog.
+- **Requirements/scenarios.** R31, R33, R35, R36, R37, R39 (basket part), R32 item 1 (Cancel draft, Remove stock or return line) and item 6 (basket links); S32 (cancel draft, remove line), S36 (draft, collected, cancelled basket). Partial allocations: R31/R33/R35/R37 for the basket (remainders T54, T55); R36 here is the row-menu component and its keyboard behaviour plus the basket rows (remainder T56, member rows); R32 item 1 here is two of four actions (Deactivate T55, Unlink T56); S32 here is two of four actions (remainders T55, T56); R38 containment of `RowActionsMenu`, `DangerZone`, `ConfirmActionDialog` and the line components' opt-in props (remainder T55, T58, T60).
+- **Plan sections.** Basket; R35 (confirm contract), D29, D30, D32, D34; R37; R36; Test plan (basket row, `StockLines`/`ReturnLines` rows); Risks (confirmation bug, focus loss).
+- **Files/surfaces reserved.** `resources/js/components/detail/RowActionsMenu.vue`, `resources/js/components/detail/RowActionsMenu.spec.ts`, `resources/js/components/detail/DangerZone.vue`, `resources/js/components/detail/DangerZone.spec.ts`, `resources/js/components/detail/ConfirmActionDialog.vue`, `resources/js/components/detail/ConfirmActionDialog.spec.ts`, `resources/js/composables/useConfirmedAction.ts`, `resources/js/composables/useConfirmedAction.spec.ts`, `resources/js/pages/Finance/Baskets/Show.vue`, `resources/js/pages/Finance/Baskets/Show.spec.ts`, `resources/js/components/pickup/StockLines.vue`, `resources/js/components/pickup/StockLines.spec.ts`, `resources/js/components/pickup/ReturnLines.vue`, `resources/js/components/pickup/ReturnLines.spec.ts`, `resources/js/components/baskets/WeeklyLines.vue`, `resources/js/components/baskets/AmountAdjustments.vue`, `resources/js/components/baskets/BasketCollectionHistory.vue` (opt-in `embedded` only; their specs), `resources/css/app.css` (`/* 005 T53 … */`), `lang/ca.json`, `resources/js/fixtures/detail-pattern-landing-visual.ts` (basket states), `resources/js/fixtures/detail-pattern-landing-basket.visual.json`, `resources/js/fixtures/rest-c1-landing-baskets.visual.json` (re-point).
+- **Dependencies.** T52: the page header, figure strip and section card the basket page is built from.
+- **Done when.**
+  - Draft with contents: «Validate basket» primary; «Cancel draft» only in the danger zone; empty draft: Validate disabled with «Add contents to validate» in text linked by `aria-describedby`; validated: «Mark collected» primary and the pending sentence; collected, cancelled, reversed: no primary and no danger zone (S36).
+  - Confirm contract (`ConfirmActionDialog`, asserted on the router mock call count): Cancel, Escape, overlay click and `×` send nothing and focus returns to the opener; confirm sends exactly once and the button disables while `processing`; the destructive button is second in DOM order and initial focus is on Cancel; the dialog names the item and states the consequence (S32). Same for Remove line with its consequence text.
+  - `RowActionsMenu` (accessible name «More actions for :name»): Enter, Space and ArrowDown open it, arrows move, Escape closes and focus returns to the trigger; after a menu item opens the dialog and Cancel is pressed `document.body.style.pointerEvents` is not `none` and focus is on the trigger (D32); when the confirmed removal deletes the row, focus goes to the card heading (D30); renders nothing when `items` is empty.
+  - The figures show effective total, current balance (link to the household wallet statement, `data-test="wallet-link"`) and projected balance (omitted when null; «Below zero» text when negative); zero shows; amounts equal to the cent; the «Balance» card keeps «Containers to return» (OQ-B); the breadcrumb replaces «All baskets» (R32 item 6).
+  - The line components and the three panels render byte-identical markup without the opt-in props (specs unchanged for the default); the leak probe on `Member/Baskets/Show` is equal before and after; `Show.spec.ts` rewritten (`basket-balance` assertions now on the figures, cancellation behind the confirm) without relaxing behaviour.
+  - `tests/Feature/Sales/BasketPagesTest.php`, `WeeklyBasketPagesTest.php` and `RolePermissionMatrixTest.php` pass unchanged; the basket states of the Visual evidence plan (draft empty, draft with contents, validated, collected, cancelled, reversed, late weekly, long household name, negative projected balance) pass the common measurements; the four confirm and menu overlays pass a keyboard run.
+- **First checkpoint.** Failing spec "Cancel in the confirmation sends no request and returns focus to «Cancel draft»", then the same asserted in the fixture with `getComputedStyle` of the destructive button (not primary) and `document.activeElement`.
+- **Size.** Large, ~550–800 authored lines (four new components with specs, one page, five shared components with opt-in props; *estimate uncertain*). Named split if measured above the prompt after the first checkpoint: `RowActionsMenu`, the `rowMenu` props and Remove line become a follow-up taking the next free ID (T61) that T56 would then also wait for (the registry "After" of T56 is updated in the same change); the danger zone, confirm dialog, Cancel draft and page pattern stay here.
+- **Limits.** No household pages, no tabs. Weekly lines keep `DeliveredForm` as their visible action and take no menu. No change to routes, requests or the line components' default markup. No PHP. Demo seeder: see T59.
+- **Acceptance record.** R31/R33/R35/R37 basket part, R36 component and basket rows, R32 item 1 (two of four), item 6 basket, S32 (two of four actions), S36 basket; remainders T54, T55, T56, T60.
+
+### T54 Open the cycle dialogs from the cycle detail
+
+- **Outcome.** `Manage/Cycles/Show` follows the page pattern and gains «Manage cycle» in the header and «Manage» on each producer card, both opening the existing `CycleManageDialog`; the page receives the cycle data the list sends for that cycle.
+- **Requirements/scenarios.** R31, R32 item 4 and item 6 (pending-collections figure), R33, R35, R37, R39 (cycle prop and entry points); S35; S38 (cycle). Partial allocations: R31/R33/R35/R37 for the cycle (remainder T55); R32 item 6 here is the cycle part (T53, T55, T58 own the others).
+- **Plan sections.** Cycle; Finding 1; D31, D33; OQ-5; R33; Test plan (cycle rows, Pest); Risks (`GetCycle` reused by mistake).
+- **Files/surfaces reserved.** `app/Http/Controllers/Manage/CycleController.php` (`show` gains `ListCycles`, the `cycle` prop, 404 for a missing id), `tests/Feature/Ordering/CycleSummaryPageTest.php`, `resources/js/pages/Manage/Cycles/Show.vue`, `resources/js/pages/Manage/Cycles/Show.spec.ts`, `resources/css/app.css` (`/* 005 T54 … */`), `lang/ca.json`, `resources/js/fixtures/detail-pattern-landing-visual.ts` (cycle states), `resources/js/fixtures/detail-pattern-landing-cycle.visual.json`, `resources/js/fixtures/rest-c2-landing-cycles.visual.json` (re-point cases that name `Manage/Cycles/Show`).
+- **Dependencies.** T52: the page header, figure strip and section card; nothing from T53 (no destructive confirmation here).
+- **Done when.**
+  - Pest: the `show` response carries `cycle` equal to the entry the index response holds for the same cycle, for an open, a closed and a cancelled cycle, with `participants.*.canSendManually` true for a manually sendable producer (the case `GetCycle` would fail); unknown cycle still 404; a non-manager still 403.
+  - Open cycle: «Manage cycle» primary opens the cycle-level `CycleManageDialog` (Cancel cycle as in the list); a producer card's «Manage» opens it for that producer with Send order and Close now as in the list; Escape sends nothing and focus returns to the opener (S35).
+  - Closed or cancelled cycle: neither entry point renders; header says Closed or Cancelled; a cancelled cycle shows its notice and no figures; after Cancel cycle or Close now the page reloads without the opener and focus falls on the H1 (D30 fallback), asserted as `document.activeElement`.
+  - Figures: «Producers with orders», «Containers to collect» (zero shows) and «Pending collections» with the link `pendingCollections.href` only above zero; a producer with orders that no longer participates has a card and no «Manage»; a participating producer with no orders has no card (OQ-5, kept).
+  - `Show.spec.ts` mounts with the new `cycle` prop and keeps the container-balance assertion; `container-household-*` hooks kept.
+  - The cycle list page and its spec unchanged (diff empty); `RolePermissionMatrixTest.php` unchanged; shared measurements pass for open with participants, closed, cancelled, nobody ordered, zero pending collections; `CycleManageDialog` keyboard run from both entry points.
+- **First checkpoint.** Failing Pest parity test (row equality with the index entry and `canSendManually` true), then the rendered `cycle` prop on `Show`.
+- **Size.** Medium, ~250–400 authored lines (*estimate uncertain*); one controller edit, one page, tests. **Changed contract.** One new prop, `cycle` (`App.Http.CycleRow`, already generated); no new route, query class or TypeScript type.
+- **Limits.** No refactor of the cycle list page, no shared composable (D33), no change inside the cycle manage dialog (both are read, not edited). Authorization unchanged. Demo seeder: see T59.
+- **Acceptance record.** R31/R33/R35/R37 cycle part, R32 item 4 (complete), item 6 cycle part, S35 (complete), S38 cycle; remainders T55, T60.
+
+### T55 Show the household detail with figures, tabs and a confirmed deactivation
+
+- **Outcome.** `Manage/Households/Show` follows the full pattern: header (name, Active or Inactive, context line, primary Invite member or Reactivate household), three figures, Household · Wallet tabs, Members and Add a member cards, and a danger zone holding Deactivate household behind a confirmation. Creates `PageTabs`. Completes R31, R33, R35 and R37 for all four pages.
+- **Requirements/scenarios.** R31, R32 item 1 (Deactivate household), item 6 (Wallet tab and breadcrumb), item 7 (Invite member), R33, R34 (household side), R35, R37, R39 (household part); S31, S32 (deactivate), S37 (household to wallet); S38. Partial allocations: R34 and S37 here are the household side (statement side T58); R32 item 1 here is Deactivate (Unlink T56, others T53); S32 here is deactivate (unlink T56, others T53). R31, R33, R35 and R37 are complete for the four pages with this task (reception T52, basket T53, cycle T54).
+- **Plan sections.** Household; R34; R35; R32 table; D29, D30; OQ-C, OQ-6; Test plan (household row); finding 3.
+- **Files/surfaces reserved.** `resources/js/components/detail/PageTabs.vue`, `resources/js/components/detail/PageTabs.spec.ts`, `resources/js/pages/Manage/Households/Show.vue`, `resources/js/pages/Manage/Households/Show.spec.ts`, `resources/css/app.css` (`/* 005 T55 … */`), `lang/ca.json`, `resources/js/fixtures/detail-pattern-landing-visual.ts` (household states), `resources/js/fixtures/detail-pattern-landing-household.visual.json`, `resources/js/fixtures/rest-c2-landing-households.visual.json` (re-point).
+- **Dependencies.** T52: header, figure strip and section card. T53: `DangerZone`, `ConfirmActionDialog` and `useConfirmedAction`, which the deactivation uses.
+- **Done when.**
+  - S31: «Can Puig» active with balance 42.50 €, one open basket and one expired invitation shows header «Active» and context line, figures 42,50 €, 1 and «0 pending, 1 expired» (attention in text), and Members as a separate card with its count; the invitations figure is omitted when pending and expired are both 0; zero balance and zero open baskets show.
+  - Primary: active shows «Invite member», which moves focus to `#member-name` and scrolls it into view; inactive shows «Reactivate household» (a `Form` on `HouseholdController.reactivate.form`); «More» absent; the inactive notice under the header keeps today's copy (OQ-C); «Add a member» stays for both states.
+  - Danger zone only while active: today's sentence, `SettlementDetails` and «Deactivate household» together (S22 holds), destructive not primary; Cancel sends nothing and returns focus to the button; confirm sends one request with the verb and URL the generated form object gives (*unverified generated method*), the household is deactivated with today's effects and the danger zone disappears (S32).
+  - Tabs: «Household» current (`aria-current="page"`) · «Wallet» to `HouseholdWalletController.show`; the two loose links and «Back to households» are gone, replaced by the breadcrumb (S37 household side).
+  - `Show.spec.ts` rewritten (the move select stays in the member rows until T56, so this task rewrites only the deactivation, reactivation and header cases); `PageTabs.spec.ts`: links only, one `aria-current`.
+  - `tests/Feature/Membership/HouseholdPagesTest.php` and `RolePermissionMatrixTest.php` unchanged; shared measurements pass for active with expired invitation, active with active members only, inactive, one member, long names; leak probe equal.
+- **First checkpoint.** Failing spec "Cancel in the deactivation dialog sends nothing and focus returns to the button", then the S31 header and figure text read from the fixture DOM.
+- **Size.** Large, ~450–700 authored lines (*estimate uncertain*). Named split: `PageTabs` and the Wallet tab move to their own task only if the first checkpoint shows the page change above the prompt (next free ID T61, T58 then waits for it).
+- **Limits.** Member rows keep today's controls (Move, Change email, Unlink, Resend) until T56; rename form stays until T57; no statement change (T58). No PHP. Demo seeder: see T59.
+- **Acceptance record.** R31, R33, R35, R37 complete for the four pages; R34 and S37 household side; R32 item 1 (Deactivate), items 6 and 7; S31, S32 deactivate; remainders T56, T57, T58, T60.
+
+### T56 Move the household member actions into the row menu
+
+- **Outcome.** Each household member row shows its data, its status label and at most one visible action («Resend invitation» while the invitation is pending or expired, with the expiry warning inside the row); Move, Change email and Unlink are in the row menu, Move and Change email in dialogs holding today's forms, Unlink behind a confirmation.
+- **Requirements/scenarios.** R32 item 1 (Unlink), R32 item 2, R36, R39 (row actions, row menu keyboard behaviour); S32 (unlink, last member), S33. Partial allocations: R36 here is the household rows (reception T52, basket and the menu component T53); R32 item 1 and S32 close here with Unlink; S33 is complete here.
+- **Plan sections.** Household (member rows); R36; D29, D30, D32; OQ-6; Test plan (S32 per action, new dialog specs).
+- **Files/surfaces reserved.** `resources/js/pages/Manage/Households/Show.vue`, `resources/js/pages/Manage/Households/Show.spec.ts`, `resources/js/pages/Manage/Households/MemberMoveDialog.vue`, `resources/js/pages/Manage/Households/MemberMoveDialog.spec.ts`, `resources/js/pages/Manage/Households/MemberChangeEmailDialog.vue`, `resources/js/pages/Manage/Households/MemberChangeEmailDialog.spec.ts`, `resources/css/app.css` (`/* 005 T56 … */`), `lang/ca.json`, `resources/js/fixtures/detail-pattern-landing-visual.ts` (rows, menu and dialog states), `resources/js/fixtures/detail-pattern-landing-household.visual.json`, `resources/js/fixtures/rest-c2-landing-households.visual.json` (re-point).
+- **Dependencies.** T55: the household page structure and its Members card. T53: `RowActionsMenu`, `ConfirmActionDialog` and `useConfirmedAction`.
+- **Done when.**
+  - S33: a member with an expired invitation shows «Resend invitation» and the expiry text inside the row, and a menu offering Move (only when `otherHouseholds.length > 0`), Change email and Unlink; an active member shows no visible button and a menu with Move and Unlink, not Change email; a one-household list has no Move. Tab to the menu button, Enter opens, arrows move, Escape closes and focus returns to the button (asserted as `document.activeElement`).
+  - Move and Change email dialogs hold today's `Form`, fields, labels and errors unchanged, close on success and send nothing on Escape; no extra confirmation.
+  - Unlink: dialog names the member and states the consequence; the last-member variant when `household.members.length === 1` says the household is deactivated too; Cancel sends nothing and focus returns to the menu button, confirm sends one request; when the row disappears focus goes to the Members heading (D30).
+  - `Show.spec.ts` move-select cases rewritten to the dialog without relaxing behaviour; `HouseholdPagesTest.php`, `RolePermissionMatrixTest.php` unchanged; shared measurements pass for the member states, the open menu and the three dialogs.
+- **First checkpoint.** Failing spec "Escape on an open row menu closes it and focus returns to its button" on the household page, then the same in the fixture.
+- **Size.** Medium, ~350–500 authored lines (*estimate uncertain*).
+- **Limits.** No change to the controllers, forms or fields; no new row actions; stale-list last-member text stays advisory (OQ-6). No PHP. Demo seeder: see T59.
+- **Acceptance record.** R32 items 1 (complete with T53, T55) and 2; R36 household part (R36 complete with T52, T53); S32 complete, S33 complete; remainders T57, T60.
+
+### T57 Rename a household inline on its title
+
+- **Outcome.** A pencil button next to the household H1 turns the title into a labelled field with Save and Cancel, with today's validation and errors; the standalone rename form is gone.
+- **Requirements/scenarios.** R32 item 3, R39 (rename tests); S34.
+- **Plan sections.** Household (inline rename); R32 table; Test plan (`HouseholdRename.spec.ts`); Risks (H1 hidden, two entry points).
+- **Files/surfaces reserved.** `resources/js/pages/Manage/Households/HouseholdRename.vue`, `resources/js/pages/Manage/Households/HouseholdRename.spec.ts`, `resources/js/pages/Manage/Households/Show.vue`, `resources/js/pages/Manage/Households/Show.spec.ts`, `resources/css/app.css` (`/* 005 T57 … */`), `lang/ca.json`, `resources/js/fixtures/detail-pattern-landing-visual.ts` (rename states), `resources/js/fixtures/detail-pattern-landing-household.visual.json`.
+- **Dependencies.** T55: the header `#title-action` slot and the household page.
+- **Done when.**
+  - Pencil (accessible name «Rename :household») meets 44 px; pressing it shows the field labelled «Name» with Save and Cancel; the H1 stays in the DOM as `sr-only` so one `h1` and the page title hold.
+  - Save with a new name sends the request of `HouseholdController.update.form`, the title shows the new name and focus is on the pencil; a validation error (`errors.name`, `errors.domain`) keeps edit mode and shows today's text (S34).
+  - Escape and Cancel restore the title, send no request and put focus on the pencil.
+  - The loose rename form is no longer on the page; `HouseholdPagesTest.php` unchanged; shared measurements pass for the editing and error states.
+- **First checkpoint.** Failing spec "Escape restores the title with no request and focus on the pencil".
+- **Size.** Small, ~120–220 authored lines (*estimate uncertain*).
+- **Limits.** No change to `HouseholdController::update` or its validation; rename is not offered on any other page. No PHP. Demo seeder: see T59.
+- **Acceptance record.** R32 item 3 and S34 complete; remainder T60.
+
+### T58 Show the wallet statement tabs to a Manager
+
+- **Outcome.** `Wallet/Statement` shows Household · Wallet tabs to an account that holds Manager, with Wallet current, in place of the «Back to :household» link; a Finance-only account and household members see the page unchanged.
+- **Requirements/scenarios.** R32 item 6 (statement), R34 (statement side), R39 (statement tests); S37 (statement side). Partial allocations: R34 and S37 household side closed at T55; R34 and S37 complete here.
+- **Plan sections.** Wallet statement tabs; R34; Test plan (`Statement.spec.ts`, `WalletPagesTest.php`).
+- **Files/surfaces reserved.** `resources/js/pages/Wallet/Statement.vue`, `resources/js/pages/Wallet/Statement.spec.ts`, `resources/css/app.css` (`/* 005 T58 … */`), `lang/ca.json`, `resources/js/fixtures/detail-pattern-landing-visual.ts` (statement states), `resources/js/fixtures/detail-pattern-landing-statement.visual.json`, `resources/js/fixtures/rest-c3-landing-wallet.visual.json` (re-point cases that name the household link), `resources/js/fixtures/rest-c3-landing-conditions.ts` (only if it names the link; *unverified*).
+- **Dependencies.** T55: `PageTabs` and the household page the Wallet tab leads back to.
+- **Done when.**
+  - `PageTabs` renders only when `household && householdReturnHref` (the condition of today's link); the Household tab goes to `householdReturnHref`, the Wallet tab is current; the «Back to :household» link is gone (S37).
+  - A Finance-only account and a member get no tabs and identical markup to before (`Statement.spec.ts` cases at `:200` rewritten only for the Manager); the statement keeps its own `Heading`.
+  - Leak probe: the statement as Finance-only and as a member is equal before and after; amounts and running balance equal to the cent; shared measurements pass for Manager, Finance-only and member.
+  - `tests/Feature/Wallet/WalletPagesTest.php` unchanged (`householdReturnHref` present for Manager, missing for Finance-only).
+- **First checkpoint.** Failing `Statement.spec.ts` case "Manager sees the tabs with Wallet current; Finance sees none".
+- **Size.** Small, ~100–200 authored lines (*estimate uncertain*).
+- **Limits.** The statement does not get the page header, figures or cards; no PHP change (`householdReturnHref` already exists). Demo seeder: see T59.
+- **Acceptance record.** R32 item 6 complete with T53, T54, T55; R34 and S37 complete; remainder T60.
+
+### T59 Show the slice 8 states in the demo seeder
+
+- **Outcome.** The demo shows an expired invitation, a cancelled basket, a cancelled cycle and an unbalanced reception, next to the states it already shows.
+- **Requirements/scenarios.** R39 (demo data); supports S31, S35, S36. Remainder: none.
+- **Plan sections.** Seeder decision, slice 8 (four of nine states); AGENTS.md "Demo seeder".
+- **Files/surfaces reserved.** `database/seeders/DemoSeeder.php`, `tests/Feature/Database/DemoSeederTest.php`.
+- **Dependencies.** None: independent of every UI task; the seeder uses existing use cases.
+- **Done when.**
+  - Read first: the handoff records, per R39 state, whether it is already seeded. Plan evidence (unverified): inactive household, draft, validated and collected baskets, distributed reception and an open cycle with pending collections are present; if the unbalanced reception or the pending-collection cycle is already seeded, say so and add nothing.
+  - One failing assertion per missing state, then seeding: a member with a pending invitation sent past its TTL (through `Account::inviteMember` and `AccountRepository::save`, `invitationSentAt` moved back; column and TTL *unverified*); one extra draft cancelled through `CancelDraftBasket`; one extra cycle created after the existing ones and cancelled through `CancelCycle`; one received total off by one unit for a producer of a cycle that stays unvalidated, through `SetReceivedTotal`.
+  - New rows are created after the cycles so the dashboard and existing counts do not move; the whole `DemoSeederTest.php` green under `PGTZ=UTC`, seeding twice is idempotent.
+- **First checkpoint.** The read of the seeder against the nine R39 states, recorded as text.
+- **Size.** Small to medium, 60–180 authored lines (PHP-only exception; *estimate uncertain*).
+- **Limits.** No new use case, migration or domain change; existing assertions (counts, role path lists) unchanged except where a new row legitimately adds to them, each such change named.
+- **Acceptance record.** R39 demo-data part with the read and the assertions; supports S31, S35, S36.
+
+### T60 Record slice 8 acceptance and request visual approval
+
+- **Outcome.** One acceptance record maps R31–R39 and S31–S38 to task, evidence, verdict and remainder, and the user has been asked for visual approval of the four pages, the Manager view of `Wallet/Statement`, the new dialogs and the menus in light and dark; this slice reopens the C1, C2 and C3 approvals for these pages only.
+- **Requirements/scenarios.** R38 (evidence and approval request), R39 (closure), R31–R37 verified as measured text, R30 re-run if shared CSS changed; S31–S38 confirmed.
+- **Plan sections.** R38; Visual evidence plan, slice 8; Test plan; Seeder decision.
+- **Files/surfaces reserved.** History entries only (Q&A for the approval request, Deviations or Changes if any), `specs/005-landing-identity-rollout/tasks.md` (status). No code unless a correction is found.
+- **Dependencies.** T52–T59 integrated: every page and the seeder must be on the base the evidence is measured on.
+- **Done when.**
+  - All `detail-pattern-landing-*` manifests run on one fixed integrated base SHA, plus the leak controls (`Member/Baskets/Show`, a `Heading` page, `Wallet/Statement` Finance-only and member); the slice 1 and 2 manifests re-run only if `ui/*` or shared `app.css` rules changed (R30).
+  - Per page and per overlay R5–R9 as measured text; full Vitest suite (including `translation-coverage.spec.ts`), the PHP guards named in T52–T58 and `DemoSeederTest.php` green; no screenshot unless a failure is unexplained.
+  - Coverage table of this section filled with evidence and verdict per row; approval requested, logged only after the user's decision; until then "awaiting approval".
+- **First checkpoint.** Run the shared and per-page manifests on the integrated base SHA.
+- **Size.** Documentation and evidence only; large in evidence volume.
+- **Limits.** Does not approve on the user's behalf; no code change; other pages' approvals stand.
+- **Acceptance record.** The closing record of slice 8; verdict "pending approval"; remainder owner: the user's decision.
+
+### Coverage of slice 8 (every requirement and scenario has an owner)
+
+| Item | Owning task(s); partial allocations say what each completes |
+| --- | --- |
+| R31 page structure | T52 reception, T53 basket, T54 cycle, T55 household (completes the four pages) |
+| R32 item 1 confirmations | T53 Cancel draft and Remove line, T55 Deactivate household, T56 Unlink (complete) |
+| R32 item 2 member row menu | T56 |
+| R32 item 3 inline rename | T57 |
+| R32 item 4 cycle prop and entry points | T54 |
+| R32 item 5 reception Reopen and primary | T52 |
+| R32 item 6 links to tabs, breadcrumbs, figure links | T53 basket, T54 cycle, T55 household, T58 statement (complete) |
+| R32 item 7 Invite member | T55 |
+| R33 figures | T52 (`KeyFigures`, reception), T53 basket, T54 cycle, T55 household (complete) |
+| R34 tabs | T55 household side, T58 statement side (complete) |
+| R35 primary by state | T52 reception, T53 basket, T54 cycle, T55 household (complete) |
+| R36 rows and row menu | T52 reception (no menu), T53 menu component and basket rows, T56 household rows (complete) |
+| R37 section cards, danger zone | T52, T53 (adds danger zone), T54, T55 (complete; household danger zone) |
+| R38 invariants, evidence, approval | Containment in T52, T53, T55, T58; measurement in every page task; approval request T60 (never recorded as given) |
+| R39 tests, demo data | Tests in T52–T58; demo data T59; closure T60 |
+| S31 read at a glance | T55 (supported by T59 data) |
+| S32 destructive asks first | T53 cancel draft and remove line, T55 deactivate, T56 unlink and last member (complete) |
+| S33 row menu by keyboard | T56 (built on T53's component) |
+| S34 rename inline | T57 |
+| S35 cycle entry points | T54 (supported by T59 data) |
+| S36 next step by state | T52 reception and Receiver, T53 basket (supported by T59 data) |
+| S37 tabs and roles | T55 household to wallet, T58 statement and the no-tabs audiences (complete) |
+| S38 same money, same access | Every page task for its page (T52–T58), aggregated at T60 |
+
+No requirement or scenario of R31–R39 and S31–S38 is deferred.
+
 ## Coverage notes and settled decisions
 
 1. **Plan allocation gaps filled.** The plan's slicing table omits R4 for T02–T08, R7 and R9 for T05, R5/R6/R8
@@ -1366,6 +1586,8 @@ PHP guards for C5: `tests/Feature/Dashboard/DashboardTest.php` (*path to confirm
     (C1 90–120, C2 110–140, C3 45–60, C4 95–120, C5 50–70; `run.mjs plan` decides). No test, build or command was run.
 16. **No tracker mapping yet.** Tickets for T17–T45 are not published; publication is a separate user decision after this breakdown is accepted.
 17. **C3 rework (2026-11-28).** T47–T50 and the plan decisions D24–D28 follow the user's answers in `history/2026-11-28T22-04-31.455Z-no-task-80354764-d414-4dfb-8b45-2fd8278c29da.md`; T47–T50 are published as DRA-334 to DRA-337.
+
+18. **Slice 8 (2026-12-21, draft).** T52–T60 keep the plan's proposed IDs and order; no split or merge. Allocation convention: each page task owns R31, R33, R35 and R37 for its page and R39 tests; R32, R34, R36 and S32 close across tasks as the Coverage of slice 8 table states; R38 approval is requested only by T60. Unverified items carried from the plan: the generated `method` of the wayfinder forms, `reka-ui` menu-to-dialog behaviour (D32), which existing manifest cases break, the seeder state evidence (invitation column and TTL, whether an unbalanced reception is already seeded), the design canvas (not opened) and all line estimates. No test, build or browser check was run.
 
 ## Linear mapping — slice 1
 
