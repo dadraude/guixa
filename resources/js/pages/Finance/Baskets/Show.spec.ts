@@ -779,6 +779,7 @@ describe('Finance basket detail', () => {
 
             expect(del).not.toHaveBeenCalled();
             expect(document.activeElement).toBe(trigger);
+            expect(trigger.hasAttribute('tabindex')).toBe(false);
             wrapper.unmount();
         });
 

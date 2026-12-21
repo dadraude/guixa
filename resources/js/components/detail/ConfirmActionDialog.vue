@@ -27,28 +27,25 @@ const emit = defineEmits<{
     confirm: [];
 }>();
 
-// The opener when it is still on the page; otherwise the fallback, which has to be able to take focus.
+// The opener when it is still on the page; otherwise the fallback, which is not a control, so it has to be
+// made focusable. Never touch the opener: a native button must keep its place in the Tab order.
 const resolveFocusTarget = () => {
     const opener = props.returnFocusTo;
     if (opener?.isConnected) return opener;
 
-    return props.fallbackFocus?.() ?? null;
-};
+    const fallback = props.fallbackFocus?.() ?? null;
+    if (fallback && !fallback.hasAttribute('tabindex')) fallback.tabIndex = -1;
 
-const makeFocusable = (element: HTMLElement) => {
-    if (!element.hasAttribute('tabindex')) element.tabIndex = -1;
+    return fallback;
 };
 
 const returnFocus = (event: Event) => {
     event.preventDefault();
-    const target = resolveFocusTarget();
-    if (!target) return;
-    makeFocusable(target);
-    target.focus();
+    resolveFocusTarget()?.focus();
 };
 
-// While the request is in flight the dialog stays: the opener is disabled, so a close now would drop focus on
-// the body, and a failed request should leave the user where they confirmed.
+// While the request is in flight the dialog stays: the opener is disabled, so closing now would drop focus on
+// the body. The page closes it when the request finishes, whether it succeeded or failed.
 const requestOpen = (value: boolean) => {
     if (!value && props.processing) return;
     emit('update:open', value);

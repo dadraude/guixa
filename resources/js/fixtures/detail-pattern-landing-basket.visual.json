@@ -96,14 +96,14 @@
                                 "gapRem": 0.75
                             },
                             {
-                                "selector": "#main-content :is([data-test^=stock-line-],[data-test^=return-line-]) .pilot-amount",
+                                "selector": "#main-content :is([data-test=amount],[data-test=credit])",
                                 "styles": {
                                     "text-align": "end",
                                     "font-variant-numeric": "tabular-nums"
                                 }
                             },
                             {
-                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
+                                "selector": "#main-content .pilot-page :is(input:not([type=hidden]),textarea,[role=combobox])",
                                 "contrast": 4.5
                             },
                             {
@@ -285,14 +285,14 @@
                                 "gapRem": 0.75
                             },
                             {
-                                "selector": "#main-content :is([data-test^=stock-line-],[data-test^=return-line-]) .pilot-amount",
+                                "selector": "#main-content :is([data-test=amount],[data-test=credit])",
                                 "styles": {
                                     "text-align": "end",
                                     "font-variant-numeric": "tabular-nums"
                                 }
                             },
                             {
-                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
+                                "selector": "#main-content .pilot-page :is(input:not([type=hidden]),textarea,[role=combobox])",
                                 "contrast": 4.5
                             },
                             {
@@ -469,6 +469,10 @@
                                 "gapRem": 0.75
                             },
                             {
+                                "selector": "#main-content .pilot-page :is(input:not([type=hidden]),textarea,[role=combobox])",
+                                "contrast": 4.5
+                            },
+                            {
                                 "selector": "#main-content [data-test=validate-basket]",
                                 "count": 1,
                                 "attributes": {
@@ -584,6 +588,23 @@
                                 "gapRem": 0.75
                             },
                             {
+                                "selector": "#main-content :is([data-test=amount],[data-test=credit])",
+                                "styles": {
+                                    "text-align": "end",
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content dd[data-test$=basket-total]",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .pilot-page :is(input:not([type=hidden]),textarea,[role=combobox])",
+                                "contrast": 4.5
+                            },
+                            {
                                 "selector": "#main-content [data-test=collect-basket]",
                                 "count": 1,
                                 "text": "Marca com a recollida"
@@ -657,6 +678,11 @@
                             "width": 1280,
                             "mode": "light",
                             "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 200
                         }
                     ],
                     "checks": {
@@ -707,6 +733,30 @@
                                 "selector": "#main-content .detail-header",
                                 "count": 1,
                                 "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content :is([data-test=amount],[data-test=credit])",
+                                "styles": {
+                                    "text-align": "end",
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content [data-test=basket-adjustments] span.pilot-amount",
+                                "styles": {
+                                    "text-align": "end",
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content dd[data-test$=basket-total]",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .pilot-page :is(input:not([type=hidden]),textarea,[role=combobox])",
+                                "contrast": 4.5
                             },
                             {
                                 "selector": "#main-content .detail-header-actions",
@@ -797,6 +847,13 @@
                                 "gapRem": 0.75
                             },
                             {
+                                "selector": "#main-content :is([data-test=amount],[data-test=credit])",
+                                "styles": {
+                                    "text-align": "end",
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
                                 "selector": "#main-content .detail-header-actions",
                                 "count": 0
                             },
@@ -828,6 +885,11 @@
                         {
                             "width": 1280,
                             "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
                             "text": 100
                         }
                     ],
@@ -879,6 +941,23 @@
                                 "selector": "#main-content .detail-header",
                                 "count": 1,
                                 "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content :is([data-test=amount],[data-test=effective-amount])",
+                                "styles": {
+                                    "text-align": "end",
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content dd[data-test$=basket-total]",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .pilot-page :is(input:not([type=hidden]),textarea,[role=combobox])",
+                                "contrast": 4.5
                             },
                             {
                                 "selector": "#main-content .detail-header-actions",
@@ -964,6 +1043,10 @@
                                 "selector": "#main-content .detail-header",
                                 "count": 1,
                                 "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content .pilot-page :is(input:not([type=hidden]),textarea,[role=combobox])",
+                                "contrast": 4.5
                             },
                             {
                                 "selector": "#main-content .detail-danger-zone",
@@ -1055,6 +1138,17 @@
                                 "selector": "#main-content .detail-header",
                                 "count": 1,
                                 "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content :is([data-test=amount],[data-test=credit])",
+                                "styles": {
+                                    "text-align": "end",
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .pilot-page :is(input:not([type=hidden]),textarea,[role=combobox])",
+                                "contrast": 4.5
                             },
                             {
                                 "selector": "#main-content [data-test=row-actions]",
@@ -1159,6 +1253,17 @@
                                 "gapRem": 0.75
                             },
                             {
+                                "selector": "#main-content :is([data-test=amount],[data-test=credit])",
+                                "styles": {
+                                    "text-align": "end",
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .pilot-page :is(input:not([type=hidden]),textarea,[role=combobox])",
+                                "contrast": 4.5
+                            },
+                            {
                                 "selector": "#main-content .detail-figure-attention",
                                 "count": 1,
                                 "text": "Per sota de zero",
@@ -1172,6 +1277,100 @@
                         "focus": [
                             "#main-content .detail-header a",
                             "#main-content [data-test=wallet-link]"
+                        ]
+                    }
+                },
+                {
+                    "id": "weekly",
+                    "query": {
+                        "state": "weekly"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context,#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header button:not([disabled]),#main-content .detail-header a,#main-content .detail-figure a,#main-content .detail-section button:not([disabled]):not([role=combobox]),#main-content .detail-danger-zone button",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .pilot-page button:not([disabled]),#main-content .pilot-page a",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content :is([data-test=weekly-amount])",
+                                "styles": {
+                                    "text-align": "end",
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content [data-test=weekly-amount]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content .detail-danger-zone",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content [data-test=collect-basket]",
+                                "count": 1
+                            }
+                        ],
+                        "focus": [
+                            "#main-content .detail-header a",
+                            "#main-content [data-test=collect-basket]"
                         ]
                     }
                 },
@@ -1244,14 +1443,14 @@
                                 "gapRem": 0.75
                             },
                             {
-                                "selector": "#main-content :is([data-test^=stock-line-],[data-test^=return-line-]) .pilot-amount",
+                                "selector": "#main-content :is([data-test=amount])",
                                 "styles": {
                                     "text-align": "end",
                                     "font-variant-numeric": "tabular-nums"
                                 }
                             },
                             {
-                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
+                                "selector": "#main-content .pilot-page :is(input:not([type=hidden]),textarea,[role=combobox])",
                                 "contrast": 4.5
                             },
                             {
@@ -1397,6 +1596,10 @@
                                         "selector": "[data-test=cancel-draft]:focus",
                                         "count": 1,
                                         "focusContrast": 3
+                                    },
+                                    {
+                                        "selector": "[data-test=cancel-draft]:focus-visible",
+                                        "count": 1
                                     }
                                 ]
                             }
@@ -1509,6 +1712,10 @@
                                         "selector": "[data-test=cancel-draft]:focus",
                                         "count": 1,
                                         "focusContrast": 3
+                                    },
+                                    {
+                                        "selector": "[data-test=cancel-draft]:focus-visible",
+                                        "count": 1
                                     }
                                 ]
                             }
@@ -1632,6 +1839,10 @@
                                         "count": 1
                                     },
                                     {
+                                        "selector": "[data-test=row-actions]:focus-visible",
+                                        "count": 1
+                                    },
+                                    {
                                         "selector": "body",
                                         "styles": {
                                             "pointer-events": "auto"
@@ -1734,6 +1945,10 @@
                                     },
                                     {
                                         "selector": "[data-test=row-actions]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-test=row-actions]:focus-visible",
                                         "count": 1
                                     }
                                 ]

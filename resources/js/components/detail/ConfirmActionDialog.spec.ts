@@ -72,8 +72,12 @@ describe('ConfirmActionDialog', () => {
         wrapper.unmount();
     });
 
-    it('closes on an overlay click without confirming', async () => {
-        const { wrapper, open, onConfirm } = mountDialog();
+    it('closes on an overlay click without confirming and returns focus to the opener', async () => {
+        const opener = document.createElement('button');
+        document.body.append(opener);
+        const { wrapper, open, onConfirm } = mountDialog({
+            returnFocusTo: () => opener,
+        });
         await settle();
 
         document.body
@@ -83,6 +87,46 @@ describe('ConfirmActionDialog', () => {
 
         expect(open.value).toBe(false);
         expect(onConfirm).not.toHaveBeenCalled();
+        expect(document.activeElement).toBe(opener);
+        wrapper.unmount();
+    });
+
+    it('leaves the opener in the Tab order and makes only the fallback focusable (D30)', async () => {
+        const opener = document.createElement('button');
+        document.body.append(opener);
+        for (const close of ['cancel', 'escape'] as const) {
+            const { wrapper, open } = mountDialog({
+                returnFocusTo: () => opener,
+            });
+            await settle();
+            if (close === 'cancel') dialogButton('Cancel·la').click();
+            else
+                document.dispatchEvent(
+                    new KeyboardEvent('keydown', {
+                        key: 'Escape',
+                        bubbles: true,
+                    }),
+                );
+            await settle();
+
+            expect(open.value).toBe(false);
+            expect(opener.hasAttribute('tabindex')).toBe(false);
+            wrapper.unmount();
+            document.body.innerHTML = '';
+            document.body.append(opener);
+        }
+
+        const gone = document.createElement('button');
+        const { wrapper, open } = mountDialog({
+            returnFocusTo: () => gone,
+            fallbackFocus: () => document.getElementById('card-heading'),
+        });
+        await settle();
+        open.value = false;
+        await settle();
+
+        expect(document.getElementById('card-heading')?.tabIndex).toBe(-1);
+        expect(gone.hasAttribute('tabindex')).toBe(false);
         wrapper.unmount();
     });
 
@@ -105,21 +149,6 @@ describe('ConfirmActionDialog', () => {
         expect(open.value).toBe(true);
         expect(document.body.querySelector('[role="dialog"]')).not.toBeNull();
         expect(onConfirm).not.toHaveBeenCalled();
-        wrapper.unmount();
-    });
-
-    it('returns focus to the opener after an overlay click', async () => {
-        const opener = document.createElement('button');
-        document.body.append(opener);
-        const { wrapper } = mountDialog({ returnFocusTo: () => opener });
-        await settle();
-
-        document.body
-            .querySelector('[data-slot="dialog-overlay"]')!
-            .dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }));
-        await settle();
-
-        expect(document.activeElement).toBe(opener);
         wrapper.unmount();
     });
 

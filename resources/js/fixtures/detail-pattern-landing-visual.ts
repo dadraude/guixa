@@ -222,6 +222,15 @@ const basketRows: Record<string, () => App.Http.BasketRow> = {
                 },
             ],
         }),
+    weekly: () =>
+        financeBasketRow({
+            ...settledBase,
+            kind: 'weekly',
+            stockLines: [],
+            returnLines: [],
+            weeklyLines: [weeklyLine],
+            totalCents: 600,
+        }),
     'weekly-late': () =>
         financeBasketRow({
             ...basketBase,
