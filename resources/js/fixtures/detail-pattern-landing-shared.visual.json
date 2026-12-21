@@ -36,7 +36,7 @@
                                 "count": 1
                             },
                             {
-                                "selector": "#main-content .detail-header,#main-content .detail-figures,#main-content .detail-section,#main-content .detail-menu-item",
+                                "selector": "#main-content .detail-header,#main-content .detail-figures,#main-content .detail-section,#main-content .detail-menu",
                                 "count": 0
                             },
                             {
@@ -95,7 +95,7 @@
                                 "count": 1
                             },
                             {
-                                "selector": "#main-content .detail-header,#main-content .detail-figures,#main-content .detail-section,#main-content .detail-menu-item",
+                                "selector": "#main-content .detail-header,#main-content .detail-figures,#main-content .detail-section,#main-content .detail-menu",
                                 "count": 0
                             },
                             {
@@ -156,7 +156,7 @@
                                 "count": 1
                             },
                             {
-                                "selector": "#main-content .detail-header,#main-content .detail-figures,#main-content .detail-section,#main-content .detail-menu-item",
+                                "selector": "#main-content .detail-header,#main-content .detail-figures,#main-content .detail-section,#main-content .detail-menu",
                                 "count": 0
                             },
                             {
@@ -216,7 +216,7 @@
                                 "count": 1
                             },
                             {
-                                "selector": "#main-content .detail-header,#main-content .detail-figures,#main-content .detail-section,#main-content .detail-menu-item",
+                                "selector": "#main-content .detail-header,#main-content .detail-figures,#main-content .detail-section,#main-content .detail-menu",
                                 "count": 0
                             },
                             {

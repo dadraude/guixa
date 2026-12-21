@@ -491,7 +491,7 @@
                                 "press": "Enter",
                                 "assertions": [
                                     {
-                                        "selector": "[data-slot=dropdown-menu-content].landing",
+                                        "selector": "[data-slot=dropdown-menu-content].landing.detail-menu",
                                         "count": 1
                                     },
                                     {

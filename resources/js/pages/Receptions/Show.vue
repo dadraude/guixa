@@ -110,6 +110,8 @@ const reopenReception = () =>
     router.visit(reopen.value.action, {
         method: reopen.value.method,
         preserveScroll: true,
+        onStart: () => (processing.value = true),
+        onFinish: () => (processing.value = false),
     });
 const breadcrumbs = computed(() => [
     { title: trans('Receptions'), href: ReceptionCycleController.index() },
@@ -186,7 +188,7 @@ const addProduct = computed(() =>
         "
     />
 
-    <div class="pilot-page pilot-layout-page pilot-manager-page">
+    <div class="pilot-page pilot-layout-page pilot-manager-page detail-page">
         <DetailPageHeader
             :breadcrumbs="breadcrumbs"
             :title="
@@ -251,7 +253,7 @@ const addProduct = computed(() =>
             </template>
             <template v-if="can.reopen" #more>
                 <DropdownMenuItem
-                    class="detail-menu-item"
+                    :disabled="processing"
                     data-test="reopen-reception"
                     @select="reopenReception"
                 >
@@ -452,9 +454,11 @@ const addProduct = computed(() =>
                 v-slot="{ errors, processing }"
             >
                 <div class="grid gap-1">
+                    <label class="text-sm font-medium" for="unordered-product">
+                        {{ trans('Product') }}
+                    </label>
                     <FormSelect
                         id="unordered-product"
-                        :aria-label="trans('Add a product nobody ordered')"
                         name="product_id"
                         required
                         :options="unorderedProductOptions"

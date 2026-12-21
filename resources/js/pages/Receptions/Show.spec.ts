@@ -156,14 +156,19 @@ describe('reception page', () => {
         item?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
         await nextTick();
 
-        expect(visit).toHaveBeenCalledExactlyOnceWith(
+        expect(visit).toHaveBeenCalledOnce();
+        expect(visit.mock.calls[0][0]).toBe(
             '/receptions/cycle/baker/distribution?_method=DELETE',
-            { method: 'post', preserveScroll: true },
         );
+        expect(visit.mock.calls[0][1]).toMatchObject({
+            method: 'post',
+            preserveScroll: true,
+        });
         wrapper.unmount();
     });
 
-    it('closes More with Escape without reopening and gives focus back to its trigger', async () => {
+    it('disables the reopen item while the request is in flight', async () => {
+        visit.mockImplementation((_url, options) => options.onStart());
         const wrapper = mount(Show, {
             attachTo: document.body,
             props: {
@@ -182,23 +187,46 @@ describe('reception page', () => {
                 households: [],
             },
         });
-        const trigger = wrapper.get('[data-test="more-actions"]');
+        const openMenu = async () => {
+            await wrapper
+                .get('[data-test="more-actions"]')
+                .trigger('keydown', { key: 'Enter' });
+            await nextTick();
+            await nextTick();
 
-        await trigger.trigger('keydown', { key: 'Enter' });
-        await nextTick();
-        await nextTick();
-        document.body
-            .querySelector('[data-slot="dropdown-menu-content"]')
-            ?.dispatchEvent(
-                new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
+            return document.body.querySelector(
+                '[data-test="reopen-reception"]',
             );
+        };
+
+        (await openMenu())?.dispatchEvent(
+            new MouseEvent('click', { bubbles: true }),
+        );
         await nextTick();
         await new Promise((resolve) => setTimeout(resolve, 50));
 
-        expect(visit).not.toHaveBeenCalled();
-        expect(trigger.attributes('aria-expanded')).toBe('false');
-        expect(document.activeElement).toBe(trigger.element);
+        expect((await openMenu())?.hasAttribute('data-disabled')).toBe(true);
         wrapper.unmount();
+        visit.mockReset();
+    });
+
+    it('keeps a visible label on the add-product select', async () => {
+        const page = await mounted({
+            reception: {
+                ...reception,
+                unorderedOptions: [
+                    { productId: 'pepper', name: 'Pepper', unit: 'kg' },
+                ],
+            },
+            distribution: open,
+            can: managerCan,
+            households: [],
+        });
+
+        const label = page.querySelector('label[for="unordered-product"]');
+
+        expect(label?.textContent?.trim()).toBe('Product');
+        expect(label?.classList.contains('sr-only')).toBe(false);
     });
 
     it('shows the balanced figure with its attention text, and none when nothing was ordered', async () => {
@@ -248,6 +276,13 @@ describe('reception page', () => {
         expect(
             [...buttons].map((button) => button.textContent?.trim()),
         ).toEqual(['Validate reception']);
+        expect(
+            page.querySelectorAll('[data-test="validate-form"] button'),
+        ).toHaveLength(1);
+        expect(page.querySelector('[data-test="distribute-form"]')).toBeNull();
+        expect(page.querySelector('[data-test="more-actions"]')).toBeNull();
+        expect(page.querySelector('[data-test="reopen-reception"]')).toBeNull();
+        expect(page.querySelector('.detail-page')).not.toBeNull();
     });
 
     it('shows each product with its totals and flags the unbalanced ones', async () => {

@@ -3045,14 +3045,15 @@ html:has(.coop-manager-shell)
     max-width: 100%;
 }
 
+/* Intentionally every button slotted into the actions area: primary and «More» are all 44px targets (R6). */
 .landing .detail-header-actions button {
     min-height: 2.75rem;
     min-width: 2.75rem;
     white-space: normal;
 }
 
-/* Menu items in «More» are 44px targets (R6). */
-.landing .detail-menu-item {
+/* Items of the header «More» menu are 44px targets (R6); the menu root is portalled and carries both classes. */
+.landing.detail-menu [data-slot='dropdown-menu-item'] {
     min-height: 2.75rem;
 }
 

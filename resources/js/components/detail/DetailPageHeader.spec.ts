@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
+import { mount } from '@vue/test-utils';
 import { describe, expect, it, vi } from 'vite-plus/test';
-import { createSSRApp, h } from 'vue';
+import { createSSRApp, h, nextTick } from 'vue';
 import { renderToString } from 'vue/server-renderer';
 import DetailPageHeader from './DetailPageHeader.vue';
 
@@ -85,5 +86,40 @@ describe('detail page header', () => {
         expect(
             withMore.querySelector('[data-test="more-actions"]'),
         ).not.toBeNull();
+    });
+
+    it('renders the title-action slot beside the H1', async () => {
+        const header = await render({
+            'title-action': () => h('button', { 'data-test': 'rename' }),
+        });
+
+        expect(
+            header.querySelector('.detail-header-title [data-test="rename"]'),
+        ).not.toBeNull();
+    });
+
+    it('carries the detail-menu class on the opened More menu, so slotted items need no class', async () => {
+        const wrapper = mount(
+            {
+                render: () =>
+                    h(DetailPageHeader, props, {
+                        more: () => h('div', { role: 'menuitem' }, 'Item'),
+                    }),
+            },
+            { attachTo: document.body },
+        );
+
+        await wrapper
+            .get('[data-test="more-actions"]')
+            .trigger('keydown', { key: 'Enter' });
+        await nextTick();
+        await nextTick();
+
+        const content = document.body.querySelector(
+            '[data-slot="dropdown-menu-content"]',
+        );
+
+        expect(content?.classList.contains('detail-menu')).toBe(true);
+        wrapper.unmount();
     });
 });

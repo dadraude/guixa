@@ -10,6 +10,7 @@ export type KeyFigure = {
     attention?: string;
 };
 
+// R33 caps the strip at three; a page that has more must choose which three matter.
 const MAX_FIGURES = 3;
 
 const props = defineProps<{ figures: KeyFigure[] }>();
