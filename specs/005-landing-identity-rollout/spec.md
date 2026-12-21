@@ -405,7 +405,7 @@ corrections R23 names; the pages that still use them outside the landing page se
 
 ## Slice 8 — Detail page pattern
 
-**Status: Accepted 2026-12-21 (PR #578); plan pending.** Requested 2026-12-21 (history, Request "Necessito que em
+**Status: Accepted 2026-12-21 (PR #578); technical plan accepted 2026-12-21; task breakdown pending.** Requested 2026-12-21 (history, Request "Necessito que em
 busqui un exemple de UI més pràctica…" and the Q&A entries that follow it). Reference drawing: the design canvas
 <https://claude.ai/artifact/Sofn4b11Knyu6mPPdZzaqc> (household detail). Accepting this section authorizes no plan, tasks,
 tickets or implementation.
@@ -491,7 +491,7 @@ The other detail pages are the roadmap in [discovery](discovery.md#slice-8-detai
   Routes, request payloads, validation, refusals, domain effects and authorization are unchanged; new copy (dialog
   texts, menu labels, figure labels) is translatable with Catalan as default (003 R16).
 - **R33 — Key figures from loaded data.** At most three figures per page, each a label plus value, from props the page
-  already receives (R32.4 aside, no new query or prop). A figure with no value is omitted, never shown as zero or a dash.
+  already receives (R32.4 aside, no new query or prop). A figure whose value is absent (null) is omitted, never shown as a dash; a count or amount of zero is a value and shows (0 open baskets, 0,00 €), except the invitations figure, omitted when both counts are zero.
   - Household: wallet balance and open baskets (from the settlement data loaded today), and invitations as «n pending,
     k expired» (omitted when both are zero).
   - Cycle: «Producers with orders», containers to collect, pending collections (links where today's button pointed; no

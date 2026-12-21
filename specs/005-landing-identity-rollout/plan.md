@@ -1201,3 +1201,304 @@ S26 in the tracer and closure of each checkpoint, S27 in each closure task, S28-
 
 Covers 005 slice 3-7, R20-R30/S19-S30, only; slices 1 and 2 keep their plan parts. Mail templates, new dashboard capability (004), new pages, routes and copy stay outside. Estimates, line counts and measured
 values marked *unverified* were not run. Plan acceptance, the Change entry for Corrections 1-7, the task breakdown, publication and implementation are separate user decisions; the spec acceptance gate stands first.
+
+## Slice 8 — Detail page pattern
+
+**Status: Accepted 2026-12-21 (PR #579).** Covers the [spec](spec.md) section "Slice 8 — Detail page pattern" only (R31–R39, S31–S38; accepted 2026-12-21, PR #578).
+It authorizes no tasks, tickets or implementation, and slices 1–7 keep their plan parts. Paths are relative to the repository root unless marked *(planned)*.
+Everything marked *unverified* was not run or measured: this draft is code reading only (worktree `005-page-pattern`, branch `docs/005-slice-8-plan`; no test, build or browser check was executed).
+The design canvas the spec cites (<https://claude.ai/artifact/Sofn4b11Knyu6mPPdZzaqc>) was **not opened** while drafting; proportions, icons and exact paddings are decided from `resources/css/app.css` tokens and measured in the visual tasks, not read from the canvas.
+
+### Readiness for this plan (slice 8)
+
+| Concern                | State                     | Evidence and limit                                                                                                                                                                                                                                                                   |
+| ---------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Behavior               | Ready | R31–R39 and S31–S38 are accepted; OQ-A amended R33 (zero figures) on 2026-12-21; the other questions below are resolved as recommended. |
+| Decisions              | Ready, with 7 plan choices | D29–D35 below are design choices this plan proposes; the seven open technical questions are listed at the end with a recommendation each. No spec open question applies to this slice.                                                                                            |
+| Design                 | Ready once D29–D35 settle | Mechanism exists: global landing look since T44 (`resources/js/lib/pilotTheme.ts` now exports only `landingVariant`), `ui/dropdown-menu` and `ui/dialog` already carry the variant class (`ui/dropdown-menu/DropdownMenuContent.vue:15,30`, `ui/dialog/DialogContent.vue:15,30`). New: eight shared components, one backend prop, one fixture family. |
+| External prerequisites | Ready                     | None: no service, package, credential, route or migration. The wayfinder `actions/**` files are generated, not tracked (`resources/js/actions/.../HouseholdController.ts` is absent in the worktree), so frontend tasks run the generator first (*unverified how the task environment does it*).  |
+| Paths                  | Ready                     | The four pages, `Wallet/Statement`, their components, controllers and tests were read; new files are marked *(planned)*.                                                                                                                                                            |
+| Verification           | Ready, planned            | Vitest (`pages/**/*.spec.ts`, `translation-coverage.spec.ts`), Pest feature tests and the visual runner exist; fixture family `rest-c1..c5-landing-*` is the model. Nothing has been run.                                                                                          |
+| Seeder                 | Not ready                 | `database/seeders/DemoSeeder.php` lacks four R39 states (expired invitation, cancelled basket, cancelled cycle, unbalanced reception; see *Seeder decision, slice 8*). Closed by a seeder task, not by a decision.                                                                   |
+| Tracking               | Not ready                 | `tasks.md` ends at T51 and has no slice 8 task. Closed by the breakdown after plan acceptance.                                                                                                                                                                                       |
+
+### Findings the plan rests on (source-backed)
+
+1. **Spec R32.4 says "the same query and row shape" as the list. The only single-cycle read, `GetCycle`, is not that.** `src/Ordering/Application/GetCycle.php:19` builds `CycleData::of($cycle, $now, $timezone)` without the `manuallySendable` list, so every `ParticipantData::canSendManually` would be `false`; `ListCycles.php:29,37` passes it. `CycleManageDialog.vue` hides «Send order» unless `participant.canSendManually` (`CycleManageDialog.vue`, the `data-test="send-order"` section). Reusing `GetCycle` would silently remove Send order on the detail page. `GetCycle` has no other caller (`rg "GetCycle\b" app src tests` finds only its own file).
+2. **There is no «Invite member» control today.** `pages/Manage/Households/Show.vue` has the «Add a member» form (`#member-name`, `#member-email`, button «Send invitation»). R32.7 adds a header button that focuses `#member-name`; nothing is removed.
+3. **`MemberRow.invitationPending` is true for pending and expired invitations** (`GetHousehold.php`: `! $account->hasAcceptedInvitation()`), with `invitationExpired` set apart. R32.2's «pending or expired» is therefore exactly `invitationPending`, and R33's «n pending, k expired» splits it as `pending = invitationPending && !invitationExpired`, `expired = invitationPending && invitationExpired`.
+4. **Reception's primary action maps onto `can.*` without new state.** `GetReception.php` sets `canValidate = canSettle && !distributed && !validated`, `canDistribute = canSettle && !distributed && validated`, `canReopen = canSettle && distributed && !cycle closed`. Today's page shows Validate and a disabled Distribute together while unvalidated (`Receptions/Show.vue`, the `settles` block); the pattern shows one primary at a time.
+5. **Existing page CSS already turns a direct-child `<section>` of `.pilot-manager-page` into a card** (`app.css:246,395`, `.pilot-theme .pilot-manager-page > :is(form, section, ul)`, 64 `pilot-manager-page` rules in total). A `SectionCard` that renders a `<section>` as a direct child of the page container inherits that surface; one nested in a wrapper would not. Wallet uses `pilot-t44-page` with `pilot-layout-panel` instead (`Wallet/Statement.vue`).
+6. **Shared line components are used outside Scope.** `StockLines`, `ReturnLines`, `WeeklyLines`, `AmountAdjustments` and `BasketCollectionHistory` are imported by `pages/Member/Baskets/Show.vue:9-13` (Out of scope, spec Scope) as well as `Finance/Baskets/Show.vue:15-20`. `Heading.vue` has 40+ importers. Both need containment (R38, R23).
+7. **A destructive-confirmation precedent already exists on `ui/dialog`:** `components/roles/RoleHolderRemove.vue` (Cancel first, destructive `Button` second, `DialogDescription` states the consequence). `ReceivedTotalForm.vue`, `DeleteUser.vue` and `TwoFactorSetupModal.vue` also use it. `NativeDialog` (`components/manager/NativeDialog.vue`, a `<dialog>` with `showModal()`, `returnFocusTo` prop, a `×` close) carries the cycle and producer dialogs.
+8. **The shell already renders breadcrumbs** (`layouts/app/AppSidebarLayout.vue`: `pageBreadcrumbs` in the app bar trail and a second `Breadcrumbs` in `.material-page-trail`); `ui/breadcrumb/Breadcrumb.vue` names its `nav` `trans('breadcrumb')`. Household and cycle pages pass only the parent (`defineOptions({ layout: { breadcrumbs: [...] } })`), so the current entry shown is the parent itself, and `Finance/Baskets/Show.vue` passes none.
+
+## Architecture overview (slice 8, source-backed)
+
+**What already works.** Landing identity is global (T44); overlays inherit it through `usePilotVariantClass`; the four pages already render all the data the pattern needs, the cycle and basket pages use plain Inertia props, and all actions already exist as routes with `.form()` / `.url()` helpers (`@/actions/...`). No route, request payload, validation or authorization changes.
+
+**First missing behavior (reason for the task order).** Nothing renders a page header with status, a key-figure strip, a section card or a «More» menu. The thinnest end-to-end result that needs all of them and no destructive confirmation is `Receptions/Show` (primary action by state, «More» with Reopen, one figure, product section cards). It is the tracer; the destructive pieces come next on the basket page.
+
+**New shared components** *(planned, `resources/js/components/detail/`, one folder so the family is one import path and one containment unit; each with a `.spec.ts`)*:
+
+| Component | Responsibility | Built on | Notes |
+| --- | --- | --- | --- |
+| `DetailPageHeader.vue` | Breadcrumb, the page's only `<h1 class="pilot-heading">`, status label, one context line, `#primary` slot, `#more` items, `#title-action` slot | `ui/breadcrumb` via `Breadcrumbs.vue`, `StatusIndicator.vue`, `ui/dropdown-menu`, `ui/button` | Renders «More» only when `moreItems.length > 0` (R35). Does not touch `Heading.vue` (40+ importers) |
+| `KeyFigures.vue` | `<dl>` strip, at most 3 `{ key, label, value, href?, attention? }`; figures whose `value` is `null`/`undefined` are filtered out | `Link` | `attention` is text rendered beside the value (R9), never colour alone; `tabular-nums` and `pilot-amount` on values |
+| `PageTabs.vue` | `<nav aria-label>` of `Link`s, `aria-current="page"` on the current | `Link` | Links only, no panel (R34). Used by household (T55) and statement (T58) |
+| `SectionCard.vue` | `<section aria-labelledby>`, H2, optional count, `#action` slot in the heading row, `#meta` slot for product badges | none | Root is a `<section>` that must stay a direct child of the page container (finding 5) |
+| `RowActionsMenu.vue` | ⋯ button + menu; accessible name `trans('More actions for :name', { name })`; renders nothing when `items` is empty | `ui/dropdown-menu` (Reka UI: Enter/Space opens, arrows move, Escape closes and returns focus to the trigger) | Items `{ key, label, destructive?, onSelect }`; emits the chosen key and the trigger element so the caller can hand it to a dialog |
+| `DangerZone.vue` | Last block, `<section aria-labelledby>` with H2 «Danger zone», slot | none | Destructive `Button variant="destructive"` supplied by the page, never primary (S22) |
+| `ConfirmActionDialog.vue` | Names the item, states the consequence, Cancel (first, initial focus) and a destructive confirm; emits `confirm` only | `ui/dialog` (D29) | Cancel, Escape, overlay click and `×` emit nothing but `update:open(false)`; focus returns to `returnFocusTo` (D30) |
+| `useConfirmedAction.ts` *(planned, `resources/js/composables/`)* | Holds `{ pending, opener }`, opens the dialog, runs the page's request on confirm | none | Keeps the "opener" element out of each page |
+
+**D29 — Confirmation dialog on `ui/dialog`, not `NativeDialog`.** Precedent for a destructive confirmation is `RoleHolderRemove.vue` (finding 7). `ui/dialog` is portalled with the variant class already applied, supplies focus trap, Escape and `DialogDescription`, and works in the Vitest mocks used by `ReceivedTotalForm.spec.ts`. `NativeDialog` is the right carrier only for the existing cycle dialogs (`CycleManageDialog` is reused as is). The Move and Change-email dialogs (R32.2) also use `ui/dialog`: Move holds a `FormSelect` whose popup portals to `body`; inside a native `<dialog>` top layer that popup's stacking *(unverified; `CycleCreateDialog.vue` does mix `NativeDialog` and a select, so it may work)*. Rejected: new dialog primitive (a third carrier).
+
+**Where the CSS lives and how R23 holds.** All new rules go in `resources/css/app.css` under the existing landing scope (`.landing`, `.dark .landing`), keyed on new classes `detail-page`, `detail-header`, `detail-figures`, `detail-tabs`, `detail-section`, `detail-danger`, `detail-row-menu` so nothing existing matches them. The four pages (and the Manager view of `Wallet/Statement`) add `detail-page` to their root container; no rule is added to `pilot-manager-page`, `pilot-layout-*` or `Heading`. The five shared line components get **opt-in** props (default `false`, so `Member/Baskets/Show` renders byte-identical markup): `StockLines`/`ReturnLines` take `rowMenu` and `embedded` (the page supplies the card and H2, so the component omits its own `<h3>`); `WeeklyLines` and the two panels take `embedded` only. Shared-component probe for every task: `Member/Baskets/Show` (the only out-of-Scope consumer of the line components), `Manage/Households/Index` or any `Heading` page (computed font size and spacing of `h1.pilot-heading`), and `Wallet/Statement` as Finance-only and as member (no tabs), before and after on the integrated base. R30 re-run of the slice 1/2 manifests only if `ui/*` or `app.css` shared rules change (they should not).
+
+## Per-requirement design (slice 8)
+
+### R31, R37 — Page structure, section cards and danger zone
+
+Every page keeps its root classes and gains `detail-page`. Order in the template: `DetailPageHeader`, state notices (today's `data-test` paragraphs, same copy), `KeyFigures`, `PageTabs` (household only), `SectionCard`s, `DangerZone`. Landmarks: header `<header>`, figures `<dl>` in a `<section aria-label="Key figures">` *(new key)*, tabs `<nav aria-label>`, each card `aria-labelledby` its H2, danger zone `aria-labelledby` its H2. The H1 stays the only H1 (R7); `DetailPageHeader` renders it, cards use H2 only. `data-visual-page-focus-first` / `-last` markers stay on the first and last focusable controls (`Finance/Baskets/Show.vue` today puts them on the back link and the last action).
+
+Breadcrumb (finding 8): `DetailPageHeader` renders `Breadcrumbs.vue` with `[parent link, current name]` (Households › Can Puig; Baskets › Basket: …; Cycles › Pickup …; Receptions › Reception: …). The shell trail is untouched (R23). Two `nav`s named «breadcrumb» already coexist in the shell, so a third adds no new naming failure, but see OQ-1.
+
+### Household — `Manage/Households/Show.vue` (S31, S32, S33, S34, S37)
+
+Props today: `household` (`id`, `name`, `active`, `members[]`), `otherHouseholds[]`, `deactivationWarning` (`balanceCents`, `openBaskets[]`).
+
+| Part | Source (exact props) | Rule |
+| --- | --- | --- |
+| Status | `household.active` → «Active» / «Inactive» (existing keys) | R31 |
+| Context line | `household.active ? trans('Active household') : trans('Inactive household: adding a member reactivates it')` | R31, today's text |
+| Primary | active: «Invite member» *(new key)* → focus `#member-name` and scroll it into view; inactive: «Reactivate household», a `Form` bound to `HouseholdController.reactivate.form(household.id)` | R35, R32.7 |
+| «More» | none (no other page-level action) → not shown | R35 |
+| Figures | Balance: `deactivationWarning.balanceCents` (money, same formatter as `SettlementDetails.vue`); Open baskets: `deactivationWarning.openBaskets.length`; Invitations: `:pending pending, :expired expired` *(new key)* from `household.members` per finding 3, omitted when both are 0, `attention` text when `expired > 0` | R33 |
+| Tabs | «Household» (current) · «Wallet» → `HouseholdWalletController.show(household.id)` | R34 |
+| Cards | «Members» (count `household.members.length`; empty text kept), «Add a member» (stays for active and inactive) | R37 |
+| Danger zone | `v-if="household.active"`: today's sentence, `<SettlementDetails :settlement="deactivationWarning">`, destructive «Deactivate household» that opens `ConfirmActionDialog` (title names `household.name`, consequence = today's sentence) and on confirm submits `HouseholdController.deactivate.form(household.id)` | R32.1, R37, S22 holds |
+| Removed | the two loose links «Wallet: balance, top-ups and corrections», «Back to households»; the standalone Rename form (R32.3) | R32.6 |
+
+Request on confirm: call `router.visit(form.action, { method: form.method, preserveScroll: true })` with the object `HouseholdController.deactivate.form(id)` returns (it is `{ action, method }`, already used with `<Form v-bind>`), so the verb and URL stay exactly today's without hard-coding POST (*unverified: confirm the generated `method` in the task*).
+
+**Member rows.** Row: name, email, status (`StatusIndicator`, «Invitation pending» / «Active»), at most one visible action: «Resend invitation» (`InvitationController.resend.form`) only while `member.invitationPending`; the expiry text («Link expired on :date; resend it» / «Link valid until :date») renders inside the row under its data (R36). Row menu (`RowActionsMenu`, name `More actions for :name` with `member.name`): «Move» when `otherHouseholds.length > 0`; «Change email» when `member.invitationPending`; «Unlink» (destructive, always). Move and Change email open dialogs (*planned* `pages/Manage/Households/MemberMoveDialog.vue`, `MemberChangeEmailDialog.vue`, next to the page as `CycleManageDialog.vue` sits next to its page) holding today's `Form`, fields, labels and errors unchanged (`AccountHouseholdController.update.form`, `InvitationController.changeEmail.form`), closing on `@success`, with no extra confirmation. Unlink opens `ConfirmActionDialog`; the consequence text is the last-member variant when `household.members.length === 1` (`UnlinkMember.php` calls `DeactivateEmptyHousehold` after unlinking, so a one-member list is the last-member case at render time; OQ-6 on a stale list), then submits `AccountHouseholdController.destroy.form(member.accountId)`.
+
+**Inline rename (R32.3).** *(planned)* `pages/Manage/Households/HouseholdRename.vue` receives `household` and renders in the header's `#title-action` slot a pencil `Button` (`aria-label` `trans('Rename :household', { household: name })`, new key). Editing state is local: the H1 stays in the DOM (visually hidden with `sr-only`, so the only-H1 rule and the page title hold) and a `Form` bound to `HouseholdController.update.form(household.id)` shows today's `FormInput name="name"` with its label «Name», `errors.name` and `errors.domain`, Save («Rename», the existing key) and Cancel. `@success` leaves edit mode; Cancel and `Escape` (`@keydown.esc`) leave without a request; after each, `nextTick` focuses the pencil via a template ref. Validation errors keep edit mode. Reuses the controller and form untouched (S34).
+
+### Cycle — `Manage/Cycles/Show.vue` (S35)
+
+Backend (R32.4): `CycleController::show` (`app/Http/Controllers/Manage/CycleController.php:83`) gains `ListCycles $listCycles`, builds the row exactly as `index` does (`CycleRow::from($cycle, $names)` with `$names` from `ListProducers`, the same array the method already builds for `CycleSummaryRow`), selects the entry whose `id` equals `$cycle`, and passes it as the new prop `cycle` (`App.Http.CycleRow`). If the id is missing it aborts 404 (the summary call already did for an unknown id; this covers the race). Authorization is unchanged: `ListCycles` and `GetCycleSummary` both authorize `manage`. D31 explains why not `GetCycle` (finding 1). No new PHP class, no TypeScript type change (`CycleRow` is already generated).
+
+| Part | Source | Rule |
+| --- | --- | --- |
+| Status | `cycle.cancelled` → «Cancelled», else `cycle.closed` → «Closed», else «Open» (same strings and tones as `Index.vue`) | R31 |
+| Context line | `trans('What was ordered, per producer and product')` (today's description) | R31 |
+| Primary | `!cycle.cancelled && !cycle.closed` → «Manage cycle» opening `CycleManageDialog` with `participant = null`; otherwise none | R35, R32.4 |
+| Notices | `summary.cancelled` → `cancelled-notice`; `summary.producers.length === 0` → `no-orders`; same copy and `data-test` | R31 |
+| Figures | none when `summary.cancelled`. «Producers with orders» *(new key)* = `summary.producers.length`; «Containers to collect» = `containers.total` (existing key); «Pending collections» = `pendingCollections.count`, link `pendingCollections.href` (null at zero → no link) | R33, R32.6 |
+| Cards | «Containers to collect» (households list, `container-household-*` hooks kept); one card per `summary.producers[]` (title `producerName`, today's product list). Section action «Manage» *(new key; accessible name reuses `Manage :producer · :date`)* when the matching `cycle.participants` entry has `participating` and the cycle is neither closed nor cancelled | R37, R32.4 |
+
+Dialog wiring: `Show.vue` owns `manageOpen`, `selectedParticipant`, `dialogTrigger` (the clicked button, same three refs as `Index.vue`'s `openManage`, lines 51-56 and 118-127) and mounts `<CycleManageDialog :open :cycle :participant :return-focus-to @close>` from `./CycleManageDialog.vue`, which lives in the same directory, so **no extraction** is needed. `Index.vue` is not edited (D33). Mapping: `cycle.participants.find(p => p.producerId === producer.producerId)`. A producer with orders that no longer participates gets a card but no «Manage» (same rule as the list's `participant.participating`). A participating producer with no orders has no card in `summary.producers` (today's behaviour), so it has no per-producer entry here; the cycle-level dialog still reaches cutoff only per producer through the list (noted as a limit; OQ-5).
+
+Closed or cancelled: neither entry point renders (`!cycle.cancelled && !cycle.closed`), the header shows «Closed» or «Cancelled», and the notices and figures follow the rules above. After «Cancel cycle» or «Close now» the controllers `back()` (`CycleCancellationController.php:16`, `CycleCutoffController.php:21-35`), Inertia reloads the same page, `cycle.cancelled` flips and the opener button disappears; `NativeDialog.vue` guards `returnFocus?.isConnected`, so focus then falls to the document. Task T54 sets a fallback (focus `#main-content`'s H1).
+
+### Basket — `Finance/Baskets/Show.vue` (S32, S36)
+
+| Part | Source | Rule |
+| --- | --- | --- |
+| Status | `statusLabels[basket.status]`, keeps `data-test="basket-status-${basket.status}"` | R31 |
+| Context | `!basket.weekly` → «Independent basket»; `basket.late` → «Late basket»; else «Weekly basket» | R31 |
+| Breadcrumb | Baskets › `trans('Basket: :name')`; replaces «All baskets» (`BasketController.index.url()`) | R32.6 |
+| Notices | `notices[basket.status]` for collected, cancelled, reversed, nothing_to_collect, under the header, same `data-test` | R31 |
+| Primary | `basket.can.validate` → «Validate basket», `disabled` when `processing \|\| !hasContents`, with «Add contents to validate» *(new key)* in text next to it and `aria-describedby`; else `basket.can.markCollected` → «Mark collected»; else none. The validated-pending sentence «Validated and pending physical collection.» stays beside the button | R35 |
+| «More» | none | R35 |
+| Figures | Effective total: `basket.effectiveTotalCents`; Current balance: `basket.balanceCents`, link `HouseholdWalletController.show.url({ household: basket.householdId })` (keeps `data-test="wallet-link"`); Projected balance: `basket.projectedBalanceCents`, omitted when null, `attention` text when negative (new key «Below zero») | R33, R32.6 |
+| Cards | «Weekly order» (if `basket.weekly`), «Stock», «Returns» (H2 from the page, components `embedded`), «Balance» (keeps «Containers to return» `containerBalance`; see OQ-B), «Basket amount corrections» and «Collection history» (when `basket.settled`, already H2 panels, restyled as cards) | R37 |
+| Rows | Weekly line: row body unchanged, `DeliveredForm` is the visible action, «Differs from the allocation» stays inside the row. Stock and return line: `rowMenu` prop renders `RowActionsMenu` (`More actions for :name`) with one destructive item «Remove» when `editable` | R36 |
+| Danger zone | `basket.can.validate && basket.can.cancel` (today's nesting): destructive «Cancel draft» → `ConfirmActionDialog` → `router.post(BasketController.cancel.url(...))` through the existing `cancel()` | R32.1, R37 |
+
+Remove line: the row menu item opens `ConfirmActionDialog` (title «Remove :name?», consequence «The line leaves this basket's total; it stays in the basket history.» as a new key) and on confirm calls the page's existing `removeStock` / `removeReturn`. `StockLines.vue`/`ReturnLines.vue` keep emitting `remove` and add `rowMenu`; with `rowMenu` they emit `remove` only after the page's dialog confirms, i.e. the page owns the dialog (one dialog per page, not per row). Cancel basket draft stays disabled with `processing`.
+
+### Reception — `Receptions/Show.vue` (S36)
+
+| Part | Source | Rule |
+| --- | --- | --- |
+| Status | `distribution.distributed` → «Distributed: this reception is read-only» badge, else `distribution.validated` → «Validated»; same `data-test` | R31 |
+| Context | `trans('Pickup :date. Check what arrived and share it among the households.')` | R31 |
+| Primary | `can.validate` → «Validate reception» (`Form` `ReceptionValidationController.store.form`); else `can.distribute` → «Mark as distributed», `disabled` unless `readyToDistribute`, with the existing hint text (`data-test="distribute-hint"`) when not ready, `aria-describedby` on the button; else none (Receiver has both flags false) | R35, R32.5 |
+| «More» | `can.reopen` → «Reopen reception» (`ReceptionDistributionController.destroy.form`), no confirmation (R32.1 lists none) | R35 |
+| Notices | `reception.products.length === 0` → «Nothing was ordered from this producer.» | R31 |
+| Figures | one: «:balanced of :total products balanced» *(new key)* = count of `reception.products` with `balancedForDistribution` / `reception.products.length`; omitted when no products; `attention` text when balanced < total | R33 |
+| Cards | one `SectionCard` per `reception.products[]` (title `product.name`, `#meta` keeps the Balanced / Unbalanced / adjusted badges, product-level warnings stay at product level); «Add a product nobody ordered» becomes a card; today's forms and `AllocationRow`s are the content, untouched | R37, R36 |
+| Rows | `AllocationRow` inline quantity form is the visible action; it has no secondary action, so no row menu | R36 |
+
+Today's `v-else-if="can.reopen"` is equivalent to `can.reopen` because `settles` is false whenever `canReopen` is true (finding 4), so the reopen condition is unchanged.
+
+### Wallet statement tabs — `Wallet/Statement.vue` (S37)
+
+`PageTabs` renders when `household && householdReturnHref` (the exact condition that renders «Back to :household» today, `Statement.vue:347-351`; the controller sets `householdReturnHref` only when `Gate::allows('manage')`, `HouseholdWalletController.php:36`). Items: «Household» → `householdReturnHref`; «Wallet» (current, `aria-current="page"`) → `HouseholdWalletController.show(household.id)`. The «Back to :household» link is removed. A Finance-only account or a member gets no `householdReturnHref`, hence no tabs and the page is unchanged. The statement keeps its own `Heading` (it is not in the four-page header scope); only the tabs are added under it.
+
+### R32 — Behaviour changes, list-checked
+
+| R32 item | Owner |
+| --- | --- |
+| 1 Deactivate (household), Cancel draft, Remove stock/return line, Unlink | T55, T53, T53, T56 |
+| 2 Move, Change email, Unlink in row menu; Resend stays | T56 |
+| 3 Inline rename | T57 |
+| 4 Cycle prop, Manage cycle, per-producer Manage | T54 |
+| 5 Reopen to «More», primary by state | T52 |
+| 6 Links to tabs, breadcrumb, figure links | T55 (household, tabs), T58 (statement), T53 (basket), T54 (cycle) |
+| 7 Invite member focuses name field | T55 |
+
+### R35 — Primary action by state, and the confirm contract
+
+The primary slot receives one control or nothing; the header test is "at most one element in `#primary`". A disabled primary keeps its reason in text associated with `aria-describedby` (Validate basket, Distribute). The confirmation contract (`ConfirmActionDialog`): (a) the destructive button is second in DOM order and the dialog opens with focus on Cancel (D30); (b) `confirm` fires once (the button disables while the page's `processing` is true); (c) closing by Cancel, Escape, overlay or `×` emits only `update:open(false)`; (d) on close focus goes to `returnFocusTo` through `@close-auto-focus` with `preventDefault` and a manual `.focus()`, falling back to the nearest `SectionCard` heading when the opener is gone.
+
+**D30 — Opener and focus fallback.** Opener is the element that was activated: the danger-zone button, or the row's ⋯ trigger when the dialog came from a menu item (the item itself unmounts on close). When the confirmed action removes the opener (a deleted line, an unlinked member), focus goes to the enclosing card's heading (`tabindex="-1"`), not to `body`. The spec fixes Cancel/Escape only; this fallback for the confirm path is a plan choice (OQ-3).
+
+**D32 — Menu to dialog hand-off.** Reka `DropdownMenu` is modal by default (sets `pointer-events: none` on `body` while open) and restores focus to its trigger on close. Opening a dialog from an item handler in the same tick can leave `body` locked or lose focus. `RowActionsMenu` emits the item key after the menu closes (`nextTick`), and its spec asserts `document.body.style.pointerEvents !== 'none'` and focus after Cancel. *(unverified against the installed `reka-ui` version.)*
+
+### R33 — Figures
+
+Amounts: `formatMoney((cents / 100).toFixed(2))` as in `SettlementDetails.vue` or `euros()` from `components/pickup/euros` as in basket (same cents, no recompute); quantities `formatQuantity`. Values render with `tabular-nums`. Zero is a value (balance 0,00 €, 0 open baskets, 0 containers); only `null`/absent figures and the invitations figure at 0/0 are omitted (OQ-A).
+
+### R34, R36
+
+Covered in the per-page sections. Row menu keyboard behaviour is Reka's; the spec proves it with `keydown` events (Enter, Space, ArrowDown, Escape) and focus assertions, not by assuming (R36).
+
+### R38 — Shared invariants and evidence
+
+See *Visual evidence plan, slice 8*. Approval is the user's, asked in the closure task (R20); the plan records no approval.
+
+### R39 — Tests and demo data
+
+See *Test plan, slice 8* and *Seeder decision, slice 8*.
+
+## Test plan, slice 8 (TDD per scenario)
+
+One failing check per rule or scenario before the minimum change.
+
+**Vitest (new and rewritten).** Existing page specs mock `@inertiajs/vue3` (`Head`, `Form`, `Link`) and `laravel-vue-i18n` (`pages/Manage/Households/Show.spec.ts:1-30`); the new components must mount under the same mocks. Specs that assert a moved action's place and are rewritten, behaviour kept (R39):
+
+| Spec | Today asserts | Change |
+| --- | --- | --- |
+| `pages/Manage/Households/Show.spec.ts` | `:76` active: move select per member, settlement above deactivation; `:93` inactive: reactivation | move select goes into the dialog; deactivation sits in the danger zone behind the confirm; reactivation is the header primary |
+| `pages/Finance/Baskets/Show.spec.ts` | `:258` totals and correction form; `:320` empty draft keeps validation disabled and cancellation available; `:461` container balance, `data-test="basket-balance"` | disabled Validate with «Add contents to validate»; Cancel draft in the danger zone behind the confirm; figures replace the `basket-balance` dl (OQ-B) |
+| `pages/Receptions/Show.spec.ts` | `:168` validate offered, distribute disabled while unbalanced; `:184` distributed shows reopen; `:218` Receiver has no actions | primary by state; reopen in «More»; Receiver has no primary and per-product forms still work |
+| `pages/Manage/Cycles/Show.spec.ts` | `:19` container balance to return | adds the new `cycle` prop to every mount and keeps the assertion |
+| `pages/Wallet/Statement.spec.ts` | `:200` Manager household return link, Finance has none | Manager gets the tabs with Wallet current; Finance and members get none |
+| `components/pickup/StockLines.spec.ts`, `ReturnLines.spec.ts` | Remove button emits `remove` | default unchanged; new cases for `rowMenu` (item opens nothing itself; the page dialog confirms) |
+
+New: `components/detail/*.spec.ts` (header: one H1, «More» absent when empty, primary slot at most one; figures: null omitted, text attention, links; tabs: `aria-current`; section card: H2 and action slot; row menu: name «More actions for X», Enter/Space/ArrowDown/Escape, focus return, no body lock; danger zone; confirm dialog: confirm emits once, Cancel/Escape/overlay emit nothing and focus returns, initial focus on Cancel, consequence text present); `pages/Manage/Households/{MemberMoveDialog,MemberChangeEmailDialog,HouseholdRename}.spec.ts` (Escape sends no request; focus on pencil after Save/Cancel; errors shown); S32 per action (confirm runs the action once, cancel sends nothing) on household deactivate, unlink (last-member text), cancel draft, remove line; `translation-coverage.spec.ts` stays green only if every new literal key has a Catalan value in `lang/ca.json` (it enforces it, `translation-coverage.spec.ts:150`).
+
+**Pest feature tests.** `tests/Feature/Ordering/CycleSummaryPageTest.php`: the `show` page carries `cycle` with the same row shape `Index` sends for that cycle (assert equality with the `cycles.N` entry of the index response for an open, a closed and a cancelled cycle, and `participants.*.canSendManually` true for a manually sendable producer, the case `GetCycle` would fail); unknown cycle still 404; a non-manager still 403 (existing authorization assertions unchanged). `tests/Feature/Membership/HouseholdPagesTest.php`, `tests/Feature/Wallet/WalletPagesTest.php:68,143` (`householdReturnHref` present for Manager, missing for Finance-only) and `tests/Feature/Sales/BasketPagesTest.php`, `Ordering/ReceptionPageTest.php` run unchanged (S38: no route, prop, payload or refusal changes; direct POSTs still work: add one POST assertion per moved action only if a gap is found, *unverified*).
+
+## Visual evidence plan, slice 8 (measurement first, per AGENTS.md "Measure before screenshot")
+
+Follows `skills/agent-workflow/references/visual.md` and `.agent-workflow/profile.md`: DOM, `getComputedStyle`, `getBoundingClientRect` and `measure.mjs` first; no screenshot unless an unexplained failure or the user asks (then one, cropped or scale 0.3-0.5).
+
+**Fixtures** *(planned, `resources/js/fixtures/`)*: `detail-pattern-landing.html`, `detail-pattern-landing-visual.ts` (real `createInertiaApp` and layouts, deterministic props, modelled on `rest-c2-landing-visual.ts`; D13/D9 stand, no bootstrap extraction) and manifests `detail-pattern-landing-{reception,basket,cycle,household,statement,shared}.visual.json` (one per page so a failure blocks one task). Existing manifests that name these pages (`rest-c1-landing-baskets|receptions.visual.json`, `rest-c2-landing-cycles|households.visual.json`, `rest-c3-landing-wallet|conditions|overlays|shell.visual.json`) assert the old structure (for example H2 counts) and will fail or lose meaning; each task re-points or retires only the cases that name its page, citing `run.mjs plan` output *(unverified which cases break)*. Runs are bound to a base SHA in an ignored `.atl/<task>/visual`.
+
+**States** (explicit `cases`, by risk): Reception: unvalidated with an unbalanced product (Validate primary), validated unbalanced (Distribute disabled with reason), validated balanced, distributed with Reopen in «More», Receiver (no primary), nothing ordered. Basket: draft empty (Validate disabled with reason), draft with contents, validated, collected, cancelled, reversed, late weekly, long household name, negative projected balance. Cycle: open with participants, closed, cancelled (no figures), nobody ordered, zero pending collections. Household: active with expired invitation (S31), active with active members only, inactive, one member (last-member Unlink), no other household (no Move), long names, rename editing, validation error. Statement: Manager (tabs), Finance-only (none), member (none). Overlays by keyboard: confirm dialog (household deactivate, cancel draft, remove line, unlink), Move and Change-email dialogs, the row menu open, «More» open, `CycleManageDialog` from both entry points.
+
+**Dimensions** (explicit, estimate uncertain; `run.mjs plan` decides): baseline 5 pages populated × 375/1280 × light/dark = 20; 1024 px and 200 % text per composition (header+figures, row menu list, danger zone, tabs) × 2 appearances = 8; risk states above at 375 light and 1280 dark ≈ 30; overlays ≈ 14; leak controls (`Member/Baskets/Show`, a `Heading` page, `Wallet/Statement` Finance-only) ≈ 6. Total ≈ 80 cases, uncertain.
+
+**Assertions** (as slices 1 to 7): `.reference-style.landing` count 1; one `h1:not(.sr-only)` (rename editing keeps one `h1`); contrast on H1, status, context, figure values and attention text, buttons, destructive button, menu items and dialog text (R5); 44 px `minWidth/minHeight` on every control including the pencil, ⋯ and «More» (R6); tabular figures on figure values and amounts; text for every state and attention (R9); no `background-image` in `#main-content`; no horizontal overflow at 375 px and 200 % text; real-Tab focus order (header, figures links, tabs, cards, danger zone last) and focus ring; for the portalled menu and dialog, the carrier class on the popup root.
+
+**First checkpoint per task:** T52: `Receptions/Show` at 375 px with an unbalanced product shows, before the change, two buttons in `[data-test=distribution]` (record the count), after it one primary plus the reason text in `aria-describedby` and «Reopen reception» only in «More» for the distributed state.
+
+## Seeder decision, slice 8
+
+Read: `database/seeders/DemoSeeder.php` and `tests/Feature/Database/DemoSeederTest.php` (names only; not run). **Decision (AGENTS.md "Demo seeder"): the seeder must change** for four of the nine R39 states.
+
+| R39 state | Seeded today | Evidence | Proposal |
+| --- | --- | --- | --- |
+| Inactive household | yes | `createManagerStates` deactivates `FORMER_HOUSEHOLD_NAME` (`DemoSeeder.php:218`) | none |
+| Draft basket | yes | third and fourth households' open drafts (`:214`) | none |
+| Validated basket | yes | `validateBasketAwaitingCollection` (`:315`) | none |
+| Collected basket | yes | `collectFirstBasket` (`:307`) | none |
+| Open cycle with pending collections | yes | the validated basket of the first cycle (`:172`) | none (*the cycle it falls in is unverified*) |
+| Distributed reception | yes | cycle 0, `MarkProducerDistributed` (`:169`) | none |
+| Expired invitation | **no** | every account goes through `createAccount()` which calls `acceptInvitation` (`:325`) | one member with a pending invitation sent in the past: create through `Account::inviteMember` + `AccountRepository::save` without accepting, then move `invitationSentAt` back past the TTL (the way `enableTwoFactor` adjusts `users` at `:204`). Column name and TTL unverified (`Invitation::isExpiredAt`, `Invitation.php:48`) |
+| Cancelled basket | **no** | no `CancelDraftBasket` call | cancel one extra draft through `CancelDraftBasket` (class `app/Http/Controllers/Finance/BasketController.php:76` uses it); needs a household whose basket is not a count-bearing one (unverified which) |
+| Cancelled cycle | **no** | no `CancelCycle` call | add one extra cycle after the others and cancel it with `CancelCycle` (`src/Ordering/Application/CancelCycle.php`), created after the existing cycles so the dashboard counts do not move |
+| Unbalanced reception | **no** (unverified) | `:177-179` receives all products of cycle 1 first producer and the cycle-1 third producer with default totals; whether any is unbalanced is not established | set one received total off by one unit for a producer of the cycle that stays unvalidated, through `SetReceivedTotal` |
+
+Names fixed so reruns stay idempotent; new rows are created after the cycles (as in slices 2-7) and the whole `DemoSeederTest.php` is run (counts, role path lists, one new test per state; unverified). If the unbalanced reception or the pending-collection cycle turns out already seeded, the handoff says so.
+
+## Risks (slice 8)
+
+| Risk | Evidence | Mitigation |
+| --- | --- | --- |
+| A confirmation bug sends the destructive request without the click, or twice | five destructive actions move behind a dialog (R32.1) | `ConfirmActionDialog` emits `confirm` only from its button, disabled while `processing`; every action has a spec "cancel sends nothing, confirm sends once" asserting on the router mock call count; initial focus on Cancel |
+| Dialog opened from a menu loses focus or leaves `body` locked | Reka modal menu (D32) | open after the menu closes; focus and `pointer-events` assertions; keyboard run in the visual manifest |
+| Focus lost when the opener disappears (deleted line, unlinked member, cancelled cycle) | `NativeDialog.vue` guards `isConnected` but then drops focus | fallback to the card heading (D30), per-page spec |
+| Shared components change `Member/Baskets/Show` or other `Heading` pages | finding 6 | opt-in props default off, new `.detail-*` classes only, probe before/after in every task |
+| `SectionCard` nested away from the page container loses the card surface | finding 5 | keep it a direct child; computed `background-color` and `padding` asserted in the visual manifest |
+| `GetCycle` reused by mistake hides «Send order» | finding 1 | Pest parity test (row equality with `index`, `canSendManually` true) |
+| Existing visual manifests and Vitest names for moved actions fail | R39 | rewritten in the page task, not relaxed; failing cases listed by `run.mjs plan` |
+| Translation gaps: new keys (Danger zone, Invite member, Add contents to validate, Producers with orders, Manage, More actions for :name, Rename :household, four consequence texts, figure texts, Key figures) without a Catalan value | `translation-coverage.spec.ts:150` enforces a value per literal key; `Danger zone`, `Invite member`, `Add contents to validate`, `Producers with orders`, `Manage`, `More actions for` are absent from `lang/ca.json` today (checked with `rg -F`) | add each key with its Catalan text in the task that introduces it; the coverage spec is the gate |
+| Zero and omission ambiguity changes the figures | R33 | OQ-A decided before T52 |
+| The inline rename hides the H1 and breaks the page title or heading counts | R7 | H1 stays in DOM with `sr-only`; `Head` title unchanged; assertion on a single `h1` |
+| The design canvas was not read | note at the top | visual approval is the user's (R38); proportions measured, not copied |
+| Two rename entry points (header pencil and inactive-household flow) diverge | R32.3 | one `HouseholdRename` component, one form binding |
+
+## Decisions the plan proposes, slice 8 (to confirm)
+
+Numbering continues from D28.
+
+- **D29 — Confirmation and form dialogs on `ui/dialog`.** Recommendation as above. Alternative: `NativeDialog` for all (consistent with the cycle dialogs, `returnFocusTo` already built in) but a select popup inside a native dialog is unverified and the destructive precedent is `RoleHolderRemove`.
+- **D30 — Opener and fallback focus.** Recommendation: opener is the activated control (the ⋯ trigger for menu items); fallback is the card heading. Alternative: always the page's H1 (simpler, loses position).
+- **D31 — Cycle row source.** Recommendation: `ListCycles` and select by id, the literal "same query and row shape" (R32.4), covered by a parity test. Cost: it computes `SendableTotals` for every cycle, as the list already does. Alternative: make `GetCycle` compute `manuallySendable` with `SendableTotals` (one cycle, cheaper) and share the private helper with `ListCycles`; a domain-code change and a second place to keep in step. Pick the alternative only if the cycles page becomes slow (unverified).
+- **D32 — Menu to dialog hand-off.** As above.
+- **D33 — `Cycles/Index.vue` is not refactored.** Recommendation: `Show.vue` repeats the three refs and an `openManage` of about ten lines; no shared composable. Alternative: extract `useCycleManageDialog()` used by both (removes the repeat, edits a page outside Scope).
+- **D34 — Opt-in props on the shared line components.** Recommendation: `rowMenu` and `embedded` default `false`. Alternative: duplicate Finance-only copies of `StockLines`/`ReturnLines` (zero leakage risk, two files to keep in step).
+- **D35 — One component family folder** `resources/js/components/detail/`. Alternative: spread across `components/ui` (rejected: `ui/*` is the generated primitive layer).
+
+## Ordering and dependencies, slice 8
+
+```
+T52 reception (header, figures, section card, More; fixture family) ──► T53 basket (+ confirm dialog, row menu, danger zone)
+T52 ──► T54 cycle (backend prop, entry points)
+T52, T53 ──► T55 household (header, figures, tabs, cards, deactivate danger zone)
+T55, T53 ──► T56 household member rows (row menu, dialogs, unlink confirm)
+T55 ──► T57 inline rename
+T55 ──► T58 wallet statement tabs
+T59 demo seeder states (independent)
+T52–T58, T59 ──► T60 closure and visual approval request
+```
+
+Each page task needs only the shared components it uses; T54 depends on T52 for the header and cards only, not on the destructive pieces. T59 is independent of UI tasks and needed before T60.
+
+## Proposed task slicing, slice 8 (names and allocation only; no task text, IDs proposed)
+
+`tasks.md` ends at T51; these continue it only after plan acceptance. Tasks marked * may exceed the 400-line review prompt and may split once measured (estimates uncertain).
+
+| Task | Title | R / S allocation | Depends on (reason) |
+| --- | --- | --- | --- |
+| T52* | Show the reception detail with the page header, figure and section cards | R31, R33, R35, R36, R37, R39 (reception part), R38 (containment of the new components), R32.5; S36 (reception, Receiver); S38 start. Creates `DetailPageHeader`, `KeyFigures`, `SectionCard`, the «More» menu, the fixture family and `Receptions/Show` | none (tracer) |
+| T53* | Confirm cancelling a draft and removing a line on the basket detail | R31, R33, R35, R36, R37, R39 (basket part), R32.1 (Cancel draft, Remove line), R32.6 (basket links); S32 (cancel draft, remove line), S36 (draft, collected, cancelled basket). Creates `RowActionsMenu`, `DangerZone`, `ConfirmActionDialog`, `useConfirmedAction`; opt-in props on the line components | T52 (header, figures, cards) |
+| T54 | Open the cycle dialogs from the cycle detail | R31, R32.4, R32.6 (pending-collections figure), R33, R35, R37, R39 (cycle prop and entry points); S35; S38 | T52 (header, figures, cards) |
+| T55* | Show the household detail with figures, tabs and a confirmed deactivation | R31, R32.1 (Deactivate), R32.6 (tab and breadcrumb), R32.7, R33, R34 (household side), R35, R37, R39 (household part); S31, S32 (deactivate), S37 (household to wallet); S38. Creates `PageTabs` | T52 (header, figures), T53 (danger zone, confirm dialog) |
+| T56 | Move the household member actions into the row menu | R32.1 (Unlink), R32.2, R36, R39 (row actions, row menu keyboard); S32 (unlink, last member), S33 | T55 (page structure), T53 (`RowActionsMenu`) |
+| T57 | Rename a household inline on its title | R32.3, R39; S34 | T55 (header `#title-action` slot) |
+| T58 | Show the wallet statement tabs to a Manager | R32.6 (statement), R34 (statement side); S37 | T55 (`PageTabs`) |
+| T59 | Show the slice 8 states in the demo seeder | R39 (demo data); supports S31, S35, S36 | none |
+| T60 | Record slice 8 acceptance and request visual approval | R38 (evidence, approval request), R39 (closure), R31–R37 verified as measured text, R30 re-run if shared CSS changed; S31–S38 confirmed | T52–T59 |
+
+Allocation check: R31 and R37 per page in T52, T53, T54, T55 (complete at T55); R32.1 T53 (Cancel draft, Remove line), T55 (Deactivate), T56 (Unlink); R32.2 T56; R32.3 T57; R32.4 T54; R32.5 T52; R32.6 T53, T54, T55, T58; R32.7 T55; R33 T52, T53, T54, T55; R34 T55 and T58; R35 T52–T55; R36 T53 and T56 (reception has no row menu); R38 T52 (containment) and every page task (measurement) and T60 (approval request, never recorded as given); R39 tests in every page task, demo data in T59. Scenarios: S31 T55; S32 T53, T55, T56; S33 T56; S34 T57; S35 T54; S36 T52, T53; S37 T55 and T58; S38 every page task and T60. Nothing is deferred. The first checkpoint per task is the one stated in *Visual evidence plan* (T52) and the failing spec of its first scenario.
+
+## Open technical questions, slice 8
+
+1. **OQ-1 Breadcrumb duplication.** Header breadcrumb plus the shell's two trails. *Recommendation:* keep the shell untouched; header breadcrumb is `[parent, current]` through `Breadcrumbs.vue`; confirm in the visual review that three trails are acceptable, else the shell trail could drop the duplicate entry (a shell change, out of this slice).
+2. **OQ-A Zero figures.** *Resolved 2026-12-21 by the user: zero shows; R33 amended.* R33 says "no value is omitted, never zero", but S31 shows `1` and R33 lists «no link at zero». *Recommendation:* zero of a countable value renders (0 open baskets, 0 containers, balance 0,00 €); omission applies to null and to the invitations figure when both are 0.
+3. **OQ-B Basket balance card.** The figure strip now carries effective total, current and projected balance. *Recommendation:* the «Balance» card keeps «Containers to return» and the original «Basket total»; «Current balance» and «Projected balance» live only in the strip (the wallet link on the current-balance figure); the `basket-balance` Vitest assertions are rewritten.
+4. **OQ-C Inactive household sentence.** «Members can be linked to this household again after reactivation.» has no slot in R31's context line. *Recommendation:* keep it as a notice under the header for an inactive household (copy unchanged, R10).
+5. **OQ-D (D31) Cycle row source.** `ListCycles` and find, or fix `GetCycle`. *Recommendation:* `ListCycles` and find.
+6. **OQ-6 Last-member Unlink text from a stale list.** Derived client-side from `household.members.length === 1`. *Recommendation:* accept; the server effect is `DeactivateEmptyHousehold` regardless, and the dialog text is advisory; add a backend flag only if review wants it.
+7. **OQ-5 Producers with no orders have no card on the cycle detail.** *Resolved 2026-12-21 by the user: keep.* They keep their per-producer «Manage» on the list only. *Recommendation:* keep (matches "each producer card"); say so in the T54 handoff.
+
+## Limits (slice 8)
+
+Covers 005 slice 8, R31–R39 and S31–S38, only. `Member/Baskets/Show`, every `Edit`/`Create` form, list pages and any new page («Household orders») stay out. Estimates, line counts and every item marked *unverified* were not run or measured; no test, build, generator or browser check was executed for this draft. The design canvas was not opened. Plan acceptance, the task breakdown, publication and implementation are separate user decisions; the formatter (`vp check --fix`) was not run on this file.
