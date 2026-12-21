@@ -548,10 +548,11 @@
                                 "contrast": 4.5
                             },
                             {
-                                "selector": "#main-content [data-slot=\"select-trigger\"]",
+                                "selector": "#main-content [data-test=row-actions]",
                                 "count": 2,
                                 "minHeight": 44,
-                                "contrast": 4.5
+                                "contrast": 4.5,
+                                "minWidth": 44
                             },
                             {
                                 "selector": "#main-content [data-slot=\"button\"]",
@@ -584,7 +585,7 @@
                             }
                         ],
                         "focus": [
-                            "#main-content [data-slot=\"select-trigger\"]",
+                            "#main-content [data-test=row-actions]",
                             "#main-content input",
                             "#main-content [data-slot=\"button\"]:not([disabled])",
                             "#main-content a"
@@ -670,10 +671,11 @@
                                 "contrast": 4.5
                             },
                             {
-                                "selector": "#main-content [data-slot=\"select-trigger\"]",
+                                "selector": "#main-content [data-test=row-actions]",
                                 "count": 2,
                                 "minHeight": 44,
-                                "contrast": 4.5
+                                "contrast": 4.5,
+                                "minWidth": 44
                             },
                             {
                                 "selector": "#main-content [data-slot=\"button\"]",
@@ -706,7 +708,7 @@
                             }
                         ],
                         "focus": [
-                            "#main-content [data-slot=\"select-trigger\"]",
+                            "#main-content [data-test=row-actions]",
                             "#main-content input",
                             "#main-content [data-slot=\"button\"]:not([disabled])",
                             "#main-content a"
@@ -791,7 +793,7 @@
                             }
                         ],
                         "focus": [
-                            "#main-content [data-slot=\"select-trigger\"]",
+                            "#main-content [data-test=row-actions]",
                             "#main-content input",
                             "#main-content [data-slot=\"button\"]:not([disabled])",
                             "#main-content a"
@@ -857,7 +859,7 @@
                             }
                         ],
                         "focus": [
-                            "#main-content [data-slot=\"select-trigger\"]",
+                            "#main-content [data-test=row-actions]",
                             "#main-content input",
                             "#main-content [data-slot=\"button\"]:not([disabled])",
                             "#main-content a"
@@ -930,7 +932,7 @@
                             }
                         ],
                         "focus": [
-                            "#main-content [data-slot=\"select-trigger\"]",
+                            "#main-content [data-test=row-actions]",
                             "#main-content input",
                             "#main-content [data-slot=\"button\"]:not([disabled])",
                             "#main-content a"
@@ -991,7 +993,7 @@
                             }
                         ],
                         "focus": [
-                            "#main-content [data-slot=\"select-trigger\"]",
+                            "#main-content [data-test=row-actions]",
                             "#main-content input",
                             "#main-content [data-slot=\"button\"]:not([disabled])",
                             "#main-content a"
@@ -1057,7 +1059,7 @@
                             }
                         ],
                         "focus": [
-                            "#main-content [data-slot=\"select-trigger\"]",
+                            "#main-content [data-test=row-actions]",
                             "#main-content input",
                             "#main-content [data-slot=\"button\"]:not([disabled])",
                             "#main-content a"
@@ -1068,307 +1070,6 @@
                             "width": 375,
                             "mode": "dark",
                             "text": 200
-                        }
-                    ]
-                },
-                {
-                    "id": "select-light",
-                    "query": {
-                        "state": "select"
-                    },
-                    "ready": "body[data-visual-ready]",
-                    "settled": [
-                        ".reference-style",
-                        "[data-slot=select-content][data-state=open]"
-                    ],
-                    "checks": {
-                        "assertions": [
-                            {
-                                "selector": ".reference-style.landing",
-                                "count": 1
-                            },
-                            {
-                                "selector": ".pilot-theme:not(.landing)",
-                                "count": 0
-                            },
-                            {
-                                "selector": ".welcome-page",
-                                "count": 0
-                            },
-                            {
-                                "selector": "#main-content *",
-                                "styles": {
-                                    "background-image": "none"
-                                }
-                            },
-                            {
-                                "selector": "#main-content h1:not(.sr-only)",
-                                "count": 1,
-                                "contrast": 4.5
-                            },
-                            {
-                                "selector": "[data-slot=select-content][data-state=open]",
-                                "count": 1
-                            },
-                            {
-                                "selector": "body",
-                                "attributes": {
-                                    "data-ev-primary": "rgb(40, 101, 133)",
-                                    "data-ev-background": "rgb(250, 241, 220)",
-                                    "data-ev-error": null,
-                                    "data-ev-item-min-height": "44",
-                                    "data-ev-popup-carries-landing": "true",
-                                    "data-ev-popup-inside-viewport": "true",
-                                    "data-ev-popup-bg": "rgb(255, 250, 240)",
-                                    "data-ev-popup-fg": "rgb(44, 44, 43)",
-                                    "data-ev-popup-text-contrast": "13.44"
-                                }
-                            }
-                        ],
-                        "focus": [],
-                        "noFocusReason": "The open popup captures focus."
-                    },
-                    "cases": [
-                        {
-                            "width": 375,
-                            "mode": "light",
-                            "text": 100
-                        }
-                    ]
-                },
-                {
-                    "id": "select-dark",
-                    "query": {
-                        "state": "select"
-                    },
-                    "ready": "body[data-visual-ready]",
-                    "settled": [
-                        ".reference-style",
-                        "[data-slot=select-content][data-state=open]"
-                    ],
-                    "checks": {
-                        "assertions": [
-                            {
-                                "selector": ".reference-style.landing",
-                                "count": 1
-                            },
-                            {
-                                "selector": ".pilot-theme:not(.landing)",
-                                "count": 0
-                            },
-                            {
-                                "selector": ".welcome-page",
-                                "count": 0
-                            },
-                            {
-                                "selector": "#main-content *",
-                                "styles": {
-                                    "background-image": "none"
-                                }
-                            },
-                            {
-                                "selector": "#main-content h1:not(.sr-only)",
-                                "count": 1,
-                                "contrast": 4.5
-                            },
-                            {
-                                "selector": "[data-slot=select-content][data-state=open]",
-                                "count": 1
-                            },
-                            {
-                                "selector": "body",
-                                "attributes": {
-                                    "data-ev-primary": "rgb(143, 197, 223)",
-                                    "data-ev-background": "rgb(28, 32, 31)",
-                                    "data-ev-error": null,
-                                    "data-ev-popup-carries-landing": "true",
-                                    "data-ev-popup-inside-viewport": "true"
-                                }
-                            }
-                        ],
-                        "focus": [],
-                        "noFocusReason": "The open popup captures focus."
-                    },
-                    "cases": [
-                        {
-                            "width": 375,
-                            "mode": "dark",
-                            "text": 100
-                        }
-                    ]
-                },
-                {
-                    "id": "select-keyboard-light",
-                    "query": {
-                        "state": "select-keyboard"
-                    },
-                    "ready": "body[data-visual-ready]",
-                    "settled": [".reference-style"],
-                    "checks": {
-                        "assertions": [
-                            {
-                                "selector": ".reference-style.landing",
-                                "count": 1
-                            },
-                            {
-                                "selector": ".pilot-theme:not(.landing)",
-                                "count": 0
-                            },
-                            {
-                                "selector": ".welcome-page",
-                                "count": 0
-                            },
-                            {
-                                "selector": "#main-content *",
-                                "styles": {
-                                    "background-image": "none"
-                                }
-                            },
-                            {
-                                "selector": "#main-content h1:not(.sr-only)",
-                                "count": 1,
-                                "contrast": 4.5
-                            },
-                            {
-                                "selector": "body",
-                                "attributes": {
-                                    "data-ev-primary": "rgb(40, 101, 133)",
-                                    "data-ev-background": "rgb(250, 241, 220)",
-                                    "data-ev-error": null,
-                                    "data-ev-chosen-matches": "true",
-                                    "data-ev-escape-closed": "true",
-                                    "data-ev-focus-returned-after-choice": "true",
-                                    "data-ev-focus-returned-after-escape": "true"
-                                }
-                            }
-                        ],
-                        "focus": [],
-                        "noFocusReason": "Interaction driven by dispatched keyboard events."
-                    },
-                    "cases": [
-                        {
-                            "width": 375,
-                            "mode": "light",
-                            "text": 100
-                        }
-                    ]
-                },
-                {
-                    "id": "busy-light",
-                    "query": {
-                        "state": "busy"
-                    },
-                    "ready": "body[data-visual-ready]",
-                    "settled": [".reference-style"],
-                    "checks": {
-                        "assertions": [
-                            {
-                                "selector": ".reference-style.landing",
-                                "count": 1
-                            },
-                            {
-                                "selector": ".pilot-theme:not(.landing)",
-                                "count": 0
-                            },
-                            {
-                                "selector": ".welcome-page",
-                                "count": 0
-                            },
-                            {
-                                "selector": "#main-content *",
-                                "styles": {
-                                    "background-image": "none"
-                                }
-                            },
-                            {
-                                "selector": "#main-content h1:not(.sr-only)",
-                                "count": 1,
-                                "contrast": 4.5
-                            },
-                            {
-                                "selector": "#main-content .text-destructive:not(:empty)",
-                                "count": 0
-                            },
-                            {
-                                "selector": "#main-content [data-slot=\"button\"][disabled]",
-                                "count": 1
-                            },
-                            {
-                                "selector": "body",
-                                "attributes": {
-                                    "data-ev-primary": "rgb(40, 101, 133)",
-                                    "data-ev-background": "rgb(250, 241, 220)",
-                                    "data-ev-error": null,
-                                    "data-ev-requests": "post /manage/accounts/anna/household"
-                                }
-                            }
-                        ],
-                        "focus": [],
-                        "noFocusReason": "Request state recorded by the fixture spy."
-                    },
-                    "cases": [
-                        {
-                            "width": 375,
-                            "mode": "light",
-                            "text": 100
-                        }
-                    ]
-                },
-                {
-                    "id": "error-light",
-                    "query": {
-                        "state": "error"
-                    },
-                    "ready": "body[data-visual-ready]",
-                    "settled": [".reference-style"],
-                    "checks": {
-                        "assertions": [
-                            {
-                                "selector": ".reference-style.landing",
-                                "count": 1
-                            },
-                            {
-                                "selector": ".pilot-theme:not(.landing)",
-                                "count": 0
-                            },
-                            {
-                                "selector": ".welcome-page",
-                                "count": 0
-                            },
-                            {
-                                "selector": "#main-content *",
-                                "styles": {
-                                    "background-image": "none"
-                                }
-                            },
-                            {
-                                "selector": "#main-content h1:not(.sr-only)",
-                                "count": 1,
-                                "contrast": 4.5
-                            },
-                            {
-                                "selector": "#main-content .text-destructive:not(:empty)",
-                                "count": 1,
-                                "contrast": 4.5
-                            },
-                            {
-                                "selector": "body",
-                                "attributes": {
-                                    "data-ev-primary": "rgb(40, 101, 133)",
-                                    "data-ev-background": "rgb(250, 241, 220)",
-                                    "data-ev-error": null,
-                                    "data-ev-requests": "post /manage/accounts/anna/household"
-                                }
-                            }
-                        ],
-                        "focus": [],
-                        "noFocusReason": "Request state recorded by the fixture spy."
-                    },
-                    "cases": [
-                        {
-                            "width": 375,
-                            "mode": "light",
-                            "text": 100
                         }
                     ]
                 }

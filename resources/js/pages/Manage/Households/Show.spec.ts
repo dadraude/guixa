@@ -107,11 +107,37 @@ describe('household page', () => {
         await settle();
     };
 
+    const menuTrigger = (row = 0) =>
+        wrapper!.findAll<HTMLButtonElement>('[data-test="row-actions"]')[row]
+            .element;
+    const menuItems = () => [
+        ...document.body.querySelectorAll<HTMLElement>('[role="menuitem"]'),
+    ];
+    const key = (target: Element, name: string) =>
+        target.dispatchEvent(
+            new KeyboardEvent('keydown', { key: name, bubbles: true }),
+        );
+    const openMenu = async (row = 0) => {
+        menuTrigger(row).focus();
+        key(menuTrigger(row), 'Enter');
+        await settle();
+    };
+    const choose = async (item: string, row = 0) => {
+        await openMenu(row);
+        find(`[data-test="row-action-${item}"]`)!.click();
+        await settle();
+    };
+    const rows = () => wrapper!.findAll('.detail-members > li');
+    const membersHeading = () =>
+        wrapper!.findAll('h2').find((h2) => h2.text().startsWith('Members'))!
+            .element;
+
     afterEach(() => {
         wrapper?.unmount();
         wrapper = null;
         visit.mockReset();
         document.body.innerHTML = '';
+        document.body.style.pointerEvents = '';
     });
 
     it('Cancel in the deactivation dialog sends nothing and focus returns to the button', async () => {
@@ -206,10 +232,6 @@ describe('household page', () => {
                 .findAll('h2')
                 .map((heading) => heading.text().replace(/\s+/g, ' ')),
         ).toContain('Members (2)');
-        // Member rows keep today's controls until T56.
-        expect(wrapper.findAll('[data-slot="select-trigger"]')).toHaveLength(2);
-        const email = wrapper.get<HTMLInputElement>('#new-email-pau');
-        expect(email.element.labels?.[0].textContent).toBe('New email');
     });
 
     it('shows zero balance and baskets and omits the invitations figure at zero', () => {
@@ -282,5 +304,201 @@ describe('household page', () => {
         expect(wrapper.text()).not.toContain(
             'Wallet: balance, top-ups and corrections',
         );
+    });
+
+    it('Escape on an open row menu closes it and focus returns to its button', async () => {
+        wrapper = mountPage();
+        await openMenu();
+        expect(menuItems()).not.toHaveLength(0);
+
+        key(menuItems()[0], 'Escape');
+        await settle();
+
+        expect(menuItems()).toHaveLength(0);
+        expect(document.activeElement).toBe(menuTrigger());
+    });
+
+    it('a member with an expired invitation shows Resend and the expiry in its row and offers Move, Change email and Unlink', async () => {
+        wrapper = mountPage();
+        const row = rows()[1];
+
+        expect(row.text()).toContain('Invitation pending');
+        expect(row.text()).toContain('Link expired on');
+        expect(row.findAll('button').map((button) => button.text())).toEqual([
+            '',
+            'Resend invitation',
+        ]);
+        expect(menuTrigger(1).getAttribute('aria-label')).toBe(
+            'More actions for Membre pau',
+        );
+
+        await openMenu(1);
+        expect(menuItems().map((item) => item.textContent?.trim())).toEqual([
+            'Move',
+            'Change email',
+            'Unlink',
+        ]);
+    });
+
+    it('an active member shows no visible button and offers Move and Unlink only', async () => {
+        wrapper = mountPage();
+
+        expect(
+            rows()[0]
+                .findAll('button')
+                .map((button) => button.attributes('data-test')),
+        ).toEqual(['row-actions']);
+        await openMenu();
+        expect(menuItems().map((item) => item.textContent?.trim())).toEqual([
+            'Move',
+            'Unlink',
+        ]);
+    });
+
+    it('offers no Move when there is no other household', async () => {
+        wrapper = mountPage();
+        await wrapper.setProps({ otherHouseholds: [] } as never);
+
+        await openMenu();
+
+        expect(menuItems().map((item) => item.textContent?.trim())).toEqual([
+            'Unlink',
+        ]);
+    });
+
+    it('the menu opens the Move and Change email dialogs and Escape sends nothing', async () => {
+        wrapper = mountPage();
+
+        for (const [item, field, action] of [
+            [
+                'move',
+                '[data-slot="select-trigger"]',
+                '/manage/accounts/pau/household',
+            ],
+            [
+                'change-email',
+                '#new-email-pau',
+                '/manage/accounts/pau/invitation',
+            ],
+        ]) {
+            await choose(item, 1);
+            const dialog = find('[role="dialog"]')!;
+            expect(dialog.querySelector(field)).not.toBeNull();
+            expect(
+                dialog.querySelector('form')!.getAttribute('action'),
+            ).toContain(action);
+
+            const submit = vi.fn();
+            dialog.querySelector('form')!.addEventListener('submit', submit);
+            key(document.activeElement!, 'Escape');
+            await settle();
+
+            expect(find('[role="dialog"]')).toBeNull();
+            expect(submit).not.toHaveBeenCalled();
+            expect(document.body.style.pointerEvents).not.toBe('none');
+            expect(document.activeElement).toBe(menuTrigger(1));
+        }
+    });
+
+    it('Cancel in the Unlink dialog sends nothing and focus returns to the menu button', async () => {
+        wrapper = mountPage();
+        await choose('unlink', 1);
+        const dialog = find('[data-test="confirm-dialog"]')!;
+        expect(dialog.textContent).toContain('Unlink Membre pau?');
+        expect(dialog.textContent).toContain(
+            'The account stays active without a household.',
+        );
+        expect(dialog.textContent).not.toContain('last member');
+
+        find('[data-test="confirm-cancel"]')!.click();
+        await settle();
+
+        expect(visit).not.toHaveBeenCalled();
+        expect(find('[data-test="confirm-dialog"]')).toBeNull();
+        expect(document.activeElement).toBe(menuTrigger(1));
+    });
+
+    it('confirming Unlink sends one request and focus goes to the Members heading when the row leaves', async () => {
+        wrapper = mountPage();
+        await choose('unlink', 1);
+        const confirm = find('[data-test="confirm-action"]')!;
+        confirm.click();
+        confirm.click();
+
+        expect(visit).toHaveBeenCalledTimes(1);
+        const [url, options] = visit.mock.calls[0];
+        expect(url).toBe('/manage/accounts/pau/household?_method=DELETE');
+        expect(options).toMatchObject({
+            method: 'post',
+            preserveScroll: true,
+            preserveState: true,
+        });
+
+        options.onStart();
+        await nextTick();
+        expect(menuTrigger(1).disabled).toBe(true);
+        await wrapper.setProps({
+            household: {
+                id: 'h1',
+                name: 'Can Puig',
+                active: true,
+                members: [member('anna')],
+            },
+        } as never);
+        // The member has left the props; the open dialog keeps the consequence it was confirmed with.
+        expect(find('[data-test="confirm-dialog"]')!.textContent).not.toContain(
+            'last member',
+        );
+        options.onFinish();
+        await settle();
+
+        expect(find('[data-test="confirm-dialog"]')).toBeNull();
+        expect(document.activeElement).toBe(membersHeading());
+    });
+
+    it('the Unlink dialog of the last member says the household is deactivated too', async () => {
+        wrapper = mountPage({ members: [member('anna')] });
+
+        await choose('unlink');
+
+        const consequence =
+            'It is the last member, so the household is deactivated too.';
+        expect(find('[data-test="confirm-dialog"]')!.textContent).toContain(
+            consequence,
+        );
+
+        find('[data-test="confirm-action"]')!.click();
+        visit.mock.calls[0][1].onStart();
+        await wrapper.setProps({
+            household: {
+                id: 'h1',
+                name: 'Can Puig',
+                active: false,
+                members: [],
+            },
+        } as never);
+
+        expect(find('[data-test="confirm-dialog"]')!.textContent).toContain(
+            consequence,
+        );
+    });
+
+    it('after a move takes the row away focus goes to the Members heading', async () => {
+        wrapper = mountPage();
+        await choose('move', 1);
+
+        await wrapper.setProps({
+            household: {
+                id: 'h1',
+                name: 'Can Puig',
+                active: true,
+                members: [member('anna')],
+            },
+        } as never);
+        find('[role="dialog"] form')!.dispatchEvent(new Event('success'));
+        await settle();
+
+        expect(find('[role="dialog"]')).toBeNull();
+        expect(document.activeElement).toBe(membersHeading());
     });
 });
