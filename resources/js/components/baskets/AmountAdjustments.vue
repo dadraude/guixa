@@ -68,7 +68,9 @@ defineExpose({ reset });
         :class="embedded ? 'space-y-4' : 'pilot-layout-panel space-y-4'"
         data-test="basket-adjustments"
     >
-        <h2 v-if="!embedded" class="font-medium">{{ trans('Basket amount corrections') }}</h2>
+        <h2 v-if="!embedded" class="font-medium">
+            {{ trans('Basket amount corrections') }}
+        </h2>
         <dl class="grid gap-4 text-sm sm:grid-cols-2">
             <div>
                 <dt class="text-muted-foreground">
