@@ -4,7 +4,7 @@ use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Database\Seeders\DemoSeeder;
 use Guixa\Catalog\Application\CreateProduct;
-use Guixa\Membership\Domain\Invitation;
+use Guixa\Membership\Application\GetHousehold;
 use Guixa\Ordering\Application\GetReception;
 use Guixa\Ordering\Application\PrepareCycleOpening;
 use Guixa\Ordering\Application\SetOrderLine;
@@ -283,12 +283,13 @@ it('seeds the Producer states', function () {
 
 it('seeds a member whose invitation is pending and past its validity, so the household detail shows an expired invitation (R39, S31)', function () {
     $this->seed(DemoSeeder::class);
+    $manager = app(ActorResolver::class)->forAccount(User::query()->where('email', 'gestora@demo.guixa.test')->firstOrFail()->id);
 
-    $pending = DB::table('users')->join('invitations', 'invitations.account_id', '=', 'users.id')->get(['users.id', 'users.household_id', 'users.deactivated_at', 'invitations.sent_at'])->sole();
+    $expired = collect(DB::table('households')->pluck('id'))
+        ->flatMap(fn (string $householdId) => app(GetHousehold::class)($manager, $householdId)->members)
+        ->filter(fn ($member) => $member->invitationPending && $member->invitationExpired);
 
-    expect(Invitation::restore($pending->id, '', new DateTimeImmutable($pending->sent_at))->isExpiredAt(app(Clock::class)->now()))->toBeTrue()
-        ->and($pending->household_id)->not->toBeNull()
-        ->and($pending->deactivated_at)->toBeNull();
+    expect($expired)->toHaveCount(1);
 });
 
 it('seeds one cancelled basket of an active household without touching the weekly baskets (R39, S36)', function () {
@@ -489,6 +490,22 @@ it('preserves existing data and uses free dates in the configured pickup weekday
         expect((int) (new DateTimeImmutable($date))->format('N'))->toBe(2);
         expect($date)->toBeGreaterThan('2026-10-29');
     }
+});
+
+it('skips a date taken by an existing live cycle when it picks the cancelled demo cycle\'s date', function () {
+    $this->app->instance(Clock::class, new FrozenClock('2026-10-29 23:30', 'Pacific/Auckland'));
+    User::factory()->manager()->create(['email' => 'existing@example.test']);
+    DB::table('cooperative_settings')->where('id', 1)->update(['pickup_weekday' => 2]);
+    $existingCycle = (string) Str::uuid7();
+    // The week after the third free demo date (11-03, 11-10, 11-17).
+    DB::table('cycles')->insert(['id' => $existingCycle, 'pickup_date' => '2026-11-24']);
+
+    $this->seed(DemoSeeder::class);
+
+    $others = DB::table('cycles')->where('id', '<>', $existingCycle);
+    expect($others->count())->toBe(4)
+        ->and((clone $others)->whereNotNull('cancelled_at')->value('pickup_date'))->toBe('2026-12-01')
+        ->and(DB::table('cycles')->where('pickup_date', '2026-11-24')->count())->toBe(1);
 });
 
 it('refuses to create demo credentials outside local and testing environments', function () {

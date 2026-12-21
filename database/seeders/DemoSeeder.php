@@ -154,7 +154,8 @@ final class DemoSeeder extends Seeder
         $cake = app(CreateProduct::class)($manager, $catalog['producers'][1], 'Coca de sucre', 'peça', 450, false, null);
         app(DeactivateProduct::class)($manager, $cake);
         $this->createStock($manager, $catalog['producers'][0]);
-        $dates = $this->pickupDates();
+        $dates = $this->pickupDates(4);
+        $cancelledCycleDate = array_pop($dates);
         $cycles = [];
 
         // The latest cycle records a varied choice (R4a): the baker leaves the croissants out, and the cheese maker, a producer
@@ -199,23 +200,24 @@ final class DemoSeeder extends Seeder
         $this->createProducerStates($manager, $catalog);
         $this->createManagerStates($manager, $members[0]['householdId']);
         $this->enableTwoFactor($members[0]['householdId']);
-        $this->createSliceEightStates($manager, $members, $catalog, $cycles[1], end($dates));
+        $this->createSliceEightStates($manager, $members, $catalog, $cycles[1], $cancelledCycleDate);
     }
 
     /**
-     * Created after the cycles, like the other states, so no live cycle, order or dashboard count changes: the invitation
-     * belongs to a new pending member, the cancelled basket is an independent one, and the cancelled cycle is dated after the
-     * live ones. The reception is unbalanced by one unit of a hand allocation (way B), because a received total always shares
-     * out in full and so never leaves a difference.
+     * Created after the cycles, like the other states, so no live cycle, weekly basket or other dashboard count changes: the
+     * invitation belongs to a new pending member, the cancelled basket is an independent one, and the cancelled cycle takes the
+     * fourth free pickup date. The reception is unbalanced by one unit of a hand allocation (way B), because a received total
+     * always shares out in full and so never leaves a difference. That does change one order line (4 to 5) and shows the
+     * dashboard blocker «Allocation differs from what was received.» for the second cycle; this is intended, it is the state.
      *
      * @param  list<array{actor: Actor, householdId: string}>  $members
      * @param  array{producers: list<string>, products: list<array{id: string, producerId: string}>}  $catalog
      */
-    private function createSliceEightStates(Actor $manager, array $members, array $catalog, string $receptionCycleId, DateTimeImmutable $lastPickupDate): void
+    private function createSliceEightStates(Actor $manager, array $members, array $catalog, string $receptionCycleId, DateTimeImmutable $cancelledCycleDate): void
     {
         $this->createExpiredInvitation($members[2]['householdId']);
         $this->createCancelledBasket($manager, $members[3]['householdId']);
-        $this->createCancelledCycle($manager, $catalog['producers'], $lastPickupDate->modify('+7 days'));
+        $this->createCancelledCycle($manager, $catalog['producers'], $cancelledCycleDate);
         $this->unbalanceReception($manager, $receptionCycleId, $members[0]['householdId'], $catalog['products'][5]);
     }
 
@@ -459,15 +461,15 @@ final class DemoSeeder extends Seeder
         }
     }
 
-    /** @return list<DateTimeImmutable> */
-    private function pickupDates(): array
+    /** @return list<DateTimeImmutable> the next free pickup dates, in order */
+    private function pickupDates(int $count): array
     {
         $clock = app(Clock::class);
         $date = $clock->now()->setTimezone($clock->timezone())->setTime(0, 0)->modify('+1 day');
         $pickupWeekday = app(CooperativeSettings::class)->pickupWeekday();
         $weekday = $pickupWeekday === null ? 4 : $pickupWeekday->isoDay;
         $dates = [];
-        while (count($dates) < 3) {
+        while (count($dates) < $count) {
             if ((int) $date->format('N') === $weekday && ! app(CycleRepository::class)->existsOnPickupDate($date)) {
                 $dates[] = $date;
             }
