@@ -102,6 +102,20 @@ Reason for one slice: the user wants the whole app on the landing identity in on
 - Open decision for the spec: the C2 split (cycles/households versus accounts/roles/settings), and whether `pilotPages` is removed in C5 or kept as a reversible exit.
 - Reconcile every accepted `R#`/`S#` of slices 1 and 2 with this scope; later checkpoints add requirements without renumbering.
 
+## Slice 8: detail page pattern
+
+Requested 2026-12-21 (history Request and Q&A of that date): pages mix sections and actions, so it is hard to tell them
+apart. Outcome: one page pattern (header with one primary action, key figures, tabs, section cards, row menu, danger zone)
+that a Manager, Finance or Receiver account reads at a glance. Reference drawing:
+<https://claude.ai/artifact/Sofn4b11Knyu6mPPdZzaqc>.
+
+- **Selected (2026-12-21):** the Manage/Finance/Reception detail pages `Manage/Households/Show`, `Manage/Cycles/Show`,
+  `Finance/Baskets/Show`, `Receptions/Show`. Observable completion: S31 to S38 on those four pages.
+- **Roadmap, not specified:** list pages (`*/Index`), `Edit`/`Create` forms, `Member/Baskets/Show`, a household orders
+  page. Each needs its own selection after slice 8 integrates.
+- **Dependency:** C1, C2 and C3 approvals cover these pages today (C3: the Manager view of `Wallet/Statement`); slice 8 reopens them for those pages only (spec R38).
+- **Shared invariants:** R5 to R9; money and access unchanged (R25) except the changes spec R32 lists.
+
 ## Decisions before and after first-slice selection
 
 **Before the first slice (settled 2026-11-13, see Q&A history):** 1 own R1/S1/T01 numbering; 2 slice 1 Catalogue selected; 3 T85 visual approval gates the slice 1 spec; 4 slice 1 owns theming SelectContent; 5 takeover recorded by a 001 Change plus a pointer in the 001 plan; 6 the next authorized step is the slice 1 spec only (no Linear mapping or tickets). Original wording:

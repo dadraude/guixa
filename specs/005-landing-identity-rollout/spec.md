@@ -403,7 +403,193 @@ corrections R23 names; the pages that still use them outside the landing page se
 
 **S30 — Checkpoint approval gate (R20).** Given the measurement record of a checkpoint showing R5 to R9 met, when the user has not recorded visual approval of its pages, then the checkpoint is not complete, the next one may start, and the global promotion does not start while any of C1 to C4 lacks approval. When the user approves, the approval is logged in history with the evidence it covered. Given C5, when the user approves, then the feature acceptance review of the whole initiative may run.
 
+## Slice 8 — Detail page pattern
+
+**Status: Draft (2026-12-21), pending gap review and acceptance.** Requested 2026-12-21 (history, Request "Necessito que em
+busqui un exemple de UI més pràctica…" and the Q&A entries that follow it). Reference drawing: the design canvas
+<https://claude.ai/artifact/Sofn4b11Knyu6mPPdZzaqc> (household detail). Accepting this section authorizes no plan, tasks,
+tickets or implementation.
+
+A Manager, Finance or Receiver account opening a detail page tells at a glance what the page is about, its state, the
+few figures that matter, the next step and where the risky actions are. Sections are visibly separate and each carries its
+own action. Unlike slices 1 to 7, this slice changes some behaviour on purpose: actions move, destructive actions gain a
+confirmation and the household and cycle pages gain an entry point. R32 lists every behaviour change; everything else
+stays under R10 and R25.
+
+### Language of slice 8
+
+| Term | Meaning |
+| --- | --- |
+| Detail page pattern | The page structure R31 to R37 describe: page header, key figures, optional tabs, section cards, row actions and danger zone, in that order. |
+| Page header | The top of a detail page: breadcrumb, one H1 with a status label, one line of context, at most one primary action and a «More» menu for the other page-level actions. |
+| Key figures | A strip of at most three labelled values under the page header, taken from data the page already loads. |
+| Section card | A visibly bounded section with its own heading, an optional count and at most one section action in its heading. |
+| Row menu | The ⋯ button of a list row that opens the row's secondary and destructive actions. |
+| Danger zone | The last block of a detail page, visibly separate, holding its page-level destructive actions. |
+
+### Scope of slice 8
+
+| Page | Audience | Notes |
+| --- | --- | --- |
+| `Manage/Households/Show` | Manager | Tabs Household · Wallet; `Wallet/Statement` (C3) gets the same tabs for an account holding Manager (R34). |
+| `Manage/Cycles/Show` | Manager | Gains «Manage cycle» and per-producer «Manage», which open the existing `CycleManageDialog` (R32.4). |
+| `Finance/Baskets/Show` | Manager, Finance | No tabs. |
+| `Receptions/Show` | Manager, Finance, Receiver | Primary action follows the reception state. |
+
+Out of scope: `Member/Baskets/Show`, every `Edit`/`Create` form, list pages, and any new page (no «Household orders»).
+The other detail pages are the roadmap in [discovery](discovery.md#slice-8-detail-page-pattern).
+
+### Requirements of slice 8
+
+- **R31 — One page structure.** Each page in Scope shows, in order: page header, key figures, tabs (only on the
+  household pages), section cards, danger zone (only while the page has a page-level destructive action). Each landmark
+  has an accessible name; the H1 stays the only H1 (R7, Deviation T09). The header's status label and context line
+  reuse existing copy and state, per page:
+
+  | Page | Status label | Context line |
+  | --- | --- | --- |
+  | Household | Active or Inactive | today's description text |
+  | Cycle | Open, Closed or Cancelled (from the cycle data R32.4 adds) | «Pickup :date» description |
+  | Basket | today's status badge (draft, validated, collected, cancelled, reversed) | weekly, late or independent |
+  | Reception | Validated and Distributed badges as today | today's description text |
+
+  State notices that exist today (basket collected, cancelled, reversed, nothing to collect; cycle cancelled or nobody
+  ordered; reception nothing ordered) render directly under the page header, before the key figures, with today's copy.
+- **R32 — Behaviour changes, exhaustive.** Only these change; R10 and R25 hold for everything else on these pages:
+  1. Deactivate household and Cancel basket draft move to the danger zone; Unlink member and Remove stock or return
+     line move to the row menu. Each asks for confirmation in a dialog that names the item and states its consequence;
+     Cancel or Escape in the dialog sends no request and returns focus to the opener. Consequences, as the domain does
+     today:
+     - Deactivate household: «Deactivating unlinks every member. Orders, pickups and balance stay available to settle.»
+       (today's copy); the danger zone keeps today's text, `SettlementDetails` and the button together (S22 holds).
+     - Unlink member: the account stays active without a household; when it is the last member, the household is
+       deactivated too (`UnlinkMember`, `DeactivateEmptyHousehold`).
+     - Cancel basket draft: the basket becomes cancelled and can no longer be edited, validated or collected.
+     - Remove stock or return line: the line leaves this basket's total; it stays in the basket history.
+  2. Household member rows: Move (only when another active household exists) and Change email (only while the
+     invitation is pending or expired) move into the row menu; each opens a dialog holding today's form and fields
+     unchanged, with no extra confirmation. Unlink moves into the row menu (R32.1). Resend invitation stays visible in the
+     row only while the invitation is pending or expired (R36).
+  3. Household rename becomes an inline edit on the title: a pencil button (accessible name «Rename :household») next to
+     the H1 turns it into a labelled field with Save and Cancel, with today's validation and errors; after Save or
+     Cancel/Escape focus returns to the pencil button.
+  4. Cycle detail receives the cycle data the cycle list already sends for that cycle (the same query and row shape,
+     including participants and the closed and cancelled state); this is the only new prop of the slice. While the cycle
+     is neither closed nor cancelled, the header primary action «Manage cycle» opens the same `CycleManageDialog` at
+     cycle level as the list does, and each producer card has a section action «Manage» that opens it for that producer,
+     as the list's per-producer entry does. Actions, confirmations and refusals inside the dialog are unchanged.
+  5. Reception detail: Reopen reception moves to «More»; Validate and Mark as distributed become the header primary
+     action by state (R35).
+  6. Household detail: the loose links «Wallet: balance, top-ups and corrections» and «Back to households» become the
+     Wallet tab and the breadcrumb (R34). `Wallet/Statement`: its «Back to :household» link becomes the tabs for an
+     account that holds Manager. Basket detail: «All baskets» becomes its breadcrumb and «View household wallet
+     statement» becomes the link of its current-balance figure (R33). Cycle detail: the «Pending collections» link becomes
+     the link of its pending-collections figure.
+  7. Household detail: «Invite member» in the header moves focus to the name field of the «Add a member» card, which
+     stays on the page for active and inactive households as today (adding a member to an inactive household reactivates
+     it, as today).
+  Routes, request payloads, validation, refusals, domain effects and authorization are unchanged; new copy (dialog
+  texts, menu labels, figure labels) is translatable with Catalan as default (003 R16).
+- **R33 — Key figures from loaded data.** At most three figures per page, each a label plus value, from props the page
+  already receives (R32.4 aside, no new query or prop). A figure with no value is omitted, never shown as zero or a dash.
+  - Household: wallet balance and open baskets (from the settlement data loaded today), and invitations as «n pending,
+    k expired» (omitted when both are zero).
+  - Cycle: «Producers with orders», containers to collect, pending collections (links where today's button pointed; no
+    link at zero). A cancelled cycle shows no figures, only its notice.
+  - Basket: effective total, current balance (links to the household wallet statement), projected balance (omitted when
+    null). The containers to return stay in the balance card as today.
+  - Reception: «n of m products balanced», counting the products whose distribution gate is met
+    (`balancedForDistribution`); omitted when the reception has no products.
+  A figure that needs attention (expired invitations, products not balanced, negative projected balance) says so in
+  text, not by colour alone (R9). Amounts keep tabular figures and are the same to the cent.
+- **R34 — Tabs link existing pages.** Tabs are links (`aria-current="page"` on the current one), not a client-side tab
+  panel. Household detail and its `Wallet/Statement` show Household · Wallet for any account that holds Manager (the
+  condition under which the statement offers its household link today). A Finance-only account and household members see
+  `Wallet/Statement` as today, without tabs. No other page in Scope has tabs.
+- **R35 — One primary action, by state.** A page header shows at most one primary action; others are in «More», and
+  «More» is not shown when it would be empty.
+  - Household: Invite member (R32.7). Inactive: Reactivate household.
+  - Cycle: Manage cycle while neither closed nor cancelled; none otherwise.
+  - Basket: Validate basket when draft (disabled with «Add contents to validate» in text while it has no contents), Mark
+    collected when validated, none otherwise.
+  - Reception: Validate reception until validated, then Mark as distributed, then none. When the account's flags allow
+    the step but it cannot run yet (a product not balanced), the button is disabled and the reason shows next to it in
+    text, associated to the button (`aria-describedby`). When the flags allow neither validate nor distribute
+    (Receiver), there is no primary action. Reopen reception shows in «More» only while `can.reopen` is true.
+- **R36 — Rows: one visible action, the rest in the row menu.** A list row shows its data, its status label, at most one
+  visible action and, only when it has at least one secondary or destructive action, a row menu with them. An inline
+  quantity form (reception allocation, basket weekly actual) counts as the row's visible action. A row warning (expired
+  invitation, a weekly line that differs from its allocation) renders inside that row, under its data; product-level
+  warnings in a reception stay at product level. The row menu button's accessible name includes the row's item («More
+  actions for Marta Puig»); it opens with Enter or Space, arrows move between items, Escape closes it and focus returns
+  to its button.
+- **R37 — Section cards and danger zone.** Each section card has a heading (H2) and, when it has one, its section action
+  in the heading row; existing panels (basket amount corrections and collection history, reception per-product blocks,
+  cycle producer blocks and containers) each become a section card with today's content. The danger zone is the last
+  block, labelled «Danger zone», with destructive buttons styled as destructive and never as primary (S22, R9). An
+  inactive household or a non-draft basket has no danger zone.
+- **R38 — Shared invariants and evidence.** R5 to R9 and R12 apply to the four pages, the Manager view of
+  `Wallet/Statement`, and the new dialogs and menus, in light and dark, at 375 and 1280 px and with 200% text. The
+  pattern is built as shared components used by these pages; a change to a component used outside Scope keeps those
+  pages' computed look (R23, R30). This slice reopens the C1, C2 and C3 approvals for these pages only (C3 for the
+  Manager view of `Wallet/Statement`): it needs its own visual approval (R20), and those approvals stand for every other
+  page.
+- **R39 — Tests and demo data.** Existing tests stay green in meaning (R11, R26) except where they assert a moved
+  action's place; those are rewritten to the new place without relaxing the behaviour asserted. New tests cover R32's
+  confirmations (confirm runs the action, cancel sends nothing), the conditional row actions of R32.2, R32.4's new prop
+  and entry points, R35's state-dependent primary action per role and R36's row menu keyboard behaviour. The demo seeder
+  shows an expired invitation, an inactive household, a draft, a validated, a collected and a cancelled basket, an
+  unbalanced and a distributed reception, and an open and a cancelled cycle with pending collections (R27), or the
+  handoff says it already does.
+
+### Scenarios of slice 8
+
+**S31 — Read a detail page at a glance (R31, R33).** Given a Manager opening the active household «Can Puig» with
+balance 42.50 €, one open basket and one expired invitation, then the header shows the name, «Active» and its context
+line, the figures show 42,50 €, 1 and «0 pending, 1 expired» in text, and «Members» is a separate card with its count.
+
+**S32 — Destructive action asks first (R32.1, R37).** Given an active household, when the Manager presses «Deactivate
+household» in the danger zone and then Cancel, then no request is sent and focus returns to the button; when the
+Manager confirms, the household is deactivated with the same effects as before and the danger zone disappears. Given
+the last member of a household, the Unlink dialog says the household will be deactivated too. The same confirm and
+cancel behaviour holds for Cancel basket draft and Remove stock or return line.
+
+**S33 — Row menu by keyboard (R32.2, R36).** Given a member with an expired invitation, then its row shows «Resend
+invitation» and the expiry warning inside the row, and its row menu offers Move (when another household exists),
+Change email and Unlink. When the Manager tabs to the row menu, opens it with Enter, moves with arrows and presses
+Escape, then the menu closes and focus returns to the menu button. An active member's row shows no visible button; its
+menu offers Move and Unlink, not Change email.
+
+**S34 — Rename inline (R32.3).** Given a household, when the Manager presses the pencil next to the title, edits the
+name and saves, then the title shows the new name with the same validation and errors as the old form and focus returns
+to the pencil; pressing Escape instead restores the title with no request.
+
+**S35 — Cycle entry points (R32.4, R35).** Given an open cycle with unsent producer orders, when the Manager opens its
+detail and presses «Manage cycle», then the same cycle-level dialog as on the cycle list opens (Cancel cycle as there);
+when it presses «Manage» on a producer card, the dialog opens for that producer with Send order and Close now as on the
+list. Escape closes it with no request and focus returns to the button that opened it. Given a closed or cancelled
+cycle, then neither entry point shows.
+
+**S36 — Next step by state (R35).** Given a reception not yet validated, then «Validate reception» is the primary
+action; after validation, «Mark as distributed» is primary, and while a product is not balanced it is disabled with the
+reason in text next to it. After distribution there is no primary action and «Reopen reception» is in «More» while
+allowed. Given a Receiver, then no primary action shows and the per-product forms work as today. Given a draft basket,
+«Validate basket» is primary and «Cancel draft» is only in the danger zone; given a collected or cancelled basket, there
+is no primary action and no danger zone.
+
+**S37 — Tabs and roles (R34).** Given a Manager on a household detail, when it follows the Wallet tab, then the wallet
+statement shows the same tabs with Wallet current; given a Finance-only account or a member opening the same statement,
+then it shows no tabs and is unchanged.
+
+**S38 — Same money, same access (R32, R33, R25).** Given each page in Scope before and after the slice, then every
+amount, balance and quantity is the same to the cent, every role reaches the same routes with the same refusals, and a
+direct POST that worked before works the same.
+
 ## Non-goals
+
+Slice 8 lifts, for its four pages only, the slice 3-7 non-goals on new components and new copy, to the extent R31 to R37
+need them. It keeps: new pages, new queries or props (R32.4 aside), new domain actions, list pages, `Edit`/`Create` forms and
+`Member/Baskets/Show`.
 
 Non-goals of slices 1 and 2 as written below keep their wording for those slices; slice 3-7 lifts only the exclusion of the pages in its Scope. For slice 3-7 the non-goals are: routes, roles,
 permissions, props, validation, copy, data and calculations (R25); new pages, components, fields or actions where an existing pattern serves; hero composition, basket illustration or
