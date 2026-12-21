@@ -8,7 +8,7 @@ import { installTranslations } from '@/lib/i18n';
 import { financeBasketRow } from '@/fixtures/financeBasketRow';
 
 /*
- * Deterministic review fixture for the slice 8 detail pages (spec 005): the reception page in the landing identity.
+ * Deterministic review fixture for the slice 8 detail pages (spec 005): reception, basket, household and cycle in the landing identity.
  * Only the HTTP client is mocked: the real Inertia router, layouts, pages and portals run. The `can` flags follow
  * GetReception (validate before validation, distribute after it, reopen once distributed), unlike the C1 fixture.
  * It proves presentation, never persistence or authorization.
@@ -355,13 +355,113 @@ const householdProps = () => {
         },
     };
 };
+// Cycle detail (T54). States: open (S35), closed, cancelled, nobody (nobody ordered), zero-pending, long-name.
+const cycleParticipant = (
+    producerId: string,
+    producerName: string,
+    over: Record<string, unknown> = {},
+) => ({
+    producerId,
+    producerName,
+    participating: true,
+    cutoff: '2026-11-04T20:00:00+01:00',
+    open: false,
+    sent: false,
+    canSendManually: true,
+    ...over,
+});
+const producerOrder = (producerId: string, producerName: string) => ({
+    producerId,
+    producerName,
+    products: [
+        {
+            productId: `${producerId}-bread`,
+            name: 'Pa de pagès',
+            unit: 'peça',
+            quantity: '7.000',
+            households: [
+                {
+                    householdId: 'household-1',
+                    householdName: 'Família Soler',
+                    quantity: '4.000',
+                },
+                {
+                    householdId: 'household-2',
+                    householdName: 'Família Puig',
+                    quantity: '3.000',
+                },
+            ],
+        },
+    ],
+});
+const cycleProps = () => {
+    const known = [
+        'open',
+        'closed',
+        'cancelled',
+        'nobody',
+        'zero-pending',
+        'long-name',
+    ];
+    if (!known.includes(state))
+        throw new Error(`Unknown cycle state: ${state}`);
+    const bakery = state === 'long-name' ? longHousehold : 'Forn de Pa';
+    const cancelled = state === 'cancelled';
+    const empty = cancelled || state === 'nobody';
+    const pending = state === 'zero-pending' || cancelled ? 0 : 2;
+
+    return {
+        cycle: {
+            id: 'cycle-1',
+            pickupDate: '2026-11-07',
+            cancelled,
+            closed: state === 'closed',
+            settled: state === 'closed',
+            participants: [
+                cycleParticipant('baker', bakery),
+                cycleParticipant('honey', 'Mel de Muntanya'),
+            ],
+        },
+        summary: {
+            cycleId: 'cycle-1',
+            pickupDate: '2026-11-07',
+            cancelled,
+            // `dairy` has orders but takes no part any more: a card without «Manage».
+            producers: empty
+                ? []
+                : [
+                      producerOrder('baker', bakery),
+                      producerOrder('dairy', 'Formatges de la Vall'),
+                  ],
+        },
+        containers: {
+            total: empty ? 0 : 5,
+            households: empty
+                ? []
+                : [
+                      {
+                          householdId: 'household-1',
+                          householdName: 'Família Soler',
+                          count: 3,
+                          balance: -1,
+                      },
+                  ],
+        },
+        pendingCollections: {
+            count: pending,
+            href: pending === 0 ? null : '/finance/baskets?pending=1',
+        },
+    };
+};
 const pageUrls: Record<string, string> = {
     'Finance/Baskets/Show': '/finance/baskets/basket-1',
     'Manage/Households/Show': '/manage/households/household-1',
+    'Manage/Cycles/Show': '/manage/cycles/cycle-1',
 };
 const pageProps = (): Record<string, unknown> => {
     if (pageName === 'Finance/Baskets/Show') return basketProps();
     if (pageName === 'Manage/Households/Show') return householdProps();
+    if (pageName === 'Manage/Cycles/Show') return cycleProps();
 
     return {
         reception: {
@@ -417,9 +517,17 @@ const page = {
     },
 };
 
-// The one write the fixture answers differently (T55): the deactivated household, or for `deactivate-refused` the
-// same active one with the refusal. Anything else gets the page as loaded.
+// The writes the fixture answers differently: the cancelled cycle (T54) and the deactivated household, or for
+// `deactivate-refused` the same active one with the refusal (T55). Anything else gets the page as loaded.
 const answer = (url: string, method: string) => {
+    if (method === 'post' && url.endsWith('/cycles/cycle-1/cancel')) {
+        const { cycle } = cycleProps();
+
+        return {
+            ...page,
+            props: { ...page.props, cycle: { ...cycle, cancelled: true } },
+        };
+    }
     if (method !== 'post' || !url.endsWith('/deactivate')) return page;
     if (state === 'deactivate-refused') {
         return {

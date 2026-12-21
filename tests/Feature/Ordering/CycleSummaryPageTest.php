@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\User;
 use Guixa\Shared\Domain\Role;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -78,3 +79,28 @@ it('shows the household and cycle container counts from the application query (R
             ->where('containers.households.0.householdName', 'Household A')
             ->where('containers.households.0.count', 2));
 });
+
+it('sends the detail the same cycle row the list sends, for open, closed and cancelled cycles (R32.4, S35)', function (string $state) {
+    [$cycleId, $baker, $loaf] = cycleWithBaker();
+    $baker->newQuery()->whereKey($baker->id)->toBase()->update(['active' => true]);
+    User::factory()->create(['producer_id' => $baker->id]);
+    $anna = memberOf(householdNamed('Household A'), 'Anna');
+    $this->actingAs($anna)->put("/cycles/{$cycleId}/order/lines/{$loaf}", ['quantity' => '2'])->assertRedirect();
+    DB::table('cycle_producers')->where('cycle_id', $cycleId)->update(['closes_at' => now()->subMinute()->toIso8601String()]);
+    match ($state) {
+        'open' => null,
+        'closed' => DB::table('cycles')->where('id', $cycleId)->update(['closed_at' => now()]),
+        'cancelled' => DB::table('cycles')->where('id', $cycleId)->update(['cancelled_at' => now()]),
+    };
+    $manager = accountWith(Role::Manager);
+
+    $listed = $this->actingAs($manager)->get('/manage/cycles')->inertiaProps('cycles')[0];
+    $shown = $this->actingAs($manager)->get("/manage/cycles/{$cycleId}")->inertiaProps('cycle');
+
+    expect($shown)->toBe($listed)
+        ->and($shown['closed'])->toBe($state === 'closed')
+        ->and($shown['cancelled'])->toBe($state === 'cancelled');
+    if ($state === 'open') {
+        expect($shown['participants'][0]['canSendManually'])->toBeTrue();
+    }
+})->with(['open', 'closed', 'cancelled']);

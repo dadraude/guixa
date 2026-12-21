@@ -89,7 +89,7 @@ class CycleController extends Controller
         return $prepareParticipant($actor, $cycle, $producer);
     }
 
-    public function show(string $cycle, Actor $actor, GetCycleSummary $getCycleSummary, GetContainerCount $getContainerCount, ListProducers $listProducers, CountPendingCollectionsByCycle $pendingCollections): Response
+    public function show(string $cycle, Actor $actor, GetCycleSummary $getCycleSummary, GetContainerCount $getContainerCount, ListCycles $listCycles, ListProducers $listProducers, CountPendingCollectionsByCycle $pendingCollections): Response
     {
         try {
             $summary = $getCycleSummary($actor, $cycle);
@@ -100,7 +100,11 @@ class CycleController extends Controller
 
         $names = array_column(array_map(fn (ProducerData $producer) => ['id' => $producer->id, 'name' => $producer->name], $listProducers($actor)), 'name', 'id');
 
+        // The list's own row, not GetCycle: only ListCycles computes which orders can be sent by hand (D31).
+        $row = collect($listCycles($actor))->firstWhere('id', $cycle) ?? abort(404);
+
         return Inertia::render('Manage/Cycles/Show', [
+            'cycle' => CycleRow::from($row, $names),
             'summary' => CycleSummaryRow::from($summary, $names),
             'containers' => ContainerCountRow::from($containers),
             'pendingCollections' => $this->pendingCollectionsLink($pendingCollections($actor)[$cycle] ?? 0, $cycle),
