@@ -6,13 +6,13 @@ const healthy = {
     'gh auth': '',
     'df -Pk':
         'Filesystem 1024-blocks Used Available Capacity Mounted\n/dev/disk1 1 1 20971520 1% /',
-    'git show refs/remotes/origin/main:composer.json':
+    'git show refs/remotes/origin/dev:composer.json':
         '{"require":{"php":"^8.5"}}',
     'php -v': 'PHP 8.5.1 (cli)',
     'php -r': 'ok',
     'node --version': 'v22.4.0',
     'pnpm --version': '10.1.0',
-    'git show refs/remotes/origin/main:.github/workflows/tests.yml':
+    'git show refs/remotes/origin/dev:.github/workflows/tests.yml':
         'jobs:\n  ci:\n    needs: []\n',
     'git rev-parse': 'abc\n',
 };

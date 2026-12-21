@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { selectTasks } from '../../skills/agent-workflow/scripts/select-tasks.mjs';
 import { loadCatalog } from './task-catalog.mjs';
 
-const BASE_REF = 'refs/remotes/origin/main';
+const BASE_REF = 'refs/remotes/origin/dev';
 const MERGED_LIMIT = 500;
 const OPEN_LIMIT = 100;
 const PR_FILES_LIMIT = 100;
@@ -89,7 +89,7 @@ export function collectGitEvidence(root, tracker) {
     ).trim();
     const remoteSha = run(
         'git',
-        ['ls-remote', 'origin', 'refs/heads/main'],
+        ['ls-remote', 'origin', 'refs/heads/dev'],
         root,
     ).split(/\s/)[0];
     const issueByNumber = new Map(
@@ -105,7 +105,7 @@ export function collectGitEvidence(root, tracker) {
                 '--state',
                 'merged',
                 '--base',
-                'main',
+                'dev',
                 '--limit',
                 String(MERGED_LIMIT),
                 '--json',

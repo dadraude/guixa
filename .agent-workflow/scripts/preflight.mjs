@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const MIN_FREE_GIB = 5;
 const MIN_NODE_MAJOR = 22;
-const BASE_REF = 'refs/remotes/origin/main';
+const BASE_REF = 'refs/remotes/origin/dev';
 
 const failure = (reason) => Object.assign(new Error(reason), { reason });
 

@@ -6,7 +6,7 @@ for task ownership and the [CI check map](ci-checks.md) for path-based job selec
 
 ## Isolate an application test
 
-Work in a task worktree branched from `origin/main`; the main checkout is read-only. The
+Work in a task worktree branched from `origin/dev`; the main checkout is read-only. The
 workflow coordinator creates the worktree, assigns the task's numeric issue number `NN`, and
 provisions `guixa_test_draNN` (with `_test_N` worker databases if parallel tests are needed).
 Use the project's PHP 8.5 runtime; the configured local option is the sibling worktree root's
