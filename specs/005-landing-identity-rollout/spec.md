@@ -453,8 +453,9 @@ The other detail pages are the roadmap in [discovery](discovery.md#slice-8-detai
   | Basket | today's status badge (draft, validated, collected, cancelled, reversed) | weekly, late or independent |
   | Reception | Validated and Distributed badges as today | today's description text |
 
-  State notices that exist today (basket collected, cancelled, reversed, nothing to collect; cycle cancelled or nobody
-  ordered; reception nothing ordered) render directly under the page header, before the key figures, with today's copy.
+  State notices that exist today (inactive household can be reactivated; basket collected, cancelled, reversed, nothing
+  to collect; cycle cancelled or nobody ordered; reception nothing ordered) render directly under the page header, before
+  the key figures, with today's copy.
 - **R32 — Behaviour changes, exhaustive.** Only these change; R10 and R25 hold for everything else on these pages:
   1. Deactivate household and Cancel basket draft move to the danger zone; Unlink member and Remove stock or return
      line move to the row menu. Each asks for confirmation in a dialog that names the item and states its consequence;
