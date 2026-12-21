@@ -3165,3 +3165,19 @@ html:has(.coop-manager-shell)
         text-align: center;
     }
 }
+
+/* 005 T53 danger zone: last block of a detail page, destructive controls only (R37). Keyed on .detail-danger-zone. */
+.landing .detail-danger-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    border: 1px solid var(--destructive);
+    border-radius: var(--radius);
+    padding: 1rem;
+}
+
+.landing .detail-danger-zone-title {
+    font-size: 1rem;
+    font-weight: 600;
+}

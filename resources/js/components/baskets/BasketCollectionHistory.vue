@@ -10,6 +10,8 @@ const props = defineProps<{
     editable: boolean;
     processing?: boolean;
     errors?: Record<string, string>;
+    // Opt-in (D34): a section card supplies the panel chrome and heading.
+    embedded?: boolean;
 }>();
 const emit = defineEmits<{
     submit: [reason: string, correctionId: string];
@@ -38,8 +40,13 @@ defineExpose({ reset });
 </script>
 
 <template>
-    <section class="pilot-layout-panel space-y-4" data-test="collection-panel">
-        <h2 class="font-medium">{{ trans('Collection history') }}</h2>
+    <section
+        :class="embedded ? 'space-y-4' : 'pilot-layout-panel space-y-4'"
+        data-test="collection-panel"
+    >
+        <h2 v-if="!embedded" class="font-medium">
+            {{ trans('Collection history') }}
+        </h2>
         <dl class="grid gap-4 text-sm sm:grid-cols-2">
             <div>
                 <dt class="text-muted-foreground">
