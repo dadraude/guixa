@@ -149,6 +149,25 @@ describe('Cycle detail entry points (R32.4, R35, S35)', () => {
 
         expect(document.activeElement).toBe(wrapper.get('h1').element);
     });
+
+    it('keeps the focus on «Manage» when the reload after «Close now» keeps the opener (D30)', async () => {
+        wrapper = mountPage();
+        const opener = wrapper.get<HTMLElement>('[data-test="manage-baker"]');
+        await opener.trigger('click');
+        await flushPromises();
+        // A modal dialog holds the focus until it closes.
+        wrapper.get<HTMLElement>('dialog button').element.focus();
+
+        await wrapper.setProps({
+            cycle: cycleRow({
+                participants: [participant('baker', 'Baker', { open: false })],
+            }),
+        });
+        wrapper.get<HTMLDialogElement>('dialog').element.close();
+        await flushPromises();
+
+        expect(document.activeElement).toBe(opener.element);
+    });
 });
 
 describe('Cycle detail figures (R33)', () => {

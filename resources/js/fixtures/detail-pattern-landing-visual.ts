@@ -394,7 +394,8 @@ const producerOrder = (producerId: string, producerName: string) => ({
         },
     ],
 });
-const cycleProps = () => {
+// Every prop follows `current`, as one reload of the real page does.
+const cycleProps = (current = state) => {
     const known = [
         'open',
         'closed',
@@ -403,23 +404,26 @@ const cycleProps = () => {
         'zero-pending',
         'long-name',
     ];
-    if (!known.includes(state))
-        throw new Error(`Unknown cycle state: ${state}`);
-    const bakery = state === 'long-name' ? longHousehold : 'Forn de Pa';
-    const cancelled = state === 'cancelled';
-    const empty = cancelled || state === 'nobody';
-    const pending = state === 'zero-pending' || cancelled ? 0 : 2;
+    if (!known.includes(current))
+        throw new Error(`Unknown cycle state: ${current}`);
+    const bakery = current === 'long-name' ? longHousehold : 'Forn de Pa';
+    const cancelled = current === 'cancelled';
+    const closed = current === 'closed';
+    const empty = cancelled || current === 'nobody';
+    const pending = current === 'zero-pending' || cancelled ? 0 : 2;
+    // Nothing is left to send by hand once the cycle is closed or cancelled.
+    const over = cancelled || closed ? { canSendManually: false } : {};
 
     return {
         cycle: {
             id: 'cycle-1',
             pickupDate: '2026-11-07',
             cancelled,
-            closed: state === 'closed',
-            settled: state === 'closed',
+            closed,
+            settled: closed,
             participants: [
-                cycleParticipant('baker', bakery),
-                cycleParticipant('honey', 'Mel de Muntanya'),
+                cycleParticipant('baker', bakery, over),
+                cycleParticipant('honey', 'Mel de Muntanya', over),
             ],
         },
         summary: {
@@ -521,11 +525,9 @@ const page = {
 // `deactivate-refused` the same active one with the refusal (T55). Anything else gets the page as loaded.
 const answer = (url: string, method: string) => {
     if (method === 'post' && url.endsWith('/cycles/cycle-1/cancel')) {
-        const { cycle } = cycleProps();
-
         return {
             ...page,
-            props: { ...page.props, cycle: { ...cycle, cancelled: true } },
+            props: { ...page.props, ...cycleProps('cancelled') },
         };
     }
     if (method !== 'post' || !url.endsWith('/deactivate')) return page;

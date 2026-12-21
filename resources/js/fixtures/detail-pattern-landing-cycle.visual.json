@@ -810,6 +810,34 @@
                                 ]
                             },
                             {
+                                "press": "Enter"
+                            },
+                            {
+                                "tabTo": "dialog.manager-dialog[open] [data-test=confirm-close]"
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "dialog.manager-dialog[open]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "#main-content [data-test=manage-baker]:focus",
+                                        "count": 1
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "dialog.manager-dialog[open]",
+                                        "count": 1
+                                    }
+                                ]
+                            },
+                            {
                                 "press": "Escape",
                                 "assertions": [
                                     {
@@ -895,8 +923,12 @@
                                         "count": 0
                                     },
                                     {
-                                        "selector": "#main-content .detail-figure",
-                                        "count": 3
+                                        "selector": "#main-content .detail-figures",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "#main-content [data-test=cancelled-notice]",
+                                        "count": 1
                                     }
                                 ]
                             }
