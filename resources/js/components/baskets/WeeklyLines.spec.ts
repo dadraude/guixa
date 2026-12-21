@@ -72,4 +72,9 @@ describe('weekly lines', () => {
             wrapper.find('[data-test="weekly-effective-bread"]').exists(),
         ).toBe(true);
     });
+
+    it('drops its own heading only when embedded in a section card (D34)', () => {
+        expect(weeklyLines().find('h3').exists()).toBe(true);
+        expect(weeklyLines({ embedded: true }).find('h3').exists()).toBe(false);
+    });
 });

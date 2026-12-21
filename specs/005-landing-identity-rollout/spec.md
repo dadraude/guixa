@@ -458,8 +458,9 @@ The other detail pages are the roadmap in [discovery](discovery.md#slice-8-detai
 - **R32 — Behaviour changes, exhaustive.** Only these change; R10 and R25 hold for everything else on these pages:
   1. Deactivate household and Cancel basket draft move to the danger zone; Unlink member and Remove stock or return
      line move to the row menu. Each asks for confirmation in a dialog that names the item and states its consequence;
-     Cancel or Escape in the dialog sends no request and returns focus to the opener. Consequences, as the domain does
-     today:
+     Cancel or Escape in the dialog sends no request and returns focus to the opener. While the confirmed request is
+     running, the dialog cannot be dismissed (Cancel, Escape, overlay, ×); it closes when the request finishes, whether
+     it succeeded or failed. Consequences, as the domain does today:
      - Deactivate household: «Deactivating unlinks every member. Orders, pickups and balance stay available to settle.»
        (today's copy); the danger zone keeps today's text, `SettlementDetails` and the button together (S22 holds).
      - Unlink member: the account stays active without a household; when it is the last member, the household is

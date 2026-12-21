@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import { trans } from 'laravel-vue-i18n';
-import { computed, ref } from 'vue';
+import { computed, ref, useId, useTemplateRef } from 'vue';
 import BasketCollectionController from '@/actions/App/Http/Controllers/Finance/BasketCollectionController';
 import BasketCollectionCorrectionController from '@/actions/App/Http/Controllers/Finance/BasketCollectionCorrectionController';
 import BasketCorrectionController from '@/actions/App/Http/Controllers/Finance/BasketCorrectionController';
@@ -11,7 +11,6 @@ import BasketWeeklyLineController from '@/actions/App/Http/Controllers/Finance/B
 import BasketReturnController from '@/actions/App/Http/Controllers/Finance/BasketReturnController';
 import BasketValidationController from '@/actions/App/Http/Controllers/Finance/BasketValidationController';
 import HouseholdWalletController from '@/actions/App/Http/Controllers/Finance/HouseholdWalletController';
-import Heading from '@/components/Heading.vue';
 import WeeklyLines from '@/components/baskets/WeeklyLines.vue';
 import AmountAdjustments from '@/components/baskets/AmountAdjustments.vue';
 import BasketCollectionHistory from '@/components/baskets/BasketCollectionHistory.vue';
@@ -20,9 +19,14 @@ import StockLines from '@/components/pickup/StockLines.vue';
 import ReturnLines from '@/components/pickup/ReturnLines.vue';
 import { euros } from '@/components/pickup/euros';
 import { formatQuantity } from '@/lib/locale';
-import { Badge } from '@/components/ui/badge';
+import ConfirmActionDialog from '@/components/detail/ConfirmActionDialog.vue';
+import DangerZone from '@/components/detail/DangerZone.vue';
+import DetailPageHeader from '@/components/detail/DetailPageHeader.vue';
+import KeyFigures from '@/components/detail/KeyFigures.vue';
+import type { KeyFigure } from '@/components/detail/KeyFigures.vue';
+import SectionCard from '@/components/detail/SectionCard.vue';
 import { Button } from '@/components/ui/button';
-import { useTemplateRef } from 'vue';
+import { useConfirmedAction } from '@/composables/useConfirmedAction';
 
 const props = defineProps<{
     basket: App.Http.BasketRow;
@@ -33,6 +37,9 @@ const props = defineProps<{
 const page = usePage();
 const errors = computed(() => page.props.errors as Record<string, string>);
 const processing = ref(false);
+const stockCard = useTemplateRef<InstanceType<typeof SectionCard>>('stockCard');
+const returnCard =
+    useTemplateRef<InstanceType<typeof SectionCard>>('returnCard');
 const adjustmentPanel = useTemplateRef('adjustmentPanel');
 const collectionPanel = useTemplateRef('collectionPanel');
 const options = {
@@ -101,6 +108,40 @@ const cancel = () =>
         {},
         options,
     );
+const cancelDraft = useConfirmedAction(cancel, processing);
+const cancelConsequence = trans(
+    'The basket becomes cancelled and can no longer be edited, validated or collected.',
+);
+const removeConsequence = trans(
+    "The line leaves this basket's total; it stays in the basket history.",
+);
+// A cancelled draft takes its danger zone with it, so focus lands on the page title.
+const pageHeading = () => document.querySelector<HTMLElement>('h1');
+type Removal = { line: 'stock' | 'return'; id: string; name: string };
+const removal = ref<Removal | null>(null);
+const removeLine = useConfirmedAction(() => {
+    if (!removal.value) return;
+    if (removal.value.line === 'stock') removeStock(removal.value.id);
+    else removeReturn(removal.value.id);
+}, processing);
+const askStockRemoval = (id: string, opener?: HTMLElement | null) => {
+    const line = props.basket.stockLines.find((l) => l.stockProductId === id);
+    removal.value = { line: 'stock', id, name: line?.name ?? '' };
+    removeLine.ask(opener);
+};
+const askReturnRemoval = (id: string, opener?: HTMLElement | null) => {
+    const line = props.basket.returnLines.find((l) => l.returnItemId === id);
+    removal.value = { line: 'return', id, name: line?.name ?? '' };
+    removeLine.ask(opener);
+};
+const removalCardHeading = () => {
+    const card = removal.value?.line === 'return' ? returnCard : stockCard;
+
+    return (
+        (card.value?.$el as HTMLElement | undefined)?.querySelector('h2') ??
+        null
+    );
+};
 const correct = (
     amountCents: number,
     reason: string,
@@ -145,6 +186,52 @@ const notices: Record<string, { test: string; text: string }> = {
         text: trans('This draft was cancelled.'),
     },
 };
+const statusTones: Record<string, 'success' | 'warning' | 'neutral'> = {
+    validated: 'warning',
+    collected: 'success',
+};
+const breadcrumbs = computed(() => [
+    { title: trans('Baskets'), href: BasketController.index.url() },
+    {
+        title: trans('Basket: :name', { name: props.basket.householdName }),
+        href: '',
+    },
+]);
+const context = computed(() => {
+    if (!props.basket.weekly) return trans('Independent basket');
+
+    return props.basket.late ? trans('Late basket') : trans('Weekly basket');
+});
+const walletUrl = computed(() =>
+    HouseholdWalletController.show.url({ household: props.basket.householdId }),
+);
+const figures = computed<KeyFigure[]>(() => {
+    const projected = props.basket.projectedBalanceCents;
+
+    return [
+        {
+            key: 'total',
+            label: trans('Basket total'),
+            value: euros(props.basket.effectiveTotalCents),
+        },
+        {
+            key: 'balance',
+            label: trans('Current balance'),
+            value: euros(props.basket.balanceCents),
+            href: walletUrl.value,
+        },
+        {
+            key: 'projected',
+            label: trans('Projected balance'),
+            value: projected === null ? null : euros(projected),
+            attention:
+                projected !== null && projected < 0
+                    ? trans('Below zero')
+                    : undefined,
+        },
+    ];
+});
+const validateHintId = useId();
 const statusLabels: Record<string, string> = {
     draft: trans('Draft'),
     nothing_to_collect: trans('Nothing to collect'),
@@ -157,185 +244,210 @@ const statusLabels: Record<string, string> = {
 
 <template>
     <Head :title="trans('Basket: :name', { name: basket.householdName })" />
-    <div class="pilot-page pilot-layout-page pilot-manager-page">
-        <Heading
+    <div class="pilot-page pilot-layout-page pilot-manager-page detail-page">
+        <DetailPageHeader
+            :breadcrumbs="breadcrumbs"
             :title="trans('Basket: :name', { name: basket.householdName })"
-            :description="
-                !basket.weekly
-                    ? trans('Independent basket')
-                    : basket.late
-                      ? trans('Late basket')
-                      : trans('Weekly basket')
-            "
-        />
-        <Link
-            :href="BasketController.index.url()"
-            class="pilot-back-link text-sm underline"
-            data-visual-page-focus-first
+            :status="{
+                label: statusLabels[basket.status] ?? basket.status,
+                tone: statusTones[basket.status] ?? 'neutral',
+                test: `basket-status-${basket.status}`,
+            }"
+            :context="context"
         >
-            {{ trans('All baskets') }}
-        </Link>
+            <template v-if="basket.can.validate" #primary>
+                <div class="detail-primary" data-test="draft-actions">
+                    <Button
+                        type="button"
+                        class="min-h-11"
+                        :disabled="processing || !hasContents"
+                        :aria-describedby="
+                            hasContents ? undefined : validateHintId
+                        "
+                        data-test="validate-basket"
+                        @click="validate"
+                    >
+                        {{ trans('Validate basket') }}
+                    </Button>
+                    <p
+                        v-if="!hasContents"
+                        :id="validateHintId"
+                        class="text-sm text-muted-foreground"
+                        data-test="validate-hint"
+                    >
+                        {{ trans('Add contents to validate') }}
+                    </p>
+                </div>
+            </template>
+            <template v-else-if="basket.can.markCollected" #primary>
+                <div class="detail-primary" data-test="pending-collection">
+                    <Button
+                        type="button"
+                        class="min-h-11"
+                        :disabled="processing"
+                        data-test="collect-basket"
+                        @click="collect"
+                    >
+                        {{ trans('Mark collected') }}
+                    </Button>
+                    <p class="text-sm text-muted-foreground">
+                        {{
+                            trans('Validated and pending physical collection.')
+                        }}
+                    </p>
+                </div>
+            </template>
+        </DetailPageHeader>
+
         <InputError :message="errors.domain" data-test="domain-error" />
-        <Badge
-            variant="secondary"
-            :data-test="`basket-status-${basket.status}`"
-            >{{ statusLabels[basket.status] ?? basket.status }}</Badge
+        <p
+            v-if="notices[basket.status]"
+            class="text-sm text-muted-foreground"
+            :data-test="notices[basket.status].test"
         >
+            {{ notices[basket.status].text }}
+        </p>
 
-        <WeeklyLines
-            v-if="basket.weekly"
-            :lines="basket.weeklyLines"
-            :editable="basket.can.edit"
-            :processing="processing"
-            @save="saveActual"
-        />
+        <KeyFigures :figures="figures">
+            <template #link="{ figure }">
+                <Link :href="figure.href!" data-test="wallet-link">{{
+                    figure.value
+                }}</Link>
+            </template>
+        </KeyFigures>
 
-        <StockLines
-            :lines="basket.stockLines"
-            :options="stockProducts"
-            :editable="basket.can.edit"
-            :processing="processing"
-            :errors="errors"
-            :empty-message="trans('No stock has been added to this basket.')"
-            @add="addStock"
-            @remove="removeStock"
-        />
+        <SectionCard v-if="basket.weekly" :title="trans('Weekly order')">
+            <WeeklyLines
+                embedded
+                :lines="basket.weeklyLines"
+                :editable="basket.can.edit"
+                :processing="processing"
+                @save="saveActual"
+            />
+        </SectionCard>
 
-        <ReturnLines
-            :lines="basket.returnLines"
-            :options="returnItems"
-            :editable="basket.can.edit"
-            :processing="processing"
-            :errors="errors"
-            :empty-message="trans('No returns have been added to this basket.')"
-            @add="addReturn"
-            @remove="removeReturn"
-        />
-
-        <section class="pilot-layout-panel">
-            <dl
-                class="grid grid-cols-1 gap-4 text-sm sm:grid-cols-3"
-                data-test="basket-balance"
-            >
-                <div>
-                    <dt class="text-muted-foreground">
-                        {{ trans('Current balance') }}
-                    </dt>
-                    <dd>{{ euros(basket.balanceCents) }}</dd>
-                </div>
-                <div>
-                    <dt class="text-muted-foreground">
-                        {{ trans('Basket total') }}
-                    </dt>
-                    <dd>{{ euros(basket.totalCents) }}</dd>
-                </div>
-                <div v-if="basket.projectedBalanceCents !== null">
-                    <dt class="text-muted-foreground">
-                        {{ trans('Projected balance') }}
-                    </dt>
-                    <dd>{{ euros(basket.projectedBalanceCents) }}</dd>
-                </div>
-                <div data-test="container-balance">
-                    <dt class="text-muted-foreground">
-                        {{ trans('Containers to return') }}
-                    </dt>
-                    <dd>{{ formatQuantity(String(containerBalance)) }}</dd>
-                </div>
-            </dl>
-            <Link
-                :href="
-                    HouseholdWalletController.show.url({
-                        household: basket.householdId,
-                    })
+        <SectionCard
+            :title="trans('Stock')"
+            ref="stockCard"
+            data-test="stock-card"
+        >
+            <StockLines
+                embedded
+                row-menu
+                :lines="basket.stockLines"
+                :options="stockProducts"
+                :editable="basket.can.edit"
+                :processing="processing"
+                :errors="errors"
+                :empty-message="
+                    trans('No stock has been added to this basket.')
                 "
-                class="text-sm underline"
-                data-test="wallet-link"
-            >
-                {{ trans('View household Wallet statement') }}
-            </Link>
-        </section>
+                @add="addStock"
+                @remove="askStockRemoval"
+            />
+        </SectionCard>
 
-        <AmountAdjustments
-            v-if="basket.settled"
-            ref="adjustmentPanel"
-            :original-cents="basket.totalCents"
-            :effective-cents="basket.effectiveTotalCents"
-            :adjustments="basket.adjustments"
-            :editable="basket.can.correct"
-            :stock-lines="basket.stockLines"
-            :processing="processing"
-            :errors="errors"
-            @submit="correct"
-        />
-
-        <BasketCollectionHistory
-            v-if="basket.settled"
-            ref="collectionPanel"
-            :collected="basket.collected"
-            :events="basket.collectionEvents ?? []"
-            :editable="basket.can.correctCollection"
-            :processing="processing"
-            :errors="errors"
-            @submit="correctCollection"
-        />
-
-        <div
-            v-if="basket.can.validate"
-            class="flex flex-wrap gap-2"
-            data-test="draft-actions"
+        <SectionCard
+            :title="trans('Returns')"
+            ref="returnCard"
+            data-test="return-card"
         >
-            <Button
-                type="button"
-                class="min-h-11"
-                :disabled="processing || !hasContents"
-                data-test="validate-basket"
-                @click="validate"
-                data-visual-page-focus-last
-            >
-                {{ trans('Validate basket') }}
-            </Button>
-            <Button
-                v-if="basket.can.cancel"
-                type="button"
-                variant="outline"
-                class="min-h-11"
-                :disabled="processing"
-                @click="cancel"
-                >{{ trans('Cancel draft') }}</Button
-            >
-        </div>
-        <div
-            v-else-if="basket.can.markCollected"
-            class="flex flex-col items-start gap-2"
-            data-test="pending-collection"
+            <ReturnLines
+                embedded
+                row-menu
+                :lines="basket.returnLines"
+                :options="returnItems"
+                :editable="basket.can.edit"
+                :processing="processing"
+                :errors="errors"
+                :empty-message="
+                    trans('No returns have been added to this basket.')
+                "
+                @add="addReturn"
+                @remove="askReturnRemoval"
+            />
+        </SectionCard>
+
+        <SectionCard :title="trans('Balance')">
+            <dl class="text-sm" data-test="container-balance">
+                <dt class="text-muted-foreground">
+                    {{ trans('Containers to return') }}
+                </dt>
+                <dd>{{ formatQuantity(String(containerBalance)) }}</dd>
+            </dl>
+        </SectionCard>
+
+        <SectionCard
+            v-if="basket.settled"
+            :title="trans('Basket amount corrections')"
         >
+            <AmountAdjustments
+                embedded
+                ref="adjustmentPanel"
+                :original-cents="basket.totalCents"
+                :effective-cents="basket.effectiveTotalCents"
+                :adjustments="basket.adjustments"
+                :editable="basket.can.correct"
+                :stock-lines="basket.stockLines"
+                :processing="processing"
+                :errors="errors"
+                @submit="correct"
+            />
+        </SectionCard>
+
+        <SectionCard v-if="basket.settled" :title="trans('Collection history')">
+            <BasketCollectionHistory
+                embedded
+                ref="collectionPanel"
+                :collected="basket.collected"
+                :events="basket.collectionEvents ?? []"
+                :editable="basket.can.correctCollection"
+                :processing="processing"
+                :errors="errors"
+                @submit="correctCollection"
+            />
+        </SectionCard>
+
+        <DangerZone v-if="basket.can.cancel">
             <p class="text-sm text-muted-foreground">
-                {{ trans('Validated and pending physical collection.') }}
+                {{ cancelConsequence }}
             </p>
             <Button
                 type="button"
+                variant="destructive"
                 class="min-h-11"
                 :disabled="processing"
-                data-test="collect-basket"
-                @click="collect"
-                data-visual-page-focus-last
+                data-test="cancel-draft"
+                @click="cancelDraft.ask($event.currentTarget as HTMLElement)"
             >
-                {{ trans('Mark collected') }}
+                {{ trans('Cancel draft') }}
             </Button>
-        </div>
-        <p
-            v-else
-            class="text-sm text-muted-foreground"
-            :data-test="notices[basket.status]?.test"
-            data-visual-page-focus-last
-        >
-            {{ notices[basket.status]?.text }}
-        </p>
+        </DangerZone>
+        <ConfirmActionDialog
+            :open="cancelDraft.open.value"
+            :title="
+                trans('Cancel the draft basket of :name?', {
+                    name: basket.householdName,
+                })
+            "
+            :description="cancelConsequence"
+            :confirm-label="trans('Cancel draft')"
+            :processing="processing"
+            :return-focus-to="cancelDraft.opener.value"
+            :fallback-focus="pageHeading"
+            @update:open="cancelDraft.setOpen"
+            @confirm="cancelDraft.confirm"
+        />
+        <ConfirmActionDialog
+            :open="removeLine.open.value"
+            :title="trans('Remove :name?', { name: removal?.name ?? '' })"
+            :description="removeConsequence"
+            :confirm-label="trans('Remove')"
+            :processing="processing"
+            :return-focus-to="removeLine.opener.value"
+            :fallback-focus="removalCardHeading"
+            @update:open="removeLine.setOpen"
+            @confirm="removeLine.confirm"
+        />
     </div>
 </template>
-
-<style scoped>
-.pilot-manager-page :deep(.pilot-heading) {
-    overflow-wrap: anywhere;
-}
-</style>

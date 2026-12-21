@@ -14,6 +14,8 @@ const props = defineProps<{
     processing?: boolean;
     errors?: Record<string, string>;
     stockLines?: App.Http.BasketStockLineRow[];
+    // Opt-in (D34): a section card supplies the panel chrome and heading.
+    embedded?: boolean;
 }>();
 const emit = defineEmits<{
     submit: [
@@ -63,10 +65,12 @@ defineExpose({ reset });
 
 <template>
     <section
-        class="pilot-layout-panel space-y-4"
+        :class="embedded ? 'space-y-4' : 'pilot-layout-panel space-y-4'"
         data-test="basket-adjustments"
     >
-        <h2 class="font-medium">{{ trans('Basket amount corrections') }}</h2>
+        <h2 v-if="!embedded" class="font-medium">
+            {{ trans('Basket amount corrections') }}
+        </h2>
         <dl class="grid gap-4 text-sm sm:grid-cols-2">
             <div>
                 <dt class="text-muted-foreground">
