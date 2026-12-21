@@ -137,3 +137,27 @@ Listings before publication showed no matching open issue and no issue created i
 | T51 | [DRA-359](https://linear.app/draude/issue/DRA-359) |
 
 Listings before creation showed no open issue in the project. No pending operation.
+
+## Slice 8 (Detail page pattern)
+
+**Published 2026-12-21 after the user approved the exact batch** (parent, nine children, blocking edges and related links as listed below). Same workspace, team and project. All ten issues are Backlog, unassigned, with no labels, cycle, milestone, due date or priority. Publication does not authorize implementation. Bodies link to the spec, plan and tasks at `origin/main` commit `cecf45ac`.
+
+Parent: [DRA-370 — Landing identity: Detail page pattern (slice 8)](https://linear.app/draude/issue/DRA-370). Related context only, never blockers: DRA-288, DRA-296 and DRA-297 (checkpoints C1, C2 and C3, whose approvals slice 8 reopens for its pages).
+
+| Task | Published issue                                    | Blocked by         |
+| ---- | -------------------------------------------------- | ------------------ |
+| T52  | [DRA-371](https://linear.app/draude/issue/DRA-371) | none               |
+| T53  | [DRA-373](https://linear.app/draude/issue/DRA-373) | DRA-371            |
+| T54  | [DRA-374](https://linear.app/draude/issue/DRA-374) | DRA-371            |
+| T55  | [DRA-375](https://linear.app/draude/issue/DRA-375) | DRA-371, DRA-373   |
+| T56  | [DRA-376](https://linear.app/draude/issue/DRA-376) | DRA-373, DRA-375   |
+| T57  | [DRA-377](https://linear.app/draude/issue/DRA-377) | DRA-375            |
+| T58  | [DRA-378](https://linear.app/draude/issue/DRA-378) | DRA-375            |
+| T59  | [DRA-372](https://linear.app/draude/issue/DRA-372) | none               |
+| T60  | [DRA-379](https://linear.app/draude/issue/DRA-379) | DRA-371 to DRA-378 |
+
+Every child has DRA-370 as its native parent and no contextual links. The parent has no blocking edge. The dependency frontier is T52 (DRA-371) and T59 (DRA-372). No task is admitted or marked ready-for-agent.
+
+### Verification
+
+A duplicate search in DRA/Coop ("detail page pattern", "household detail danger zone", "reception detail header", "slice 8 landing identity", "Manage cycle detail") found no slice 8 issues before creation. The coordinator created the parent and then the children serially in dependency order, using native `parent` and `blockedBy`/`relatedTo` fields; no body contains a tracker identifier. Read-back of titles, parent, status, project, labels and every relation of the ten issues matched the approved graph. No self-link, cycle or stray relation was found. No pending operation.
