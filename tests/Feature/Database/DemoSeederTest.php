@@ -4,6 +4,8 @@ use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Database\Seeders\DemoSeeder;
 use Guixa\Catalog\Application\CreateProduct;
+use Guixa\Membership\Application\GetHousehold;
+use Guixa\Ordering\Application\GetReception;
 use Guixa\Ordering\Application\PrepareCycleOpening;
 use Guixa\Ordering\Application\SetOrderLine;
 use Guixa\Ordering\Domain\CycleOfferRepository;
@@ -36,11 +38,11 @@ it('seeds a usable cooperative with accounts, orders, reception and pickups', fu
     Mail::fake();
     $this->seed(DatabaseSeeder::class);
 
-    expect(User::count())->toBe(12);
+    expect(User::count())->toBe(13);
     $this->assertDatabaseCount('households', 5);
     $this->assertDatabaseCount('producers', 6);
     $this->assertDatabaseCount('products', 18);
-    $this->assertDatabaseCount('cycles', 3);
+    $this->assertDatabaseCount('cycles', 4);
     $this->assertDatabaseCount('orders', 12);
     expect(DB::table('order_lines')->count())->toBeGreaterThan(50);
     expect(DB::table('cycles')->whereNotNull('settled_at')->count())->toBe(1);
@@ -83,7 +85,7 @@ it('seeds one reception in each state the dashboard lists and reads them without
 it('seeds one closed, ordered, unsent producer with an account as the manager\'s only manual send, and shows it to no other role (R9, S8)', function () {
     $this->seed(DemoSeeder::class);
     $this->withoutVite();
-    $cycle = DB::table('cycles')->orderByDesc('pickup_date')->value('id');
+    $cycle = DB::table('cycles')->whereNull('cancelled_at')->orderByDesc('pickup_date')->value('id');
     $manager = User::query()->where('email', 'gestora@demo.guixa.test')->firstOrFail();
 
     $sends = collect($this->actingAs($manager)->get('/dashboard')->viewData('page')['props']['attention'])->where('action', 'send_order');
@@ -131,7 +133,7 @@ it('shows each demo role its own opportunity below no false task: member orderin
 
 it('offers the inactive cake only in the open demo cycle without reactivating it in the catalogue (S94)', function () {
     $this->seed(DemoSeeder::class);
-    $cycle = DB::table('cycles')->orderByDesc('pickup_date')->value('id');
+    $cycle = DB::table('cycles')->whereNull('cancelled_at')->orderByDesc('pickup_date')->value('id');
     $cake = DB::table('products')->where('name', 'Coca de sucre')->sole();
     expect($cake->active)->toBeFalse()
         ->and($cake->stock)->toBeFalse();
@@ -150,7 +152,7 @@ it('offers the inactive cake only in the open demo cycle without reactivating it
 function demoReference(): array
 {
     return [
-        DB::table('cycles')->orderByDesc('pickup_date')->value('id'),
+        DB::table('cycles')->whereNull('cancelled_at')->orderByDesc('pickup_date')->value('id'),
         DB::table('producers')->pluck('id', 'name')->all(),
         DB::table('products')->pluck('id', 'name')->all(),
     ];
@@ -208,7 +210,7 @@ it('seeds the Catalogue states', function () {
     $this->seed(DemoSeeder::class);
     $this->withoutVite();
     $deactivated = DB::table('producers')->where('active', false)->pluck('id');
-    $unsentCycle = DB::table('cycles')->orderByDesc('pickup_date')->value('id');
+    $unsentCycle = DB::table('cycles')->whereNull('cancelled_at')->orderByDesc('pickup_date')->value('id');
 
     expect($deactivated)->toHaveCount(1)
         ->and(DB::table('cycle_producers')->where('producer_id', $deactivated->first())->count())->toBe(0);
@@ -277,6 +279,50 @@ it('seeds the Producer states', function () {
     expect($inactiveWeekly->pluck('name')->sort()->values()->all())->toBe(['Coca de recapte', 'Coca de sucre'])
         ->and($inactiveWeekly->pluck('producer_id')->unique()->all())->toBe([$producers['Forn del Barri']])
         ->and(DB::table('order_lines')->whereIn('product_id', $inactiveWeekly->pluck('id'))->count())->toBe(0);
+});
+
+it('seeds a member whose invitation is pending and past its validity, so the household detail shows an expired invitation (R39, S31)', function () {
+    $this->seed(DemoSeeder::class);
+    $manager = app(ActorResolver::class)->forAccount(User::query()->where('email', 'gestora@demo.guixa.test')->firstOrFail()->id);
+
+    $expired = collect(DB::table('households')->pluck('id'))
+        ->flatMap(fn (string $householdId) => app(GetHousehold::class)($manager, $householdId)->members)
+        ->filter(fn ($member) => $member->invitationPending && $member->invitationExpired);
+
+    expect($expired)->toHaveCount(1);
+});
+
+it('seeds one cancelled basket of an active household without touching the weekly baskets (R39, S36)', function () {
+    $this->seed(DemoSeeder::class);
+
+    $basket = DB::table('baskets')->whereNotNull('cancelled_at')->get()->sole();
+
+    expect($basket->state)->toBe('cancelled')
+        ->and($basket->kind)->not->toBe('weekly')
+        ->and(DB::table('households')->where('id', $basket->household_id)->value('deactivated_at'))->toBeNull();
+});
+
+it('seeds one cancelled cycle dated after the live ones, with no live order (R39, S35)', function () {
+    $this->seed(DemoSeeder::class);
+
+    $cancelled = DB::table('cycles')->whereNotNull('cancelled_at')->get()->sole();
+
+    expect($cancelled->pickup_date)->toBeGreaterThan(DB::table('cycles')->whereNull('cancelled_at')->max('pickup_date'))
+        ->and(DB::table('orders')->where('cycle_id', $cancelled->id)->whereNull('cancelled_at')->count())->toBe(0);
+});
+
+it('seeds one product of an unvalidated reception whose received total differs from what is allocated (R39, S36)', function () {
+    $this->seed(DemoSeeder::class);
+    $manager = app(ActorResolver::class)->forAccount(User::query()->where('email', 'gestora@demo.guixa.test')->firstOrFail()->id);
+    $unvalidated = DB::table('cycle_producers')->whereNull('validated_at')->whereNotNull('sent_at')
+        ->whereIn('cycle_id', DB::table('cycles')->whereNull('settled_at')->whereNull('cancelled_at')->select('id'))
+        ->get(['cycle_id', 'producer_id']);
+
+    $unbalanced = $unvalidated
+        ->flatMap(fn ($row) => app(GetReception::class)($manager, $row->cycle_id, $row->producer_id)->products)
+        ->reject(fn ($product) => $product->balancedForDistribution);
+
+    expect($unbalanced)->toHaveCount(1);
 });
 
 it('seeds staff role holders besides the manager', function () {
@@ -381,7 +427,7 @@ it('lets every demo role log in and open its main screens', function (string $em
     }
     if ($email === 'gestora@demo.guixa.test') {
         $this->get(route('receptions.show', settledReception()))->assertOk();
-        $this->get('/manage/cycles/'.DB::table('cycles')->orderByDesc('pickup_date')->value('id'))->assertOk();
+        $this->get('/manage/cycles/'.DB::table('cycles')->whereNull('cancelled_at')->orderByDesc('pickup_date')->value('id'))->assertOk();
         $this->get('/manage/stock/'.DB::table('products')->where('name', 'Arròs integral')->value('id').'/movements')->assertOk();
     }
     if ($email === 'hort@demo.guixa.test') {
@@ -406,10 +452,10 @@ it('can be repeated without duplicating data or resetting demo edits', function 
     $manager->forceFill(['email' => 'changed-manager@example.test'])->save();
     $user = User::query()->where('email', 'anna@demo.guixa.test')->firstOrFail();
     $user->forceFill(['name' => 'Updated demo member', 'password' => 'changed-password'])->save();
-    $cycle = DB::table('cycles')->orderByDesc('pickup_date')->value('id');
+    $cycle = DB::table('cycles')->whereNull('cancelled_at')->orderByDesc('pickup_date')->value('id');
     $product = DB::table('products')->where('name', 'Pa de pagès')->value('id');
     app(SetOrderLine::class)(app(ActorResolver::class)->forAccount($user->id), $cycle, $product, '3');
-    $tables = ['users', 'households', 'producers', 'products', 'cycles', 'orders', 'order_lines', 'wallet_movements', 'stock_movements', 'received_totals', 'return_items', 'product_unavailabilities', 'cycle_product_inclusions', 'cycle_producer_offers'];
+    $tables = ['users', 'households', 'producers', 'products', 'cycles', 'orders', 'order_lines', 'wallet_movements', 'stock_movements', 'received_totals', 'return_items', 'product_unavailabilities', 'cycle_product_inclusions', 'cycle_producer_offers', 'invitations', 'baskets'];
     $counts = array_map(fn (string $table) => DB::table($table)->count(), $tables);
     $secret = DB::table('users')->whereNotNull('two_factor_secret')->value('two_factor_secret');
 
@@ -418,7 +464,7 @@ it('can be repeated without duplicating data or resetting demo edits', function 
     expect(DB::table('users')->whereNotNull('two_factor_secret')->pluck('two_factor_secret')->all())->toBe([$secret]);
 
     expect(array_map(fn (string $table) => DB::table($table)->count(), $tables))->toBe($counts)
-        ->and(DB::table('cycle_producer_offers')->distinct()->count('cycle_id'))->toBe(3);
+        ->and(DB::table('cycle_producer_offers')->distinct()->count('cycle_id'))->toBe(4);
     expect($manager->fresh()->email)->toBe('changed-manager@example.test');
     expect($user->fresh()->name)->toBe('Updated demo member');
     expect(Hash::check('changed-password', $user->fresh()->password))->toBeTrue();
@@ -426,24 +472,26 @@ it('can be repeated without duplicating data or resetting demo edits', function 
     $this->assertDatabaseHas('order_lines', ['order_id' => $order, 'product_id' => $product, 'ordered_quantity' => '3.000']);
 });
 
-it('preserves existing data and uses free dates in the configured pickup weekday and timezone', function () {
+it('preserves existing data and uses free dates in the configured pickup weekday and timezone, also for the cancelled cycle', function () {
     $this->app->instance(Clock::class, new FrozenClock('2026-10-29 23:30', 'Pacific/Auckland'));
     $existing = User::factory()->manager()->create(['email' => 'existing@example.test']);
     DB::table('cooperative_settings')->where('id', 1)->update(['pickup_weekday' => 2]);
-    $existingCycle = (string) Str::uuid7();
-    DB::table('cycles')->insert(['id' => $existingCycle, 'pickup_date' => '2026-11-03']);
+    // The first date and the one after the third free demo date are taken, so the cancelled cycle must skip it.
+    $existingCycles = ['2026-11-03' => (string) Str::uuid7(), '2026-12-01' => (string) Str::uuid7()];
+    foreach ($existingCycles as $date => $id) {
+        DB::table('cycles')->insert(['id' => $id, 'pickup_date' => $date]);
+    }
 
     $this->seed(DemoSeeder::class);
 
     expect(User::query()->findOrFail($existing->id)->email)->toBe('existing@example.test');
-    $this->assertDatabaseHas('cycles', ['id' => $existingCycle, 'pickup_date' => '2026-11-03']);
-    expect(DB::table('cooperative_settings')->value('pickup_weekday'))->toBe(2);
-    $dates = DB::table('cycles')->where('id', '<>', $existingCycle)->pluck('pickup_date');
-    expect($dates)->toHaveCount(3);
-    foreach ($dates as $date) {
-        expect((int) (new DateTimeImmutable($date))->format('N'))->toBe(2);
-        expect($date)->toBeGreaterThan('2026-10-29');
+    foreach ($existingCycles as $date => $id) {
+        $this->assertDatabaseHas('cycles', ['id' => $id, 'pickup_date' => $date]);
     }
+    expect(DB::table('cooperative_settings')->value('pickup_weekday'))->toBe(2);
+    $demo = DB::table('cycles')->whereNotIn('id', $existingCycles);
+    expect((clone $demo)->whereNull('cancelled_at')->orderBy('pickup_date')->pluck('pickup_date')->all())->toBe(['2026-11-10', '2026-11-17', '2026-11-24'])
+        ->and((clone $demo)->whereNotNull('cancelled_at')->pluck('pickup_date')->all())->toBe(['2026-12-08']);
 });
 
 it('refuses to create demo credentials outside local and testing environments', function () {
