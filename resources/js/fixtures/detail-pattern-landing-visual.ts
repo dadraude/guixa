@@ -5,6 +5,7 @@ import type { DefineComponent } from 'vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { initializeTheme } from '@/composables/useAppearance';
 import { installTranslations } from '@/lib/i18n';
+import { financeBasketRow } from '@/fixtures/financeBasketRow';
 
 /*
  * Deterministic review fixture for the slice 8 detail pages (spec 005): the reception page in the landing identity.
@@ -129,9 +130,169 @@ const scenarios: Record<string, Scenario> = {
 };
 const scenario = scenarios[state] ?? scenarios.unvalidated;
 
+// Basket detail (T53). States: draft-empty, draft (with contents), validated, collected, cancelled, reversed,
+// weekly-late, long-name, negative. `can` comes from the same derivation the server uses (withServerFlags).
+const longHousehold =
+    'Cooperativa agrícola de la Vall de les Hortes i del Ganxet tradicional de la plana';
+const oil = (quantity = '2.000') => ({
+    stockProductId: 'stock-1',
+    name: 'Oli de gira-sol',
+    unit: 'ampolla',
+    quantity,
+    unitPriceCents: 1150,
+    amountCents: 2300,
+});
+const jar = {
+    returnItemId: 'jar',
+    name: 'Pot de vidre',
+    amountCents: 150,
+    quantity: 2,
+    creditCents: 300,
+};
+const weeklyLine = {
+    productId: 'tomato',
+    name: 'Tomàquet de pera',
+    unit: 'kg',
+    ordered: '2.000',
+    allocated: '2.000',
+    quantity: '1.500',
+    unitPriceCents: 400,
+    amountCents: 600,
+    effectiveQuantity: '1.500',
+    effectiveAmountCents: 600,
+    differsFromAllocation: true,
+};
+const basketBase = {
+    id: 'basket-1',
+    householdId: 'household-1',
+    householdName: 'Família Soler',
+    state: 'draft' as const,
+    stockLines: [oil()],
+    returnLines: [jar],
+    totalCents: 2000,
+    balanceCents: 5000,
+    projectedBalanceCents: null,
+    validatedAt: null,
+    collectedAt: null,
+};
+const settledBase = {
+    ...basketBase,
+    state: 'validated' as const,
+    validatedAt: '2026-11-12T08:15:00+00:00',
+};
+const basketRows: Record<string, () => App.Http.BasketRow> = {
+    'draft-empty': () =>
+        financeBasketRow({
+            ...basketBase,
+            stockLines: [],
+            returnLines: [],
+            totalCents: 0,
+        }),
+    draft: () => financeBasketRow(basketBase),
+    validated: () => financeBasketRow(settledBase),
+    collected: () =>
+        financeBasketRow({
+            ...settledBase,
+            state: 'collected',
+            collectedAt: '2026-11-13T09:00:00+00:00',
+            effectiveTotalCents: 1700,
+            adjustments: [
+                {
+                    id: 'adjustment-1',
+                    amountCents: -300,
+                    reason: 'Ampolla trencada',
+                    authorName: 'Maria Soler',
+                    occurredAt: '2026-11-13T09:00:00+00:00',
+                    lines: [],
+                },
+            ],
+        }),
+    cancelled: () => financeBasketRow({ ...basketBase, state: 'cancelled' }),
+    reversed: () =>
+        financeBasketRow({
+            ...settledBase,
+            returnLines: [],
+            pendingCollection: false,
+            effectiveTotalCents: 0,
+            stockLines: [
+                { ...oil(), effectiveQuantity: '0.000', effectiveAmountCents: 0 },
+            ],
+        }),
+    'weekly-late': () =>
+        financeBasketRow({
+            ...basketBase,
+            kind: 'weekly',
+            late: true,
+            stockLines: [],
+            returnLines: [],
+            weeklyLines: [weeklyLine],
+            totalCents: 600,
+        }),
+    'long-name': () =>
+        financeBasketRow({
+            ...basketBase,
+            householdName: longHousehold,
+            stockLines: [{ ...oil(), name: longHousehold }],
+        }),
+    negative: () => financeBasketRow({ ...basketBase, balanceCents: 500 }),
+};
+const basketProps = () => {
+    const row = basketRows[state];
+    if (!row) throw new Error(`Unknown basket state: ${state}`);
+
+    return {
+        basket: row(),
+        containerBalance: 3,
+        stockProducts: [
+            {
+                id: 'stock-2',
+                producerId: 'producer-1',
+                name: 'Mel de farigola',
+                unit: 'pot',
+                price: '6.50',
+                variable: false,
+                containersPerUnit: null,
+                active: true,
+                available: '12.000',
+            },
+        ],
+        returnItems: [],
+    };
+};
+const pageProps = (): Record<string, unknown> =>
+    pageName === 'Finance/Baskets/Show'
+        ? basketProps()
+        : {
+              reception: {
+                  cycleId: 'cycle-1',
+                  producerId: 'producer-1',
+                  producerName: 'Hort de la Plana',
+                  pickupDate: '2026-11-14',
+                  products: scenario.products,
+                  unorderedOptions: [
+                      {
+                          productId: 'pepper',
+                          name: 'Pebrot',
+                          unit: 'kg',
+                          variable: false,
+                      },
+                  ],
+              },
+              distribution: scenario.distribution,
+              can: scenario.can,
+              households: [
+                  { id: 'household-1', name: 'Família Soler' },
+                  { id: 'household-2', name: 'Família Puig' },
+                  { id: 'household-3', name: 'Família Vidal' },
+              ],
+          };
+
 const page = {
     component: pageName,
-    url: '/receptions/cycle-1/producer-1',
+    url:
+        pageName === 'Finance/Baskets/Show'
+            ? '/finance/baskets/basket-1'
+            : '/receptions/cycle-1/producer-1',
     version: 'detail-pattern-landing',
     props: {
         name: 'Guixa',
@@ -153,28 +314,7 @@ const page = {
             { role: 'manager', label: 'Cooperative', href: '/manage/cycles' },
         ],
         sidebarOpen: true,
-        reception: {
-            cycleId: 'cycle-1',
-            producerId: 'producer-1',
-            producerName: 'Hort de la Plana',
-            pickupDate: '2026-11-14',
-            products: scenario.products,
-            unorderedOptions: [
-                {
-                    productId: 'pepper',
-                    name: 'Pebrot',
-                    unit: 'kg',
-                    variable: false,
-                },
-            ],
-        },
-        distribution: scenario.distribution,
-        can: scenario.can,
-        households: [
-            { id: 'household-1', name: 'Família Soler' },
-            { id: 'household-2', name: 'Família Puig' },
-            { id: 'household-3', name: 'Família Vidal' },
-        ],
+        ...pageProps(),
     },
 };
 

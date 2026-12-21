@@ -1,0 +1,1223 @@
+{
+    "baseUrl": "http://127.0.0.1:5273",
+    "rootFontPx": 16,
+    "darkSelector": "html.dark",
+    "matrix": {
+        "widths": [375, 1024, 1280],
+        "modes": ["light", "dark", "system-light", "system-dark"],
+        "text": [100, 200]
+    },
+    "views": [
+        {
+            "id": "basket-states",
+            "path": "/resources/js/fixtures/detail-pattern-landing.html",
+            "query": {
+                "page": "Finance/Baskets/Show",
+                "role": "finance"
+            },
+            "root": ".reference-style",
+            "panels": "#main-content",
+            "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content label,#main-content input,#main-content dt,#main-content dd",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "Each state names its own focus list or reason.",
+            "states": [
+                {
+                    "id": "draft",
+                    "query": {
+                        "state": "draft"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context,#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header button:not([disabled]),#main-content .detail-header a,#main-content .detail-figure a,#main-content .detail-section button:not([disabled]):not([role=combobox]),#main-content .detail-danger-zone button",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content [data-test=draft-actions] button",
+                                "count": 1,
+                                "text": "Valida la cistella"
+                            },
+                            {
+                                "selector": "#main-content [data-test=validate-hint]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content .detail-danger-zone",
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content .detail-danger-zone button",
+                                "count": 1,
+                                "text": "Cancel·la l’esborrany",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content [data-test=row-actions]",
+                                "count": 2,
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content [data-test=wallet-link]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content .detail-figure",
+                                "count": 3
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-attention",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content .detail-section",
+                                "count": 3
+                            }
+                        ],
+                        "focus": [
+                            "#main-content .detail-header a",
+                            "#main-content [data-test=validate-basket]",
+                            "#main-content [data-test=row-actions]",
+                            "#main-content [data-test=cancel-draft]"
+                        ]
+                    }
+                },
+                {
+                    "id": "draft-empty",
+                    "query": {
+                        "state": "draft-empty"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context,#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header button:not([disabled]),#main-content .detail-header a,#main-content .detail-figure a,#main-content .detail-section button:not([disabled]):not([role=combobox]),#main-content .detail-danger-zone button",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content [data-test=validate-basket]",
+                                "count": 1,
+                                "attributes": {
+                                    "disabled": ""
+                                }
+                            },
+                            {
+                                "selector": "#main-content [data-test=validate-hint]",
+                                "count": 1,
+                                "text": "Afegeix contingut per validar",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content [data-test=row-actions]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content .detail-danger-zone",
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content .detail-section",
+                                "count": 3
+                            }
+                        ],
+                        "focus": [
+                            "#main-content .detail-header a",
+                            "#main-content [data-test=cancel-draft]"
+                        ]
+                    }
+                },
+                {
+                    "id": "validated",
+                    "query": {
+                        "state": "validated"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context,#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header button:not([disabled]),#main-content .detail-header a,#main-content .detail-figure a,#main-content .detail-section button:not([disabled]):not([role=combobox]),#main-content .detail-danger-zone button",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content [data-test=collect-basket]",
+                                "count": 1,
+                                "text": "Marca com a recollida"
+                            },
+                            {
+                                "selector": "#main-content [data-test=validate-basket]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content .detail-danger-zone",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content [data-test=row-actions]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content .detail-figure",
+                                "count": 2
+                            },
+                            {
+                                "selector": "#main-content .detail-section",
+                                "count": 5
+                            }
+                        ],
+                        "focus": [
+                            "#main-content .detail-header a",
+                            "#main-content [data-test=collect-basket]"
+                        ]
+                    }
+                },
+                {
+                    "id": "collected",
+                    "query": {
+                        "state": "collected"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context,#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header button:not([disabled]),#main-content .detail-header a,#main-content .detail-figure a,#main-content .detail-section button:not([disabled]):not([role=combobox]),#main-content .detail-danger-zone button",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content .detail-header-actions",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content .detail-danger-zone",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content [data-test=row-actions]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content .detail-section",
+                                "count": 5
+                            }
+                        ],
+                        "focus": ["#main-content .detail-header a"]
+                    }
+                },
+                {
+                    "id": "cancelled",
+                    "query": {
+                        "state": "cancelled"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context,#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header button:not([disabled]),#main-content .detail-header a,#main-content .detail-figure a,#main-content .detail-section button:not([disabled]):not([role=combobox]),#main-content .detail-danger-zone button",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content .detail-header-actions",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content .detail-danger-zone",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content [data-test=cancelled]",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content [data-test=row-actions]",
+                                "count": 0
+                            }
+                        ],
+                        "focus": ["#main-content .detail-header a"]
+                    }
+                },
+                {
+                    "id": "reversed",
+                    "query": {
+                        "state": "reversed"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context,#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header button:not([disabled]),#main-content .detail-header a,#main-content .detail-figure a,#main-content .detail-section button:not([disabled]):not([role=combobox]),#main-content .detail-danger-zone button",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content .detail-header-actions",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content .detail-danger-zone",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content [data-test=goods-reversed]",
+                                "count": 1,
+                                "contrast": 4.5
+                            }
+                        ],
+                        "focus": ["#main-content .detail-header a"]
+                    }
+                },
+                {
+                    "id": "weekly-late",
+                    "query": {
+                        "state": "weekly-late"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context,#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header button:not([disabled]),#main-content .detail-header a,#main-content .detail-figure a,#main-content .detail-section button:not([disabled]):not([role=combobox]),#main-content .detail-danger-zone button",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content .detail-danger-zone",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content [data-test=row-actions]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content [data-test=weekly-lines]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content .detail-section",
+                                "count": 4
+                            }
+                        ],
+                        "focus": [
+                            "#main-content .detail-header a",
+                            "#main-content [data-test=validate-basket]"
+                        ]
+                    }
+                },
+                {
+                    "id": "long-name",
+                    "query": {
+                        "state": "long-name"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context,#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header button:not([disabled]),#main-content .detail-header a,#main-content .detail-figure a,#main-content .detail-section button:not([disabled]):not([role=combobox]),#main-content .detail-danger-zone button",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content [data-test=row-actions]",
+                                "count": 2,
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-danger-zone",
+                                "count": 1
+                            }
+                        ],
+                        "focus": [
+                            "#main-content .detail-header a",
+                            "#main-content [data-test=validate-basket]",
+                            "#main-content [data-test=row-actions]",
+                            "#main-content [data-test=cancel-draft]"
+                        ]
+                    }
+                },
+                {
+                    "id": "negative",
+                    "query": {
+                        "state": "negative"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context,#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header button:not([disabled]),#main-content .detail-header a,#main-content .detail-figure a,#main-content .detail-section button:not([disabled]):not([role=combobox]),#main-content .detail-danger-zone button",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-attention",
+                                "count": 1,
+                                "text": "Per sota de zero",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-figure",
+                                "count": 3
+                            }
+                        ],
+                        "focus": [
+                            "#main-content .detail-header a",
+                            "#main-content [data-test=wallet-link]"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "basket-overlays",
+            "path": "/resources/js/fixtures/detail-pattern-landing.html",
+            "query": {
+                "page": "Finance/Baskets/Show",
+                "role": "finance"
+            },
+            "root": ".reference-style",
+            "panels": "#main-content",
+            "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content label,#main-content input,#main-content dt,#main-content dd",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "Each state names its own focus list or reason.",
+            "states": [
+                {
+                    "id": "cancel-draft-dialog",
+                    "query": {
+                        "state": "draft"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context,#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header button:not([disabled]),#main-content .detail-header a,#main-content .detail-figure a,#main-content .detail-section button:not([disabled]):not([role=combobox]),#main-content .detail-danger-zone button",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=cancel-draft]"
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=dialog]",
+                                        "count": 1,
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "[role=dialog] [data-test=confirm-action]",
+                                        "count": 1,
+                                        "minHeight": 44,
+                                        "minWidth": 44,
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "[role=dialog] button:focus",
+                                        "count": 1,
+                                        "text": "Cancel·la",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Escape",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=dialog]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "[data-test=cancel-draft]:focus",
+                                        "count": 1
+                                    }
+                                ]
+                            }
+                        ],
+                        "noFocusReason": "The keys run walks the dialog with real keys."
+                    }
+                },
+                {
+                    "id": "remove-line-dialog",
+                    "query": {
+                        "state": "draft"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context,#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header button:not([disabled]),#main-content .detail-header a,#main-content .detail-figure a,#main-content .detail-section button:not([disabled]):not([role=combobox]),#main-content .detail-danger-zone button",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=row-actions]"
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=menu]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[role=menuitem]",
+                                        "count": 1,
+                                        "minHeight": 44,
+                                        "contrast": 4.5
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "ArrowDown"
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=dialog]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[role=dialog] button:focus",
+                                        "count": 1,
+                                        "text": "Cancel·la"
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Escape",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=dialog]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "[data-test=row-actions]:focus",
+                                        "count": 1
+                                    }
+                                ]
+                            }
+                        ],
+                        "noFocusReason": "The keys run walks the menu and dialog with real keys."
+                    }
+                },
+                {
+                    "id": "row-menu",
+                    "query": {
+                        "state": "draft"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context,#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header button:not([disabled]),#main-content .detail-header a,#main-content .detail-figure a,#main-content .detail-section button:not([disabled]):not([role=combobox]),#main-content .detail-danger-zone button",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=row-actions]"
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=menu]",
+                                        "count": 1
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Escape",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=menu]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "[data-test=row-actions]:focus",
+                                        "count": 1
+                                    }
+                                ]
+                            }
+                        ],
+                        "noFocusReason": "The keys run opens the menu and closes it with Escape."
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -6,6 +6,8 @@ import { Badge } from '@/components/ui/badge';
 import { formatQuantity } from '@/lib/locale';
 
 defineProps<{
+    // Opt-in (D34): the section card supplies the heading.
+    embedded?: boolean;
     lines: App.Http.BasketWeeklyLineRow[];
     /** Staff can change the actual quantity of a draft; members only read it. */
     editable: boolean;
@@ -19,7 +21,7 @@ const emit = defineEmits<{
 
 <template>
     <section class="flex flex-col gap-4" data-test="weekly-lines">
-        <h3 class="text-base font-medium">{{ trans('Weekly order') }}</h3>
+        <h3 v-if="!embedded" class="text-base font-medium">{{ trans('Weekly order') }}</h3>
         <p
             v-if="lines.length === 0"
             class="text-sm text-muted-foreground"

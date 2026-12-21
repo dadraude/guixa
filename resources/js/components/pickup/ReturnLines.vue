@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { trans } from 'laravel-vue-i18n';
 import { computed, ref } from 'vue';
+import RowActionsMenu from '@/components/detail/RowActionsMenu.vue';
 import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -15,11 +16,14 @@ const props = defineProps<{
     processing: boolean;
     errors?: Record<string, string>;
     emptyMessage?: string;
+    // Opt-in (D34): the row's Remove moves into a row menu, and the section card supplies the heading.
+    rowMenu?: boolean;
+    embedded?: boolean;
 }>();
 
 const emit = defineEmits<{
     add: [returnItemId: string, quantity: string];
-    remove: [returnItemId: string];
+    remove: [returnItemId: string, opener?: HTMLElement | null];
 }>();
 
 const itemId = ref('');
@@ -44,7 +48,7 @@ const submit = () => {
 
 <template>
     <section class="flex flex-col gap-4" data-test="return-lines">
-        <h3 class="text-base font-medium">{{ trans('Returns') }}</h3>
+        <h3 v-if="!embedded" class="text-base font-medium">{{ trans('Returns') }}</h3>
 
         <p
             v-if="lines.length === 0"
@@ -75,7 +79,7 @@ const submit = () => {
                     >−{{ euros(line.creditCents) }}</span
                 >
                 <Button
-                    v-if="editable"
+                    v-if="editable && !rowMenu"
                     type="button"
                     variant="outline"
                     class="min-h-11 min-w-11"
@@ -86,6 +90,13 @@ const submit = () => {
                 >
                     {{ trans('Remove') }}
                 </Button>
+                <RowActionsMenu
+                    v-else-if="editable"
+                    :name="line.name"
+                    :items="[{ key: 'remove', label: trans('Remove'), destructive: true }]"
+                    :disabled="processing"
+                    @select="(_key, trigger) => emit('remove', line.returnItemId, trigger)"
+                />
             </li>
         </ul>
 

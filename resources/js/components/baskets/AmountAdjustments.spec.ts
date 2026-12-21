@@ -131,4 +131,14 @@ describe('stock lines of a corrected basket', () => {
                 .exists(),
         ).toBe(false);
     });
+
+    it('keeps its panel chrome and heading by default and drops both when embedded (D34)', () => {
+        const plain = mountPanel();
+        expect(plain.get('section').classes()).toContain('pilot-layout-panel');
+        expect(plain.find('h2').exists()).toBe(true);
+
+        const embedded = mountPanel({ embedded: true });
+        expect(embedded.get('section').classes()).not.toContain('pilot-layout-panel');
+        expect(embedded.find('h2').exists()).toBe(false);
+    });
 });

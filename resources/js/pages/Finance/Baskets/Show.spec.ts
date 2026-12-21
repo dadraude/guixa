@@ -458,6 +458,325 @@ describe('Finance basket detail', () => {
         expect(html).not.toContain('data-test="goods-reversed"');
     });
 
+    describe('Cancel draft confirmation (R35 confirm contract, S32)', () => {
+        const cancel = 'Cancel·la';
+        const cancelDraft = 'Cancel·la l’esborrany';
+        const mountDraft = () =>
+            mount(Show, {
+                props: {
+                    basket,
+                    containerBalance: 0,
+                    stockProducts: [],
+                    returnItems: [],
+                },
+                attachTo: document.body,
+                global: { plugins: [{ install: installTranslations }] },
+            });
+        const openerButton = (wrapper: ReturnType<typeof mountDraft>) =>
+            wrapper
+                .findAll('button')
+                .find((button) => button.text() === cancelDraft)!;
+        const dialogButton = (label: string) =>
+            [
+                ...document.body.querySelectorAll<HTMLElement>(
+                    '[role="dialog"] button',
+                ),
+            ].find((button) => button.textContent?.trim() === label)!;
+        const settle = async () => {
+            await nextTick();
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            await nextTick();
+        };
+        const closers: [string, () => Promise<void>][] = [
+            [
+                'Cancel',
+                async () => {
+                    dialogButton(cancel).click();
+                },
+            ],
+            [
+                'Escape',
+                async () => {
+                    document.dispatchEvent(
+                        new KeyboardEvent('keydown', {
+                            key: 'Escape',
+                            bubbles: true,
+                        }),
+                    );
+                },
+            ],
+            [
+                '×',
+                async () => {
+                    document.body
+                        .querySelector<HTMLElement>(
+                            '[data-slot="dialog-close"]',
+                        )!
+                        .click();
+                },
+            ],
+        ];
+
+        for (const [name, close] of closers) {
+            it(`Cancel in the confirmation sends no request and returns focus to «Cancel draft» (${name})`, async () => {
+                const post = vi.spyOn(router, 'post');
+                post.mockClear();
+                const wrapper = mountDraft();
+                const opener = openerButton(wrapper);
+                opener.element.focus();
+                await opener.trigger('click');
+                await settle();
+
+                expect(post).not.toHaveBeenCalled();
+                expect(document.activeElement?.textContent?.trim()).toBe(
+                    cancel,
+                );
+
+                await close();
+                await settle();
+
+                expect(post).not.toHaveBeenCalled();
+                expect(document.activeElement).toBe(opener.element);
+                wrapper.unmount();
+            });
+        }
+
+        it('sends exactly one request on confirm, with the destructive button second', async () => {
+            const post = vi.spyOn(router, 'post');
+            post.mockClear();
+            const wrapper = mountDraft();
+            await openerButton(wrapper).trigger('click');
+            await settle();
+
+            const labels = [
+                ...document.body.querySelectorAll(
+                    '[role="dialog"] [data-slot="dialog-footer"] button',
+                ),
+            ].map((button) => button.textContent?.trim());
+            expect(labels).toEqual([cancel, cancelDraft]);
+
+            dialogButton(cancelDraft).click();
+            await settle();
+
+            expect(post).toHaveBeenCalledTimes(1);
+            expect(post).toHaveBeenCalledWith(
+                expect.stringContaining('/cancellation'),
+                {},
+                expect.anything(),
+            );
+            wrapper.unmount();
+        });
+    });
+
+    describe('page pattern by state (R31, R33, R35, R37, S36)', () => {
+        const render = async (row: Partial<typeof basket>) => {
+            const app = createSSRApp(Show, {
+                basket: withServerFlags({ ...basket, ...row }, 'staff'),
+                containerBalance: 0,
+                stockProducts: [],
+                returnItems: [],
+            });
+            installTranslations(app);
+            const container = document.createElement('div');
+            container.innerHTML = await renderToString(app);
+
+            return container;
+        };
+
+        const nonDrafts = [
+            ['validated', { state: 'validated' as const }],
+            ['collected', { state: 'collected' as const }],
+            ['cancelled', { state: 'cancelled' as const }],
+            [
+                'reversed',
+                { state: 'validated' as const, pendingCollection: false },
+            ],
+        ] as const;
+        for (const [name, row] of nonDrafts) {
+            it(`has no danger zone and no Validate on a ${name} basket`, async () => {
+                const page = await render(row);
+
+                expect(
+                    page.querySelector('[data-test="danger-zone"]'),
+                ).toBeNull();
+                expect(
+                    page.querySelector('[data-test="cancel-draft"]'),
+                ).toBeNull();
+                expect(
+                    page.querySelector('[data-test="validate-basket"]'),
+                ).toBeNull();
+            });
+        }
+
+        it('puts Cancel draft only in the danger zone of a draft, away from the primary action', async () => {
+            const page = await render({});
+
+            const zone = page.querySelector('[data-test="danger-zone"]')!;
+            expect(
+                zone.querySelector('[data-test="cancel-draft"]'),
+            ).not.toBeNull();
+            expect(
+                page.querySelector(
+                    '[data-test="draft-actions"] [data-test="cancel-draft"]',
+                ),
+            ).toBeNull();
+        });
+
+        it('explains a disabled Validate in text linked by aria-describedby', async () => {
+            const page = await render({ returnLines: [], totalCents: 0 });
+
+            const validate = page.querySelector(
+                '[data-test="validate-basket"]',
+            )!;
+            const hint = page.querySelector('[data-test="validate-hint"]')!;
+            expect(validate.hasAttribute('disabled')).toBe(true);
+            expect(hint.textContent).toContain('Afegeix contingut per validar');
+            expect(validate.getAttribute('aria-describedby')).toBe(hint.id);
+        });
+
+        it('shows total, current balance as a wallet link, and projected balance with «Below zero»', async () => {
+            const page = await render({
+                balanceCents: 100,
+                totalCents: 400,
+                effectiveTotalCents: 400,
+            });
+
+            const figure = (key: string) =>
+                page.querySelector(`[data-test="figure-${key}"]`);
+            expect(figure('total')?.textContent).toContain('4,00');
+            expect(
+                figure('balance')?.querySelector('[data-test="wallet-link"]'),
+            ).not.toBeNull();
+            expect(figure('projected')?.textContent).toContain(
+                'Per sota de zero',
+            );
+        });
+
+        it('omits the projected balance once it no longer applies and keeps zero', async () => {
+            const page = await render({ state: 'validated' });
+
+            expect(
+                page.querySelector('[data-test="figure-projected"]'),
+            ).toBeNull();
+
+            const zero = await render({ balanceCents: 0, totalCents: 0 });
+            expect(
+                zero.querySelector('[data-test="figure-projected"]')
+                    ?.textContent,
+            ).toContain('0,00');
+            expect(
+                zero.querySelector('[data-test="figure-projected"]')
+                    ?.textContent,
+            ).not.toContain('Per sota de zero');
+        });
+    });
+
+    describe('Remove line confirmation (S32)', () => {
+        const withStock = withServerFlags(
+            {
+                ...basket,
+                returnLines: [],
+                stockLines: [
+                    {
+                        stockProductId: 'oil',
+                        name: 'Olive oil',
+                        unit: 'bottle',
+                        quantity: '1.000',
+                        unitPriceCents: 1200,
+                        amountCents: 1200,
+                        effectiveQuantity: '1.000',
+                        effectiveAmountCents: 1200,
+                    },
+                ],
+            },
+            'staff',
+        );
+        const settle = async () => {
+            await nextTick();
+            await new Promise((resolve) => setTimeout(resolve, 10));
+            await nextTick();
+        };
+        const key = (target: Element, name: string) =>
+            target.dispatchEvent(
+                new KeyboardEvent('keydown', { key: name, bubbles: true }),
+            );
+        const openFromMenu = async () => {
+            const wrapper = mount(Show, {
+                props: {
+                    basket: withStock,
+                    containerBalance: 0,
+                    stockProducts: [],
+                    returnItems: [],
+                },
+                attachTo: document.body,
+                global: { plugins: [{ install: installTranslations }] },
+            });
+            const trigger = wrapper.get('[data-test="row-actions"]')
+                .element as HTMLElement;
+            trigger.focus();
+            key(trigger, 'Enter');
+            await settle();
+            document.body
+                .querySelector<HTMLElement>('[data-test="row-action-remove"]')!
+                .click();
+            await settle();
+
+            return { wrapper, trigger };
+        };
+        const dialogButton = (label: string) =>
+            [
+                ...document.body.querySelectorAll<HTMLElement>(
+                    '[role="dialog"] button',
+                ),
+            ].find((button) => button.textContent?.trim() === label)!;
+
+        it('names the line and sends nothing on Cancel, returning focus to the row menu', async () => {
+            const del = vi.spyOn(router, 'delete');
+            del.mockClear();
+            const { wrapper, trigger } = await openFromMenu();
+
+            expect(document.body.textContent).toContain(
+                'Vols eliminar Olive oil?',
+            );
+            dialogButton('Cancel·la').click();
+            await settle();
+
+            expect(del).not.toHaveBeenCalled();
+            expect(document.activeElement).toBe(trigger);
+            wrapper.unmount();
+        });
+
+        it('moves focus to the Stock card heading when the confirmed removal deletes the row (D30)', async () => {
+            const { wrapper } = await openFromMenu();
+
+            await wrapper.setProps({
+                basket: { ...withStock, stockLines: [] },
+            });
+            dialogButton('Elimina').click();
+            await settle();
+
+            expect(document.activeElement?.tagName).toBe('H2');
+            expect(document.activeElement?.textContent).toContain('Estoc');
+            wrapper.unmount();
+        });
+
+        it('deletes once on confirm', async () => {
+            const del = vi.spyOn(router, 'delete');
+            del.mockClear();
+            const { wrapper } = await openFromMenu();
+
+            dialogButton('Elimina').click();
+            await settle();
+
+            expect(del).toHaveBeenCalledTimes(1);
+            expect(del).toHaveBeenCalledWith(
+                expect.stringContaining('/stock-lines/oil'),
+                expect.anything(),
+            );
+            wrapper.unmount();
+        });
+    });
+
     it('shows the household container balance, negative included (R18a, S92)', async () => {
         const app = createSSRApp(Show, {
             basket,

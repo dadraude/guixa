@@ -94,4 +94,19 @@ describe('basket collection history', () => {
             wrapper.findAll('[data-test="collection-history"] li'),
         ).toHaveLength(2);
     });
+
+    it('keeps its panel chrome and heading by default and drops both when embedded (D34)', () => {
+        const props = { collected: true, events, editable: false };
+        const global = { plugins: [{ install: installTranslations }] };
+        const plain = mount(BasketCollectionHistory, { props, global });
+        expect(plain.get('section').classes()).toContain('pilot-layout-panel');
+        expect(plain.find('h2').exists()).toBe(true);
+
+        const embedded = mount(BasketCollectionHistory, {
+            props: { ...props, embedded: true },
+            global,
+        });
+        expect(embedded.get('section').classes()).not.toContain('pilot-layout-panel');
+        expect(embedded.find('h2').exists()).toBe(false);
+    });
 });
