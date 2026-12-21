@@ -286,40 +286,112 @@ const basketProps = () => {
         returnItems: [],
     };
 };
-const pageProps = (): Record<string, unknown> =>
-    pageName === 'Finance/Baskets/Show'
-        ? basketProps()
-        : {
-              reception: {
-                  cycleId: 'cycle-1',
-                  producerId: 'producer-1',
-                  producerName: 'Hort de la Plana',
-                  pickupDate: '2026-11-14',
-                  products: scenario.products,
-                  unorderedOptions: [
+// Household detail (T55). States: default (S31), active-members, inactive, one-member, zero, long-name.
+const member = (
+    accountId: string,
+    name: string,
+    over: Record<string, unknown> = {},
+) => ({
+    accountId,
+    name,
+    email: `${accountId}@example.test`,
+    invitationPending: false,
+    invitationExpired: false,
+    invitationExpiresAt: null,
+    ...over,
+});
+const anna = member('anna', 'Anna Puig');
+const expiredMember = member('marta', 'Marta Puig', {
+    invitationPending: true,
+    invitationExpired: true,
+    invitationExpiresAt: '2026-11-01T12:00:00Z',
+});
+const householdProps = () => {
+    const long = state === 'long-name';
+    const name = long ? longHousehold : 'Can Puig';
+    const members: Record<string, ReturnType<typeof member>[]> = {
+        default: [anna, expiredMember],
+        'deactivate-refused': [anna, expiredMember],
+        'active-members': [anna, member('pau', 'Pau Puig')],
+        inactive: [],
+        'one-member': [anna],
+        zero: [anna],
+        'long-name': [member('anna', longHousehold), expiredMember],
+    };
+    if (!members[state]) throw new Error(`Unknown household state: ${state}`);
+
+    return {
+        household: {
+            id: 'household-1',
+            name,
+            active: state !== 'inactive',
+            members: members[state],
+        },
+        otherHouseholds:
+            state === 'one-member'
+                ? []
+                : [
                       {
-                          productId: 'pepper',
-                          name: 'Pebrot',
-                          unit: 'kg',
-                          variable: false,
+                          id: 'household-2',
+                          name: 'Família Soler',
+                          active: true,
+                          memberCount: 2,
                       },
                   ],
-              },
-              distribution: scenario.distribution,
-              can: scenario.can,
-              households: [
-                  { id: 'household-1', name: 'Família Soler' },
-                  { id: 'household-2', name: 'Família Puig' },
-                  { id: 'household-3', name: 'Família Vidal' },
-              ],
-          };
+        deactivationWarning: {
+            householdId: 'household-1',
+            householdName: name,
+            balanceCents: state === 'zero' ? 0 : 4250,
+            openBaskets:
+                state === 'zero'
+                    ? []
+                    : [
+                          {
+                              basketId: 'basket-1',
+                              date: '2026-11-12',
+                              status: 'validated',
+                          },
+                      ],
+        },
+    };
+};
+const pageUrls: Record<string, string> = {
+    'Finance/Baskets/Show': '/finance/baskets/basket-1',
+    'Manage/Households/Show': '/manage/households/household-1',
+};
+const pageProps = (): Record<string, unknown> => {
+    if (pageName === 'Finance/Baskets/Show') return basketProps();
+    if (pageName === 'Manage/Households/Show') return householdProps();
+
+    return {
+        reception: {
+            cycleId: 'cycle-1',
+            producerId: 'producer-1',
+            producerName: 'Hort de la Plana',
+            pickupDate: '2026-11-14',
+            products: scenario.products,
+            unorderedOptions: [
+                {
+                    productId: 'pepper',
+                    name: 'Pebrot',
+                    unit: 'kg',
+                    variable: false,
+                },
+            ],
+        },
+        distribution: scenario.distribution,
+        can: scenario.can,
+        households: [
+            { id: 'household-1', name: 'Família Soler' },
+            { id: 'household-2', name: 'Família Puig' },
+            { id: 'household-3', name: 'Família Vidal' },
+        ],
+    };
+};
 
 const page = {
     component: pageName,
-    url:
-        pageName === 'Finance/Baskets/Show'
-            ? '/finance/baskets/basket-1'
-            : '/receptions/cycle-1/producer-1',
+    url: pageUrls[pageName] ?? '/receptions/cycle-1/producer-1',
     version: 'detail-pattern-landing',
     props: {
         name: 'Guixa',
@@ -345,10 +417,33 @@ const page = {
     },
 };
 
+// The one write the fixture answers differently (T55): the deactivated household, or for `deactivate-refused` the
+// same active one with the refusal. Anything else gets the page as loaded.
+const answer = (url: string, method: string) => {
+    if (method !== 'post' || !url.endsWith('/deactivate')) return page;
+    if (state === 'deactivate-refused') {
+        return {
+            ...page,
+            props: { ...page.props, errors: { domain: 'Refused' } },
+        };
+    }
+    const { household } = householdProps();
+
+    return {
+        ...page,
+        props: {
+            ...page.props,
+            household: { ...household, active: false, members: [] },
+        },
+    };
+};
+
 http.setClient({
-    request: async () => ({
+    request: async (config: { url: string; method?: string }) => ({
         status: 200,
-        data: JSON.stringify(page),
+        data: JSON.stringify(
+            answer(config.url, (config.method ?? 'get').toLowerCase()),
+        ),
         headers: { 'x-inertia': 'true' },
     }),
 });
