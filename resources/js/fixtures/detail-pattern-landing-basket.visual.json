@@ -1356,6 +1356,10 @@
                                 }
                             },
                             {
+                                "selector": "#main-content .pilot-page :is(input:not([type=hidden]),textarea,[role=combobox])",
+                                "contrast": 4.5
+                            },
+                            {
                                 "selector": "#main-content [data-test=weekly-amount]",
                                 "count": 1
                             },
