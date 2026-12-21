@@ -1,0 +1,597 @@
+{
+    "baseUrl": "http://127.0.0.1:5371",
+    "rootFontPx": 16,
+    "darkSelector": "html.dark",
+    "matrix": {
+        "widths": [375, 1024, 1280],
+        "modes": ["light", "dark", "system-light", "system-dark"],
+        "text": [100, 200]
+    },
+    "views": [
+        {
+            "id": "reception-manager",
+            "path": "/resources/js/fixtures/detail-pattern-landing.html",
+            "query": {
+                "page": "Receptions/Show",
+                "role": "manager"
+            },
+            "root": ".reference-style",
+            "panels": "#main-content",
+            "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content label,#main-content input,#main-content dt,#main-content dd",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "Each state names its own focus list or reason.",
+            "states": [
+                {
+                    "id": "unvalidated",
+                    "query": {
+                        "state": "unvalidated"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context,#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header button:not([disabled]),#main-content .detail-header a,#main-content .detail-figure a,#main-content .detail-section button:not([disabled]):not([role=combobox])",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content [data-test=distribution] button",
+                                "count": 1,
+                                "text": "Valida la recepció"
+                            },
+                            {
+                                "selector": "#main-content [data-test=more-actions]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-attention",
+                                "count": 1,
+                                "text": "No quadrat",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-section",
+                                "count": 3
+                            }
+                        ],
+                        "focus": [
+                            "#main-content .detail-header a",
+                            "#main-content [data-test=\"validate-form\"] button",
+                            "#main-content [data-test=\"save-received-tomato\"]",
+                            "#main-content [data-test=\"add-product\"] button[type=submit]"
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "validated",
+                    "query": {
+                        "state": "validated"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context,#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header button:not([disabled]),#main-content .detail-header a,#main-content .detail-figure a,#main-content .detail-section button:not([disabled]):not([role=combobox])",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content [data-test=distribution] button",
+                                "count": 1,
+                                "text": "Marca com a repartit",
+                                "attributes": {
+                                    "aria-describedby": "distribute-hint",
+                                    "disabled": ""
+                                }
+                            },
+                            {
+                                "selector": "#main-content #distribute-hint",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content [data-test=validate-form]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content [data-test=validated]",
+                                "count": 1,
+                                "contrast": 4.5
+                            }
+                        ],
+                        "focus": [
+                            "#main-content [data-test=\"save-received-tomato\"]"
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "ready",
+                    "query": {
+                        "state": "ready"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context,#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header button:not([disabled]),#main-content .detail-header a,#main-content .detail-figure a,#main-content .detail-section button:not([disabled]):not([role=combobox])",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content [data-test=distribution] button",
+                                "count": 1,
+                                "attributes": {
+                                    "aria-describedby": null
+                                }
+                            },
+                            {
+                                "selector": "#main-content #distribute-hint",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-attention",
+                                "count": 0
+                            }
+                        ],
+                        "focus": [
+                            "#main-content [data-test=distribute-form] button"
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "distributed",
+                    "query": {
+                        "state": "distributed"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context,#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header button:not([disabled]),#main-content .detail-header a,#main-content .detail-figure a,#main-content .detail-section button:not([disabled]):not([role=combobox])",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content [data-test=distribution]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content [data-test=more-actions]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content [data-test=distributed]",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content [data-test=validate-form],#main-content [data-test=distribute-form],#main-content [data-test^=received-form]",
+                                "count": 0
+                            }
+                        ],
+                        "focus": ["#main-content [data-test=more-actions]"]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "empty",
+                    "query": {
+                        "state": "empty"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content [data-test=no-products]",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-section",
+                                "count": 1
+                            }
+                        ],
+                        "focus": ["#main-content .detail-header a"]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "distributed-more",
+                    "query": {
+                        "state": "distributed"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "checks": {
+                        "assertions": [],
+                        "focus": [],
+                        "keys": [
+                            {
+                                "tabTo": "#main-content [data-test=more-actions]",
+                                "assertions": [
+                                    {
+                                        "selector": "#main-content [data-test=more-actions]",
+                                        "attributes": {
+                                            "aria-expanded": "false"
+                                        },
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=dropdown-menu-content].landing",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-test=reopen-reception]",
+                                        "count": 1,
+                                        "minHeight": 44,
+                                        "contrast": 4.5
+                                    }
+                                ],
+                                "layout": {
+                                    "root": ".reference-style",
+                                    "panels": "#main-content",
+                                    "content": "[data-slot=dropdown-menu-content] [role=menuitem]"
+                                }
+                            },
+                            {
+                                "press": "Escape",
+                                "assertions": [
+                                    {
+                                        "selector": "#main-content [data-test=more-actions]",
+                                        "attributes": {
+                                            "aria-expanded": "false"
+                                        }
+                                    },
+                                    {
+                                        "selector": "[data-slot=dropdown-menu-content]",
+                                        "count": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "reception-receiver",
+            "path": "/resources/js/fixtures/detail-pattern-landing.html",
+            "query": {
+                "page": "Receptions/Show",
+                "role": "receiver"
+            },
+            "root": ".reference-style",
+            "panels": "#main-content",
+            "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content label,#main-content input,#main-content dt,#main-content dd",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "Each state names its own focus list or reason.",
+            "states": [
+                {
+                    "id": "receiver",
+                    "query": {
+                        "state": "receiver"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context,#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header button:not([disabled]),#main-content .detail-header a,#main-content .detail-figure a,#main-content .detail-section button:not([disabled]):not([role=combobox])",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content [data-test=distribution],#main-content [data-test=more-actions]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content [data-test=\"save-received-tomato\"]",
+                                "count": 1
+                            }
+                        ],
+                        "focus": [
+                            "#main-content [data-test=\"save-received-tomato\"]"
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

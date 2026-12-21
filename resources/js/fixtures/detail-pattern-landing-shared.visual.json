@@ -1,0 +1,268 @@
+{
+    "baseUrl": "http://127.0.0.1:5371",
+    "rootFontPx": 16,
+    "darkSelector": "html.dark",
+    "matrix": {
+        "widths": [375, 1280],
+        "modes": ["light", "dark"],
+        "text": [100]
+    },
+    "views": [
+        {
+            "id": "leak-member-basket",
+            "path": "/resources/js/fixtures/rest-c3-landing.html",
+            "query": {
+                "page": "Member/Baskets/Show",
+                "role": "member"
+            },
+            "root": ".reference-style",
+            "panels": "#main-content",
+            "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content header > p,#main-content a,#main-content li,#main-content span,#main-content dt,#main-content dd,#main-content p,#main-content td",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "Leak control: computed values only.",
+            "states": [
+                {
+                    "id": "leak",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content .detail-header,#main-content .detail-figures,#main-content .detail-section,#main-content .detail-menu-item",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5,
+                                "fontSizeRem": 1.25,
+                                "styles": {
+                                    "font-weight": "600"
+                                }
+                            }
+                        ],
+                        "focus": []
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "leak-households-index",
+            "path": "/resources/js/fixtures/rest-c2-landing.html",
+            "query": {
+                "page": "Manage/Households/Index",
+                "role": "manager"
+            },
+            "root": ".reference-style",
+            "panels": "#main-content",
+            "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content label,#main-content input,#main-content a,#main-content button,#main-content .material-status",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "states": [
+                {
+                    "id": "leak",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content .detail-header,#main-content .detail-figures,#main-content .detail-section,#main-content .detail-menu-item",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5,
+                                "fontSizeRem": 1.25,
+                                "styles": {
+                                    "font-weight": "600"
+                                }
+                            }
+                        ],
+                        "focus": []
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                }
+            ],
+            "noFocusReason": "Leak control: computed values only."
+        },
+        {
+            "id": "leak-statement-finance",
+            "path": "/resources/js/fixtures/rest-c3-landing.html",
+            "query": {
+                "page": "Wallet/Statement",
+                "role": "finance"
+            },
+            "root": ".reference-style",
+            "panels": "#main-content",
+            "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content header > p,#main-content label,#main-content input,#main-content a,#main-content button,#main-content td,#main-content .pilot-layout-notice",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "Leak control: computed values only.",
+            "states": [
+                {
+                    "id": "leak",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content .detail-header,#main-content .detail-figures,#main-content .detail-section,#main-content .detail-menu-item",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5,
+                                "fontSizeRem": 1.25,
+                                "styles": {
+                                    "font-weight": "600"
+                                }
+                            }
+                        ],
+                        "focus": []
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "leak-statement-member",
+            "path": "/resources/js/fixtures/rest-c3-landing.html",
+            "query": {
+                "page": "Wallet/Statement",
+                "role": "member"
+            },
+            "root": ".reference-style",
+            "panels": "#main-content",
+            "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content header > p,#main-content label,#main-content input,#main-content a,#main-content button,#main-content td,#main-content .pilot-layout-notice",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "Leak control: computed values only.",
+            "states": [
+                {
+                    "id": "leak",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content .detail-header,#main-content .detail-figures,#main-content .detail-section,#main-content .detail-menu-item",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5,
+                                "fontSizeRem": 1.25,
+                                "styles": {
+                                    "font-weight": "600"
+                                }
+                            }
+                        ],
+                        "focus": []
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

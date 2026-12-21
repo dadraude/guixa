@@ -3006,6 +3006,123 @@ html:has(.coop-manager-shell)
     overflow-wrap: anywhere;
 }
 
+/* 005 T52 */
+/* Detail page header (R31, R35): breadcrumb, the only H1, status, context, then at most one primary action and «More». */
+.landing .detail-header {
+    display: grid;
+    gap: 0.75rem;
+    justify-items: start;
+    margin-bottom: 1.5rem;
+}
+
+.landing .detail-header-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 100%;
+}
+
+.landing .detail-header-heading {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+}
+
+.landing .detail-header-context {
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+}
+
+.landing .detail-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.75rem;
+    max-width: 100%;
+}
+
+.landing .detail-primary {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 100%;
+}
+
+.landing .detail-header-actions button {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    white-space: normal;
+}
+
+/* Menu items in «More» are 44px targets (R6). */
+.landing .detail-menu-item {
+    min-height: 2.75rem;
+}
+
+/* Key figures (R33): at most three, value large and tabular, attention as text (R9). */
+.landing .detail-figures-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: 0.75rem;
+}
+
+.landing .detail-figure {
+    display: grid;
+    gap: 0.125rem;
+    min-width: 0;
+}
+
+.landing .detail-figure dt {
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+}
+
+.landing .detail-figure-value {
+    font-size: 1.25rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.landing .detail-figure-value a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    text-decoration: underline;
+}
+
+.landing .detail-figure-attention {
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+/* Section card (R37): the surface comes from the page container; this lays out its heading row and content. */
+.landing .detail-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.landing .detail-section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.landing .detail-section-title {
+    font-size: 1.125rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.landing .detail-section-count {
+    color: var(--muted-foreground);
+    font-weight: 400;
+}
+
 /* 001 T92 */
 /*
  * The cycle-opening dialog is a full-height bottom sheet below `sm` (R4a, S99). The sheet is the existing native dialog:

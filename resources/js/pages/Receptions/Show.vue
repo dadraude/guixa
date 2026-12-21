@@ -13,10 +13,14 @@ import AddAllocationForm from '@/components/reception/AddAllocationForm.vue';
 import AllocationRow from '@/components/reception/AllocationRow.vue';
 import ReceivedTotalForm from '@/components/reception/ReceivedTotalForm.vue';
 import FormSelect from '@/components/FormSelect.vue';
-import Heading from '@/components/Heading.vue';
+import DetailPageHeader from '@/components/detail/DetailPageHeader.vue';
+import KeyFigures from '@/components/detail/KeyFigures.vue';
+import type { KeyFigure } from '@/components/detail/KeyFigures.vue';
+import SectionCard from '@/components/detail/SectionCard.vue';
 import InputError from '@/components/InputError.vue';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { DropdownMenuItem } from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
 
 const props = defineProps<{
@@ -102,6 +106,55 @@ const distribute = computed(() =>
 const reopen = computed(() =>
     ReceptionDistributionController.destroy.form(routeParams.value),
 );
+const reopenReception = () =>
+    router.visit(reopen.value.action, {
+        method: reopen.value.method,
+        preserveScroll: true,
+    });
+const breadcrumbs = computed(() => [
+    { title: trans('Receptions'), href: ReceptionCycleController.index() },
+    {
+        title: trans('Reception: :producer', {
+            producer: props.reception.producerName,
+        }),
+        href: '',
+    },
+]);
+const status = computed(() => {
+    if (props.distribution.distributed)
+        return {
+            label: trans('Distributed: this reception is read-only'),
+            tone: 'neutral' as const,
+            test: 'distributed',
+        };
+    if (props.distribution.validated)
+        return {
+            label: trans('Validated'),
+            tone: 'success' as const,
+            test: 'validated',
+        };
+
+    return undefined;
+});
+const figures = computed<KeyFigure[]>(() => {
+    const total = props.reception.products.length;
+    if (total === 0) return [];
+    const balanced = props.reception.products.filter(
+        (product) => product.balancedForDistribution,
+    ).length;
+
+    return [
+        {
+            key: 'balanced',
+            label: trans('Balanced products'),
+            value: trans(':balanced of :total', {
+                balanced: String(balanced),
+                total: String(total),
+            }),
+            attention: balanced < total ? trans('Not balanced') : undefined,
+        },
+    ];
+});
 const settles = computed(() => props.can.validate || props.can.distribute);
 const readyToDistribute = computed(
     () =>
@@ -134,97 +187,80 @@ const addProduct = computed(() =>
     />
 
     <div class="pilot-page pilot-layout-page pilot-manager-page">
-        <Heading
+        <DetailPageHeader
+            :breadcrumbs="breadcrumbs"
             :title="
                 trans('Reception: :producer', {
                     producer: reception.producerName,
                 })
             "
-            :description="
+            :status="status"
+            :context="
                 trans(
                     'Pickup :date. Check what arrived and share it among the households.',
                     { date: formatPickupDate(reception.pickupDate) },
                 )
             "
-        />
+        >
+            <template v-if="settles" #primary>
+                <div class="detail-primary" data-test="distribution">
+                    <Form
+                        v-if="can.validate"
+                        v-bind="validateReception"
+                        :options="{ preserveScroll: true }"
+                        v-slot="{ processing: validating }"
+                        data-test="validate-form"
+                    >
+                        <Button type="submit" :disabled="validating">
+                            {{ trans('Validate reception') }}
+                        </Button>
+                    </Form>
+                    <template v-else>
+                        <Form
+                            v-bind="distribute"
+                            :options="{ preserveScroll: true }"
+                            v-slot="{ processing: distributing }"
+                            data-test="distribute-form"
+                        >
+                            <Button
+                                type="submit"
+                                :disabled="distributing || !readyToDistribute"
+                                :aria-describedby="
+                                    readyToDistribute
+                                        ? undefined
+                                        : 'distribute-hint'
+                                "
+                            >
+                                {{ trans('Mark as distributed') }}
+                            </Button>
+                        </Form>
+                        <p
+                            v-if="!readyToDistribute"
+                            id="distribute-hint"
+                            class="text-sm text-muted-foreground"
+                            data-test="distribute-hint"
+                        >
+                            {{
+                                trans(
+                                    'Distribute once the reception is validated and every product is balanced. Changing a received total clears the validation.',
+                                )
+                            }}
+                        </p>
+                    </template>
+                </div>
+            </template>
+            <template v-if="can.reopen" #more>
+                <DropdownMenuItem
+                    class="detail-menu-item"
+                    data-test="reopen-reception"
+                    @select="reopenReception"
+                >
+                    {{ trans('Reopen reception') }}
+                </DropdownMenuItem>
+            </template>
+        </DetailPageHeader>
 
         <InputError :message="domainError" data-test="domain-error" />
-
-        <div
-            v-if="distribution.distributed || distribution.validated || settles"
-            class="flex flex-wrap items-center gap-3"
-            data-test="distribution"
-        >
-            <Badge
-                v-if="distribution.distributed"
-                variant="secondary"
-                class="max-w-full min-w-0 break-words whitespace-normal"
-                data-test="distributed"
-            >
-                {{ trans('Distributed: this reception is read-only') }}
-            </Badge>
-            <Badge
-                v-else-if="distribution.validated"
-                variant="secondary"
-                class="max-w-full min-w-0 break-words whitespace-normal"
-                data-test="validated"
-            >
-                {{ trans('Validated') }}
-            </Badge>
-
-            <template v-if="settles">
-                <Form
-                    v-if="can.validate"
-                    v-bind="validateReception"
-                    :options="{ preserveScroll: true }"
-                    v-slot="{ processing: validating }"
-                    data-test="validate-form"
-                >
-                    <Button
-                        type="submit"
-                        variant="outline"
-                        :disabled="validating"
-                    >
-                        {{ trans('Validate reception') }}
-                    </Button>
-                </Form>
-                <Form
-                    v-bind="distribute"
-                    :options="{ preserveScroll: true }"
-                    v-slot="{ processing: distributing }"
-                    data-test="distribute-form"
-                >
-                    <Button
-                        type="submit"
-                        :disabled="distributing || !readyToDistribute"
-                    >
-                        {{ trans('Mark as distributed') }}
-                    </Button>
-                </Form>
-                <p
-                    v-if="!readyToDistribute"
-                    class="text-sm text-muted-foreground"
-                    data-test="distribute-hint"
-                >
-                    {{
-                        trans(
-                            'Distribute once the reception is validated and every product is balanced. Changing a received total clears the validation.',
-                        )
-                    }}
-                </p>
-            </template>
-            <Form
-                v-else-if="can.reopen"
-                v-bind="reopen"
-                :options="{ preserveScroll: true }"
-                v-slot="{ processing: reopening }"
-                data-test="reopen-form"
-            >
-                <Button type="submit" variant="outline" :disabled="reopening">
-                    {{ trans('Reopen reception') }}
-                </Button>
-            </Form>
-        </div>
 
         <p
             v-if="reception.products.length === 0"
@@ -234,14 +270,15 @@ const addProduct = computed(() =>
             {{ trans('Nothing was ordered from this producer.') }}
         </p>
 
-        <section
+        <KeyFigures :figures="figures" />
+
+        <SectionCard
             v-for="product in reception.products"
             :key="product.productId"
-            class="flex flex-col gap-3"
+            :title="product.name"
             :data-test="`product-${product.productId}`"
         >
-            <div class="flex flex-wrap items-center justify-between gap-2">
-                <h2 class="text-lg font-medium">{{ product.name }}</h2>
+            <template #meta>
                 <Badge
                     v-if="product.balanced"
                     variant="secondary"
@@ -274,7 +311,7 @@ const addProduct = computed(() =>
                         )
                     }}
                 </Badge>
-            </div>
+            </template>
 
             <dl
                 class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-2 text-sm"
@@ -401,40 +438,42 @@ const addProduct = computed(() =>
                         setAllocation(product.productId, householdId, quantity)
                 "
             />
-        </section>
+        </SectionCard>
 
-        <Form
+        <SectionCard
             v-if="can.edit && reception.unorderedOptions.length > 0"
-            v-bind="addProduct"
-            :options="{ preserveScroll: true }"
-            class="flex flex-wrap items-end gap-2"
-            data-test="add-product"
-            v-slot="{ errors, processing }"
+            :title="trans('Add a product nobody ordered')"
         >
-            <div class="grid gap-1">
-                <label class="text-sm font-medium" for="unordered-product">
-                    {{ trans('Add a product nobody ordered') }}
-                </label>
-                <FormSelect
-                    id="unordered-product"
-                    name="product_id"
-                    required
-                    :options="unorderedProductOptions"
-                    :default-value="unorderedProductOptions[0]?.value"
-                    class="w-full min-w-0 sm:w-fit sm:min-w-44"
+            <Form
+                v-bind="addProduct"
+                :options="{ preserveScroll: true }"
+                class="flex flex-wrap items-end gap-2"
+                data-test="add-product"
+                v-slot="{ errors, processing }"
+            >
+                <div class="grid gap-1">
+                    <FormSelect
+                        id="unordered-product"
+                        :aria-label="trans('Add a product nobody ordered')"
+                        name="product_id"
+                        required
+                        :options="unorderedProductOptions"
+                        :default-value="unorderedProductOptions[0]?.value"
+                        class="w-full min-w-0 sm:w-fit sm:min-w-44"
+                    />
+                </div>
+                <Input
+                    name="received"
+                    inputmode="decimal"
+                    :placeholder="trans('Received')"
+                    :aria-label="trans('Received total')"
+                    class="w-28"
                 />
-            </div>
-            <Input
-                name="received"
-                inputmode="decimal"
-                :placeholder="trans('Received')"
-                :aria-label="trans('Received total')"
-                class="w-28"
-            />
-            <Button type="submit" :disabled="processing">{{
-                trans('Add product')
-            }}</Button>
-            <InputError :message="errors.product_id" />
-        </Form>
+                <Button type="submit" :disabled="processing">{{
+                    trans('Add product')
+                }}</Button>
+                <InputError :message="errors.product_id" />
+            </Form>
+        </SectionCard>
     </div>
 </template>
