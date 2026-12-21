@@ -2619,26 +2619,14 @@ html:has(.coop-manager-shell)
  * Households and settlement details, limited to the two household pages by their own structure so no page approved earlier
  * changes (Receptions, Finance baskets, Accounts, Roles and Catalogue producers share `.pilot-manager-page`, `dd` and
  * `.material-status`). The balance in `SettlementDetails` is plain text with proportional figures; it takes tabular figures
- * inside the "to settle" and deactivation sections (R22, as T19 and T21). The member status pill keeps `nowrap` text inside a
- * flex row, so at 375px and 200% text "Invitació pendent" overflowed its pill; on the household detail page (the one with the
- * deactivation or reactivation section) the member list lets the text wrap. Markup, amounts and 44px heights are unchanged.
+ * inside the "to settle" section (R22, as T19 and T21); the household detail page's own rules are in the T55 block.
  */
 .landing
     .pilot-manager-page
-    section:is(
-        [aria-labelledby='to-settle-heading'],
-        [aria-labelledby='deactivation-heading']
-    )
+    section[aria-labelledby='to-settle-heading']
     dl
     dd {
     font-variant-numeric: tabular-nums;
-}
-
-.landing
-    .pilot-manager-page:has(#deactivation-heading, #reactivation-heading)
-    .pilot-list
-    .material-status {
-    white-space: normal;
 }
 
 /* 005 T27 */
@@ -3180,4 +3168,39 @@ html:has(.coop-manager-shell)
 .landing .detail-danger-zone-title {
     font-size: 1rem;
     font-weight: 600;
+}
+
+/* 005 T55 sibling-page tabs: links with 44px targets (R6); the current one is marked by a bar, not colour alone (R9). */
+.landing .detail-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.landing .detail-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    border-bottom: 3px solid transparent;
+    color: var(--muted-foreground);
+    font-weight: 500;
+}
+
+.landing .detail-tab[aria-current='page'] {
+    border-bottom-color: var(--primary);
+    color: var(--foreground);
+    font-weight: 700;
+}
+
+/* The settlement amount in the danger zone keeps tabular figures (R33); was a T25 rule keyed on the retired ids. */
+.landing .detail-danger-zone dl dd {
+    font-variant-numeric: tabular-nums;
+}
+
+/* A member status wraps inside its pill at narrow 200% text (R22); replaces the T25 rule keyed on the retired ids. */
+.landing .detail-members .material-status {
+    white-space: normal;
 }

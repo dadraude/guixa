@@ -841,5 +841,10 @@
     "Updating pending work…": "S’està actualitzant la feina pendent…",
     "Search by name or id": "Cerca pel nom o l’id",
     "Select all": "Selecciona-ho tot",
-    "Select none": "No en seleccionis cap"
+    "Select none": "No en seleccionis cap",
+    "Invitations": "Invitacions",
+    ":pending pending, :expired expired": "Pendents: :pending · caducades: :expired",
+    "Invite member": "Convida un membre",
+    "Household sections": "Seccions de la unitat de convivència",
+    "Deactivate the household :name?": "Vols desactivar la llar :name?"
 }

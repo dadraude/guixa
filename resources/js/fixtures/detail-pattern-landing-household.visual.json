@@ -1,0 +1,1065 @@
+{
+    "baseUrl": "http://127.0.0.1:5275",
+    "rootFontPx": 16,
+    "darkSelector": "html.dark",
+    "matrix": {
+        "widths": [375, 1024, 1280],
+        "modes": ["light", "dark", "system-light", "system-dark"],
+        "text": [100, 200]
+    },
+    "views": [
+        {
+            "id": "household-states",
+            "path": "/resources/js/fixtures/detail-pattern-landing.html",
+            "query": {
+                "page": "Manage/Households/Show",
+                "role": "manager"
+            },
+            "root": ".reference-style",
+            "panels": "#main-content",
+            "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content label,#main-content input,#main-content dt,#main-content dd,#main-content .material-status",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "Each state names its own focus list or reason.",
+            "states": [
+                {
+                    "id": "default",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context,#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value,#main-content .detail-tab,#main-content .material-status span:not(.material-status-dot)",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header button,#main-content .detail-header a,#main-content .detail-tab,#main-content .detail-danger-zone button",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content .detail-tab",
+                                "count": 2
+                            },
+                            {
+                                "selector": "#main-content .detail-tab[aria-current=page]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content [data-test=invite-member]",
+                                "count": 1,
+                                "text": "Convida un membre",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-section",
+                                "count": 2
+                            },
+                            {
+                                "selector": "#main-content .detail-danger-zone",
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content .detail-danger-zone button",
+                                "count": 1,
+                                "text": "Desactiva la llar",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-figure",
+                                "count": 3
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-attention",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-danger-zone dl > div:first-child > dd",
+                                "count": 1,
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            }
+                        ],
+                        "focus": [
+                            "#main-content .detail-header a",
+                            "#main-content [data-test=invite-member]",
+                            "#main-content .detail-tab",
+                            "#main-content #member-name",
+                            "#main-content .detail-danger-zone button"
+                        ]
+                    }
+                },
+                {
+                    "id": "active-members",
+                    "query": {
+                        "state": "active-members"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context,#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value,#main-content .detail-tab,#main-content .material-status span:not(.material-status-dot)",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header button,#main-content .detail-header a,#main-content .detail-tab,#main-content .detail-danger-zone button",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content .detail-tab",
+                                "count": 2
+                            },
+                            {
+                                "selector": "#main-content .detail-tab[aria-current=page]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content [data-test=invite-member]",
+                                "count": 1,
+                                "text": "Convida un membre",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-section",
+                                "count": 2
+                            },
+                            {
+                                "selector": "#main-content .detail-danger-zone",
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content .detail-danger-zone button",
+                                "count": 1,
+                                "text": "Desactiva la llar",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-figure",
+                                "count": 2
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-attention",
+                                "count": 0
+                            }
+                        ],
+                        "focus": [
+                            "#main-content .detail-header a",
+                            "#main-content [data-test=invite-member]",
+                            "#main-content .detail-tab",
+                            "#main-content #member-name",
+                            "#main-content .detail-danger-zone button"
+                        ]
+                    }
+                },
+                {
+                    "id": "inactive",
+                    "query": {
+                        "state": "inactive"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context,#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value,#main-content .detail-tab,#main-content .material-status span:not(.material-status-dot)",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header button,#main-content .detail-header a,#main-content .detail-tab,#main-content .detail-danger-zone button",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content .detail-tab",
+                                "count": 2
+                            },
+                            {
+                                "selector": "#main-content .detail-tab[aria-current=page]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content .detail-header form button",
+                                "count": 1,
+                                "text": "Reactiva la llar",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content [data-test=invite-member]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content [data-test=reactivation-notice]",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-danger-zone",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content .detail-section",
+                                "count": 2
+                            },
+                            {
+                                "selector": "#main-content .detail-figure",
+                                "count": 2
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-attention",
+                                "count": 0
+                            }
+                        ],
+                        "focus": [
+                            "#main-content .detail-header form button",
+                            "#main-content .detail-tab",
+                            "#main-content #member-name"
+                        ]
+                    }
+                },
+                {
+                    "id": "one-member",
+                    "query": {
+                        "state": "one-member"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context,#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value,#main-content .detail-tab,#main-content .material-status span:not(.material-status-dot)",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header button,#main-content .detail-header a,#main-content .detail-tab,#main-content .detail-danger-zone button",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content .detail-tab",
+                                "count": 2
+                            },
+                            {
+                                "selector": "#main-content .detail-tab[aria-current=page]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content [data-test=invite-member]",
+                                "count": 1,
+                                "text": "Convida un membre",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-section",
+                                "count": 2
+                            },
+                            {
+                                "selector": "#main-content .detail-danger-zone",
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content .detail-danger-zone button",
+                                "count": 1,
+                                "text": "Desactiva la llar",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-figure",
+                                "count": 2
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-attention",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content [role=combobox]",
+                                "count": 0
+                            }
+                        ],
+                        "focus": [
+                            "#main-content .detail-header a",
+                            "#main-content [data-test=invite-member]",
+                            "#main-content .detail-tab",
+                            "#main-content #member-name",
+                            "#main-content .detail-danger-zone button"
+                        ]
+                    }
+                },
+                {
+                    "id": "zero",
+                    "query": {
+                        "state": "zero"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context,#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value,#main-content .detail-tab,#main-content .material-status span:not(.material-status-dot)",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header button,#main-content .detail-header a,#main-content .detail-tab,#main-content .detail-danger-zone button",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content .detail-tab",
+                                "count": 2
+                            },
+                            {
+                                "selector": "#main-content .detail-tab[aria-current=page]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content [data-test=invite-member]",
+                                "count": 1,
+                                "text": "Convida un membre",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-section",
+                                "count": 2
+                            },
+                            {
+                                "selector": "#main-content .detail-danger-zone",
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content .detail-danger-zone button",
+                                "count": 1,
+                                "text": "Desactiva la llar",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-figure",
+                                "count": 2
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-attention",
+                                "count": 0
+                            }
+                        ],
+                        "focus": [
+                            "#main-content .detail-header a",
+                            "#main-content [data-test=invite-member]",
+                            "#main-content .detail-tab",
+                            "#main-content #member-name",
+                            "#main-content .detail-danger-zone button"
+                        ]
+                    }
+                },
+                {
+                    "id": "long-name",
+                    "query": {
+                        "state": "long-name"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context,#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value,#main-content .detail-tab,#main-content .material-status span:not(.material-status-dot)",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header button,#main-content .detail-header a,#main-content .detail-tab,#main-content .detail-danger-zone button",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content .detail-tab",
+                                "count": 2
+                            },
+                            {
+                                "selector": "#main-content .detail-tab[aria-current=page]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content [data-test=invite-member]",
+                                "count": 1,
+                                "text": "Convida un membre",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-section",
+                                "count": 2
+                            },
+                            {
+                                "selector": "#main-content .detail-danger-zone",
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content .detail-danger-zone button",
+                                "count": 1,
+                                "text": "Desactiva la llar",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-figure",
+                                "count": 3
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-attention",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-danger-zone dl > div:first-child > dd",
+                                "count": 1,
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            }
+                        ],
+                        "focus": [
+                            "#main-content .detail-header a",
+                            "#main-content [data-test=invite-member]",
+                            "#main-content .detail-tab",
+                            "#main-content #member-name",
+                            "#main-content .detail-danger-zone button"
+                        ]
+                    }
+                },
+                {
+                    "id": "deactivate-dialog",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context,#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value,#main-content .detail-tab,#main-content .material-status span:not(.material-status-dot)",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header button,#main-content .detail-header a,#main-content .detail-tab,#main-content .detail-danger-zone button",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content .detail-tab",
+                                "count": 2
+                            },
+                            {
+                                "selector": "#main-content .detail-tab[aria-current=page]",
+                                "count": 1
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=deactivate-household]"
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=dialog]",
+                                        "count": 1,
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "[role=dialog] [data-test=confirm-action]",
+                                        "count": 1,
+                                        "minHeight": 44,
+                                        "minWidth": 44,
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "[role=dialog] button:focus",
+                                        "count": 1,
+                                        "text": "Cancel·la",
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Escape",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=dialog]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "[data-test=deactivate-household]:focus",
+                                        "count": 1,
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ],
+                        "noFocusReason": "The keys run walks the dialog with real keys."
+                    }
+                },
+                {
+                    "id": "deactivate-confirmed",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context,#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value,#main-content .detail-tab,#main-content .material-status span:not(.material-status-dot)",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header button,#main-content .detail-header a,#main-content .detail-tab,#main-content .detail-danger-zone button",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content .detail-tab",
+                                "count": 2
+                            },
+                            {
+                                "selector": "#main-content .detail-tab[aria-current=page]",
+                                "count": 1
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=deactivate-household]"
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=dialog] button:focus",
+                                        "count": 1,
+                                        "text": "Cancel·la"
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab"
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=dialog]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "#main-content [data-test=danger-zone]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "#main-content h1:focus",
+                                        "count": 1
+                                    }
+                                ]
+                            }
+                        ],
+                        "noFocusReason": "The keys run walks the dialog with real keys."
+                    }
+                },
+                {
+                    "id": "deactivate-refused",
+                    "query": {
+                        "state": "deactivate-refused"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context,#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value,#main-content .detail-tab,#main-content .material-status span:not(.material-status-dot)",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header button,#main-content .detail-header a,#main-content .detail-tab,#main-content .detail-danger-zone button",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content .detail-tab",
+                                "count": 2
+                            },
+                            {
+                                "selector": "#main-content .detail-tab[aria-current=page]",
+                                "count": 1
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=deactivate-household]"
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=dialog] button:focus",
+                                        "count": 1,
+                                        "text": "Cancel·la"
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab"
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=dialog]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "#main-content [data-test=danger-zone]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-test=deactivate-household]:focus",
+                                        "count": 1,
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ],
+                        "noFocusReason": "The keys run walks the dialog with real keys."
+                    }
+                }
+            ]
+        }
+    ]
+}

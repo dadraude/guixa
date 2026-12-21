@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Form, Head, Link } from '@inertiajs/vue3';
-import { computed } from 'vue';
+import { Form, Head, Link, router } from '@inertiajs/vue3';
+import { computed, ref } from 'vue';
 import { trans } from 'laravel-vue-i18n';
 import SettlementDetails from './SettlementDetails.vue';
 import AccountHouseholdController from '@/actions/App/Http/Controllers/Manage/AccountHouseholdController';
@@ -8,12 +8,21 @@ import HouseholdController from '@/actions/App/Http/Controllers/Manage/Household
 import HouseholdMemberController from '@/actions/App/Http/Controllers/Manage/HouseholdMemberController';
 import HouseholdWalletController from '@/actions/App/Http/Controllers/Finance/HouseholdWalletController';
 import InvitationController from '@/actions/App/Http/Controllers/Manage/InvitationController';
+import ConfirmActionDialog from '@/components/detail/ConfirmActionDialog.vue';
+import DangerZone from '@/components/detail/DangerZone.vue';
+import DetailPageHeader from '@/components/detail/DetailPageHeader.vue';
+import KeyFigures from '@/components/detail/KeyFigures.vue';
+import type { KeyFigure } from '@/components/detail/KeyFigures.vue';
+import PageTabs from '@/components/detail/PageTabs.vue';
+import type { PageTab } from '@/components/detail/PageTabs.vue';
+import SectionCard from '@/components/detail/SectionCard.vue';
 import FormInput from '@/components/FormInput.vue';
 import FormSelect from '@/components/FormSelect.vue';
-import Heading from '@/components/Heading.vue';
 import InputError from '@/components/InputError.vue';
 import StatusIndicator from '@/components/StatusIndicator.vue';
 import { Button } from '@/components/ui/button';
+import { useConfirmedAction } from '@/composables/useConfirmedAction';
+import { euros } from '@/components/pickup/euros';
 
 const props = defineProps<{
     household: App.Http.HouseholdRow;
@@ -38,22 +47,153 @@ const otherHouseholdOptions = computed(() =>
 
 const expiry = (iso: string | null) =>
     iso ? new Date(iso).toLocaleString('ca-ES') : '';
+
+const breadcrumbs = computed(() => [
+    { title: trans('Households'), href: HouseholdController.index.url() },
+    { title: props.household.name, href: '' },
+]);
+
+const invitationFigure = (): KeyFigure => {
+    const invited = props.household.members.filter(
+        (member) => member.invitationPending,
+    );
+    const expired = invited.filter((member) => member.invitationExpired).length;
+
+    return {
+        key: 'invitations',
+        label: trans('Invitations'),
+        // R33: the only figure that is left out at zero.
+        value:
+            invited.length === 0
+                ? null
+                : trans(':pending pending, :expired expired', {
+                      pending: String(invited.length - expired),
+                      expired: String(expired),
+                  }),
+        attention: expired > 0 ? trans('Invitation expired') : undefined,
+    };
+};
+
+const figures = computed<KeyFigure[]>(() => [
+    {
+        key: 'balance',
+        label: trans('Balance'),
+        value: euros(props.deactivationWarning.balanceCents),
+    },
+    {
+        key: 'open-baskets',
+        label: trans('Open baskets'),
+        value: props.deactivationWarning.openBaskets.length,
+    },
+    invitationFigure(),
+]);
+
+const tabs = computed<PageTab[]>(() => [
+    {
+        key: 'household',
+        label: trans('Household'),
+        href: HouseholdController.show.url(props.household.id),
+        current: true,
+    },
+    {
+        key: 'wallet',
+        label: trans('Wallet'),
+        href: HouseholdWalletController.show.url(props.household.id),
+    },
+]);
+
+const inviteMember = () => {
+    const field = document.getElementById('member-name');
+    field?.focus({ preventScroll: true });
+    field?.scrollIntoView({ block: 'center' });
+};
+
+const processing = ref(false);
+const deactivation = useConfirmedAction(() => {
+    const form = HouseholdController.deactivate.form(props.household.id);
+
+    router.visit(form.action, {
+        method: form.method,
+        preserveScroll: true,
+        // A remount would drop the dialog before it can return focus (D30).
+        preserveState: true,
+        onStart: () => (processing.value = true),
+        onFinish: () => (processing.value = false),
+    });
+}, processing);
+const deactivationConsequence = trans(
+    'Deactivating unlinks every member. Orders, pickups and balance stay available to settle.',
+);
+// A deactivated household takes its danger zone with it, so focus lands on the page title.
+const pageHeading = () => document.querySelector<HTMLElement>('h1');
 </script>
 
 <template>
     <Head :title="household.name" />
 
-    <div class="pilot-page pilot-layout-page pilot-manager-page">
-        <Heading
+    <div class="pilot-page pilot-layout-page pilot-manager-page detail-page">
+        <DetailPageHeader
+            :breadcrumbs="breadcrumbs"
             :title="household.name"
-            :description="
+            :status="
+                household.active
+                    ? { label: trans('Active'), tone: 'success' }
+                    : { label: trans('Inactive'), tone: 'neutral' }
+            "
+            :context="
                 household.active
                     ? trans('Active household')
                     : trans(
                           'Inactive household: adding a member reactivates it',
                       )
             "
-        />
+        >
+            <template #primary>
+                <div class="detail-primary">
+                    <Button
+                        v-if="household.active"
+                        type="button"
+                        data-test="invite-member"
+                        @click="inviteMember"
+                    >
+                        {{ trans('Invite member') }}
+                    </Button>
+                    <Form
+                        v-else
+                        v-bind="
+                            HouseholdController.reactivate.form(household.id)
+                        "
+                        v-slot="{ processing: reactivating }"
+                    >
+                        <Button type="submit" :disabled="reactivating">
+                            {{ trans('Reactivate household') }}
+                        </Button>
+                    </Form>
+                </div>
+            </template>
+        </DetailPageHeader>
+
+        <p
+            v-if="!household.active"
+            class="text-sm text-muted-foreground"
+            data-test="reactivation-notice"
+        >
+            {{
+                trans(
+                    'Members can be linked to this household again after reactivation.',
+                )
+            }}
+        </p>
+
+        <KeyFigures :figures="figures" />
+
+        <PageTabs :label="trans('Household sections')" :tabs="tabs">
+            <template #link="{ tab, attributes }">
+                <Link :href="tab.href" v-bind="attributes">{{
+                    tab.label
+                }}</Link>
+            </template>
+        </PageTabs>
 
         <Form
             v-bind="HouseholdController.update.form(household.id)"
@@ -79,9 +219,10 @@ const expiry = (iso: string | null) =>
             />
         </Form>
 
-        <section class="flex flex-col gap-4">
-            <h2 class="text-lg font-medium">{{ trans('Members') }}</h2>
-
+        <SectionCard
+            :title="trans('Members')"
+            :count="household.members.length"
+        >
             <p
                 v-if="household.members.length === 0"
                 class="text-sm text-muted-foreground"
@@ -89,7 +230,7 @@ const expiry = (iso: string | null) =>
                 {{ trans('This household has no members.') }}
             </p>
 
-            <ul v-else class="pilot-list">
+            <ul v-else class="pilot-list detail-members">
                 <li
                     v-for="member in props.household.members"
                     :key="member.accountId"
@@ -258,11 +399,9 @@ const expiry = (iso: string | null) =>
                     </div>
                 </li>
             </ul>
-        </section>
+        </SectionCard>
 
-        <section class="flex flex-col gap-4">
-            <h2 class="text-lg font-medium">{{ trans('Add a member') }}</h2>
-
+        <SectionCard :title="trans('Add a member')">
             <Form
                 v-bind="HouseholdMemberController.store.form(household.id)"
                 :reset-on-success="['name', 'email']"
@@ -294,75 +433,36 @@ const expiry = (iso: string | null) =>
                     :message="errors.domain"
                 />
             </Form>
-        </section>
+        </SectionCard>
 
-        <section
-            v-if="household.active"
-            class="grid gap-4"
-            aria-labelledby="deactivation-heading"
-        >
-            <h2 id="deactivation-heading" class="text-lg font-medium">
-                {{ trans('Deactivate household') }}
-            </h2>
-            <p class="text-sm">
-                {{
-                    trans(
-                        'Deactivating unlinks every member. Orders, pickups and balance stay available to settle.',
-                    )
-                }}
-            </p>
+        <DangerZone v-if="household.active">
+            <p class="text-sm">{{ deactivationConsequence }}</p>
             <SettlementDetails :settlement="deactivationWarning" />
-            <Form
-                v-bind="HouseholdController.deactivate.form(household.id)"
-                v-slot="{ processing }"
+            <Button
+                type="button"
+                variant="destructive"
+                class="min-h-11"
+                :disabled="processing"
+                data-test="deactivate-household"
+                @click="deactivation.ask($event.currentTarget as HTMLElement)"
             >
-                <Button
-                    type="submit"
-                    variant="destructive"
-                    class="min-h-11"
-                    :disabled="processing"
-                >
-                    {{ trans('Deactivate household') }}
-                </Button>
-            </Form>
-        </section>
-        <section
-            v-else
-            class="grid gap-4"
-            aria-labelledby="reactivation-heading"
-        >
-            <h2 id="reactivation-heading" class="text-lg font-medium">
-                {{ trans('Reactivate household') }}
-            </h2>
-            <p class="text-sm">
-                {{
-                    trans(
-                        'Members can be linked to this household again after reactivation.',
-                    )
-                }}
-            </p>
-            <Form
-                v-bind="HouseholdController.reactivate.form(household.id)"
-                v-slot="{ processing }"
-            >
-                <Button type="submit" class="min-h-11" :disabled="processing">
-                    {{ trans('Reactivate household') }}
-                </Button>
-            </Form>
-        </section>
-
-        <Link
-            :href="HouseholdWalletController.show(household.id)"
-            class="text-sm font-medium underline-offset-4 hover:underline"
-        >
-            {{ trans('Wallet: balance, top-ups and corrections') }}
-        </Link>
-
-        <Link
-            :href="HouseholdController.index()"
-            class="text-sm text-muted-foreground underline-offset-4 hover:underline"
-        >
-            {{ trans('Back to households') }}
-        </Link>
+                {{ trans('Deactivate household') }}
+            </Button>
+        </DangerZone>
+        <ConfirmActionDialog
+            :open="deactivation.open.value"
+            :title="
+                trans('Deactivate the household :name?', {
+                    name: household.name,
+                })
+            "
+            :description="deactivationConsequence"
+            :confirm-label="trans('Deactivate household')"
+            :processing="processing"
+            :return-focus-to="deactivation.opener.value"
+            :fallback-focus="pageHeading"
+            @update:open="deactivation.setOpen"
+            @confirm="deactivation.confirm"
+        />
     </div>
 </template>

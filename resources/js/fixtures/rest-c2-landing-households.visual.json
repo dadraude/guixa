@@ -534,7 +534,7 @@
                                 "contrast": 4.5
                             },
                             {
-                                "selector": "#main-content dl > div:first-child > dd",
+                                "selector": "#main-content .detail-figure:first-child .detail-figure-value",
                                 "count": 1,
                                 "contrast": 4.5,
                                 "styles": {
@@ -560,7 +560,7 @@
                             },
                             {
                                 "selector": "#main-content .material-status",
-                                "count": 2
+                                "count": 3
                             },
                             {
                                 "selector": "#main-content .material-status span:not(.material-status-dot)",
@@ -656,7 +656,7 @@
                                 "contrast": 4.5
                             },
                             {
-                                "selector": "#main-content dl > div:first-child > dd",
+                                "selector": "#main-content .detail-figure:first-child .detail-figure-value",
                                 "count": 1,
                                 "contrast": 4.5,
                                 "styles": {
@@ -682,7 +682,7 @@
                             },
                             {
                                 "selector": "#main-content .material-status",
-                                "count": 2
+                                "count": 3
                             },
                             {
                                 "selector": "#main-content .material-status span:not(.material-status-dot)",
@@ -769,7 +769,7 @@
                             },
                             {
                                 "selector": "#main-content h2",
-                                "count": 3,
+                                "count": 2,
                                 "contrast": 4.5
                             },
                             {
@@ -777,9 +777,9 @@
                                 "count": 0
                             },
                             {
-                                "selector": "#reactivation-heading",
+                                "selector": "#main-content [data-test=reactivation-notice]",
                                 "count": 1,
-                                "text": "Reactiva la llar"
+                                "contrast": 4.5
                             },
                             {
                                 "selector": "body",
@@ -844,7 +844,7 @@
                             },
                             {
                                 "selector": "#main-content h2",
-                                "count": 3,
+                                "count": 2,
                                 "contrast": 4.5
                             },
                             {
@@ -913,7 +913,7 @@
                                 "count": 0
                             },
                             {
-                                "selector": "#main-content dl > div:first-child > dd",
+                                "selector": "#main-content .detail-figure:first-child .detail-figure-value",
                                 "count": 1,
                                 "contrast": 4.5,
                                 "styles": {
