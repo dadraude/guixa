@@ -472,40 +472,26 @@ it('can be repeated without duplicating data or resetting demo edits', function 
     $this->assertDatabaseHas('order_lines', ['order_id' => $order, 'product_id' => $product, 'ordered_quantity' => '3.000']);
 });
 
-it('preserves existing data and uses free dates in the configured pickup weekday and timezone', function () {
+it('preserves existing data and uses free dates in the configured pickup weekday and timezone, also for the cancelled cycle', function () {
     $this->app->instance(Clock::class, new FrozenClock('2026-10-29 23:30', 'Pacific/Auckland'));
     $existing = User::factory()->manager()->create(['email' => 'existing@example.test']);
     DB::table('cooperative_settings')->where('id', 1)->update(['pickup_weekday' => 2]);
-    $existingCycle = (string) Str::uuid7();
-    DB::table('cycles')->insert(['id' => $existingCycle, 'pickup_date' => '2026-11-03']);
+    // The first date and the one after the third free demo date are taken, so the cancelled cycle must skip it.
+    $existingCycles = ['2026-11-03' => (string) Str::uuid7(), '2026-12-01' => (string) Str::uuid7()];
+    foreach ($existingCycles as $date => $id) {
+        DB::table('cycles')->insert(['id' => $id, 'pickup_date' => $date]);
+    }
 
     $this->seed(DemoSeeder::class);
 
     expect(User::query()->findOrFail($existing->id)->email)->toBe('existing@example.test');
-    $this->assertDatabaseHas('cycles', ['id' => $existingCycle, 'pickup_date' => '2026-11-03']);
-    expect(DB::table('cooperative_settings')->value('pickup_weekday'))->toBe(2);
-    $dates = DB::table('cycles')->where('id', '<>', $existingCycle)->pluck('pickup_date');
-    expect($dates)->toHaveCount(4);
-    foreach ($dates as $date) {
-        expect((int) (new DateTimeImmutable($date))->format('N'))->toBe(2);
-        expect($date)->toBeGreaterThan('2026-10-29');
+    foreach ($existingCycles as $date => $id) {
+        $this->assertDatabaseHas('cycles', ['id' => $id, 'pickup_date' => $date]);
     }
-});
-
-it('skips a date taken by an existing live cycle when it picks the cancelled demo cycle\'s date', function () {
-    $this->app->instance(Clock::class, new FrozenClock('2026-10-29 23:30', 'Pacific/Auckland'));
-    User::factory()->manager()->create(['email' => 'existing@example.test']);
-    DB::table('cooperative_settings')->where('id', 1)->update(['pickup_weekday' => 2]);
-    $existingCycle = (string) Str::uuid7();
-    // The week after the third free demo date (11-03, 11-10, 11-17).
-    DB::table('cycles')->insert(['id' => $existingCycle, 'pickup_date' => '2026-11-24']);
-
-    $this->seed(DemoSeeder::class);
-
-    $others = DB::table('cycles')->where('id', '<>', $existingCycle);
-    expect($others->count())->toBe(4)
-        ->and((clone $others)->whereNotNull('cancelled_at')->value('pickup_date'))->toBe('2026-12-01')
-        ->and(DB::table('cycles')->where('pickup_date', '2026-11-24')->count())->toBe(1);
+    expect(DB::table('cooperative_settings')->value('pickup_weekday'))->toBe(2);
+    $demo = DB::table('cycles')->whereNotIn('id', $existingCycles);
+    expect((clone $demo)->whereNull('cancelled_at')->orderBy('pickup_date')->pluck('pickup_date')->all())->toBe(['2026-11-10', '2026-11-17', '2026-11-24'])
+        ->and((clone $demo)->whereNotNull('cancelled_at')->pluck('pickup_date')->all())->toBe(['2026-12-08']);
 });
 
 it('refuses to create demo credentials outside local and testing environments', function () {

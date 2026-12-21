@@ -249,7 +249,7 @@ final class DemoSeeder extends Seeder
 
     /**
      * The yoghurt of the unvalidated reception of the second cycle: the first household ordered 4 and is given 5, so received
-     * and allocated differ by one unit and the reception cannot be validated or distributed until it is resolved.
+     * and allocated differ by one unit and the reception cannot be distributed until it is resolved.
      *
      * @param  array{id: string, producerId: string}  $yoghurt
      */
