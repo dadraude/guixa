@@ -154,11 +154,15 @@ describe('return lines', () => {
     it('keeps its default markup, and opts into a row menu and an embedded heading (D34)', async () => {
         const plain = returnLines();
         expect(plain.find('[data-test="row-actions"]').exists()).toBe(false);
-        expect(plain.find('[data-test="remove-return-jar"]').exists()).toBe(true);
+        expect(plain.find('[data-test="remove-return-jar"]').exists()).toBe(
+            true,
+        );
         expect(plain.find('h3').exists()).toBe(true);
 
         const wrapper = returnLines({ rowMenu: true, embedded: true });
-        expect(wrapper.find('[data-test="remove-return-jar"]').exists()).toBe(false);
+        expect(wrapper.find('[data-test="remove-return-jar"]').exists()).toBe(
+            false,
+        );
         expect(wrapper.find('h3').exists()).toBe(false);
         const trigger = wrapper.get('[data-test="row-actions"]');
         expect(trigger.attributes('aria-label')).toContain('Glass jar');

@@ -16,8 +16,9 @@ const global = { plugins: [{ install: installTranslations }] };
 const items = [{ key: 'remove', label: 'Remove', destructive: true }];
 const trigger = () =>
     document.body.querySelector<HTMLElement>('[data-test="row-actions"]')!;
-const menuItems = () =>
-    [...document.body.querySelectorAll<HTMLElement>('[role="menuitem"]')];
+const menuItems = () => [
+    ...document.body.querySelectorAll<HTMLElement>('[role="menuitem"]'),
+];
 const key = (target: Element, name: string) =>
     target.dispatchEvent(
         new KeyboardEvent('keydown', { key: name, bubbles: true }),
@@ -37,9 +38,13 @@ const mountRow = () => {
                         h(RowActionsMenu, {
                             name: 'Olive oil',
                             items,
-                            onSelect: (_key: string, opener: HTMLElement | null) => {
+                            onSelect: (
+                                _key: string,
+                                opener: HTMLElement | null,
+                            ) => {
                                 atSelect.menuOpen =
-                                    opener?.getAttribute('aria-expanded') === 'true';
+                                    opener?.getAttribute('aria-expanded') ===
+                                    'true';
                                 action.ask(opener);
                             },
                         }),
@@ -118,7 +123,11 @@ describe('RowActionsMenu', () => {
         expect(atSelect.menuOpen).toBe(false);
         expect(document.body.querySelector('[role="dialog"]')).not.toBeNull();
 
-        [...document.body.querySelectorAll<HTMLElement>('[role="dialog"] button')]
+        [
+            ...document.body.querySelectorAll<HTMLElement>(
+                '[role="dialog"] button',
+            ),
+        ]
             .find((button) => button.textContent?.trim() === 'Cancel·la')!
             .click();
         await settle();

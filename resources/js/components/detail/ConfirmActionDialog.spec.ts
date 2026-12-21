@@ -11,9 +11,11 @@ const settle = async () => {
     await nextTick();
 };
 const dialogButton = (label: string) =>
-    [...document.body.querySelectorAll<HTMLElement>('[role="dialog"] button')].find(
-        (button) => button.textContent?.trim() === label,
-    )!;
+    [
+        ...document.body.querySelectorAll<HTMLElement>(
+            '[role="dialog"] button',
+        ),
+    ].find((button) => button.textContent?.trim() === label)!;
 
 const mountDialog = (
     props: {
@@ -38,7 +40,8 @@ const mountDialog = (
                         processing: props.processing,
                         returnFocusTo: props.returnFocusTo?.(),
                         fallbackFocus: props.fallbackFocus,
-                        'onUpdate:open': (value: boolean) => (open.value = value),
+                        'onUpdate:open': (value: boolean) =>
+                            (open.value = value),
                         onConfirm,
                     }),
                 ]),

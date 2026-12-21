@@ -21,7 +21,9 @@ const emit = defineEmits<{
 
 <template>
     <section class="flex flex-col gap-4" data-test="weekly-lines">
-        <h3 v-if="!embedded" class="text-base font-medium">{{ trans('Weekly order') }}</h3>
+        <h3 v-if="!embedded" class="text-base font-medium">
+            {{ trans('Weekly order') }}
+        </h3>
         <p
             v-if="lines.length === 0"
             class="text-sm text-muted-foreground"

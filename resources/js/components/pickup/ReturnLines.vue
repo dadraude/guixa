@@ -48,7 +48,9 @@ const submit = () => {
 
 <template>
     <section class="flex flex-col gap-4" data-test="return-lines">
-        <h3 v-if="!embedded" class="text-base font-medium">{{ trans('Returns') }}</h3>
+        <h3 v-if="!embedded" class="text-base font-medium">
+            {{ trans('Returns') }}
+        </h3>
 
         <p
             v-if="lines.length === 0"
@@ -93,9 +95,18 @@ const submit = () => {
                 <RowActionsMenu
                     v-else-if="editable"
                     :name="line.name"
-                    :items="[{ key: 'remove', label: trans('Remove'), destructive: true }]"
+                    :items="[
+                        {
+                            key: 'remove',
+                            label: trans('Remove'),
+                            destructive: true,
+                        },
+                    ]"
                     :disabled="processing"
-                    @select="(_key, trigger) => emit('remove', line.returnItemId, trigger)"
+                    @select="
+                        (_key, trigger) =>
+                            emit('remove', line.returnItemId, trigger)
+                    "
                 />
             </li>
         </ul>

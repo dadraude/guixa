@@ -215,7 +215,11 @@ const basketRows: Record<string, () => App.Http.BasketRow> = {
             pendingCollection: false,
             effectiveTotalCents: 0,
             stockLines: [
-                { ...oil(), effectiveQuantity: '0.000', effectiveAmountCents: 0 },
+                {
+                    ...oil(),
+                    effectiveQuantity: '0.000',
+                    effectiveAmountCents: 0,
+                },
             ],
         }),
     'weekly-late': () =>

@@ -106,7 +106,9 @@ describe('basket collection history', () => {
             props: { ...props, embedded: true },
             global,
         });
-        expect(embedded.get('section').classes()).not.toContain('pilot-layout-panel');
+        expect(embedded.get('section').classes()).not.toContain(
+            'pilot-layout-panel',
+        );
         expect(embedded.find('h2').exists()).toBe(false);
     });
 });

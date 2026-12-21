@@ -138,7 +138,9 @@ describe('stock lines of a corrected basket', () => {
         expect(plain.find('h2').exists()).toBe(true);
 
         const embedded = mountPanel({ embedded: true });
-        expect(embedded.get('section').classes()).not.toContain('pilot-layout-panel');
+        expect(embedded.get('section').classes()).not.toContain(
+            'pilot-layout-panel',
+        );
         expect(embedded.find('h2').exists()).toBe(false);
     });
 });

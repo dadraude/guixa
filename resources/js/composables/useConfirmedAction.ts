@@ -5,10 +5,7 @@ import type { Ref } from 'vue';
  * State of one destructive action behind a confirmation (R35 confirm contract): the dialog opens from an
  * opener, a close sends nothing, and a confirm runs the action once.
  */
-export function useConfirmedAction(
-    run: () => void,
-    processing: Ref<boolean>,
-) {
+export function useConfirmedAction(run: () => void, processing: Ref<boolean>) {
     const open = ref(false);
     const opener = ref<HTMLElement | null>(null);
     let submitted = false;

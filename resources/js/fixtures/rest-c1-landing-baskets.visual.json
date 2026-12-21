@@ -3,21 +3,9 @@
     "rootFontPx": 16,
     "darkSelector": "html.dark",
     "matrix": {
-        "widths": [
-            375,
-            1024,
-            1280
-        ],
-        "modes": [
-            "light",
-            "dark",
-            "system-light",
-            "system-dark"
-        ],
-        "text": [
-            100,
-            200
-        ]
+        "widths": [375, 1024, 1280],
+        "modes": ["light", "dark", "system-light", "system-dark"],
+        "text": [100, 200]
     },
     "views": [
         {
@@ -30,12 +18,8 @@
             "root": ".reference-style",
             "panels": "#main-content",
             "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content li span,#main-content dt,#main-content dd",
-            "fonts": [
-                "16px Nunito Variable"
-            ],
-            "focus": [
-                "#main-content .pilot-page a"
-            ],
+            "fonts": ["16px Nunito Variable"],
+            "focus": ["#main-content .pilot-page a"],
             "states": [
                 {
                     "id": "mixed-light",
@@ -43,9 +27,7 @@
                         "state": "default"
                     },
                     "ready": "body[data-visual-ready]",
-                    "settled": [
-                        ".reference-style"
-                    ],
+                    "settled": [".reference-style"],
                     "checks": {
                         "assertions": [
                             {
@@ -156,9 +138,7 @@
                         "state": "default"
                     },
                     "ready": "body[data-visual-ready]",
-                    "settled": [
-                        ".reference-style"
-                    ],
+                    "settled": [".reference-style"],
                     "checks": {
                         "assertions": [
                             {
@@ -236,9 +216,7 @@
                         "state": "pending"
                     },
                     "ready": "body[data-visual-ready]",
-                    "settled": [
-                        ".reference-style"
-                    ],
+                    "settled": [".reference-style"],
                     "checks": {
                         "assertions": [
                             {
@@ -315,9 +293,7 @@
                         "state": "empty"
                     },
                     "ready": "body[data-visual-ready]",
-                    "settled": [
-                        ".reference-style"
-                    ],
+                    "settled": [".reference-style"],
                     "checks": {
                         "assertions": [
                             {
@@ -386,9 +362,7 @@
                         "state": "long-content"
                     },
                     "ready": "body[data-visual-ready]",
-                    "settled": [
-                        ".reference-style"
-                    ],
+                    "settled": [".reference-style"],
                     "checks": {
                         "assertions": [
                             {
@@ -462,9 +436,7 @@
                         "state": "large-amount"
                     },
                     "ready": "body[data-visual-ready]",
-                    "settled": [
-                        ".reference-style"
-                    ],
+                    "settled": [".reference-style"],
                     "checks": {
                         "assertions": [
                             {
