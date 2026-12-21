@@ -85,10 +85,6 @@
                                 "contrast": 4.5
                             },
                             {
-                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
-                                "contrast": 4.5
-                            },
-                            {
                                 "selector": "#main-content .detail-figure-value",
                                 "styles": {
                                     "font-variant-numeric": "tabular-nums"
@@ -105,6 +101,10 @@
                                     "text-align": "end",
                                     "font-variant-numeric": "tabular-nums"
                                 }
+                            },
+                            {
+                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
+                                "contrast": 4.5
                             },
                             {
                                 "selector": "#main-content [data-test=draft-actions] button",
@@ -274,10 +274,6 @@
                                 "contrast": 4.5
                             },
                             {
-                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
-                                "contrast": 4.5
-                            },
-                            {
                                 "selector": "#main-content .detail-figure-value",
                                 "styles": {
                                     "font-variant-numeric": "tabular-nums"
@@ -294,6 +290,10 @@
                                     "text-align": "end",
                                     "font-variant-numeric": "tabular-nums"
                                 }
+                            },
+                            {
+                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
+                                "contrast": 4.5
                             },
                             {
                                 "selector": "#main-content [data-test=draft-actions] button",
@@ -458,10 +458,6 @@
                                 "contrast": 4.5
                             },
                             {
-                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
-                                "contrast": 4.5
-                            },
-                            {
                                 "selector": "#main-content .detail-figure-value",
                                 "styles": {
                                     "font-variant-numeric": "tabular-nums"
@@ -574,10 +570,6 @@
                             },
                             {
                                 "selector": "#main-content .pilot-page button:not([disabled]),#main-content .pilot-page a",
-                                "contrast": 4.5
-                            },
-                            {
-                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
                                 "contrast": 4.5
                             },
                             {
@@ -706,10 +698,6 @@
                                 "contrast": 4.5
                             },
                             {
-                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
-                                "contrast": 4.5
-                            },
-                            {
                                 "selector": "#main-content .detail-figure-value",
                                 "styles": {
                                     "font-variant-numeric": "tabular-nums"
@@ -798,10 +786,6 @@
                                 "contrast": 4.5
                             },
                             {
-                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
-                                "contrast": 4.5
-                            },
-                            {
                                 "selector": "#main-content .detail-figure-value",
                                 "styles": {
                                     "font-variant-numeric": "tabular-nums"
@@ -883,10 +867,6 @@
                             },
                             {
                                 "selector": "#main-content .pilot-page button:not([disabled]),#main-content .pilot-page a",
-                                "contrast": 4.5
-                            },
-                            {
-                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
                                 "contrast": 4.5
                             },
                             {
@@ -972,10 +952,6 @@
                             },
                             {
                                 "selector": "#main-content .pilot-page button:not([disabled]),#main-content .pilot-page a",
-                                "contrast": 4.5
-                            },
-                            {
-                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
                                 "contrast": 4.5
                             },
                             {
@@ -1067,10 +1043,6 @@
                             },
                             {
                                 "selector": "#main-content .pilot-page button:not([disabled]),#main-content .pilot-page a",
-                                "contrast": 4.5
-                            },
-                            {
-                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
                                 "contrast": 4.5
                             },
                             {
@@ -1176,10 +1148,6 @@
                                 "contrast": 4.5
                             },
                             {
-                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
-                                "contrast": 4.5
-                            },
-                            {
                                 "selector": "#main-content .detail-figure-value",
                                 "styles": {
                                     "font-variant-numeric": "tabular-nums"
@@ -1265,10 +1233,6 @@
                                 "contrast": 4.5
                             },
                             {
-                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
-                                "contrast": 4.5
-                            },
-                            {
                                 "selector": "#main-content .detail-figure-value",
                                 "styles": {
                                     "font-variant-numeric": "tabular-nums"
@@ -1285,6 +1249,10 @@
                                     "text-align": "end",
                                     "font-variant-numeric": "tabular-nums"
                                 }
+                            },
+                            {
+                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
+                                "contrast": 4.5
                             },
                             {
                                 "selector": "#main-content [data-test=amount]",
@@ -1374,10 +1342,6 @@
                             },
                             {
                                 "selector": "#main-content .pilot-page button:not([disabled]),#main-content .pilot-page a",
-                                "contrast": 4.5
-                            },
-                            {
-                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
                                 "contrast": 4.5
                             },
                             {
@@ -1490,10 +1454,6 @@
                             },
                             {
                                 "selector": "#main-content .pilot-page button:not([disabled]),#main-content .pilot-page a",
-                                "contrast": 4.5
-                            },
-                            {
-                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
                                 "contrast": 4.5
                             },
                             {
@@ -1611,10 +1571,6 @@
                             },
                             {
                                 "selector": "#main-content .pilot-page button:not([disabled]),#main-content .pilot-page a",
-                                "contrast": 4.5
-                            },
-                            {
-                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
                                 "contrast": 4.5
                             },
                             {
@@ -1742,10 +1698,6 @@
                             },
                             {
                                 "selector": "#main-content .pilot-page button:not([disabled]),#main-content .pilot-page a",
-                                "contrast": 4.5
-                            },
-                            {
-                                "selector": "#main-content .pilot-page input,#main-content .pilot-page [role=combobox]",
                                 "contrast": 4.5
                             },
                             {
