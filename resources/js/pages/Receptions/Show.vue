@@ -455,7 +455,7 @@ const addProduct = computed(() =>
             >
                 <div class="grid gap-1">
                     <label class="text-sm font-medium" for="unordered-product">
-                        {{ trans('Product') }}
+                        {{ trans('Add a product nobody ordered') }}
                     </label>
                     <FormSelect
                         id="unordered-product"

@@ -225,7 +225,7 @@ describe('reception page', () => {
 
         const label = page.querySelector('label[for="unordered-product"]');
 
-        expect(label?.textContent?.trim()).toBe('Product');
+        expect(label?.textContent?.trim()).toBe('Add a product nobody ordered');
         expect(label?.classList.contains('sr-only')).toBe(false);
     });
 
