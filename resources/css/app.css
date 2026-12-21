@@ -3024,9 +3024,6 @@ html:has(.coop-manager-shell)
 }
 
 .landing .detail-header-heading {
-    font-size: 1.25rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
     overflow-wrap: anywhere;
 }
 

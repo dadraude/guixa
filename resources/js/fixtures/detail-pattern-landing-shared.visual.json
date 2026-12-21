@@ -48,11 +48,7 @@
                             {
                                 "selector": "#main-content h1:not(.sr-only)",
                                 "count": 1,
-                                "contrast": 4.5,
-                                "fontSizeRem": 1.25,
-                                "styles": {
-                                    "font-weight": "600"
-                                }
+                                "contrast": 4.5
                             }
                         ],
                         "focus": []
@@ -111,11 +107,7 @@
                             {
                                 "selector": "#main-content h1:not(.sr-only)",
                                 "count": 1,
-                                "contrast": 4.5,
-                                "fontSizeRem": 1.25,
-                                "styles": {
-                                    "font-weight": "600"
-                                }
+                                "contrast": 4.5
                             }
                         ],
                         "focus": []
@@ -176,11 +168,7 @@
                             {
                                 "selector": "#main-content h1:not(.sr-only)",
                                 "count": 1,
-                                "contrast": 4.5,
-                                "fontSizeRem": 1.25,
-                                "styles": {
-                                    "font-weight": "600"
-                                }
+                                "contrast": 4.5
                             }
                         ],
                         "focus": []
@@ -240,11 +228,7 @@
                             {
                                 "selector": "#main-content h1:not(.sr-only)",
                                 "count": 1,
-                                "contrast": 4.5,
-                                "fontSizeRem": 1.25,
-                                "styles": {
-                                    "font-weight": "600"
-                                }
+                                "contrast": 4.5
                             }
                         ],
                         "focus": []
