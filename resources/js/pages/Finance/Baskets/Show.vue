@@ -117,25 +117,25 @@ const removeConsequence = trans(
 );
 // A cancelled draft takes its danger zone with it, so focus lands on the page title.
 const pageHeading = () => document.querySelector<HTMLElement>('h1');
-type Removal = { kind: 'stock' | 'return'; id: string; name: string };
+type Removal = { line: 'stock' | 'return'; id: string; name: string };
 const removal = ref<Removal | null>(null);
 const removeLine = useConfirmedAction(() => {
     if (!removal.value) return;
-    if (removal.value.kind === 'stock') removeStock(removal.value.id);
+    if (removal.value.line === 'stock') removeStock(removal.value.id);
     else removeReturn(removal.value.id);
 }, processing);
 const askStockRemoval = (id: string, opener?: HTMLElement | null) => {
     const line = props.basket.stockLines.find((l) => l.stockProductId === id);
-    removal.value = { kind: 'stock', id, name: line?.name ?? '' };
+    removal.value = { line: 'stock', id, name: line?.name ?? '' };
     removeLine.ask(opener);
 };
 const askReturnRemoval = (id: string, opener?: HTMLElement | null) => {
     const line = props.basket.returnLines.find((l) => l.returnItemId === id);
-    removal.value = { kind: 'return', id, name: line?.name ?? '' };
+    removal.value = { line: 'return', id, name: line?.name ?? '' };
     removeLine.ask(opener);
 };
 const removalCardHeading = () => {
-    const card = removal.value?.kind === 'return' ? returnCard : stockCard;
+    const card = removal.value?.line === 'return' ? returnCard : stockCard;
 
     return (
         (card.value?.$el as HTMLElement | undefined)?.querySelector('h2') ??
