@@ -1204,7 +1204,7 @@ values marked *unverified* were not run. Plan acceptance, the Change entry for C
 
 ## Slice 8 — Detail page pattern
 
-**Status: Draft, awaiting acceptance.** Covers the [spec](spec.md) section "Slice 8 — Detail page pattern" only (R31–R39, S31–S38; accepted 2026-12-21, PR #578).
+**Status: Accepted 2026-12-21 (PR #579).** Covers the [spec](spec.md) section "Slice 8 — Detail page pattern" only (R31–R39, S31–S38; accepted 2026-12-21, PR #578).
 It authorizes no tasks, tickets or implementation, and slices 1–7 keep their plan parts. Paths are relative to the repository root unless marked *(planned)*.
 Everything marked *unverified* was not run or measured: this draft is code reading only (worktree `005-page-pattern`, branch `docs/005-slice-8-plan`; no test, build or browser check was executed).
 The design canvas the spec cites (<https://claude.ai/artifact/Sofn4b11Knyu6mPPdZzaqc>) was **not opened** while drafting; proportions, icons and exact paddings are decided from `resources/css/app.css` tokens and measured in the visual tasks, not read from the canvas.
