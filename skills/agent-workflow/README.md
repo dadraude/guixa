@@ -35,7 +35,7 @@ registry alone.
 - One retained implementer owns each task through corrections and CI; independent reviewers are fresh.
 - Isolated task databases and focused rechecking after a base change remain required.
 - Local checks cover the changed behavior; full build/lint/types/tests run in CI after publication.
-- An opened PR is `pending-ci`, not validated. Cleanup waits until the PR is merged and contained in `main`.
+- An opened PR is `pending-ci`, not validated. Cleanup waits until the PR is merged and contained in the base branch.
 - Grouping parents are not executable; hierarchy, prerequisites and contextual relations stay distinct.
 - Missing tools, permissions, independent review or native relation support stop the affected action.
 - Merging, product decisions and ticket publication or reorganization stay with the user.

@@ -24,7 +24,7 @@ never applied without the user's explicit decision. Show the qualifying list and
 
 ## 4. Apply
 
-Follow [AGENTS.md](../../AGENTS.md#worktrees): its own worktree from `origin/main`, branch
+Follow [AGENTS.md](../../AGENTS.md#worktrees): its own worktree from `origin/dev`, branch
 `chore/workflow-batch-<yyyy-mm-dd>`. Amend or replace the authoritative instruction for each applied
 proposal; never append a new rule. Validate a new check against the observed mistake and against valid
 code. Run the checks the change touches (`python3 .github/scripts/test_commands.py contracts` and

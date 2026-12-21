@@ -18,20 +18,21 @@ Pre-authorized:
 - Set an admitted issue `In Progress`; on Stop, comment the blocker and return it to `Todo`.
 - Set a grouping parent `Done` once every child is `Done` and nothing else remains open under it; this is tracker closure, not product acceptance.
 - Create and clean up task worktrees, branches and `guixa_test_draNN*` databases.
-- Push the task branch, open its PR against `main`, and push new commits for CI fixes and
-  merges of `main` when the PR conflicts.
+- Push the task branch, open its PR against `dev`, and push new commits for CI fixes and
+  merges of `dev` when the PR conflicts.
 - Edit admitted `plan.md`/`tasks.md` and create one Deviation file per entry in `history/` (see `specs/README.md#history`).
 - Create the spec-sync worktree and branch, edit `spec.md`/area files there with their Change entries,
-  open its stacked PR against the task branch, and retarget it to `main` once the task PR merges.
+  open its stacked PR against the task branch, and retarget it to `dev` once the task PR merges.
   Merging it is the user's acceptance of the spec change.
 - Stack a task on an open predecessor PR under [stacking](../skills/agent-workflow/core/stacking.md):
   branch from the predecessor's verified HEAD, open the PR against the predecessor branch, and retarget
-  it to `main` once the predecessor merges.
+  it to `dev` once the predecessor merges.
 - In an unattended session, comment once on a parked issue with the question and the default answer.
 
 Ask first:
 
 - Merging any PR (the user merges).
+- Releasing to production: `main` receives only what the user merges from `dev`.
 - Product decisions: `spec.md` changes outside a spec-sync PR, OQ answers, behaviour changes.
 - Publishing new tickets; reorganizing existing tickets, relations, labels or automations.
 - Force-push, pushing to `main`, rewriting published history, other remotes, workspaces or credentials,
@@ -49,7 +50,7 @@ Ask first:
 | Ready label                               | `ready-for-agent`, executable mapped leaves only                                                                                                                                                                                                          |
 | Relation fields                           | `parentId`, `blockedBy`/`blocks`, `relatedTo` on `save_issue`, where exposed                                                                                                                                                                              |
 | Codex entrypoint prefix                   | `agent-workflow` (`$agent-workflow-implement-session`, `$agent-workflow-implement-task DRA-NN`, `$agent-workflow-to-tickets`, `$agent-workflow-spec-flow`, `$agent-workflow-spec-gaps`, `$agent-workflow-spec-readiness`, `$agent-workflow-weekly-batch`) |
-| Remote / base                             | `origin` / `main`                                                                                                                                                                                                                                         |
+| Remote / base                             | `origin` / `dev`                                                                                                                                                                                                                                          |
 | Task branch                               | `feature/dra-NN-<3-6 title words>`; `chore/` for tooling, test support or CI; `docs/` for documents only                                                                                                                                                  |
 | Worktree root                             | Sibling of the selected repository: `<repo-parent>/<repo-name>-worktrees`                                                                                                                                                                                 |
 | Task worktree                             | `<worktree-root>/dra-NN`                                                                                                                                                                                                                                  |
@@ -64,7 +65,7 @@ Resolve `REPO_ROOT` as the main checkout, the parent of
 `git rev-parse --path-format=absolute --git-common-dir`, so a coordinator started inside a worktree
 still finds it; retain it across all workers instead of recomputing it from their working directory. Derive
 `WORKTREE_ROOT` from that root's parent/name, and resolve `WORKTREE`, `NN`, `TEST_DB`, `BRANCH` and
-`BASE_REF=origin/main` before dispatch. Validate `NN` as digits. Never reuse or overwrite an existing
+`BASE_REF=origin/dev` before dispatch. Validate `NN` as digits. Never reuse or overwrite an existing
 task worktree without reconciling its owner/state. Paths containing spaces must remain quoted.
 
 Use the project's configured PHP 8.5 environment. The existing local option is
@@ -211,7 +212,7 @@ Verify selector syntax from the installed runner before execution; do not guess 
 expand it to a full local suite. For changes without executable behavior, record the test-first exception
 and run relevant structural checks. Never report an omitted check as passed.
 
-The current CI triggers on PRs and pushes to `main`, not a feature-branch push alone. Resolve expected
+The current CI triggers on PRs and pushes to `dev` and `main`, not a feature-branch push alone. Resolve expected
 checks from the current workflow (currently `ci` in `tests`) plus branch requirements before accepting
 results. The `tooling` job covers workflow-skill structural and helper tests for agent-tooling changes. When
 these instruction documents change, run its checks locally: `python3 .github/scripts/test_commands.py`
@@ -222,7 +223,7 @@ Discover affected generators from the repository scripts before regenerating; do
 Only the coordinator runs shared `git fetch origin`, `git worktree add/remove`, one at a time.
 Create worktrees with `git worktree add "$WORKTREE" -b "$BRANCH" "$BASE_REF"`.
 
-After the task's PR is merged and its merged commit is contained in `origin/main`, remove only the
+After the task's PR is merged and its merged commit is contained in `origin/dev`, remove only the
 clean, task-owned worktree (never `--force`), delete its local branch with `git branch -d` (never `-D`;
 a refusal means it is not integrated, so keep and report it) and run the existing guarded cleanup helper
 from the coordinator with the verified PHP runtime:

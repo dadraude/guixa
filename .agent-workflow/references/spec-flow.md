@@ -136,10 +136,10 @@ Done when every document edit in the diff has its entry.
 
 ## 2a. Gap check before the PR
 
-First `git fetch origin` and compare the candidate with current `origin/main`, including open
+First `git fetch origin` and compare the candidate with current `origin/dev`, including open
 questions and integrated history. If an existing spec PR is being amended, verify that PR is still
 open and reconcile its branch; for a new or already integrated spec, no open PR is required. Work
-on a branch from the current `origin/main`, not an old local copy of a PR branch.
+on a branch from the current `origin/dev`, not an old local copy of a PR branch.
 
 Before committing a new or amended spec, walk the gap families in [spec-gaps](spec-gaps.md)
 and fix or record each gap as an open question. Open the PR only after that, and say in it that the check ran.

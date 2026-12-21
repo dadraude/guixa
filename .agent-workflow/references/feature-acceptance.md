@@ -3,7 +3,7 @@
 Use this after each selected delivery slice is integrated, then after the final in-scope slice for
 the feature-wide verdict, and after any later scope change that invalidates the prior verdict. Read
 the current feature discovery, spec and area files, accepted plan, canonical tasks, combined history,
-integrated code and tests, and current tracker/PR state. Establish the reviewed `origin/main` commit,
+integrated code and tests, and current tracker/PR state. Establish the reviewed `origin/dev` commit,
 selected slice and its allocated scope, document revisions, reviewer and review date first. Refresh
 prior slice evidence against this integrated commit; retain a previous result only when its inputs and
 contract assumptions still match. Record pending CI, spec-sync PRs and document ownership as
