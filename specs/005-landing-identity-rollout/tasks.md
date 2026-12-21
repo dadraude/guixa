@@ -8,7 +8,7 @@ IDs are local to 005 and start at T01; 001 items are cited as "001 T84". This do
 ticket publication and no Linear writes. Everything marked *unverified* was not run; this draft is from code reading
 of the plan and spec only (worktree `origin/main`).
 
-**Slice 8 (T52–T60): Accepted 2026-12-21; not mapped to Linear.** Drafted from the accepted slice 8 spec and plan (detail page pattern); see [Slice 8](#slice-8--detail-page-pattern-t52t60). It authorizes no implementation and no ticket publication.
+**Slice 8 (T52–T60): Accepted 2026-12-21; published to Linear 2026-12-21 (DRA-370 parent, DRA-371–DRA-379; see linear-publication.md).** Drafted from the accepted slice 8 spec and plan (detail page pattern); see [Slice 8](#slice-8--detail-page-pattern-t52t60). It authorizes no implementation and no ticket publication.
 
 **Checkpoint C1 (T17–T23): approved (2026-11-19).** T23 (DRA-295) recorded the C1 acceptance and asked for visual approval (Q&A `history/2026-11-19T21-23-30.594Z-DRA-295-5b4045f8-9319-41c0-b8cc-a38da89b3c85.md`); the user approved the seven C1 pages and the received-total dialog in light and dark (Q&A `history/2026-11-19T22-22-49.544Z-DRA-295-18f726e1-6cd2-40fe-b0ff-b007f478fe5c.md`). C2 (T24) may start (S30).
 
@@ -1333,7 +1333,7 @@ PHP guards for C5: `tests/Feature/Dashboard/DashboardTest.php` (*path to confirm
 
 ## Slice 8 — Detail page pattern (T52–T60)
 
-**Status: Accepted 2026-12-21; not mapped to Linear.** Drafted from the accepted [spec](spec.md) section "Slice 8 — Detail page pattern" (R31–R39, S31–S38; R33 amended 2026-12-21: zero figures show) and the [plan](plan.md) section of the same name (D29–D35, OQ-A to OQ-D, OQ-1, OQ-5 and OQ-6 resolved as recommended; "proposed slicing" T52–T60). This draft authorizes no implementation, no ticket publication and no Linear writes. Everything marked *unverified* was not run; this draft is code reading only (worktree `005-page-pattern`).
+**Status: Accepted 2026-12-21; published to Linear 2026-12-21 (DRA-370 parent, DRA-371–DRA-379; see linear-publication.md).** Drafted from the accepted [spec](spec.md) section "Slice 8 — Detail page pattern" (R31–R39, S31–S38; R33 amended 2026-12-21: zero figures show) and the [plan](plan.md) section of the same name (D29–D35, OQ-A to OQ-D, OQ-1, OQ-5 and OQ-6 resolved as recommended; "proposed slicing" T52–T60). This draft authorizes no implementation, no ticket publication and no Linear writes. Everything marked *unverified* was not run; this draft is code reading only (worktree `005-page-pattern`).
 
 **Architecture and safe sequence.** Nothing renders a page header with status, a figure strip, a section card or a «More» menu today. T52 is the tracer: `Receptions/Show` needs all of them and no destructive confirmation (primary action by state, Reopen in «More», one figure, product cards), and it creates the fixture family. T53 adds the destructive pieces (row menu, danger zone, confirm dialog) on the basket page. T54 (cycle, one backend prop) and T55 (household) reuse T52; T56 to T58 widen the household path. T59 (seeder) is independent; T60 closes. No feature flag: each page task is safe on its own, and the way back is reverting that page's change. The pattern changes behaviour on purpose (R32 lists every change); everything else stays under R10 and R25.
 

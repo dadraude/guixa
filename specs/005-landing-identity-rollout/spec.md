@@ -405,7 +405,7 @@ corrections R23 names; the pages that still use them outside the landing page se
 
 ## Slice 8 — Detail page pattern
 
-**Status: Accepted 2026-12-21 (PR #578); technical plan accepted 2026-12-21 (PR #579); task breakdown T52–T60 accepted 2026-12-21; not mapped to Linear.** Requested 2026-12-21 (history, Request "Necessito que em
+**Status: Accepted 2026-12-21 (PR #578); technical plan accepted 2026-12-21 (PR #579); task breakdown T52–T60 accepted 2026-12-21; published to Linear as DRA-370 (parent) and DRA-371–DRA-379 (see linear-publication.md).** Requested 2026-12-21 (history, Request "Necessito que em
 busqui un exemple de UI més pràctica…" and the Q&A entries that follow it). Reference drawing: the design canvas
 <https://claude.ai/artifact/Sofn4b11Knyu6mPPdZzaqc> (household detail). Accepting this section authorizes no plan, tasks,
 tickets or implementation.
