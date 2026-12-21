@@ -3012,7 +3012,6 @@ html:has(.coop-manager-shell)
     display: grid;
     gap: 0.75rem;
     justify-items: start;
-    margin-bottom: 1.5rem;
 }
 
 .landing .detail-header-title {

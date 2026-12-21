@@ -70,6 +70,11 @@
                                 }
                             },
                             {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            },
+                            {
                                 "selector": "#main-content [data-test=distribution] button",
                                 "count": 1,
                                 "text": "Valida la recepció"
@@ -177,6 +182,11 @@
                                 }
                             },
                             {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            },
+                            {
                                 "selector": "#main-content [data-test=distribution] button",
                                 "count": 1,
                                 "text": "Marca com a repartit",
@@ -198,6 +208,11 @@
                                 "selector": "#main-content [data-test=validated]",
                                 "count": 1,
                                 "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-layout-page",
+                                "count": 1,
+                                "gapRem": 1.5
                             }
                         ],
                         "focus": [
@@ -263,6 +278,11 @@
                                 "styles": {
                                     "font-variant-numeric": "tabular-nums"
                                 }
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
                             },
                             {
                                 "selector": "#main-content [data-test=distribution] button",
@@ -345,6 +365,11 @@
                                 }
                             },
                             {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            },
+                            {
                                 "selector": "#main-content [data-test=distribution]",
                                 "count": 0
                             },
@@ -408,6 +433,11 @@
                                 "selector": "#main-content h1:not(.sr-only)",
                                 "count": 1,
                                 "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
                             },
                             {
                                 "selector": "#main-content [data-test=no-products]",
@@ -564,6 +594,11 @@
                                 "styles": {
                                     "font-variant-numeric": "tabular-nums"
                                 }
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
                             },
                             {
                                 "selector": "#main-content [data-test=distribution],#main-content [data-test=more-actions]",
