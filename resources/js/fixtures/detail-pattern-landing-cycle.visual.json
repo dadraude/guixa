@@ -1,0 +1,1011 @@
+{
+    "baseUrl": "http://127.0.0.1:5274",
+    "rootFontPx": 16,
+    "darkSelector": "html.dark",
+    "matrix": {
+        "widths": [375, 1024, 1280],
+        "modes": ["light", "dark", "system-light", "system-dark"],
+        "text": [100, 200]
+    },
+    "views": [
+        {
+            "id": "cycle-manager",
+            "path": "/resources/js/fixtures/detail-pattern-landing.html",
+            "query": {
+                "page": "Manage/Cycles/Show",
+                "role": "manager"
+            },
+            "root": ".reference-style",
+            "panels": "#main-content",
+            "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content li,#main-content dt,#main-content dd",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "Each state names its own focus list or reason.",
+            "states": [
+                {
+                    "id": "open",
+                    "query": {
+                        "state": "open"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header .material-status",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content .detail-header a",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-page button:not([disabled]),#main-content .detail-page a",
+                                "minHeight": 44,
+                                "minWidth": 44,
+                                "contrast": 4.5,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "#main-content .detail-header .material-status",
+                                "count": 1,
+                                "text": "Obert"
+                            },
+                            {
+                                "selector": "#main-content [data-test=manage-cycle]",
+                                "count": 1,
+                                "text": "Gestiona el cicle"
+                            },
+                            {
+                                "selector": "#main-content [data-test=manage-baker]",
+                                "count": 1,
+                                "text": "Gestiona"
+                            },
+                            {
+                                "selector": "#main-content [data-test=manage-dairy]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content [data-test=producer-honey]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content .detail-figure",
+                                "count": 3
+                            },
+                            {
+                                "selector": "#main-content .detail-section",
+                                "count": 3
+                            },
+                            {
+                                "selector": "#main-content [data-test=pending-collections]",
+                                "count": 1,
+                                "text": "2"
+                            }
+                        ],
+                        "focus": [
+                            "#main-content .detail-header a",
+                            "#main-content [data-test=manage-cycle]",
+                            "#main-content [data-test=pending-collections]",
+                            "#main-content [data-test=manage-baker]"
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "closed",
+                    "query": {
+                        "state": "closed"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header .material-status",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content .detail-header a",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-page button:not([disabled]),#main-content .detail-page a",
+                                "minHeight": 44,
+                                "minWidth": 44,
+                                "contrast": 4.5,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "#main-content .detail-header .material-status",
+                                "count": 1,
+                                "text": "Tancat"
+                            },
+                            {
+                                "selector": "#main-content [data-test=manage-cycle]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content [data-test=manage-baker]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content .detail-figure",
+                                "count": 3
+                            },
+                            {
+                                "selector": "#main-content .detail-section",
+                                "count": 3
+                            }
+                        ],
+                        "focus": [],
+                        "noFocusReason": "Keyboard steps or another state cover focus."
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "cancelled",
+                    "query": {
+                        "state": "cancelled"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header .material-status",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content .detail-header a",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-header .material-status",
+                                "count": 1,
+                                "text": "Cancel·lades"
+                            },
+                            {
+                                "selector": "#main-content [data-test=cancelled-notice]",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content [data-test=manage-cycle]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content .detail-figures",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content .detail-section",
+                                "count": 0
+                            }
+                        ],
+                        "focus": [],
+                        "noFocusReason": "Keyboard steps or another state cover focus."
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "nobody",
+                    "query": {
+                        "state": "nobody"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header .material-status",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content .detail-header a",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-page button:not([disabled]),#main-content .detail-page a",
+                                "minHeight": 44,
+                                "minWidth": 44,
+                                "contrast": 4.5,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "#main-content [data-test=no-orders]",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-figure",
+                                "count": 3
+                            },
+                            {
+                                "selector": "#main-content .detail-section",
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content [data-test=manage-cycle]",
+                                "count": 1
+                            }
+                        ],
+                        "focus": [],
+                        "noFocusReason": "Keyboard steps or another state cover focus."
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "zero-pending",
+                    "query": {
+                        "state": "zero-pending"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header .material-status",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content .detail-header a",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-page button:not([disabled]),#main-content .detail-page a",
+                                "minHeight": 44,
+                                "minWidth": 44,
+                                "contrast": 4.5,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "#main-content .detail-figure",
+                                "count": 3
+                            },
+                            {
+                                "selector": "#main-content [data-test=pending-collections]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content [data-test=figure-pending-collections] a",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content [data-test=figure-pending-collections] .detail-figure-value",
+                                "count": 1,
+                                "text": "0"
+                            }
+                        ],
+                        "focus": [],
+                        "noFocusReason": "Keyboard steps or another state cover focus."
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "long-name",
+                    "query": {
+                        "state": "long-name"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header .material-status",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content .detail-header a",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-page button:not([disabled]),#main-content .detail-page a",
+                                "minHeight": 44,
+                                "minWidth": 44,
+                                "contrast": 4.5,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "#main-content [data-test=manage-baker]",
+                                "count": 1
+                            }
+                        ],
+                        "focus": [],
+                        "noFocusReason": "Keyboard steps or another state cover focus."
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "dialog-cycle",
+                    "query": {
+                        "state": "open"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "checks": {
+                        "assertions": [],
+                        "focus": [],
+                        "noFocusReason": "Keyboard steps or another state cover focus.",
+                        "keys": [
+                            {
+                                "tabTo": "#main-content [data-test=manage-cycle]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "count": 1,
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "dialog.manager-dialog[open]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "dialog.manager-dialog[open] h2",
+                                        "count": 1,
+                                        "text": "Gestiona el cicle"
+                                    },
+                                    {
+                                        "selector": "dialog.manager-dialog[open] button,dialog.manager-dialog[open] summary",
+                                        "minHeight": 44,
+                                        "minWidth": 44,
+                                        "contrast": 4.5
+                                    }
+                                ],
+                                "layout": {
+                                    "root": "dialog.manager-dialog[open]",
+                                    "panels": "dialog.manager-dialog[open]",
+                                    "content": "h2,p,label,input:not([type=\"hidden\"]),summary,button"
+                                }
+                            },
+                            {
+                                "press": "Escape",
+                                "assertions": [
+                                    {
+                                        "selector": "dialog.manager-dialog[open]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "#main-content [data-test=manage-cycle]:focus",
+                                        "count": 1
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "dialog-producer",
+                    "query": {
+                        "state": "open"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "checks": {
+                        "assertions": [],
+                        "focus": [],
+                        "noFocusReason": "Keyboard steps or another state cover focus.",
+                        "keys": [
+                            {
+                                "tabTo": "#main-content [data-test=manage-baker]",
+                                "assertions": [
+                                    {
+                                        "selector": ":focus",
+                                        "count": 1,
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "dialog.manager-dialog[open]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "dialog.manager-dialog[open] h2",
+                                        "count": 1,
+                                        "text": "Gestiona Forn de Pa"
+                                    },
+                                    {
+                                        "selector": "dialog.manager-dialog[open] button,dialog.manager-dialog[open] summary",
+                                        "minHeight": 44,
+                                        "minWidth": 44,
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "dialog.manager-dialog[open] [data-test=send-order-button]",
+                                        "count": 1
+                                    }
+                                ],
+                                "layout": {
+                                    "root": "dialog.manager-dialog[open]",
+                                    "panels": "dialog.manager-dialog[open]",
+                                    "content": "h2,p,label,input:not([type=\"hidden\"]),summary,button"
+                                }
+                            },
+                            {
+                                "tabTo": "dialog.manager-dialog[open] summary"
+                            },
+                            {
+                                "press": "Enter"
+                            },
+                            {
+                                "tabTo": "dialog.manager-dialog[open] details button",
+                                "assertions": [
+                                    {
+                                        "selector": "dialog.manager-dialog[open] details button",
+                                        "count": 1,
+                                        "text": "Tanca ara"
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Enter"
+                            },
+                            {
+                                "tabTo": "dialog.manager-dialog[open] [data-test=confirm-close]"
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "dialog.manager-dialog[open]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "#main-content [data-test=manage-baker]:focus",
+                                        "count": 1
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "dialog.manager-dialog[open]",
+                                        "count": 1
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Escape",
+                                "assertions": [
+                                    {
+                                        "selector": "dialog.manager-dialog[open]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "#main-content [data-test=manage-baker]:focus",
+                                        "count": 1
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "cancel-then-title",
+                    "query": {
+                        "state": "open"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "checks": {
+                        "assertions": [],
+                        "focus": [],
+                        "noFocusReason": "Keyboard steps or another state cover focus.",
+                        "keys": [
+                            {
+                                "tabTo": "#main-content [data-test=manage-cycle]"
+                            },
+                            {
+                                "press": "Enter"
+                            },
+                            {
+                                "tabTo": "dialog.manager-dialog[open] summary"
+                            },
+                            {
+                                "press": "Enter"
+                            },
+                            {
+                                "tabTo": "dialog.manager-dialog[open] [data-test=cancel-cycle-1]"
+                            },
+                            {
+                                "press": "Enter"
+                            },
+                            {
+                                "tabTo": "dialog.manager-dialog[open] [data-test=confirm-cancel-cycle-1]"
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "dialog.manager-dialog[open]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "#main-content h1:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "#main-content .detail-header .material-status",
+                                        "count": 1,
+                                        "text": "Cancel·lades"
+                                    },
+                                    {
+                                        "selector": "#main-content [data-test=manage-cycle]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "#main-content [data-test=manage-baker]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "#main-content .detail-figures",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "#main-content [data-test=cancelled-notice]",
+                                        "count": 1
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                },
+                {
+                    "id": "focus-order",
+                    "query": {
+                        "state": "open"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "checks": {
+                        "assertions": [],
+                        "focus": [],
+                        "noFocusReason": "The keyboard steps walk the order.",
+                        "keys": [
+                            {
+                                "tabTo": "#main-content [data-test=manage-cycle]",
+                                "assertions": [
+                                    {
+                                        "selector": "#main-content [data-test=manage-cycle]:focus",
+                                        "count": 1,
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "#main-content [data-test=pending-collections]:focus",
+                                        "count": 1,
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "#main-content [data-test=manage-baker]:focus",
+                                        "count": 1,
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "maxTabs": 60
+}

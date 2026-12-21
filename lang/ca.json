@@ -669,6 +669,8 @@
     "Household: :name": "Unitat de convivència: :name",
     "Household for :name": "Unitat de convivència de :name",
     "Manage :producer": "Gestiona :producer",
+    "Manage": "Gestiona",
+    "Producers with orders": "Productors amb comandes",
     "Manage cycle": "Gestiona el cicle",
     "The usual pickup is on :weekday.": "La recollida habitual és els :weekday.",
     ":date at :time": ":date a les :time",
