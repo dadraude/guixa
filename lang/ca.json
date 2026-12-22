@@ -727,7 +727,6 @@
     "Hide recovery codes": "Amaga els codis de recuperació",
     "View recovery codes": "Mostra els codis de recuperació",
     "Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.": "Cada codi de recuperació es pot fer servir una vegada per accedir al compte i després s’elimina. Si en necessites més, prem Regenera els codis més amunt.",
-    "Back to :household": "Torna a :household",
     "Ordered :ordered :unit · Allocated :allocated :unit · :price per :unit": "Demanat :ordered :unit · Assignat :allocated :unit · :price per :unit",
     "Unbalanced by :quantity :unit": "Diferència de :quantity :unit",
     "Cutoff :days before pickup, at :time": "Tancament :days abans de la recollida, a les :time",

@@ -197,35 +197,48 @@ describe('statement author names', () => {
 });
 
 describe('statement navigation boundaries', () => {
-    it('keeps the Manager household return link while Finance receipt forms have no forbidden Manager link', async () => {
-        const wallet = { balance: '0.00', movements: [] };
+    it('Manager sees the tabs with Wallet current; Finance sees none', async () => {
         const household = { id: 'household-one', name: 'La Figuera' };
-        const manager = createSSRApp(Statement, {
-            household,
-            wallet,
-            canManageReceipts: true,
-            receiptAction: '/finance/households/household-one/wallet/top-ups',
-            correctionAction:
-                '/finance/households/household-one/wallet/corrections',
+        const render = async (props: Record<string, unknown>) => {
+            const app = createSSRApp(Statement, {
+                household,
+                wallet: { balance: '0.00', movements: [] },
+                ...props,
+            });
+            installTranslations(app);
+
+            return renderToString(app);
+        };
+
+        const manager = await render({
             householdReturnHref: '/manage/households/household-one',
         });
-        installTranslations(manager);
-        const managerHtml = await renderToString(manager);
-        expect(managerHtml).toContain('/manage/households/household-one');
-        expect(managerHtml).toContain('Torna a La Figuera');
+        // Directly under the Heading: only Vue's empty anchors may sit between them.
+        expect(manager).toMatch(
+            /<\/header>(<!--[^>]*-->)*<nav class="detail-tabs" aria-label="Seccions de la unitat de convivència"/,
+        );
+        const tabs = manager.match(/<a [^>]*detail-tab[^>]*>[^<]*<\/a>/g);
+        expect(tabs).toHaveLength(2);
+        expect(tabs![0]).toContain('href="/manage/households/household-one"');
+        expect(tabs![0]).toContain('Unitat de convivència');
+        expect(tabs![0]).not.toContain('aria-current');
+        expect(tabs![1]).toContain(
+            'href="/finance/households/household-one/wallet"',
+        );
+        expect(tabs![1]).toContain('aria-current="page"');
+        expect(tabs![1]).toContain('Moneder');
+        expect(manager).toContain('detail-page');
+        // The tab is the only way back: a second link to the household would repeat this href.
+        expect(
+            manager.match(/href="\/manage\/households\/household-one"/g),
+        ).toHaveLength(1);
 
-        const finance = createSSRApp(Statement, {
-            household,
-            wallet,
-            canManageReceipts: true,
-            receiptAction: '/finance/households/household-one/wallet/top-ups',
-            correctionAction:
-                '/finance/households/household-one/wallet/corrections',
-        });
-        installTranslations(finance);
-        const financeHtml = await renderToString(finance);
-        expect(financeHtml).toContain('data-test="record-top-up"');
-        expect(financeHtml).not.toContain('Torna a La Figuera');
-        expect(financeHtml).not.toContain('/manage/households/household-one');
+        const finance = await render({ canManageReceipts: true });
+        expect(finance).toContain('data-test="record-top-up"');
+        for (const html of [finance, await render({ household: null })]) {
+            expect(html).not.toContain('<nav');
+            expect(html).not.toContain('detail-page');
+            expect(html).not.toContain('/manage/households/household-one');
+        }
     });
 });

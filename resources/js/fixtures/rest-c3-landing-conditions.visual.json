@@ -157,7 +157,7 @@
                             {
                                 "selector": "body",
                                 "attributes": {
-                                    "data-ev-visible-data": "Moneder de Família Soler | Saldo: 13,05 € | Registra un ingrés | Import (EUR) | Nota (opcional) | Registra l’ingrés | Registra una correcció | Ingrés original | Tria un ingrés | Import (EUR, negatiu per restar) | Nota | Registra la correcció | Moviments | 13 de nov. 2026, 12:00 | Registrat per Marta Soler | Correcció | Ingrés duplicat | Correcció de l’ingrés de 20,00 € | -5,00 € | 12 de nov. 2026, 18:30 | Registrat per Marta Soler | Abonament | Cistella: basket-2 | 3,50 € | 12 de nov. 2026, 10:00 | Registrat per Marta Soler | Càrrec | Cistella setmanal | Cistella: basket-1 | -12,45 € | 5 de nov. 2026, 10:00 | Registrat per Marta Soler | Càrrec | Cicle | -8,00 € | 30 d’oct. 2026, 9:00 | Registrat per Marta Soler | Ingrés | Ingrés | 20,00 € | 29 d’oct. 2026, 10:00 | Registrat per Marta Soler | Ingrés | Ingrés | 15,00 € | Torna a Família Soler"
+                                    "data-ev-visible-data": "Moneder de Família Soler | Saldo: 13,05 € | Unitat de convivència | Moneder | Registra un ingrés | Import (EUR) | Nota (opcional) | Registra l’ingrés | Registra una correcció | Ingrés original | Tria un ingrés | Import (EUR, negatiu per restar) | Nota | Registra la correcció | Moviments | 13 de nov. 2026, 12:00 | Registrat per Marta Soler | Correcció | Ingrés duplicat | Correcció de l’ingrés de 20,00 € | -5,00 € | 12 de nov. 2026, 18:30 | Registrat per Marta Soler | Abonament | Cistella: basket-2 | 3,50 € | 12 de nov. 2026, 10:00 | Registrat per Marta Soler | Càrrec | Cistella setmanal | Cistella: basket-1 | -12,45 € | 5 de nov. 2026, 10:00 | Registrat per Marta Soler | Càrrec | Cicle | -8,00 € | 30 d’oct. 2026, 9:00 | Registrat per Marta Soler | Ingrés | Ingrés | 20,00 € | 29 d’oct. 2026, 10:00 | Registrat per Marta Soler | Ingrés | Ingrés | 15,00 €"
                                 }
                             },
                             {
@@ -189,10 +189,10 @@
                                 "[data-sidebar=\"sidebar\"]",
                                 "[data-test=\"material-app-bar\"]",
                                 ".reference-mobile-trail",
+                                "#main-content .detail-tabs",
                                 ".pilot-wallet-form-grid > section:nth-child(1)",
                                 ".pilot-wallet-form-grid > section:nth-child(2)",
-                                ".pilot-wallet-movements",
-                                "#main-content .pilot-back-link"
+                                ".pilot-wallet-movements"
                             ],
                             "focusContrast": 3,
                             "minTarget": 44
@@ -330,7 +330,7 @@
                             {
                                 "selector": "body",
                                 "attributes": {
-                                    "data-ev-visible-data": "Moneder de Família Soler | Saldo: 13,05 € | Registra un ingrés | Import (EUR) | Nota (opcional) | Registra l’ingrés | Registra una correcció | Ingrés original | Tria un ingrés | Import (EUR, negatiu per restar) | Nota | Registra la correcció | Moviments | 13 de nov. 2026, 12:00 | Registrat per Marta Soler | Correcció | Ingrés duplicat | Correcció de l’ingrés de 20,00 € | -5,00 € | 12 de nov. 2026, 18:30 | Registrat per Marta Soler | Abonament | Cistella: basket-2 | 3,50 € | 12 de nov. 2026, 10:00 | Registrat per Marta Soler | Càrrec | Cistella setmanal | Cistella: basket-1 | -12,45 € | 5 de nov. 2026, 10:00 | Registrat per Marta Soler | Càrrec | Cicle | -8,00 € | 30 d’oct. 2026, 9:00 | Registrat per Marta Soler | Ingrés | Ingrés | 20,00 € | 29 d’oct. 2026, 10:00 | Registrat per Marta Soler | Ingrés | Ingrés | 15,00 € | Torna a Família Soler"
+                                    "data-ev-visible-data": "Moneder de Família Soler | Saldo: 13,05 € | Unitat de convivència | Moneder | Registra un ingrés | Import (EUR) | Nota (opcional) | Registra l’ingrés | Registra una correcció | Ingrés original | Tria un ingrés | Import (EUR, negatiu per restar) | Nota | Registra la correcció | Moviments | 13 de nov. 2026, 12:00 | Registrat per Marta Soler | Correcció | Ingrés duplicat | Correcció de l’ingrés de 20,00 € | -5,00 € | 12 de nov. 2026, 18:30 | Registrat per Marta Soler | Abonament | Cistella: basket-2 | 3,50 € | 12 de nov. 2026, 10:00 | Registrat per Marta Soler | Càrrec | Cistella setmanal | Cistella: basket-1 | -12,45 € | 5 de nov. 2026, 10:00 | Registrat per Marta Soler | Càrrec | Cicle | -8,00 € | 30 d’oct. 2026, 9:00 | Registrat per Marta Soler | Ingrés | Ingrés | 20,00 € | 29 d’oct. 2026, 10:00 | Registrat per Marta Soler | Ingrés | Ingrés | 15,00 €"
                                 }
                             },
                             {
@@ -374,10 +374,10 @@
                                 "[data-sidebar=\"sidebar\"]",
                                 "[data-test=\"material-app-bar\"]",
                                 ".reference-mobile-trail",
+                                "#main-content .detail-tabs",
                                 ".pilot-wallet-form-grid > section:nth-child(1)",
                                 ".pilot-wallet-form-grid > section:nth-child(2)",
-                                ".pilot-wallet-movements",
-                                "#main-content .pilot-back-link"
+                                ".pilot-wallet-movements"
                             ],
                             "focusContrast": 3,
                             "minTarget": 44
@@ -518,7 +518,7 @@
                             {
                                 "selector": "body",
                                 "attributes": {
-                                    "data-ev-visible-data": "Moneder de Família Soler | Saldo: 13,05 € | Registra un ingrés | Import (EUR) | Nota (opcional) | Registra l’ingrés | Registra una correcció | Ingrés original | Tria un ingrés | Import (EUR, negatiu per restar) | Nota | Registra la correcció | Moviments | 13 de nov. 2026, 12:00 | Registrat per Marta Soler | Correcció | Ingrés duplicat | Correcció de l’ingrés de 20,00 € | -5,00 € | 12 de nov. 2026, 18:30 | Registrat per Marta Soler | Abonament | Cistella: basket-2 | 3,50 € | 12 de nov. 2026, 10:00 | Registrat per Marta Soler | Càrrec | Cistella setmanal | Cistella: basket-1 | -12,45 € | 5 de nov. 2026, 10:00 | Registrat per Marta Soler | Càrrec | Cicle | -8,00 € | 30 d’oct. 2026, 9:00 | Registrat per Marta Soler | Ingrés | Ingrés | 20,00 € | 29 d’oct. 2026, 10:00 | Registrat per Marta Soler | Ingrés | Ingrés | 15,00 € | Torna a Família Soler"
+                                    "data-ev-visible-data": "Moneder de Família Soler | Saldo: 13,05 € | Unitat de convivència | Moneder | Registra un ingrés | Import (EUR) | Nota (opcional) | Registra l’ingrés | Registra una correcció | Ingrés original | Tria un ingrés | Import (EUR, negatiu per restar) | Nota | Registra la correcció | Moviments | 13 de nov. 2026, 12:00 | Registrat per Marta Soler | Correcció | Ingrés duplicat | Correcció de l’ingrés de 20,00 € | -5,00 € | 12 de nov. 2026, 18:30 | Registrat per Marta Soler | Abonament | Cistella: basket-2 | 3,50 € | 12 de nov. 2026, 10:00 | Registrat per Marta Soler | Càrrec | Cistella setmanal | Cistella: basket-1 | -12,45 € | 5 de nov. 2026, 10:00 | Registrat per Marta Soler | Càrrec | Cicle | -8,00 € | 30 d’oct. 2026, 9:00 | Registrat per Marta Soler | Ingrés | Ingrés | 20,00 € | 29 d’oct. 2026, 10:00 | Registrat per Marta Soler | Ingrés | Ingrés | 15,00 €"
                                 }
                             },
                             {
@@ -550,10 +550,10 @@
                                 "[data-sidebar=\"sidebar\"]",
                                 "[data-test=\"material-app-bar\"]",
                                 ".reference-mobile-trail",
+                                "#main-content .detail-tabs",
                                 ".pilot-wallet-form-grid > section:nth-child(1)",
                                 ".pilot-wallet-form-grid > section:nth-child(2)",
-                                ".pilot-wallet-movements",
-                                "#main-content .pilot-back-link"
+                                ".pilot-wallet-movements"
                             ],
                             "focusContrast": 3,
                             "minTarget": 44
@@ -689,7 +689,7 @@
                             {
                                 "selector": "body",
                                 "attributes": {
-                                    "data-ev-visible-data": "Moneder de Família Soler | Saldo: 13,05 € | Registra un ingrés | Import (EUR) | Nota (opcional) | Registra l’ingrés | Registra una correcció | Ingrés original | Tria un ingrés | Import (EUR, negatiu per restar) | Nota | Registra la correcció | Moviments | 13 de nov. 2026, 12:00 | Registrat per Marta Soler | Correcció | Ingrés duplicat | Correcció de l’ingrés de 20,00 € | -5,00 € | 12 de nov. 2026, 18:30 | Registrat per Marta Soler | Abonament | Cistella: basket-2 | 3,50 € | 12 de nov. 2026, 10:00 | Registrat per Marta Soler | Càrrec | Cistella setmanal | Cistella: basket-1 | -12,45 € | 5 de nov. 2026, 10:00 | Registrat per Marta Soler | Càrrec | Cicle | -8,00 € | 30 d’oct. 2026, 9:00 | Registrat per Marta Soler | Ingrés | Ingrés | 20,00 € | 29 d’oct. 2026, 10:00 | Registrat per Marta Soler | Ingrés | Ingrés | 15,00 € | Torna a Família Soler"
+                                    "data-ev-visible-data": "Moneder de Família Soler | Saldo: 13,05 € | Unitat de convivència | Moneder | Registra un ingrés | Import (EUR) | Nota (opcional) | Registra l’ingrés | Registra una correcció | Ingrés original | Tria un ingrés | Import (EUR, negatiu per restar) | Nota | Registra la correcció | Moviments | 13 de nov. 2026, 12:00 | Registrat per Marta Soler | Correcció | Ingrés duplicat | Correcció de l’ingrés de 20,00 € | -5,00 € | 12 de nov. 2026, 18:30 | Registrat per Marta Soler | Abonament | Cistella: basket-2 | 3,50 € | 12 de nov. 2026, 10:00 | Registrat per Marta Soler | Càrrec | Cistella setmanal | Cistella: basket-1 | -12,45 € | 5 de nov. 2026, 10:00 | Registrat per Marta Soler | Càrrec | Cicle | -8,00 € | 30 d’oct. 2026, 9:00 | Registrat per Marta Soler | Ingrés | Ingrés | 20,00 € | 29 d’oct. 2026, 10:00 | Registrat per Marta Soler | Ingrés | Ingrés | 15,00 €"
                                 }
                             },
                             {
@@ -733,10 +733,10 @@
                                 "[data-sidebar=\"sidebar\"]",
                                 "[data-test=\"material-app-bar\"]",
                                 ".reference-mobile-trail",
+                                "#main-content .detail-tabs",
                                 ".pilot-wallet-form-grid > section:nth-child(1)",
                                 ".pilot-wallet-form-grid > section:nth-child(2)",
-                                ".pilot-wallet-movements",
-                                "#main-content .pilot-back-link"
+                                ".pilot-wallet-movements"
                             ],
                             "focusContrast": 3,
                             "minTarget": 44
@@ -8311,10 +8311,10 @@
                                 "[data-sidebar=\"sidebar\"]",
                                 "[data-test=\"material-app-bar\"]",
                                 ".reference-mobile-trail",
+                                "#main-content .detail-tabs",
                                 ".pilot-wallet-form-grid > section:nth-child(1)",
                                 ".pilot-wallet-form-grid > section:nth-child(2)",
-                                ".pilot-wallet-movements",
-                                "#main-content .pilot-back-link"
+                                ".pilot-wallet-movements"
                             ],
                             "focusContrast": 3,
                             "minTarget": 44
@@ -8398,10 +8398,10 @@
                                 "[data-sidebar=\"sidebar\"]",
                                 "[data-test=\"material-app-bar\"]",
                                 ".reference-mobile-trail",
+                                "#main-content .detail-tabs",
                                 ".pilot-wallet-form-grid > section:nth-child(1)",
                                 ".pilot-wallet-form-grid > section:nth-child(2)",
-                                ".pilot-wallet-movements",
-                                "#main-content .pilot-back-link"
+                                ".pilot-wallet-movements"
                             ],
                             "focusContrast": 3,
                             "minTarget": 44

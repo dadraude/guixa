@@ -1,0 +1,319 @@
+{
+    "baseUrl": "http://127.0.0.1:5378",
+    "rootFontPx": 16,
+    "darkSelector": "html.dark",
+    "matrix": {
+        "widths": [375, 1024, 1280],
+        "modes": ["light", "dark", "system-light", "system-dark"],
+        "text": [100, 200]
+    },
+    "views": [
+        {
+            "id": "statement-manager",
+            "path": "/resources/js/fixtures/detail-pattern-landing.html",
+            "query": {
+                "page": "Wallet/Statement",
+                "role": "manager"
+            },
+            "root": ".reference-style",
+            "panels": "#main-content",
+            "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content label,#main-content input,#main-content td",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "Each state names its own focus list or reason.",
+            "states": [
+                {
+                    "id": "default",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        },
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content header > p",
+                                "count": 1,
+                                "text": "Saldo: 13,05 €",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-amount",
+                                "count": 2,
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .pilot-back-link",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content .detail-page",
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content header + .detail-tabs",
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content .detail-tab",
+                                "count": 2,
+                                "minHeight": 44,
+                                "minWidth": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-tab[href=\"/manage/households/household-1\"]",
+                                "count": 1,
+                                "text": "Unitat de convivència",
+                                "attributes": {
+                                    "aria-current": null
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-tab[aria-current=page]",
+                                "count": 1,
+                                "text": "Moneder",
+                                "styles": {
+                                    "border-bottom-width": "3px",
+                                    "font-weight": "700"
+                                }
+                            }
+                        ],
+                        "focus": [
+                            "#main-content .detail-tab",
+                            "#main-content #top-up-amount"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "statement-finance",
+            "path": "/resources/js/fixtures/detail-pattern-landing.html",
+            "query": {
+                "page": "Wallet/Statement",
+                "role": "finance"
+            },
+            "root": ".reference-style",
+            "panels": "#main-content",
+            "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content label,#main-content input,#main-content td",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "Each state names its own focus list or reason.",
+            "states": [
+                {
+                    "id": "default",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content header > p",
+                                "count": 1,
+                                "text": "Saldo: 13,05 €",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-amount",
+                                "count": 2,
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .pilot-back-link",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content .detail-tabs",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content .detail-page",
+                                "count": 0
+                            }
+                        ],
+                        "noFocusReason": "No tabs for this role; the statement's focus order is unchanged (leak probe)."
+                    }
+                }
+            ]
+        },
+        {
+            "id": "statement-member",
+            "path": "/resources/js/fixtures/detail-pattern-landing.html",
+            "query": {
+                "page": "Wallet/Statement",
+                "role": "member"
+            },
+            "root": ".reference-style",
+            "panels": "#main-content",
+            "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content label,#main-content input,#main-content td",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "Each state names its own focus list or reason.",
+            "states": [
+                {
+                    "id": "default",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content header > p",
+                                "count": 1,
+                                "text": "Saldo: 13,05 €",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .pilot-amount",
+                                "count": 2,
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .pilot-back-link",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content .detail-tabs",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content .detail-page",
+                                "count": 0
+                            }
+                        ],
+                        "noFocusReason": "No tabs for this role; the statement's focus order is unchanged (leak probe)."
+                    }
+                }
+            ]
+        }
+    ]
+}
