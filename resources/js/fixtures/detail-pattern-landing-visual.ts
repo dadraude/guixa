@@ -287,7 +287,7 @@ const basketProps = () => {
     };
 };
 // Household detail (T55, T56). States: default (S31), active-members, inactive, one-member, zero, long-name; move-busy and
-// move-refused answer the move from its dialog.
+// move-refused answer the move from its dialog; rename-saved and rename-refused answer the inline rename (T57).
 const member = (
     accountId: string,
     name: string,
@@ -315,6 +315,8 @@ const householdProps = () => {
         'deactivate-refused': [anna, expiredMember],
         'move-busy': [anna, expiredMember],
         'move-refused': [anna, expiredMember],
+        'rename-saved': [anna, expiredMember],
+        'rename-refused': [anna, expiredMember],
         'active-members': [anna, member('pau', 'Pau Puig')],
         inactive: [],
         'one-member': [anna],
@@ -554,6 +556,15 @@ const answer = (url: string, method: string) => {
                 errors: { household_id: 'Tria una llar activa.' },
             },
         };
+    }
+    if (url.endsWith('/households/household-1?_method=PUT')) {
+        const { household } = householdProps();
+        const props =
+            state === 'rename-refused'
+                ? { errors: { name: 'Aquest nom ja existeix.' } }
+                : { household: { ...household, name: 'Can Roca' } };
+
+        return { ...page, props: { ...page.props, ...props } };
     }
     if (method === 'post' && url.endsWith('/cycles/cycle-1/cancel')) {
         return {

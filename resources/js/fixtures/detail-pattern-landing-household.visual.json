@@ -1173,6 +1173,500 @@
                     }
                 },
                 {
+                    "id": "rename-editing",
+                    "query": {
+                        "state": "default"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context,#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value,#main-content .detail-tab,#main-content .material-status span:not(.material-status-dot)",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header button,#main-content .detail-header a,#main-content .detail-tab,#main-content .detail-danger-zone button",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content .detail-tab",
+                                "count": 2
+                            },
+                            {
+                                "selector": "#main-content .detail-tab[aria-current=page]",
+                                "count": 1
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=rename-household]",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-test=rename-household]:focus",
+                                        "count": 1,
+                                        "minHeight": 44,
+                                        "minWidth": 44,
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "#main-content .detail-header-title input#rename:focus",
+                                        "count": 1,
+                                        "minHeight": 44,
+                                        "focusContrast": 3,
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "#main-content .detail-header-title label[for=rename]",
+                                        "count": 1,
+                                        "text": "Nom",
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "#main-content .detail-header-title button[type=submit]",
+                                        "count": 1,
+                                        "text": "Canvia el nom",
+                                        "minHeight": 44,
+                                        "minWidth": 44,
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "#main-content .detail-header-title button[type=button]",
+                                        "count": 1,
+                                        "text": "Cancel·la",
+                                        "minHeight": 44,
+                                        "minWidth": 44,
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "#main-content h1",
+                                        "count": 1,
+                                        "styles": {
+                                            "width": "1px",
+                                            "height": "1px",
+                                            "overflow": "hidden"
+                                        }
+                                    },
+                                    {
+                                        "selector": "[data-test=rename-household]",
+                                        "count": 0
+                                    }
+                                ],
+                                "layout": {
+                                    "root": "#main-content",
+                                    "panels": ".detail-header-title form",
+                                    "content": ".detail-header-title label,.detail-header-title input,.detail-header-title button"
+                                }
+                            },
+                            {
+                                "press": "Escape",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-test=rename-household]:focus",
+                                        "count": 1,
+                                        "focusContrast": 3
+                                    },
+                                    {
+                                        "selector": ".detail-header-title form",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "#main-content h1:not(.sr-only)",
+                                        "count": 1
+                                    }
+                                ]
+                            }
+                        ],
+                        "noFocusReason": "The keys run walks the pencil, the field and Escape with real keys."
+                    }
+                },
+                {
+                    "id": "rename-saved",
+                    "query": {
+                        "state": "rename-saved"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context,#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value,#main-content .detail-tab,#main-content .material-status span:not(.material-status-dot)",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header button,#main-content .detail-header a,#main-content .detail-tab,#main-content .detail-danger-zone button",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content .detail-tab",
+                                "count": 2
+                            },
+                            {
+                                "selector": "#main-content .detail-tab[aria-current=page]",
+                                "count": 1
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=rename-household]",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-test=rename-household]:focus",
+                                        "count": 1,
+                                        "minHeight": 44,
+                                        "minWidth": 44,
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "#main-content .detail-header-title input#rename:focus",
+                                        "count": 1,
+                                        "minHeight": 44,
+                                        "focusContrast": 3,
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "#main-content .detail-header-title label[for=rename]",
+                                        "count": 1,
+                                        "text": "Nom",
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "#main-content .detail-header-title button[type=submit]",
+                                        "count": 1,
+                                        "text": "Canvia el nom",
+                                        "minHeight": 44,
+                                        "minWidth": 44,
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "#main-content .detail-header-title button[type=button]",
+                                        "count": 1,
+                                        "text": "Cancel·la",
+                                        "minHeight": 44,
+                                        "minWidth": 44,
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "#main-content h1",
+                                        "count": 1,
+                                        "styles": {
+                                            "width": "1px",
+                                            "height": "1px",
+                                            "overflow": "hidden"
+                                        }
+                                    },
+                                    {
+                                        "selector": "[data-test=rename-household]",
+                                        "count": 0
+                                    }
+                                ],
+                                "layout": {
+                                    "root": "#main-content",
+                                    "panels": ".detail-header-title form",
+                                    "content": ".detail-header-title label,.detail-header-title input,.detail-header-title button"
+                                }
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "#main-content h1",
+                                        "count": 1,
+                                        "text": "Can Roca"
+                                    },
+                                    {
+                                        "selector": ".detail-header-title form",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "[data-test=rename-household]:focus",
+                                        "count": 1,
+                                        "focusContrast": 3
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-request": "post http://127.0.0.1:5275/manage/households/household-1?_method=PUT {\"name\":\"Can Puig\"}"
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "noFocusReason": "The keys run walks the pencil and Save with real keys."
+                    }
+                },
+                {
+                    "id": "rename-refused",
+                    "query": {
+                        "state": "rename-refused"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".pilot-theme:not(.landing)",
+                                "count": 0
+                            },
+                            {
+                                "selector": ".welcome-page",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content *",
+                                "styles": {
+                                    "background-image": "none"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only)",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header-context,#main-content .detail-section-title,#main-content .detail-figure dt,#main-content .detail-figure-value,#main-content .detail-tab,#main-content .material-status span:not(.material-status-dot)",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content .detail-header button,#main-content .detail-header a,#main-content .detail-tab,#main-content .detail-danger-zone button",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "#main-content .detail-figure-value",
+                                "styles": {
+                                    "font-variant-numeric": "tabular-nums"
+                                }
+                            },
+                            {
+                                "selector": "#main-content .detail-header",
+                                "count": 1,
+                                "gapRem": 0.75
+                            },
+                            {
+                                "selector": "#main-content .detail-tab",
+                                "count": 2
+                            },
+                            {
+                                "selector": "#main-content .detail-tab[aria-current=page]",
+                                "count": 1
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=rename-household]",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-test=rename-household]:focus",
+                                        "count": 1,
+                                        "minHeight": 44,
+                                        "minWidth": 44,
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "#main-content .detail-header-title input#rename:focus",
+                                        "count": 1,
+                                        "minHeight": 44,
+                                        "focusContrast": 3,
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "#main-content .detail-header-title label[for=rename]",
+                                        "count": 1,
+                                        "text": "Nom",
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "#main-content .detail-header-title button[type=submit]",
+                                        "count": 1,
+                                        "text": "Canvia el nom",
+                                        "minHeight": 44,
+                                        "minWidth": 44,
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "#main-content .detail-header-title button[type=button]",
+                                        "count": 1,
+                                        "text": "Cancel·la",
+                                        "minHeight": 44,
+                                        "minWidth": 44,
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "#main-content h1",
+                                        "count": 1,
+                                        "styles": {
+                                            "width": "1px",
+                                            "height": "1px",
+                                            "overflow": "hidden"
+                                        }
+                                    },
+                                    {
+                                        "selector": "[data-test=rename-household]",
+                                        "count": 0
+                                    }
+                                ],
+                                "layout": {
+                                    "root": "#main-content",
+                                    "panels": ".detail-header-title form",
+                                    "content": ".detail-header-title label,.detail-header-title input,.detail-header-title button"
+                                }
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": ".detail-header-title form",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ".detail-header-title [role=alert]",
+                                        "count": 1,
+                                        "text": "Aquest nom ja existeix.",
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": ".detail-header-title input#rename[aria-invalid=true]",
+                                        "count": 1,
+                                        "minHeight": 44
+                                    }
+                                ],
+                                "layout": {
+                                    "root": "#main-content",
+                                    "panels": ".detail-header-title form",
+                                    "content": ".detail-header-title label,.detail-header-title input,.detail-header-title button"
+                                }
+                            }
+                        ],
+                        "noFocusReason": "The keys run walks the pencil and a refused Save with real keys."
+                    }
+                },
+                {
                     "id": "row-menu",
                     "query": {
                         "state": "default"

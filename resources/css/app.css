@@ -3217,3 +3217,34 @@ html:has(.coop-manager-shell)
     flex: 1 1 12rem;
     min-width: 0;
 }
+
+/* 005 T57 inline household rename: while the field is open the H1 stays in the DOM for the page title and screen readers, hidden visually (R32.3). */
+.landing
+    .detail-header-title:has(.household-rename-form)
+    .detail-header-heading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.landing .detail-header-title:has(.household-rename-form) {
+    width: 100%;
+}
+
+.landing .household-rename-form {
+    display: grid;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 32rem;
+}
+
+.landing .household-rename-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}

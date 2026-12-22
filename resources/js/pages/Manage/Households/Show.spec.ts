@@ -287,6 +287,19 @@ describe('household page', () => {
         expect(wrapper.find('#member-name').exists()).toBe(true);
     });
 
+    it('Shows the rename pencil in the header, keeps one H1 while editing and has no loose rename form', async () => {
+        wrapper = mountPage();
+        const title = () => wrapper!.get('.detail-header-title');
+
+        expect(wrapper.find('#rename').exists()).toBe(false);
+        await title().get('[data-test="rename-household"]').trigger('click');
+
+        expect(wrapper.findAll('h1').map((h1) => h1.text())).toEqual([
+            'Can Puig',
+        ]);
+        expect(title().find('input#rename').exists()).toBe(true);
+    });
+
     it('links the Wallet tab and breadcrumb instead of the loose links', () => {
         wrapper = mountPage();
         const tabs = wrapper.get('nav[aria-label="Household sections"]');

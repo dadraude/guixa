@@ -3,6 +3,7 @@ import { Form, Head, Link, router } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import type { ComponentPublicInstance } from 'vue';
 import { trans } from 'laravel-vue-i18n';
+import HouseholdRename from './HouseholdRename.vue';
 import MemberChangeEmailDialog from './MemberChangeEmailDialog.vue';
 import MemberMoveDialog from './MemberMoveDialog.vue';
 import SettlementDetails from './SettlementDetails.vue';
@@ -231,6 +232,9 @@ const returnFromFormDialog = (event: Event) => {
                       )
             "
         >
+            <template #title-action>
+                <HouseholdRename :household="household" />
+            </template>
             <template #primary>
                 <div class="detail-primary">
                     <Button
@@ -277,30 +281,6 @@ const returnFromFormDialog = (event: Event) => {
                 }}</Link>
             </template>
         </PageTabs>
-
-        <Form
-            v-bind="HouseholdController.update.form(household.id)"
-            class="manager-form-row"
-            v-slot="{ errors, processing }"
-        >
-            <FormInput
-                id="rename"
-                name="name"
-                :default-value="household.name"
-                required
-                :label="trans('Name')"
-                :error="errors.name"
-            />
-            <Button type="submit" variant="secondary" :disabled="processing">
-                {{ trans('Rename') }}
-            </Button>
-            <InputError
-                v-if="errors.domain"
-                class="col-span-full"
-                role="alert"
-                :message="errors.domain"
-            />
-        </Form>
 
         <SectionCard
             ref="membersCard"
