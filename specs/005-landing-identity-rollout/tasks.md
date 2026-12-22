@@ -161,7 +161,7 @@ After T10 integrates: T11, T12, T13, T14 (mutually independent). T16 needs all o
 slice 1 tasks being merged in code terms beyond the integrated base they start from (slice 1 T01–T09 are integrated and the
 visual approval of 2026-11-15 is logged); slice 1 outcomes they reuse are Deviations T03, T06 (D3 outcome), T07, T09.
 
-**Slice 8 dependency frontier (draft; nothing of slice 8 merged on this base): T52 and T59.** After T52 integrates: T53 and T54. T55 needs T52 and T53. After T55: T56 (also needs T53), T57 and T58. T60 needs T52–T59. T61 (added 2026-12-22, after T52–T60 were integrated) has no open prerequisite.
+**Slice 8 dependency frontier (draft; nothing of slice 8 merged on this base): T52 and T59.** After T52 integrates: T53 and T54. T55 needs T52 and T53. After T55: T56 (also needs T53), T57 and T58. T60 needs T52–T59. T61 (DRA-380, added 2026-12-22 after T52–T60 were integrated; [record](linear-publication.md#t61-slice-8-corrections)) has no open prerequisite.
 
 Parallelism and hotspots (scheduling, not dependency edges): `resources/js/lib/pilotTheme.ts` (every task adds one
 or two array entries: serialize merges, rebase conflicts are mechanical); `resources/css/app.css` `.landing` block
