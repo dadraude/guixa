@@ -1526,7 +1526,7 @@ PHP guards for C5: `tests/Feature/Dashboard/DashboardTest.php` (*path to confirm
 - **Size.** Small, ~100–250 authored lines, mostly manifest cases (*estimate uncertain*: it grows if the new measurements find defects).
 - **Limits.** The other rows of the T60 "Not measured" table stay open. No copy, route, payload, PHP or authorization change. Approves nothing on the user's behalf. Demo seeder: no change, no data a user sees is altered.
 - **Acceptance record.** One result per done-when row with the commit measured. Remainder: the other T60 gaps and the visual approval, both the user's decision.
-- **Status.** Implemented (DRA-380), awaiting review; results in the DRA-380 Change entry in `history/`. Visual approval stays open.
+- **Status.** Implemented (DRA-380), awaiting review; results per done-when row in Change `history/2026-12-22T20-31-41.493Z-DRA-380-f74b1a89-9908-45e6-924c-a7f801cdfc8e.md`. Visual approval stays open.
 
 ### Coverage of slice 8 (every requirement and scenario has an owner)
 
@@ -1545,7 +1545,7 @@ PHP guards for C5: `tests/Feature/Dashboard/DashboardTest.php` (*path to confirm
 | R35 primary by state | T52 reception, T53 basket, T54 cycle, T55 household (complete) | Page specs, state cases. Met |
 | R36 rows and row menu | T52 reception (no menu), T53 menu component and basket rows, T56 household rows (complete) | `RowActionsMenu.spec.ts`, keyboard spec, row-menu cases. Met for what was measured |
 | R37 section cards, danger zone | T52, T53 (adds danger zone), T54, T55 (complete; household danger zone) | `SectionCard`/`DangerZone` specs, count assertions. Met for what was measured |
-| R38 invariants, evidence, approval | Containment in T52, T53, T55, T58; measurement in every page task; approval request T60 (never recorded as given); corrections T61 (unbroken names, reception button contrast, cycle confirmation steps) | 14 manifests, 696 cases, 0 failed. Met for what was measured; approval pending; known overflow corrected by T61, other gaps in the Q&A |
+| R38 invariants, evidence, approval | Containment in T52, T53, T55, T58; measurement in every page task; approval request T60 (never recorded as given); corrected by T61: unbroken names; measured by T61: reception button contrast, cycle confirmation steps | 14 manifests, 696 cases, 0 failed. Met for what was measured; approval pending; known overflow corrected by T61, other gaps in the Q&A |
 | R39 tests, demo data | Tests in T52–T58; demo data T59; closure T60 | Vitest 621, Pest 117 (incl. `DemoSeederTest`). Met |
 | S31 read at a glance | T55 (supported by T59 data) | Household spec, `default` case. Met |
 | S32 destructive asks first | T53 cancel draft and remove line, T55 deactivate, T56 unlink and last member (complete) | Confirm and cancel specs, dialog cases. Met; long unbroken name corrected by T61 |
