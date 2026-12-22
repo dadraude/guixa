@@ -8,7 +8,7 @@ IDs are local to 005 and start at T01; 001 items are cited as "001 T84". This do
 ticket publication and no Linear writes. Everything marked *unverified* was not run; this draft is from code reading
 of the plan and spec only (worktree `origin/main`).
 
-**Slice 8 (T52–T60): Accepted 2026-12-21; published to Linear 2026-12-21 (DRA-370 parent, DRA-371–DRA-379; see linear-publication.md).** Drafted from the accepted slice 8 spec and plan (detail page pattern); see [Slice 8](#slice-8--detail-page-pattern-t52t60). It authorizes no implementation and no ticket publication.
+**Slice 8 (T52–T60): Accepted 2026-12-21; published to Linear 2026-12-21 (DRA-370 parent, DRA-371–DRA-379; see linear-publication.md).** Drafted from the accepted slice 8 spec and plan (detail page pattern); see [Slice 8](#slice-8--detail-page-pattern-t52t60). It authorizes no implementation and no ticket publication. **Acceptance recorded, awaiting visual approval** (T60, DRA-379, base `3e4ff5a8`; Q&A `history/2026-12-22T17-47-25.577Z-DRA-379-f5ef2c67-a99a-4b8d-b68a-51fe6f933350.md`).
 
 **Checkpoint C1 (T17–T23): approved (2026-11-19).** T23 (DRA-295) recorded the C1 acceptance and asked for visual approval (Q&A `history/2026-11-19T21-23-30.594Z-DRA-295-5b4045f8-9319-41c0-b8cc-a38da89b3c85.md`); the user approved the seven C1 pages and the received-total dialog in light and dark (Q&A `history/2026-11-19T22-22-49.544Z-DRA-295-18f726e1-6cd2-40fe-b0ff-b007f478fe5c.md`). C2 (T24) may start (S30).
 
@@ -1333,7 +1333,7 @@ PHP guards for C5: `tests/Feature/Dashboard/DashboardTest.php` (*path to confirm
 
 ## Slice 8 — Detail page pattern (T52–T60)
 
-**Status: Accepted 2026-12-21; published to Linear 2026-12-21 (DRA-370 parent, DRA-371–DRA-379; see linear-publication.md).** Drafted from the accepted [spec](spec.md) section "Slice 8 — Detail page pattern" (R31–R39, S31–S38; R33 amended 2026-12-21: zero figures show) and the [plan](plan.md) section of the same name (D29–D35, OQ-A to OQ-D, OQ-1, OQ-5 and OQ-6 resolved as recommended; "proposed slicing" T52–T60). This draft authorizes no implementation, no ticket publication and no Linear writes. Everything marked *unverified* was not run; this draft is code reading only (worktree `005-page-pattern`).
+**Status: Accepted 2026-12-21; published to Linear 2026-12-21 (DRA-370 parent, DRA-371–DRA-379; see linear-publication.md).** Drafted from the accepted [spec](spec.md) section "Slice 8 — Detail page pattern" (R31–R39, S31–S38; R33 amended 2026-12-21: zero figures show) and the [plan](plan.md) section of the same name (D29–D35, OQ-A to OQ-D, OQ-1, OQ-5 and OQ-6 resolved as recommended; "proposed slicing" T52–T60). This draft authorizes no implementation, no ticket publication and no Linear writes. Everything marked *unverified* was not run; this draft is code reading only (worktree `005-page-pattern`). **Acceptance recorded, awaiting visual approval** (T60, DRA-379, base `3e4ff5a8`; Q&A `history/2026-12-22T17-47-25.577Z-DRA-379-f5ef2c67-a99a-4b8d-b68a-51fe6f933350.md`).
 
 **Architecture and safe sequence.** Nothing renders a page header with status, a figure strip, a section card or a «More» menu today. T52 is the tracer: `Receptions/Show` needs all of them and no destructive confirmation (primary action by state, Reopen in «More», one figure, product cards), and it creates the fixture family. T53 adds the destructive pieces (row menu, danger zone, confirm dialog) on the basket page. T54 (cycle, one backend prop) and T55 (household) reuse T52; T56 to T58 widen the household path. T59 (seeder) is independent; T60 closes. No feature flag: each page task is safe on its own, and the way back is reverting that page's change. The pattern changes behaviour on purpose (R32 lists every change); everything else stays under R10 and R25.
 
@@ -1510,31 +1510,31 @@ PHP guards for C5: `tests/Feature/Dashboard/DashboardTest.php` (*path to confirm
 
 ### Coverage of slice 8 (every requirement and scenario has an owner)
 
-| Item | Owning task(s); partial allocations say what each completes |
-| --- | --- |
-| R31 page structure | T52 reception, T53 basket, T54 cycle, T55 household (completes the four pages) |
-| R32 item 1 confirmations | T53 Cancel draft and Remove line, T55 Deactivate household, T56 Unlink (complete) |
-| R32 item 2 member row menu | T56 |
-| R32 item 3 inline rename | T57 |
-| R32 item 4 cycle prop and entry points | T54 |
-| R32 item 5 reception Reopen and primary | T52 |
-| R32 item 6 links to tabs, breadcrumbs, figure links | T53 basket, T54 cycle, T55 household, T58 statement (complete) |
-| R32 item 7 Invite member | T55 |
-| R33 figures | T52 (`KeyFigures`, reception), T53 basket, T54 cycle, T55 household (complete) |
-| R34 tabs | T55 household side, T58 statement side (complete) |
-| R35 primary by state | T52 reception, T53 basket, T54 cycle, T55 household (complete) |
-| R36 rows and row menu | T52 reception (no menu), T53 menu component and basket rows, T56 household rows (complete) |
-| R37 section cards, danger zone | T52, T53 (adds danger zone), T54, T55 (complete; household danger zone) |
-| R38 invariants, evidence, approval | Containment in T52, T53, T55, T58; measurement in every page task; approval request T60 (never recorded as given) |
-| R39 tests, demo data | Tests in T52–T58; demo data T59; closure T60 |
-| S31 read at a glance | T55 (supported by T59 data) |
-| S32 destructive asks first | T53 cancel draft and remove line, T55 deactivate, T56 unlink and last member (complete) |
-| S33 row menu by keyboard | T56 (built on T53's component) |
-| S34 rename inline | T57 |
-| S35 cycle entry points | T54 (supported by T59 data) |
-| S36 next step by state | T52 reception and Receiver, T53 basket (supported by T59 data) |
-| S37 tabs and roles | T55 household to wallet, T58 statement and the no-tabs audiences (complete) |
-| S38 same money, same access | Every page task for its page (T52–T58), aggregated at T60 |
+| Item | Owning task(s); partial allocations say what each completes | Evidence and verdict (T60) |
+| --- | --- | --- |
+| R31 page structure | T52 reception, T53 basket, T54 cycle, T55 household (completes the four pages) | Detail manifests per page, `DetailPageHeader.spec.ts`. Met for what was measured |
+| R32 item 1 confirmations | T53 Cancel draft and Remove line, T55 Deactivate household, T56 Unlink (complete) | Confirm and cancel specs, dialog cases. Met; known defect open (long unbroken name) |
+| R32 item 2 member row menu | T56 | Member row and dialog specs and cases. Met |
+| R32 item 3 inline rename | T57 | `HouseholdRename.spec.ts`, `rename-*` cases. Met, recorded deviation (literal `sr-only`) |
+| R32 item 4 cycle prop and entry points | T54 | `CycleSummaryPageTest`, cycle spec and dialog cases. Met |
+| R32 item 5 reception Reopen and primary | T52 | Reception spec and cases. Met |
+| R32 item 6 links to tabs, breadcrumbs, figure links | T53 basket, T54 cycle, T55 household, T58 statement (complete) | Page specs, statement cases. Met |
+| R32 item 7 Invite member | T55 | Household spec «Invite member focuses the name field». Met |
+| R33 figures | T52 (`KeyFigures`, reception), T53 basket, T54 cycle, T55 household (complete) | `KeyFigures.spec.ts`, page specs, figure assertions. Met |
+| R34 tabs | T55 household side, T58 statement side (complete) | `PageTabs.spec.ts`, `Statement.spec.ts`, statement cases. Met |
+| R35 primary by state | T52 reception, T53 basket, T54 cycle, T55 household (complete) | Page specs, state cases. Met |
+| R36 rows and row menu | T52 reception (no menu), T53 menu component and basket rows, T56 household rows (complete) | `RowActionsMenu.spec.ts`, keyboard spec, row-menu cases. Met for what was measured |
+| R37 section cards, danger zone | T52, T53 (adds danger zone), T54, T55 (complete; household danger zone) | `SectionCard`/`DangerZone` specs, count assertions. Met for what was measured |
+| R38 invariants, evidence, approval | Containment in T52, T53, T55, T58; measurement in every page task; approval request T60 (never recorded as given) | 14 manifests, 696 cases, 0 failed. Met for what was measured; approval pending; known overflow and gaps in the Q&A |
+| R39 tests, demo data | Tests in T52–T58; demo data T59; closure T60 | Vitest 621, Pest 117 (incl. `DemoSeederTest`). Met |
+| S31 read at a glance | T55 (supported by T59 data) | Household spec, `default` case. Met |
+| S32 destructive asks first | T53 cancel draft and remove line, T55 deactivate, T56 unlink and last member (complete) | Confirm and cancel specs, dialog cases. Met; known defect open |
+| S33 row menu by keyboard | T56 (built on T53's component) | Household keyboard spec, `row-menu*` cases. Met for what was measured |
+| S34 rename inline | T57 | Rename specs and `rename-*` cases. Met, recorded deviation |
+| S35 cycle entry points | T54 (supported by T59 data) | Cycle spec and dialog cases. Met, recorded deviation («Close now») |
+| S36 next step by state | T52 reception and Receiver, T53 basket (supported by T59 data) | Reception and basket specs and state cases. Met |
+| S37 tabs and roles | T55 household to wallet, T58 statement and the no-tabs audiences (complete) | Household and statement specs, statement cases. Met |
+| S38 same money, same access | Every page task for its page (T52–T58), aggregated at T60 | Pest page guards, role matrix, page specs. Met |
 
 No requirement or scenario of R31–R39 and S31–S38 is deferred.
 
