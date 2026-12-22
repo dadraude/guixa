@@ -3204,3 +3204,16 @@ html:has(.coop-manager-shell)
 .landing .detail-members .material-status {
     white-space: normal;
 }
+
+/* 005 T56 member rows: data first, then status and the row menu; a long name or email shrinks instead of pushing them out. */
+.landing .detail-member-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+}
+
+.landing .detail-member-identity {
+    flex: 1 1 12rem;
+    min-width: 0;
+}

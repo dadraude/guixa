@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { Form, Head, Link, router } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
+import type { ComponentPublicInstance } from 'vue';
 import { trans } from 'laravel-vue-i18n';
+import MemberChangeEmailDialog from './MemberChangeEmailDialog.vue';
+import MemberMoveDialog from './MemberMoveDialog.vue';
 import SettlementDetails from './SettlementDetails.vue';
 import AccountHouseholdController from '@/actions/App/Http/Controllers/Manage/AccountHouseholdController';
 import HouseholdController from '@/actions/App/Http/Controllers/Manage/HouseholdController';
@@ -15,9 +18,10 @@ import KeyFigures from '@/components/detail/KeyFigures.vue';
 import type { KeyFigure } from '@/components/detail/KeyFigures.vue';
 import PageTabs from '@/components/detail/PageTabs.vue';
 import type { PageTab } from '@/components/detail/PageTabs.vue';
+import RowActionsMenu from '@/components/detail/RowActionsMenu.vue';
+import type { RowAction } from '@/components/detail/RowActionsMenu.vue';
 import SectionCard from '@/components/detail/SectionCard.vue';
 import FormInput from '@/components/FormInput.vue';
-import FormSelect from '@/components/FormSelect.vue';
 import InputError from '@/components/InputError.vue';
 import StatusIndicator from '@/components/StatusIndicator.vue';
 import { Button } from '@/components/ui/button';
@@ -126,6 +130,85 @@ const deactivationConsequence = trans(
 );
 // A deactivated household takes its danger zone with it, so focus lands on the page title.
 const pageHeading = () => document.querySelector<HTMLElement>('h1');
+
+type Member = App.Http.HouseholdRow['members'][number];
+
+const memberActions = (member: Member): RowAction[] => {
+    const actions: RowAction[] = [];
+    if (props.otherHouseholds.length > 0) {
+        actions.push({ key: 'move', label: trans('Move') });
+    }
+    if (member.invitationPending) {
+        actions.push({ key: 'change-email', label: trans('Change email') });
+    }
+    actions.push({ key: 'unlink', label: trans('Unlink'), destructive: true });
+
+    return actions;
+};
+
+// The row can leave with the action, so the dialogs keep the member they were opened for.
+const dialogMember = ref<Member | null>(null);
+const formDialog = ref<'move' | 'change-email' | null>(null);
+const formDialogOpener = ref<HTMLElement | null>(null);
+
+const unlinking = ref(false);
+const unlink = useConfirmedAction(() => {
+    if (!dialogMember.value) return;
+    const form = AccountHouseholdController.destroy.form(
+        dialogMember.value.accountId,
+    );
+
+    router.visit(form.action, {
+        method: form.method,
+        preserveScroll: true,
+        preserveState: true,
+        onStart: () => (unlinking.value = true),
+        onFinish: () => (unlinking.value = false),
+    });
+}, unlinking);
+
+const selectMemberAction = (
+    member: Member,
+    action: string,
+    trigger: HTMLElement | null,
+) => {
+    dialogMember.value = member;
+    if (action === 'unlink') {
+        unlinkConsequence.value = consequenceOfUnlinking();
+        unlink.ask(trigger);
+        return;
+    }
+    formDialogOpener.value = trigger;
+    formDialog.value = action === 'move' ? 'move' : 'change-email';
+};
+
+// Taken when the dialog opens: the member leaves the props before the dialog has closed.
+const unlinkConsequence = ref('');
+const consequenceOfUnlinking = () =>
+    props.household.members.length === 1
+        ? trans(
+              'The account stays active without a household. It is the last member, so the household is deactivated too.',
+          )
+        : trans('The account stays active without a household.');
+
+const membersCard = ref<ComponentPublicInstance | null>(null);
+// Null while the page unmounts, when a closing dialog still asks for a focus target.
+const membersHeading = () =>
+    (membersCard.value?.$el as HTMLElement | undefined)?.querySelector('h2') ??
+    null;
+
+// D30: back to the row's menu button, or to the card heading once the row has left.
+const returnFromFormDialog = (event: Event) => {
+    event.preventDefault();
+    if (formDialogOpener.value?.isConnected) {
+        formDialogOpener.value.focus();
+        return;
+    }
+    const heading = membersHeading();
+    if (!heading) return;
+    heading.tabIndex = -1;
+    heading.focus();
+};
 </script>
 
 <template>
@@ -220,6 +303,7 @@ const pageHeading = () => document.querySelector<HTMLElement>('h1');
         </Form>
 
         <SectionCard
+            ref="membersCard"
             :title="trans('Members')"
             :count="household.members.length"
         >
@@ -234,10 +318,10 @@ const pageHeading = () => document.querySelector<HTMLElement>('h1');
                 <li
                     v-for="member in props.household.members"
                     :key="member.accountId"
-                    class="flex flex-col gap-4"
+                    class="flex flex-col gap-2"
                 >
-                    <div class="flex items-center justify-between gap-2">
-                        <span>
+                    <div class="detail-member-head">
+                        <span class="detail-member-identity">
                             <span class="font-medium">{{ member.name }}</span>
                             <span class="ml-2 text-sm text-muted-foreground">
                                 {{ member.email }}
@@ -253,71 +337,15 @@ const pageHeading = () => document.querySelector<HTMLElement>('h1');
                                 member.invitationPending ? 'warning' : 'success'
                             "
                         />
-                    </div>
-
-                    <div class="pilot-action-row">
-                        <Form
-                            v-if="otherHouseholds.length > 0"
-                            v-bind="
-                                AccountHouseholdController.update.form(
-                                    member.accountId,
-                                )
+                        <RowActionsMenu
+                            :name="member.name"
+                            :items="memberActions(member)"
+                            :disabled="unlinking"
+                            @select="
+                                (action, trigger) =>
+                                    selectMemberAction(member, action, trigger)
                             "
-                            class="flex items-center gap-2"
-                            v-slot="{ errors, processing }"
-                        >
-                            <FormSelect
-                                name="household_id"
-                                :aria-invalid="
-                                    errors.household_id ? true : undefined
-                                "
-                                :aria-describedby="
-                                    errors.household_id
-                                        ? `household-error-${member.accountId}`
-                                        : undefined
-                                "
-                                required
-                                :options="otherHouseholdOptions"
-                                :default-value="otherHouseholdOptions[0]?.value"
-                                class="w-full min-w-0 sm:w-fit sm:min-w-44"
-                                :aria-label="
-                                    trans('Move :name to', {
-                                        name: member.name,
-                                    })
-                                "
-                            />
-                            <Button
-                                type="submit"
-                                variant="outline"
-                                size="sm"
-                                :disabled="processing"
-                            >
-                                {{ trans('Move') }}
-                            </Button>
-                            <InputError
-                                :id="`household-error-${member.accountId}`"
-                                role="alert"
-                                :message="errors.household_id || errors.domain"
-                            />
-                        </Form>
-
-                        <Form
-                            v-bind="
-                                AccountHouseholdController.destroy.form(
-                                    member.accountId,
-                                )
-                            "
-                            v-slot="{ processing }"
-                        >
-                            <Button
-                                type="submit"
-                                variant="outline"
-                                size="sm"
-                                :disabled="processing"
-                            >
-                                {{ trans('Unlink') }}
-                            </Button>
-                        </Form>
+                        />
                     </div>
 
                     <div
@@ -362,39 +390,6 @@ const pageHeading = () => document.querySelector<HTMLElement>('h1');
                                 {{ trans('Resend invitation') }}
                             </Button>
                             <InputError role="alert" :message="errors.domain" />
-                        </Form>
-
-                        <Form
-                            v-bind="
-                                InvitationController.changeEmail.form(
-                                    member.accountId,
-                                )
-                            "
-                            class="manager-form-row w-full"
-                            v-slot="{ errors, processing }"
-                        >
-                            <FormInput
-                                :id="`new-email-${member.accountId}`"
-                                :label="trans('New email')"
-                                name="email"
-                                type="email"
-                                required
-                                :error="errors.email"
-                            />
-                            <Button
-                                type="submit"
-                                variant="outline"
-                                size="sm"
-                                :disabled="processing"
-                            >
-                                {{ trans('Change email') }}
-                            </Button>
-                            <InputError
-                                v-if="errors.domain"
-                                class="col-span-full"
-                                role="alert"
-                                :message="errors.domain"
-                            />
                         </Form>
                     </div>
                 </li>
@@ -464,5 +459,31 @@ const pageHeading = () => document.querySelector<HTMLElement>('h1');
             @update:open="deactivation.setOpen"
             @confirm="deactivation.confirm"
         />
+        <ConfirmActionDialog
+            :open="unlink.open.value"
+            :title="trans('Unlink :name?', { name: dialogMember?.name ?? '' })"
+            :description="unlinkConsequence"
+            :confirm-label="trans('Unlink')"
+            :processing="unlinking"
+            :return-focus-to="unlink.opener.value"
+            :fallback-focus="membersHeading"
+            @update:open="unlink.setOpen"
+            @confirm="unlink.confirm"
+        />
+        <template v-if="dialogMember">
+            <MemberMoveDialog
+                :open="formDialog === 'move'"
+                :member="dialogMember"
+                :households="otherHouseholdOptions"
+                @update:open="formDialog = null"
+                @close-auto-focus="returnFromFormDialog"
+            />
+            <MemberChangeEmailDialog
+                :open="formDialog === 'change-email'"
+                :member="dialogMember"
+                @update:open="formDialog = null"
+                @close-auto-focus="returnFromFormDialog"
+            />
+        </template>
     </div>
 </template>

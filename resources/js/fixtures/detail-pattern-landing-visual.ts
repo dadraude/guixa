@@ -286,7 +286,8 @@ const basketProps = () => {
         returnItems: [],
     };
 };
-// Household detail (T55). States: default (S31), active-members, inactive, one-member, zero, long-name.
+// Household detail (T55, T56). States: default (S31), active-members, inactive, one-member, zero, long-name; move-busy and
+// move-refused answer the move from its dialog.
 const member = (
     accountId: string,
     name: string,
@@ -312,11 +313,20 @@ const householdProps = () => {
     const members: Record<string, ReturnType<typeof member>[]> = {
         default: [anna, expiredMember],
         'deactivate-refused': [anna, expiredMember],
+        'move-busy': [anna, expiredMember],
+        'move-refused': [anna, expiredMember],
         'active-members': [anna, member('pau', 'Pau Puig')],
         inactive: [],
         'one-member': [anna],
         zero: [anna],
-        'long-name': [member('anna', longHousehold), expiredMember],
+        'long-name': [
+            member('anna', longHousehold),
+            // No break point: only `overflow-wrap` keeps it inside its row and dialog.
+            {
+                ...expiredMember,
+                email: 'martapuigdelavalldeleshortesidelganxettradicional@exemple.test',
+            },
+        ],
     };
     if (!members[state]) throw new Error(`Unknown household state: ${state}`);
 
@@ -521,9 +531,30 @@ const page = {
     },
 };
 
-// The writes the fixture answers differently: the cancelled cycle (T54) and the deactivated household, or for
-// `deactivate-refused` the same active one with the refusal (T55). Anything else gets the page as loaded.
+// The writes the fixture answers differently: the cancelled cycle (T54), the deactivated household, or for
+// `deactivate-refused` the same active one with the refusal (T55), and the unlinked member or refused move (T56).
+// Anything else gets the page as loaded. Every write is recorded on the body for the manifest to read.
 const answer = (url: string, method: string) => {
+    if (url.endsWith('/household?_method=DELETE')) {
+        const { household } = householdProps();
+        const members = household.members.filter(
+            (item) => !url.includes(`/accounts/${item.accountId}/`),
+        );
+
+        return {
+            ...page,
+            props: { ...page.props, household: { ...household, members } },
+        };
+    }
+    if (state === 'move-refused' && url.endsWith('/household?_method=PUT')) {
+        return {
+            ...page,
+            props: {
+                ...page.props,
+                errors: { household_id: 'Tria una llar activa.' },
+            },
+        };
+    }
     if (method === 'post' && url.endsWith('/cycles/cycle-1/cancel')) {
         return {
             ...page,
@@ -549,13 +580,21 @@ const answer = (url: string, method: string) => {
 };
 
 http.setClient({
-    request: async (config: { url: string; method?: string }) => ({
-        status: 200,
-        data: JSON.stringify(
-            answer(config.url, (config.method ?? 'get').toLowerCase()),
-        ),
-        headers: { 'x-inertia': 'true' },
-    }),
+    request: async (config: {
+        url: string;
+        method?: string;
+        data?: unknown;
+    }) => {
+        const method = (config.method ?? 'get').toLowerCase();
+        document.body.dataset.evRequest = `${method} ${config.url} ${JSON.stringify(config.data ?? {})}`;
+        if (state === 'move-busy') return new Promise<never>(() => {});
+
+        return {
+            status: 200,
+            data: JSON.stringify(answer(config.url, method)),
+            headers: { 'x-inertia': 'true' },
+        };
+    },
 });
 
 const initialPage = document.createElement('script');
