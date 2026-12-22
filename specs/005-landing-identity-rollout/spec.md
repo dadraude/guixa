@@ -465,13 +465,17 @@ The other detail pages are the roadmap in [discovery](discovery.md#slice-8-detai
      - Deactivate household: «Deactivating unlinks every member. Orders, pickups and balance stay available to settle.»
        (today's copy); the danger zone keeps today's text, `SettlementDetails` and the button together (S22 holds).
      - Unlink member: the account stays active without a household; when it is the last member, the household is
-       deactivated too (`UnlinkMember`, `DeactivateEmptyHousehold`).
+       deactivated too (`UnlinkMember`, `DeactivateEmptyHousehold`). The dialog's text is fixed when it opens, so it
+       does not change while the request runs and the member list refreshes.
      - Cancel basket draft: the basket becomes cancelled and can no longer be edited, validated or collected.
      - Remove stock or return line: the line leaves this basket's total; it stays in the basket history.
   2. Household member rows: Move (only when another active household exists) and Change email (only while the
      invitation is pending or expired) move into the row menu; each opens a dialog holding today's form and fields
-     unchanged, with no extra confirmation. Unlink moves into the row menu (R32.1). Resend invitation stays visible in the
-     row only while the invitation is pending or expired (R36).
+     unchanged, with no extra confirmation. While the form's request runs, the dialog cannot be dismissed (Escape,
+     overlay, ×); it closes when the request succeeds and stays open with the form's errors when it is refused. When it
+     closes, focus returns to the row's menu button, or to the Members heading when the row has left the list (a moved
+     member). Unlink moves into the row menu (R32.1). Resend invitation stays visible in the row only while the
+     invitation is pending or expired (R36).
   3. Household rename becomes an inline edit on the title: a pencil button (accessible name «Rename :household») next to
      the H1 turns it into a labelled field with Save and Cancel, with today's validation and errors; after Save or
      Cancel/Escape focus returns to the pencil button.
