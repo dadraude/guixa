@@ -1997,6 +1997,20 @@
                                         "selector": "[role=dialog] [data-slot=dialog-title]",
                                         "count": 1,
                                         "text": "Vols cancel·lar l’esborrany de la cistella de Cooperativaagrícoladelavalldeleshortesidelganxettradicional?"
+                                    },
+                                    {
+                                        "selector": "[role=dialog]",
+                                        "count": 1,
+                                        "styles": {
+                                            "overflow-y": "auto"
+                                        }
+                                    },
+                                    {
+                                        "selector": "[role=dialog] [data-slot=dialog-footer]",
+                                        "count": 1,
+                                        "styles": {
+                                            "position": "sticky"
+                                        }
                                     }
                                 ],
                                 "layout": {
@@ -2051,6 +2065,20 @@
                                         "selector": "[role=dialog] [data-slot=dialog-title]",
                                         "count": 1,
                                         "text": "Vols eliminar Cooperativaagrícoladelavalldeleshortesidelganxettradicional?"
+                                    },
+                                    {
+                                        "selector": "[role=dialog]",
+                                        "count": 1,
+                                        "styles": {
+                                            "overflow-y": "auto"
+                                        }
+                                    },
+                                    {
+                                        "selector": "[role=dialog] [data-slot=dialog-footer]",
+                                        "count": 1,
+                                        "styles": {
+                                            "position": "sticky"
+                                        }
                                     }
                                 ],
                                 "layout": {
