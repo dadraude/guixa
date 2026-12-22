@@ -161,3 +161,13 @@ Every child has DRA-370 as its native parent and no contextual links. The parent
 ### Verification
 
 A duplicate search in DRA/Coop ("detail page pattern", "household detail danger zone", "reception detail header", "slice 8 landing identity", "Manage cycle detail") found no slice 8 issues before creation. The coordinator created the parent and then the children serially in dependency order, using native `parent` and `blockedBy`/`relatedTo` fields; no body contains a tracker identifier. Read-back of titles, parent, status, project, labels and every relation of the ten issues matched the approved graph. No self-link, cycle or stray relation was found. No pending operation.
+
+## T61 (slice 8 corrections)
+
+**Published 2026-12-22 after the user approved the proposed task (Q&A `history/2026-12-22T18-25-07.863Z-DRA-380-491d6ac3-7b49-4ba5-8baf-d9f756c6dbdc.md`).** Same workspace, team and project. Parent DRA-370, no blockers, no contextual links. Backlog, unassigned, no label, like the other slice 8 tasks.
+
+| Task | Published issue |
+| --- | --- |
+| T61 | [DRA-380](https://linear.app/draude/issue/DRA-380) |
+
+A search before creation found no matching issue. No pending operation.

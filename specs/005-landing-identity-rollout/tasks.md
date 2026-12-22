@@ -151,6 +151,7 @@ No Linear column: tickets are not published. "After" lists genuine prerequisites
 | T58 | <a id="t58"></a>[Show the wallet statement tabs to a Manager](#t58-show-the-wallet-statement-tabs-to-a-manager) | R32 item 6 (statement), R34 (statement side, completes R34), R39 (statement tests); S37 (statement side, completes S37) | T55 |
 | T59 | <a id="t59"></a>[Show the slice 8 states in the demo seeder](#t59-show-the-slice-8-states-in-the-demo-seeder) | R39 (demo data); supports S31, S35, S36 | — |
 | T60 | <a id="t60"></a>[Record slice 8 acceptance and request visual approval](#t60-record-slice-8-acceptance-and-request-visual-approval) | R38 (evidence, approval request), R39 (closure); R31–R37 verified; S31–S38 confirmed | T52–T59 |
+| T61 | <a id="t61"></a>[Wrap long names in the confirmation dialogs and measure the main slice 8 gaps](#t61-wrap-long-names-in-the-confirmation-dialogs-and-measure-the-main-slice-8-gaps) | R5, R6, R7, R38 (corrections after T60); S32, S35, S36 | — |
 
 **Current dependency frontier (nothing merged on this base): T01 and T02.** After T01 integrates: T03, T04, T07, T08
 (and T05/T06 once T03 integrates; confirmed hard dependency, Q&A 2026-11-13). T09 needs all of T02–T08.
@@ -160,7 +161,7 @@ After T10 integrates: T11, T12, T13, T14 (mutually independent). T16 needs all o
 slice 1 tasks being merged in code terms beyond the integrated base they start from (slice 1 T01–T09 are integrated and the
 visual approval of 2026-11-15 is logged); slice 1 outcomes they reuse are Deviations T03, T06 (D3 outcome), T07, T09.
 
-**Slice 8 dependency frontier (draft; nothing of slice 8 merged on this base): T52 and T59.** After T52 integrates: T53 and T54. T55 needs T52 and T53. After T55: T56 (also needs T53), T57 and T58. T60 needs T52–T59.
+**Slice 8 dependency frontier (draft; nothing of slice 8 merged on this base): T52 and T59.** After T52 integrates: T53 and T54. T55 needs T52 and T53. After T55: T56 (also needs T53), T57 and T58. T60 needs T52–T59. T61 (DRA-380, added 2026-12-22 after T52–T60 were integrated; [record](linear-publication.md#t61-slice-8-corrections)) has no open prerequisite.
 
 Parallelism and hotspots (scheduling, not dependency edges): `resources/js/lib/pilotTheme.ts` (every task adds one
 or two array entries: serialize merges, rebase conflicts are mechanical); `resources/css/app.css` `.landing` block
@@ -1508,6 +1509,24 @@ PHP guards for C5: `tests/Feature/Dashboard/DashboardTest.php` (*path to confirm
 - **Limits.** Does not approve on the user's behalf; no code change; other pages' approvals stand.
 - **Acceptance record.** The closing record of slice 8; verdict "pending approval"; remainder owner: the user's decision.
 
+### T61 Wrap long names in the confirmation dialogs and measure the main slice 8 gaps
+
+- **Outcome.** A long name without spaces stays inside every confirmation dialog of slice 8, and the reception page buttons and the confirmation steps inside the cycle dialog have measured contrast, size and layout, corrected where a measurement fails.
+- **Requirements/scenarios.** R5 (contrast), R6 (44 px), R7 (no overflow at 375 px and 200% text), R38 (evidence on the pages and new dialogs); S32, S35, S36. Source: the known defect and the "Not measured" table of the T60 Q&A `history/2026-12-22T17-47-25.577Z-DRA-379-f5ef2c67-a99a-4b8d-b68a-51fe6f933350.md`, and Deviation `history/2026-12-21T22-01-36.850Z-DRA-376-f6eafefc-4dc0-44fa-89a5-145e1b4ad887.md`.
+- **Plan sections.** R38; Visual evidence plan, slice 8; Risks (slice 8).
+- **Files/surfaces reserved.** `resources/js/components/detail/ConfirmActionDialog.vue`, `resources/js/components/detail/ConfirmActionDialog.spec.ts`, `resources/css/app.css` (`/* 005 T61 … */`, landing-scoped rules for these dialogs and controls only), `resources/js/fixtures/detail-pattern-landing-visual.ts`, `resources/js/fixtures/detail-pattern-landing-basket.visual.json`, `resources/js/fixtures/detail-pattern-landing-household.visual.json`, `resources/js/fixtures/detail-pattern-landing-reception.visual.json`, `resources/js/fixtures/detail-pattern-landing-cycle.visual.json`, new files in `specs/005-landing-identity-rollout/history/`, `specs/005-landing-identity-rollout/tasks.md` (status and coverage). Only if a measurement fails: `resources/js/pages/Manage/Cycles/CycleManageDialog.vue`, `resources/js/pages/Manage/Cycles/CycleManageDialog.spec.ts`, `resources/js/pages/Receptions/Show.vue`, `resources/js/pages/Receptions/Show.spec.ts`, `resources/js/components/reception/AddAllocationForm.vue`, `resources/js/components/reception/AllocationRow.vue`, `resources/js/components/reception/ReceivedTotalForm.vue`.
+- **Dependencies.** None open: the dialogs and pages of T52 to T56 and the T60 record are integrated in `dev`.
+- **Done when.**
+  - Given a name without break points at 375 px and 200% text, when each of Cancel draft, Remove line, Deactivate household and Unlink opens, then its title and description stay inside the dialog, measured by a layout check on the open dialog in the basket and household manifests.
+  - The reception manifest asserts 4.5:1 text contrast on the page's enabled buttons, including «Validate reception» and «Mark as distributed», in light and dark.
+  - The cycle manifest opens the confirmation steps of «Cancel cycle» and «Close now» and asserts, on their text and their Back and confirm buttons, 4.5:1 contrast, 44 px height and width, and no overflow, in light and dark.
+  - A measurement that fails is corrected here when the fix is styling on a reserved path; anything else is reported before widening.
+  - The leak controls (`detail-pattern-landing-shared`) and the other manifests of the changed components pass; the shared CSS change report is recorded if `app.css` changes; focused Vitest green.
+- **First checkpoint.** The unbroken-name case of the Unlink dialog fails on the layout check before the fix and passes after it.
+- **Size.** Small, ~100–250 authored lines, mostly manifest cases (*estimate uncertain*: it grows if the new measurements find defects).
+- **Limits.** The other rows of the T60 "Not measured" table stay open. No copy, route, payload, PHP or authorization change. Approves nothing on the user's behalf. Demo seeder: no change, no data a user sees is altered.
+- **Acceptance record.** One result per done-when row with the commit measured. Remainder: the other T60 gaps and the visual approval, both the user's decision.
+
 ### Coverage of slice 8 (every requirement and scenario has an owner)
 
 | Item | Owning task(s); partial allocations say what each completes | Evidence and verdict (T60) |
@@ -1525,7 +1544,7 @@ PHP guards for C5: `tests/Feature/Dashboard/DashboardTest.php` (*path to confirm
 | R35 primary by state | T52 reception, T53 basket, T54 cycle, T55 household (complete) | Page specs, state cases. Met |
 | R36 rows and row menu | T52 reception (no menu), T53 menu component and basket rows, T56 household rows (complete) | `RowActionsMenu.spec.ts`, keyboard spec, row-menu cases. Met for what was measured |
 | R37 section cards, danger zone | T52, T53 (adds danger zone), T54, T55 (complete; household danger zone) | `SectionCard`/`DangerZone` specs, count assertions. Met for what was measured |
-| R38 invariants, evidence, approval | Containment in T52, T53, T55, T58; measurement in every page task; approval request T60 (never recorded as given) | 14 manifests, 696 cases, 0 failed. Met for what was measured; approval pending; known overflow and gaps in the Q&A |
+| R38 invariants, evidence, approval | Containment in T52, T53, T55, T58; measurement in every page task; approval request T60 (never recorded as given); corrections T61 | 14 manifests, 696 cases, 0 failed. Met for what was measured; approval pending; known overflow and gaps in the Q&A |
 | R39 tests, demo data | Tests in T52–T58; demo data T59; closure T60 | Vitest 621, Pest 117 (incl. `DemoSeederTest`). Met |
 | S31 read at a glance | T55 (supported by T59 data) | Household spec, `default` case. Met |
 | S32 destructive asks first | T53 cancel draft and remove line, T55 deactivate, T56 unlink and last member (complete) | Confirm and cancel specs, dialog cases. Met; known defect open |
