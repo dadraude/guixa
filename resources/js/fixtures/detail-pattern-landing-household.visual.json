@@ -3677,6 +3677,139 @@
                             "text": 200
                         }
                     ]
+                },
+                {
+                    "id": "unlink-dialog-unbroken-name",
+                    "query": {
+                        "state": "unbroken-name"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": ".detail-members li:nth-child(1) [data-test=row-actions]"
+                            },
+                            {
+                                "press": "Enter"
+                            },
+                            {
+                                "press": "ArrowDown"
+                            },
+                            {
+                                "press": "ArrowDown"
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": ".landing[role=dialog]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[role=dialog] [data-slot=dialog-title]",
+                                        "count": 1,
+                                        "text": "Vols desvincular Cooperativaagrícoladelavalldeleshortesidelganxettradicional?"
+                                    },
+                                    {
+                                        "selector": "[role=dialog]",
+                                        "count": 1,
+                                        "styles": {
+                                            "overflow-y": "auto"
+                                        }
+                                    },
+                                    {
+                                        "selector": "[role=dialog] [data-slot=dialog-footer]",
+                                        "count": 1,
+                                        "styles": {
+                                            "position": "sticky"
+                                        }
+                                    }
+                                ],
+                                "layout": {
+                                    "root": "body",
+                                    "panels": "[role=dialog] [data-slot=dialog-header],[role=dialog] [data-slot=dialog-footer]",
+                                    "content": "[role=dialog] h2,[role=dialog] p,[role=dialog] button:not([data-slot=dialog-close])"
+                                }
+                            }
+                        ],
+                        "noFocusReason": "The keys run opens the dialog with real keys."
+                    }
+                },
+                {
+                    "id": "deactivate-dialog-unbroken-name",
+                    "query": {
+                        "state": "unbroken-name"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=deactivate-household]"
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": ".landing[role=dialog]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[role=dialog] [data-slot=dialog-title]",
+                                        "count": 1,
+                                        "text": "Vols desactivar la llar Cooperativaagrícoladelavalldeleshortesidelganxettradicional?"
+                                    },
+                                    {
+                                        "selector": "[role=dialog]",
+                                        "count": 1,
+                                        "styles": {
+                                            "overflow-y": "auto"
+                                        }
+                                    },
+                                    {
+                                        "selector": "[role=dialog] [data-slot=dialog-footer]",
+                                        "count": 1,
+                                        "styles": {
+                                            "position": "sticky"
+                                        }
+                                    }
+                                ],
+                                "layout": {
+                                    "root": "body",
+                                    "panels": "[role=dialog] [data-slot=dialog-header],[role=dialog] [data-slot=dialog-footer]",
+                                    "content": "[role=dialog] h2,[role=dialog] p,[role=dialog] button:not([data-slot=dialog-close])"
+                                }
+                            }
+                        ],
+                        "noFocusReason": "The keys run opens the dialog with real keys."
+                    }
                 }
             ]
         }

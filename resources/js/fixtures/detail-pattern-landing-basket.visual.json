@@ -1960,6 +1960,136 @@
                         ],
                         "noFocusReason": "The keys run opens the menu and closes it with Escape."
                     }
+                },
+                {
+                    "id": "cancel-draft-dialog-unbroken-name",
+                    "query": {
+                        "state": "unbroken-name"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=cancel-draft]"
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": ".landing[role=dialog]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[role=dialog] [data-slot=dialog-title]",
+                                        "count": 1,
+                                        "text": "Vols cancel·lar l’esborrany de la cistella de Cooperativaagrícoladelavalldeleshortesidelganxettradicional?"
+                                    },
+                                    {
+                                        "selector": "[role=dialog]",
+                                        "count": 1,
+                                        "styles": {
+                                            "overflow-y": "auto"
+                                        }
+                                    },
+                                    {
+                                        "selector": "[role=dialog] [data-slot=dialog-footer]",
+                                        "count": 1,
+                                        "styles": {
+                                            "position": "sticky"
+                                        }
+                                    }
+                                ],
+                                "layout": {
+                                    "root": "body",
+                                    "panels": "[role=dialog] [data-slot=dialog-header],[role=dialog] [data-slot=dialog-footer]",
+                                    "content": "[role=dialog] h2,[role=dialog] p,[role=dialog] button:not([data-slot=dialog-close])"
+                                }
+                            }
+                        ],
+                        "noFocusReason": "The keys run opens the dialog with real keys."
+                    }
+                },
+                {
+                    "id": "remove-line-dialog-unbroken-name",
+                    "query": {
+                        "state": "unbroken-name"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".reference-style.landing",
+                                "count": 1
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=row-actions]"
+                            },
+                            {
+                                "press": "Enter"
+                            },
+                            {
+                                "press": "ArrowDown"
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": ".landing[role=dialog]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[role=dialog] [data-slot=dialog-title]",
+                                        "count": 1,
+                                        "text": "Vols eliminar Cooperativaagrícoladelavalldeleshortesidelganxettradicional?"
+                                    },
+                                    {
+                                        "selector": "[role=dialog]",
+                                        "count": 1,
+                                        "styles": {
+                                            "overflow-y": "auto"
+                                        }
+                                    },
+                                    {
+                                        "selector": "[role=dialog] [data-slot=dialog-footer]",
+                                        "count": 1,
+                                        "styles": {
+                                            "position": "sticky"
+                                        }
+                                    }
+                                ],
+                                "layout": {
+                                    "root": "body",
+                                    "panels": "[role=dialog] [data-slot=dialog-header],[role=dialog] [data-slot=dialog-footer]",
+                                    "content": "[role=dialog] h2,[role=dialog] p,[role=dialog] button:not([data-slot=dialog-close])"
+                                }
+                            }
+                        ],
+                        "noFocusReason": "The keys run opens the dialog with real keys."
+                    }
                 }
             ]
         }

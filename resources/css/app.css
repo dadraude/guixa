@@ -3248,3 +3248,45 @@ html:has(.coop-manager-shell)
     flex-wrap: wrap;
     gap: 0.5rem;
 }
+
+/* 005 T61 confirmation dialogs: a name with no break point wraps instead of widening the dialog (R7). */
+.landing.detail-confirm-dialog
+    :is([data-slot='dialog-title'], [data-slot='dialog-description']) {
+    overflow-wrap: anywhere;
+}
+
+/* A long name or action label can make the dialog taller than the screen, and the page behind does not scroll. */
+.landing.detail-confirm-dialog {
+    /* The dialog's own colour, so the stuck footer can paint it. */
+    --detail-dialog-surface: var(--background);
+
+    /* Not grid: a grid item can only stick inside its own row. */
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+}
+
+.dark .landing.detail-confirm-dialog {
+    --detail-dialog-surface: var(--popover);
+}
+
+/*
+ * The actions stay in sight while the text scrolls, so the focus the dialog gives without scrolling is never off screen.
+ * Its box reaches over the dialog's 1.5rem padding and the focus rings' room without moving anything, so no text shows
+ * there. Not a box-shadow: the focus contrast check reads any shadow near a ring as covering it.
+ */
+.landing.detail-confirm-dialog [data-slot='dialog-footer'] {
+    position: sticky;
+    bottom: -1.5rem;
+    z-index: 1;
+    margin-block: -0.25rem -1.5rem;
+    padding-block: 0.25rem 1.5rem;
+    background: var(--detail-dialog-surface);
+}
+
+/* The Button primitive never wraps and has a fixed height, so a long action label widens the dialog at 200% text. */
+.landing.detail-confirm-dialog [data-slot='dialog-footer'] button {
+    height: auto;
+    white-space: normal;
+}

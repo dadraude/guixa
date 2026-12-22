@@ -77,7 +77,8 @@
                             {
                                 "selector": "#main-content [data-test=distribution] button",
                                 "count": 1,
-                                "text": "Valida la recepció"
+                                "text": "Valida la recepció",
+                                "contrast": 4.5
                             },
                             {
                                 "selector": "#main-content [data-test=more-actions]",
@@ -92,6 +93,11 @@
                             {
                                 "selector": "#main-content .detail-section",
                                 "count": 3
+                            },
+                            {
+                                "selector": "#main-content button:not([disabled])",
+                                "filter": "visible",
+                                "contrast": 4.5
                             }
                         ],
                         "focus": [
@@ -213,6 +219,11 @@
                                 "selector": "#main-content .pilot-layout-page",
                                 "count": 1,
                                 "gapRem": 1.5
+                            },
+                            {
+                                "selector": "#main-content button:not([disabled])",
+                                "filter": "visible",
+                                "contrast": 4.5
                             }
                         ],
                         "focus": [
@@ -289,7 +300,9 @@
                                 "count": 1,
                                 "attributes": {
                                     "aria-describedby": null
-                                }
+                                },
+                                "text": "Marca com a repartit",
+                                "contrast": 4.5
                             },
                             {
                                 "selector": "#main-content #distribute-hint",
@@ -298,6 +311,11 @@
                             {
                                 "selector": "#main-content .detail-figure-attention",
                                 "count": 0
+                            },
+                            {
+                                "selector": "#main-content button:not([disabled])",
+                                "filter": "visible",
+                                "contrast": 4.5
                             }
                         ],
                         "focus": [
@@ -385,6 +403,11 @@
                             {
                                 "selector": "#main-content [data-test=validate-form],#main-content [data-test=distribute-form],#main-content [data-test^=received-form]",
                                 "count": 0
+                            },
+                            {
+                                "selector": "#main-content button:not([disabled])",
+                                "filter": "visible",
+                                "contrast": 4.5
                             }
                         ],
                         "focus": ["#main-content [data-test=more-actions]"]
@@ -447,6 +470,11 @@
                             {
                                 "selector": "#main-content .detail-section",
                                 "count": 1
+                            },
+                            {
+                                "selector": "#main-content button:not([disabled])",
+                                "filter": "visible",
+                                "contrast": 4.5
                             }
                         ],
                         "focus": ["#main-content .detail-header a"]
@@ -472,7 +500,13 @@
                     "ready": "body[data-visual-ready]",
                     "settled": [".reference-style"],
                     "checks": {
-                        "assertions": [],
+                        "assertions": [
+                            {
+                                "selector": "#main-content button:not([disabled])",
+                                "filter": "visible",
+                                "contrast": 4.5
+                            }
+                        ],
                         "focus": [],
                         "keys": [
                             {
@@ -607,6 +641,11 @@
                             {
                                 "selector": "#main-content [data-test=\"save-received-tomato\"]",
                                 "count": 1
+                            },
+                            {
+                                "selector": "#main-content button:not([disabled])",
+                                "filter": "visible",
+                                "contrast": 4.5
                             }
                         ],
                         "focus": [
