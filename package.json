@@ -54,5 +54,5 @@
         "lightningcss-linux-x64-gnu": "^1.29.1",
         "lightningcss-win32-x64-msvc": "^1.29.1"
     },
-    "packageManager": "pnpm@12.8.1"
+    "packageManager": "pnpm@12.10.0"
 }
