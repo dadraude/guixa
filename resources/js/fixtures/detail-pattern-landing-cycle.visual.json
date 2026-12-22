@@ -1003,6 +1003,156 @@
                             "text": 100
                         }
                     ]
+                },
+                {
+                    "id": "confirm-cancel-cycle",
+                    "query": {
+                        "state": "open"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [],
+                        "focus": [],
+                        "noFocusReason": "The keys run walks to the confirmation step.",
+                        "keys": [
+                            {
+                                "tabTo": "#main-content [data-test=manage-cycle]"
+                            },
+                            {
+                                "press": "Enter"
+                            },
+                            {
+                                "tabTo": "dialog.manager-dialog[open] summary"
+                            },
+                            {
+                                "press": "Enter"
+                            },
+                            {
+                                "tabTo": "dialog.manager-dialog[open] [data-test=cancel-cycle-1]"
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "dialog.manager-dialog[open] details .border-destructive > p",
+                                        "count": 1,
+                                        "text": "Es cancel·laran totes les comandes del cicle. Aquesta acció no es pot desfer.",
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "dialog.manager-dialog[open] details button",
+                                        "count": 2,
+                                        "minWidth": 44,
+                                        "minHeight": 44,
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "dialog.manager-dialog[open] details button[type=button]",
+                                        "count": 1,
+                                        "text": "Torna"
+                                    },
+                                    {
+                                        "selector": "dialog.manager-dialog[open] details button[data-test=confirm-cancel-cycle-1]",
+                                        "count": 1,
+                                        "text": "Confirma la cancel·lació"
+                                    }
+                                ],
+                                "layout": {
+                                    "root": "dialog.manager-dialog[open]",
+                                    "panels": "dialog.manager-dialog[open]",
+                                    "content": "h2,p,summary,button"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "confirm-close-now",
+                    "query": {
+                        "state": "open"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": [".reference-style"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [],
+                        "focus": [],
+                        "noFocusReason": "The keys run walks to the confirmation step.",
+                        "keys": [
+                            {
+                                "tabTo": "#main-content [data-test=manage-baker]"
+                            },
+                            {
+                                "press": "Enter"
+                            },
+                            {
+                                "tabTo": "dialog.manager-dialog[open] summary"
+                            },
+                            {
+                                "press": "Enter"
+                            },
+                            {
+                                "tabTo": "dialog.manager-dialog[open] details button"
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "dialog.manager-dialog[open] details .border-destructive > p",
+                                        "count": 1,
+                                        "text": "Es tancaran les comandes d’aquest productor ara.",
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "dialog.manager-dialog[open] details button",
+                                        "count": 2,
+                                        "minWidth": 44,
+                                        "minHeight": 44,
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "dialog.manager-dialog[open] details button[type=button]",
+                                        "count": 1,
+                                        "text": "Torna"
+                                    },
+                                    {
+                                        "selector": "dialog.manager-dialog[open] details button[data-test=confirm-close]",
+                                        "count": 1,
+                                        "text": "Confirma el tancament"
+                                    }
+                                ],
+                                "layout": {
+                                    "root": "dialog.manager-dialog[open]",
+                                    "panels": "dialog.manager-dialog[open]",
+                                    "content": "h2,p,summary,button"
+                                }
+                            }
+                        ]
+                    }
                 }
             ]
         }

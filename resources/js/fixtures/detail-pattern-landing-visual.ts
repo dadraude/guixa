@@ -134,6 +134,9 @@ const scenario = scenarios[state] ?? scenarios.unvalidated;
 // weekly-late, long-name, negative. `can` comes from the same derivation the server uses (withServerFlags).
 const longHousehold =
     'Cooperativa agrícola de la Vall de les Hortes i del Ganxet tradicional de la plana';
+// A name with no break point at all, so only `overflow-wrap` can keep it inside its box.
+const unbrokenName =
+    'Cooperativaagrícoladelavalldeleshortesidelganxettradicional';
 const oil = (quantity = '2.000') => ({
     stockProductId: 'stock-1',
     name: 'Oli de gira-sol',
@@ -247,6 +250,12 @@ const basketRows: Record<string, () => App.Http.BasketRow> = {
             householdName: longHousehold,
             stockLines: [{ ...oil(), name: longHousehold }],
         }),
+    'unbroken-name': () =>
+        financeBasketRow({
+            ...basketBase,
+            householdName: unbrokenName,
+            stockLines: [{ ...oil(), name: unbrokenName }],
+        }),
     negative: () => financeBasketRow({ ...basketBase, balanceCents: 500 }),
     'large-amount': () =>
         financeBasketRow({
@@ -309,7 +318,8 @@ const expiredMember = member('marta', 'Marta Puig', {
 });
 const householdProps = () => {
     const long = state === 'long-name';
-    const name = long ? longHousehold : 'Can Puig';
+    const unbroken = state === 'unbroken-name';
+    const name = long ? longHousehold : unbroken ? unbrokenName : 'Can Puig';
     const members: Record<string, ReturnType<typeof member>[]> = {
         default: [anna, expiredMember],
         'deactivate-refused': [anna, expiredMember],
@@ -321,6 +331,7 @@ const householdProps = () => {
         inactive: [],
         'one-member': [anna],
         zero: [anna],
+        'unbroken-name': [member('anna', unbrokenName), expiredMember],
         'long-name': [
             member('anna', longHousehold),
             // No break point: only `overflow-wrap` keeps it inside its row and dialog.

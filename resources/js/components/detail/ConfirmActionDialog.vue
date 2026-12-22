@@ -55,6 +55,7 @@ const requestOpen = (value: boolean) => {
 <template>
     <Dialog :open="open" @update:open="requestOpen">
         <DialogContent
+            class="detail-confirm-dialog"
             data-test="confirm-dialog"
             @close-auto-focus="returnFocus"
         >
