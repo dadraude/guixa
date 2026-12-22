@@ -8,7 +8,7 @@ import { installTranslations } from '@/lib/i18n';
 import { financeBasketRow } from '@/fixtures/financeBasketRow';
 
 /*
- * Deterministic review fixture for the slice 8 detail pages (spec 005): reception, basket, household and cycle in the landing identity.
+ * Deterministic review fixture for the slice 8 detail pages (spec 005): reception, basket, household, cycle and wallet statement in the landing identity.
  * Only the HTTP client is mocked: the real Inertia router, layouts, pages and portals run. The `can` flags follow
  * GetReception (validate before validation, distribute after it, reopen once distributed), unlike the C1 fixture.
  * It proves presentation, never persistence or authorization.
@@ -469,7 +469,59 @@ const cycleProps = (current = state) => {
         },
     };
 };
+// Wallet statement (T58). Only a Manager gets `householdReturnHref`; Finance reads the forms without it and a member
+// (no staff role) reads their own wallet with no household and no forms, as HouseholdWalletController sends them.
+const statementMovement = (
+    id: string,
+    type: string,
+    amount: string,
+    over: Record<string, unknown> = {},
+) => ({
+    id,
+    type,
+    amount,
+    occurredAt: '2026-11-12 10:00',
+    note: null,
+    cycleId: null,
+    basketId: null,
+    sourceMovementId: null,
+    authorName: 'Maria Soler',
+    ...over,
+});
+const statementProps = () => {
+    const staff = roles.includes('manager') || roles.includes('finance');
+
+    return {
+        wallet: {
+            balance: '13.05',
+            movements: [
+                statementMovement('charge-1', 'charge', '-6.95', {
+                    basketId: 'basket-1',
+                    note: 'Cistella setmanal',
+                }),
+                statementMovement('top-up-1', 'top_up', '20.00', {
+                    note: 'Ingrés',
+                }),
+            ],
+        },
+        household: staff ? { id: 'household-1', name: 'Can Puig' } : null,
+        ...(staff
+            ? {
+                  canManageReceipts: true,
+                  householdReturnHref: roles.includes('manager')
+                      ? '/manage/households/household-1'
+                      : undefined,
+                  receiptAction:
+                      '/finance/households/household-1/wallet/top-ups',
+                  correctionAction:
+                      '/finance/households/household-1/wallet/corrections',
+                  correctionId: 'correction-1',
+              }
+            : {}),
+    };
+};
 const pageUrls: Record<string, string> = {
+    'Wallet/Statement': '/finance/households/household-1/wallet',
     'Finance/Baskets/Show': '/finance/baskets/basket-1',
     'Manage/Households/Show': '/manage/households/household-1',
     'Manage/Cycles/Show': '/manage/cycles/cycle-1',
@@ -478,6 +530,7 @@ const pageProps = (): Record<string, unknown> => {
     if (pageName === 'Finance/Baskets/Show') return basketProps();
     if (pageName === 'Manage/Households/Show') return householdProps();
     if (pageName === 'Manage/Cycles/Show') return cycleProps();
+    if (pageName === 'Wallet/Statement') return statementProps();
 
     return {
         reception: {

@@ -2,8 +2,11 @@
 import { formatEventDateTime, formatMoney } from '@/lib/locale';
 import { Form, Head, Link } from '@inertiajs/vue3';
 import BasketController from '@/actions/App/Http/Controllers/Finance/BasketController';
+import HouseholdWalletController from '@/actions/App/Http/Controllers/Finance/HouseholdWalletController';
 import MemberBasketController from '@/actions/App/Http/Controllers/Member/BasketController';
 import Heading from '@/components/Heading.vue';
+import PageTabs from '@/components/detail/PageTabs.vue';
+import type { PageTab } from '@/components/detail/PageTabs.vue';
 import FormSelect from '@/components/FormSelect.vue';
 import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
@@ -22,6 +25,25 @@ const props = defineProps<{
     correctionId?: string;
     status?: string | null;
 }>();
+
+// Only an account that holds Manager gets a return href, so only it may switch to the household page (R34).
+const tabs = computed<PageTab[]>(() => {
+    if (!props.household || !props.householdReturnHref) return [];
+
+    return [
+        {
+            key: 'household',
+            label: trans('Household'),
+            href: props.householdReturnHref,
+        },
+        {
+            key: 'wallet',
+            label: trans('Wallet'),
+            href: HouseholdWalletController.show.url(props.household.id),
+            current: true,
+        },
+    ];
+});
 
 const receipts = computed(() =>
     props.wallet.movements.filter((movement) => movement.type === 'top_up'),
@@ -50,7 +72,10 @@ const typeLabels: Record<string, string> = {
 <template>
     <Head :title="trans('Wallet')" />
 
-    <div class="pilot-layout-page pilot-t44-page">
+    <div
+        class="pilot-layout-page pilot-t44-page"
+        :class="{ 'detail-page': tabs.length > 0 }"
+    >
         <Heading
             :title="
                 household
@@ -63,6 +88,18 @@ const typeLabels: Record<string, string> = {
                 })
             "
         />
+
+        <PageTabs
+            v-if="tabs.length > 0"
+            :label="trans('Household sections')"
+            :tabs="tabs"
+        >
+            <template #link="{ tab, attributes }">
+                <Link :href="tab.href" v-bind="attributes">{{
+                    tab.label
+                }}</Link>
+            </template>
+        </PageTabs>
 
         <p v-if="status" role="status" class="pilot-layout-notice">
             {{ status }}
@@ -342,14 +379,6 @@ const typeLabels: Record<string, string> = {
                 </table>
             </div>
         </section>
-
-        <Link
-            v-if="household && householdReturnHref"
-            :href="householdReturnHref"
-            class="pilot-back-link text-sm underline-offset-4 hover:underline"
-        >
-            {{ trans('Back to :household', { household: household.name }) }}
-        </Link>
     </div>
 </template>
 

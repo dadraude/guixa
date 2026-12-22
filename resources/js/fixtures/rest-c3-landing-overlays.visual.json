@@ -2693,7 +2693,7 @@
             "path": "/resources/js/fixtures/rest-c3-landing.html",
             "query": {
                 "page": "Wallet/Statement",
-                "role": "member,manager,finance"
+                "role": "member,finance"
             },
             "root": ".reference-style",
             "panels": "#main-content",
