@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { Form, Head, Link } from '@inertiajs/vue3';
-import { ArrowLeft } from '@lucide/vue';
+import { Form, Head } from '@inertiajs/vue3';
 import { trans } from 'laravel-vue-i18n';
 import BasketController from '@/actions/App/Http/Controllers/Finance/BasketController';
 import FormSelect from '@/components/FormSelect.vue';
 import Heading from '@/components/Heading.vue';
+import TextLink from '@/components/TextLink.vue';
 import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
 
@@ -19,14 +19,14 @@ defineProps<{ households: App.Http.BasketHouseholdRow[] }>();
                 :title="trans('Create basket')"
                 :description="trans('Select the household taking stock today.')"
             />
-            <Link
+            <TextLink
+                variant="back"
                 :href="BasketController.index.url()"
-                class="pilot-back-link scroll-mt-32 text-sm"
+                class="scroll-mt-32"
                 data-visual-page-focus-first
             >
-                <ArrowLeft class="size-4 shrink-0" aria-hidden="true" />
                 {{ trans('All baskets') }}
-            </Link>
+            </TextLink>
         </div>
         <p
             v-if="households.length === 0"

@@ -22,6 +22,7 @@
             "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content label,#main-content input,#main-content form div",
             "fonts": ["16px Nunito Variable"],
             "focus": [
+                "#main-content .pilot-back-link[href$=\"/products\"]",
                 "#main-content input[name=\"name\"]",
                 "#main-content input[name=\"unit\"]",
                 "#main-content input[name=\"price\"]",
@@ -830,7 +831,7 @@
                                 "count": 0
                             },
                             {
-                                "selector": "#main-content .border-t .space-y-4 > p.text-muted-foreground",
+                                "selector": "#main-content .pilot-layout-panel > .space-y-4 > p.text-muted-foreground",
                                 "count": 1,
                                 "text": "Aquest producte ja s’ha utilitzat. El pots desactivar, però no en pots canviar la classificació ni eliminar-lo.",
                                 "contrast": 4.5

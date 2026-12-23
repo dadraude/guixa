@@ -3,9 +3,9 @@ import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import { computed, onBeforeUnmount, reactive, ref, watch } from 'vue';
 import MemberBasketController from '@/actions/App/Http/Controllers/Member/BasketController';
 import OrderController from '@/actions/App/Http/Controllers/OrderController';
-import { ArrowLeft } from '@lucide/vue';
 import { trans } from 'laravel-vue-i18n';
 import Heading from '@/components/Heading.vue';
+import TextLink from '@/components/TextLink.vue';
 import OrderProductRow from '@/components/orders/OrderProductRow.vue';
 import { euros } from '@/components/pickup/euros';
 import { formatPickupDate } from '@/lib/locale';
@@ -100,13 +100,9 @@ function remove(productId: string) {
                     })
                 "
             />
-            <Link
-                :href="OrderController.index.url()"
-                class="pilot-back-link text-sm"
-            >
-                <ArrowLeft class="size-4 shrink-0" aria-hidden="true" />
+            <TextLink variant="back" :href="OrderController.index.url()">
                 {{ trans('Back to orders') }}
-            </Link>
+            </TextLink>
         </div>
         <InputError :message="domainError" role="alert" class="pilot-error" />
         <p

@@ -44,6 +44,9 @@ describe('Producer availability in the Catàleg area', () => {
     it('offers a toggle per product that flips its current availability (S13)', async () => {
         const html = await render({ producer, cycles: [cycle(true)] });
         expect(html).toContain('data-test="toggle-p-1"');
+        expect(html).toContain(
+            'href="/catalogue/producers/producer-1/products"',
+        );
         expect(html).toContain('Marca com a no disponible');
         expect(html).toContain('Marca com a disponible');
         expect(html).toMatch(/name="available" value="0"/);

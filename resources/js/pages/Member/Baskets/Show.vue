@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
-import { ArrowLeft } from '@lucide/vue';
 import { trans } from 'laravel-vue-i18n';
 import { computed, ref } from 'vue';
 import BasketCollectionController from '@/actions/App/Http/Controllers/Member/BasketCollectionController';
 import BasketController from '@/actions/App/Http/Controllers/Member/BasketController';
 import WalletController from '@/actions/App/Http/Controllers/WalletController';
 import Heading from '@/components/Heading.vue';
+import TextLink from '@/components/TextLink.vue';
 import KeyFigures from '@/components/detail/KeyFigures.vue';
 import SectionCard from '@/components/detail/SectionCard.vue';
 import AmountAdjustments from '@/components/baskets/AmountAdjustments.vue';
@@ -107,14 +107,13 @@ const statusLabels: Record<string, string> = {
                     :data-test="`basket-status-${basket.status}`"
                     >{{ statusLabels[basket.status] ?? basket.status }}</Badge
                 >
-                <Link
+                <TextLink
+                    variant="back"
                     :href="BasketController.index.url()"
-                    class="pilot-back-link text-sm"
                     data-visual-page-focus-first
                 >
-                    <ArrowLeft class="size-4 shrink-0" aria-hidden="true" />
                     {{ trans('All baskets') }}
-                </Link>
+                </TextLink>
             </div>
         </div>
         <div class="pilot-layout-panel">

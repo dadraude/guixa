@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { trans } from 'laravel-vue-i18n';
-import { Form, Head, Link, router } from '@inertiajs/vue3';
+import { Form, Head, router } from '@inertiajs/vue3';
 import { shallowRef } from 'vue';
 import ProductClassificationController from '@/actions/App/Http/Controllers/Catalogue/ProductClassificationController';
 import ProducerProductController from '@/actions/App/Http/Controllers/Catalogue/ProducerProductController';
@@ -9,6 +9,7 @@ import InputError from '@/components/InputError.vue';
 import ProducerController from '@/actions/App/Http/Controllers/Catalogue/ProducerController';
 import StockProductController from '@/actions/App/Http/Controllers/Catalogue/StockProductController';
 import Heading from '@/components/Heading.vue';
+import TextLink from '@/components/TextLink.vue';
 import StockProductFields from '@/components/StockProductFields.vue';
 import { Button } from '@/components/ui/button';
 
@@ -74,7 +75,15 @@ function deleteUnused(product: App.Http.StockProductRow) {
     <Head :title="trans('Edit stock product')" />
 
     <div class="pilot-page pilot-layout-page pilot-manager-page">
-        <Heading :title="trans('Edit :name', { name: product.name })" />
+        <div class="pilot-page-header">
+            <Heading :title="trans('Edit :name', { name: product.name })" />
+            <TextLink
+                variant="back"
+                :href="ProducerProductController.index.url(product.producerId)"
+            >
+                {{ trans('All products from this producer') }}
+            </TextLink>
+        </div>
 
         <Form
             v-bind="
@@ -112,16 +121,6 @@ function deleteUnused(product: App.Http.StockProductRow) {
                 @classify="classify(product, $event)"
                 @delete="deleteUnused(product)"
             />
-            <Button
-                as-child
-                variant="outline"
-                class="h-auto min-h-11 max-w-full min-w-0 self-start py-2 text-center break-words whitespace-normal"
-            >
-                <Link
-                    :href="ProducerProductController.index(product.producerId)"
-                    >{{ trans('All products from this producer') }}</Link
-                >
-            </Button>
         </div>
     </div>
 </template>

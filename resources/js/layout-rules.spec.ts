@@ -80,6 +80,7 @@ export const checkedFiles = [
     'layouts/AuthLayout.vue',
     'layouts/auth/AuthSimpleLayout.vue',
     'components/Heading.vue',
+    'components/TextLink.vue',
     'components/DeleteUser.vue',
     'components/ManageTwoFactor.vue',
     'components/TwoFactorRecoveryCodes.vue',
