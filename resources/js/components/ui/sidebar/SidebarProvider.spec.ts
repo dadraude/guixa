@@ -46,13 +46,10 @@ describe('sidebar SSR hydration', () => {
             root.innerHTML = html;
             document.body.append(root);
             const warnings = vi.spyOn(console, 'warn').mockImplementation(() => {});
+            const viewport = Object.assign(new EventTarget(), { matches: true });
             Object.defineProperty(window, 'matchMedia', {
                 configurable: true,
-                value: vi.fn(() => ({
-                    matches: true,
-                    addEventListener: vi.fn(),
-                    removeEventListener: vi.fn(),
-                })),
+                value: vi.fn(() => viewport),
             });
 
             client = app(open);
@@ -61,9 +58,21 @@ describe('sidebar SSR hydration', () => {
             expect(warnings.mock.calls).toEqual([]);
             expect(root.querySelector('[data-sidebar="trigger"] svg')?.classList.contains('lucide-panel-left-open')).toBe(true);
             expect(root.querySelector('[data-slot="sidebar"][data-state]')).toBeNull();
-            root.querySelector<HTMLButtonElement>('[data-sidebar="trigger"]')?.click();
+            const trigger = root.querySelector<HTMLButtonElement>('[data-sidebar="trigger"]')!;
+            expect(trigger.getAttribute('aria-expanded')).toBe('false');
+            trigger.click();
             await nextTick();
-            expect(document.body.querySelector('[data-sidebar="sidebar"][data-mobile="true"]')).not.toBeNull();
+            const sheet = '[data-sidebar="sidebar"][data-mobile="true"]';
+            expect(document.body.querySelector(sheet)).not.toBeNull();
+            expect(trigger.getAttribute('aria-expanded')).toBe('true');
+
+            viewport.dispatchEvent(Object.assign(new Event('change'), { matches: false }));
+            await nextTick();
+            expect(trigger.getAttribute('aria-expanded')).toBe(String(open));
+            viewport.dispatchEvent(Object.assign(new Event('change'), { matches: true }));
+            await nextTick();
+            expect(document.body.querySelector(sheet)).toBeNull();
+            expect(trigger.getAttribute('aria-expanded')).toBe('false');
         } finally {
             client?.unmount();
             Object.defineProperty(window, 'matchMedia', {

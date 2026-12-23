@@ -1452,7 +1452,36 @@ html[data-font-fallback='true'] .pilot-theme {
 }
 
 [data-sidebar='sidebar'][data-mobile='true'] {
+    container: mobile-sidebar / inline-size;
     max-width: calc(100vw - 2rem);
+}
+
+.landing[data-sidebar='sidebar'][data-mobile='true'] > button {
+    right: 0.5rem;
+    border-radius: 9999px;
+    background: color-mix(in srgb, currentColor 12%, transparent);
+    color: var(--sidebar-foreground);
+}
+
+/* Leave the sheet's close control its own target beside the home link. */
+.landing[data-mobile='true'] .reference-sidebar-brand {
+    margin-inline-end: 3.75rem;
+    padding-inline-end: 0;
+}
+
+.landing nav [data-sidebar='menu-button'] > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+@container mobile-sidebar (width < 13rem) {
+    .reference-sidebar-brand > span:last-child {
+        display: none;
+    }
+
+    [data-sidebar='menu-button'] {
+        gap: 0.25rem;
+    }
 }
 
 .material-app-shell [data-sidebar='menu-button'][data-active='true'] {
@@ -1647,7 +1676,7 @@ html[data-font-fallback='true'] .pilot-theme {
 .coop-manager-shell
     .pilot-manager-page
     > :is(form, section, ul)
-    :is(form, section, ul) {
+    :is(form, section, ul):not(.pilot-layout-panel) {
     border: 0;
     background: transparent;
     box-shadow: none;

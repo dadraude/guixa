@@ -1857,6 +1857,13 @@
                                     {
                                         "selector": "[data-mobile=\"true\"]",
                                         "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-mobile=\"true\"] > button",
+                                        "count": 1,
+                                        "minWidth": 44,
+                                        "minHeight": 44,
+                                        "text": "Tanca"
                                     }
                                 ],
                                 "layout": {
@@ -2246,6 +2253,13 @@
                                     {
                                         "selector": "[data-mobile=\"true\"]",
                                         "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-mobile=\"true\"] > button",
+                                        "count": 1,
+                                        "minWidth": 44,
+                                        "minHeight": 44,
+                                        "text": "Tanca"
                                     }
                                 ]
                             },
