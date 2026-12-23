@@ -1863,7 +1863,7 @@
                                         "count": 1,
                                         "minWidth": 44,
                                         "minHeight": 44,
-                                        "text": "Tanca"
+                                        "attributes": { "aria-label": "Tanca" }
                                     }
                                 ],
                                 "layout": {
@@ -2259,7 +2259,7 @@
                                         "count": 1,
                                         "minWidth": 44,
                                         "minHeight": 44,
-                                        "text": "Tanca"
+                                        "attributes": { "aria-label": "Tanca" }
                                     }
                                 ]
                             },
