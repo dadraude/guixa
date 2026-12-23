@@ -225,6 +225,10 @@ jobs:
       - name: Check workflow contracts
         run: python3 .github/scripts/test_commands.py contracts
 
+      # The first start on a new runner is slow, and the helper tests start several browsers at once.
+      - name: Start Chrome once before the tests
+        run: timeout 120 /usr/bin/google-chrome --headless=new --no-first-run --disable-gpu --user-data-dir="$(mktemp -d)" --dump-dom about:blank
+
       - name: Check workflow helpers and visual harness
         env:
           CHROME_BIN: /usr/bin/google-chrome

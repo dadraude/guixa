@@ -3,7 +3,13 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-export async function openChrome(binary = process.env.CHROME_BIN) {
+// A first start on a cold machine, with several browsers at once, can pass 10 seconds.
+const STARTUP_TIMEOUT = 30000;
+
+export async function openChrome(
+    binary = process.env.CHROME_BIN,
+    { startupTimeout = STARTUP_TIMEOUT } = {},
+) {
     if (!binary)
         throw new Error(
             'Set CHROME_BIN to an installed Chrome/Chromium executable',
@@ -49,8 +55,13 @@ export async function openChrome(binary = process.env.CHROME_BIN) {
         const endpoint = await new Promise((resolve, reject) => {
             let output = '';
             const timeout = setTimeout(
-                () => reject(new Error('Chrome startup timed out')),
-                10000,
+                () =>
+                    reject(
+                        new Error(
+                            `Chrome startup timed out after ${startupTimeout} ms: ${output.trim() || 'no output'}`,
+                        ),
+                    ),
+                startupTimeout,
             );
             const finish = (fn, value) => {
                 clearTimeout(timeout);
