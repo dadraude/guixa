@@ -56,11 +56,11 @@ const pilotVariantClass = usePilotVariantClass()
       <slot />
 
       <DialogClose
+        :aria-label="trans('Close')"
         class="ring-offset-background focus:ring-ring data-[state=open]:bg-secondary absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none"
         :class="pilotTheme && 'flex min-h-11 min-w-11 items-center justify-center opacity-100'"
       >
-        <X class="size-4" />
-        <span class="sr-only">{{ trans('Close') }}</span>
+        <X class="size-4" aria-hidden="true" />
       </DialogClose>
     </DialogContent>
   </DialogPortal>

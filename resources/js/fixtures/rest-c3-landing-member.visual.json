@@ -1790,7 +1790,7 @@
                                 }
                             },
                             {
-                                "selector": "#main-content [data-test=\"basket-balance\"] > div:first-child dd",
+                                "selector": "#main-content [data-test=\"basket-balance\"] [data-test=\"figure-balance\"] dd",
                                 "count": 1,
                                 "text": "-1.234.567,89 €"
                             },
@@ -1863,7 +1863,7 @@
                                 }
                             },
                             {
-                                "selector": "#main-content [data-test=\"basket-balance\"] > div:first-child dd",
+                                "selector": "#main-content [data-test=\"basket-balance\"] [data-test=\"figure-balance\"] dd",
                                 "count": 1,
                                 "text": "-1.234.567,89 €"
                             },

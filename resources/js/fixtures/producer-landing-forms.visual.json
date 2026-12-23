@@ -21,6 +21,7 @@
             "content": "#main-content h1:not(.sr-only),#main-content label,#main-content input:not([type=\"hidden\"]),#main-content p,#main-content button,#main-content a,#main-content dialog h2",
             "fonts": ["16px Nunito Variable"],
             "focus": [
+                "#main-content .pilot-back-link[href$=\"/producer/products\"]",
                 "#main-content #name",
                 "#main-content #unit",
                 "#main-content #price",
@@ -231,6 +232,7 @@
             "content": "#main-content h1:not(.sr-only),#main-content label,#main-content input:not([type=\"hidden\"]),#main-content p,#main-content button,#main-content a,#main-content dialog h2",
             "fonts": ["16px Nunito Variable"],
             "focus": [
+                "#main-content .pilot-back-link[href$=\"/producer/products\"]",
                 "#main-content #name",
                 "#main-content #unit",
                 "#main-content #price",
@@ -435,6 +437,7 @@
             "content": "#main-content h1:not(.sr-only),#main-content label,#main-content input:not([type=\"hidden\"]),#main-content p,#main-content button,#main-content a,#main-content dialog h2",
             "fonts": ["16px Nunito Variable"],
             "focus": [
+                "#main-content .pilot-back-link[href$=\"/producer/products\"]",
                 "#main-content #name",
                 "#main-content #unit",
                 "#main-content #price",
@@ -639,6 +642,7 @@
             "content": "#main-content h1:not(.sr-only),#main-content label,#main-content input:not([type=\"hidden\"]),#main-content p,#main-content button,#main-content a,#main-content dialog h2",
             "fonts": ["16px Nunito Variable"],
             "focus": [
+                "#main-content .pilot-back-link[href$=\"/producer/products\"]",
                 "#main-content #name",
                 "#main-content #unit",
                 "#main-content #price",
@@ -862,6 +866,7 @@
             "content": "#main-content h1:not(.sr-only),#main-content label,#main-content input:not([type=\"hidden\"]),#main-content p,#main-content button,#main-content a,#main-content dialog h2",
             "fonts": ["16px Nunito Variable"],
             "focus": [
+                "#main-content .pilot-back-link[href$=\"/producer/products\"]",
                 "#main-content #name",
                 "#main-content #unit",
                 "#main-content #price",
@@ -1252,6 +1257,7 @@
             "content": "#main-content h1:not(.sr-only),#main-content label,#main-content input:not([type=\"hidden\"]),#main-content p,#main-content button,#main-content a,#main-content dialog h2",
             "fonts": ["16px Nunito Variable"],
             "focus": [
+                "#main-content .pilot-back-link[href$=\"/producer/products\"]",
                 "#main-content #name",
                 "#main-content #unit",
                 "#main-content #price",
@@ -1337,6 +1343,7 @@
             "content": "#main-content h1:not(.sr-only),#main-content label,#main-content input:not([type=\"hidden\"]),#main-content p,#main-content button,#main-content a,#main-content dialog h2",
             "fonts": ["16px Nunito Variable"],
             "focus": [
+                "#main-content .pilot-back-link[href$=\"/producer/products\"]",
                 "#main-content #name",
                 "#main-content #unit",
                 "#main-content #price",
@@ -1492,6 +1499,7 @@
             "content": "#main-content h1:not(.sr-only),#main-content label,#main-content input:not([type=\"hidden\"]),#main-content p,#main-content button,#main-content a,#main-content dialog h2",
             "fonts": ["16px Nunito Variable"],
             "focus": [
+                "#main-content .pilot-back-link[href$=\"/producer/products\"]",
                 "#main-content #name",
                 "#main-content #unit",
                 "#main-content #price",

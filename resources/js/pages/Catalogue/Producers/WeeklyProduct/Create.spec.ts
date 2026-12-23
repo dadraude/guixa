@@ -44,6 +44,9 @@ describe('Weekly product creation in the Catàleg area', () => {
         const html = await render();
         expect(html).toContain('Producte nou');
         expect(html).toContain('Producte setmanal de La Figuera');
+        expect(html).toContain(
+            'href="/catalogue/producers/producer-1/products"',
+        );
     });
 
     it('offers an enabled create submit with a persistent label per field', async () => {

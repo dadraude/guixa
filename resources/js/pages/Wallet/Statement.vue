@@ -15,6 +15,10 @@ import { Label } from '@/components/ui/label';
 import { trans } from 'laravel-vue-i18n';
 import { computed } from 'vue';
 
+defineOptions({
+    layout: { breadcrumbs: [{ title: 'Wallet', href: '#' }] },
+});
+
 const props = defineProps<{
     wallet: App.Http.WalletStatementRow;
     household: App.Http.WalletHouseholdRow | null;
@@ -183,6 +187,7 @@ const typeLabels: Record<string, string> = {
                                 :placeholder="trans('Choose a receipt')"
                                 :disabled="receipts.length === 0"
                                 required
+                                class="w-full"
                             />
                             <InputError :message="errors.source_movement_id" />
                         </div>

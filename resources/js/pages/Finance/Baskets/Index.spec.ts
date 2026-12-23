@@ -50,6 +50,10 @@ describe('finance basket list', () => {
 
         expect(html).toMatch(/<h1[^>]*>\s*Cistelles/);
         expect(html).not.toContain('data-test="all-baskets"');
+        expect(html).toMatch(
+            /<a [^>]*data-visual-page-focus-first[^>]*>\s*Crea/,
+        );
+        expect(html).not.toMatch(/<a [^>]*>\s*<button/);
         expect(html).toContain('30 d’oct. 2026');
     });
 });

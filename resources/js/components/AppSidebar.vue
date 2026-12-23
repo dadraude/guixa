@@ -3,10 +3,11 @@ import { Link } from '@inertiajs/vue3';
 import AppLogoIcon from '@/components/AppLogoIcon.vue';
 import NavMain from '@/components/NavMain.vue';
 import { useAppNavigation } from '@/composables/useAppNavigation';
-import { Sidebar, SidebarContent } from '@/components/ui/sidebar';
+import { Sidebar, SidebarContent, useSidebar } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
 
 const { sections, currentItem } = useAppNavigation();
+const { setOpenMobile } = useSidebar();
 </script>
 
 <template>
@@ -15,6 +16,7 @@ const { sections, currentItem } = useAppNavigation();
             :href="dashboard()"
             class="reference-sidebar-brand"
             aria-label="Guixa"
+            @success="setOpenMobile(false)"
         >
             <span class="reference-sidebar-brand-mark" aria-hidden="true">
                 <AppLogoIcon class="size-full" />

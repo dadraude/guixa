@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { trans } from 'laravel-vue-i18n';
-import { computed, shallowRef } from 'vue';
+import { computed, ref, shallowRef } from 'vue';
 import InputError from '@/components/InputError.vue';
 import { euros } from '@/components/pickup/euros';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { formatQuantity } from '@/lib/locale';
 
 const props = defineProps<{
@@ -25,7 +26,7 @@ const emit = defineEmits<{
         returnedGoods: { stock_product_id: string; quantity: string }[],
     ];
 }>();
-const returned = shallowRef<Record<string, string>>({});
+const returned = ref<Record<string, string>>({});
 const returnable = computed(() =>
     (props.stockLines ?? []).filter(
         (line) => Number(line.effectiveQuantity) > 0,
@@ -139,13 +140,13 @@ defineExpose({ reset });
                 <label for="correction-amount">{{
                     trans('Signed wallet correction (cents)')
                 }}</label>
-                <input
+                <Input
                     id="correction-amount"
-                    v-model="amountCents"
+                    :model-value="amountCents"
                     type="number"
                     step="1"
                     required
-                    class="min-h-11 w-full rounded-md border bg-background px-3"
+                    @update:model-value="amountCents = String($event)"
                 />
                 <InputError :message="errors?.amount_cents" />
             </div>
@@ -175,9 +176,9 @@ defineExpose({ reset });
                             unit: line.unit,
                         })
                     }}</label>
-                    <input
+                    <Input
                         :id="`returned-${line.stockProductId}`"
-                        v-model="returned[line.stockProductId]"
+                        :model-value="returned[line.stockProductId]"
                         inputmode="decimal"
                         :placeholder="
                             trans('At most :quantity', {
@@ -186,8 +187,10 @@ defineExpose({ reset });
                                 ),
                             })
                         "
-                        class="min-h-11 w-full rounded-md border bg-background px-3"
                         :data-test="`returned-${line.stockProductId}`"
+                        @update:model-value="
+                            returned[line.stockProductId] = String($event)
+                        "
                     />
                 </div>
                 <InputError :message="errors?.returned_goods" />

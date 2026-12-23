@@ -3,9 +3,9 @@ import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import { computed, onBeforeUnmount, reactive, ref, watch } from 'vue';
 import MemberBasketController from '@/actions/App/Http/Controllers/Member/BasketController';
 import OrderController from '@/actions/App/Http/Controllers/OrderController';
-import { ArrowLeft } from '@lucide/vue';
 import { trans } from 'laravel-vue-i18n';
-import OrderPageHeader from '@/components/orders/OrderPageHeader.vue';
+import Heading from '@/components/Heading.vue';
+import TextLink from '@/components/TextLink.vue';
 import OrderProductRow from '@/components/orders/OrderProductRow.vue';
 import { euros } from '@/components/pickup/euros';
 import { formatPickupDate } from '@/lib/locale';
@@ -90,23 +90,20 @@ function remove(productId: string) {
 
 <template>
     <Head :title="trans('Order')" />
-    <div class="pilot-layout-page mx-auto max-w-5xl">
-        <Link
-            :href="OrderController.index.url()"
-            class="-ml-2 inline-flex min-h-11 w-fit items-center gap-2 rounded-md px-2 text-sm font-medium hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-        >
-            <ArrowLeft class="size-4" aria-hidden="true" />{{
-                trans('Back to orders')
-            }}
-        </Link>
-        <OrderPageHeader
-            :title="trans('Your order')"
-            :description="
-                trans('Pickup on :date', {
-                    date: formatPickupDate(order.pickupDate),
-                })
-            "
-        />
+    <div class="pilot-layout-page">
+        <div class="pilot-page-header">
+            <Heading
+                :title="trans('Your order')"
+                :description="
+                    trans('Pickup on :date', {
+                        date: formatPickupDate(order.pickupDate),
+                    })
+                "
+            />
+            <TextLink variant="back" :href="OrderController.index.url()">
+                {{ trans('Back to orders') }}
+            </TextLink>
+        </div>
         <InputError :message="domainError" role="alert" class="pilot-error" />
         <p
             v-if="order.cancelled"

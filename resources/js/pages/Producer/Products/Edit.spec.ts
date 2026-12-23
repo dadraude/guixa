@@ -56,6 +56,7 @@ function show(used = false) {
 describe('producer product editing', () => {
     it('prefills every field and saves with the "Desa" submit', () => {
         const wrapper = show();
+        expect(wrapper.get('a').attributes('href')).toBe('/producer/products');
         const value = (name: string) =>
             wrapper.get<HTMLInputElement>(`input[name="${name}"]`).element
                 .value;

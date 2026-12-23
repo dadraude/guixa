@@ -20,7 +20,10 @@
             "panels": "#main-content",
             "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content li,#main-content .material-status,#main-content [data-test=\"availability\"]",
             "fonts": ["16px Nunito Variable"],
-            "focus": ["#main-content [data-test^=\"toggle-\"]"],
+            "focus": [
+                "#main-content .pilot-back-link[href$=\"/products\"]",
+                "#main-content [data-test^=\"toggle-\"]"
+            ],
             "states": [
                 {
                     "id": "default",
@@ -195,8 +198,8 @@
                                     "data-ev-page-border-ok": "true",
                                     "data-ev-page-focus-ok": "true",
                                     "data-ev-page-border-count": "3",
-                                    "data-ev-page-focus-count": "3",
-                                    "data-ev-page-focus-targets": "3"
+                                    "data-ev-page-focus-count": "4",
+                                    "data-ev-page-focus-targets": "4"
                                 }
                             }
                         ]
@@ -216,7 +219,10 @@
             "panels": "#main-content",
             "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content li,#main-content .material-status,#main-content [data-test=\"availability\"]",
             "fonts": ["16px Nunito Variable"],
-            "focus": ["#main-content [data-test^=\"toggle-\"]"],
+            "focus": [
+                "#main-content .pilot-back-link[href$=\"/products\"]",
+                "#main-content [data-test^=\"toggle-\"]"
+            ],
             "states": [
                 {
                     "id": "default",
@@ -381,8 +387,8 @@
                                     "data-ev-page-border-ok": "true",
                                     "data-ev-page-focus-ok": "true",
                                     "data-ev-page-border-count": "3",
-                                    "data-ev-page-focus-count": "3",
-                                    "data-ev-page-focus-targets": "3"
+                                    "data-ev-page-focus-count": "4",
+                                    "data-ev-page-focus-targets": "4"
                                 }
                             }
                         ]
@@ -402,7 +408,10 @@
             "panels": "#main-content",
             "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content li,#main-content .material-status,#main-content [data-test=\"availability\"]",
             "fonts": ["16px Nunito Variable"],
-            "focus": ["#main-content [data-test^=\"toggle-\"]"],
+            "focus": [
+                "#main-content .pilot-back-link[href$=\"/products\"]",
+                "#main-content [data-test^=\"toggle-\"]"
+            ],
             "states": [
                 {
                     "id": "deactivated",
@@ -560,7 +569,7 @@
                                     "data-ev-page-focus-ok": "true",
                                     "data-ev-page-dot-ok": "true",
                                     "data-ev-page-dot-count": "1",
-                                    "data-ev-page-focus-targets": "3"
+                                    "data-ev-page-focus-targets": "4"
                                 }
                             }
                         ]
@@ -580,8 +589,7 @@
             "panels": "#main-content",
             "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content li,#main-content .material-status,#main-content [data-test=\"availability\"]",
             "fonts": ["16px Nunito Variable"],
-            "focus": [],
-            "noFocusReason": "Every cycle is sent (canChange false): the page offers no control, only the state as text.",
+            "focus": ["#main-content .pilot-back-link[href$=\"/products\"]"],
             "states": [
                 {
                     "id": "read-only",
@@ -693,7 +701,7 @@
                             {
                                 "selector": "body",
                                 "attributes": {
-                                    "data-ev-page-focus-targets": "0"
+                                    "data-ev-page-focus-targets": "1"
                                 }
                             }
                         ]
@@ -713,8 +721,7 @@
             "panels": "#main-content",
             "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content li,#main-content .material-status,#main-content [data-test=\"availability\"]",
             "fonts": ["16px Nunito Variable"],
-            "focus": [],
-            "noFocusReason": "No cycle is open: the empty state has no interactive control in the content area.",
+            "focus": ["#main-content .pilot-back-link[href$=\"/products\"]"],
             "states": [
                 {
                     "id": "empty",
@@ -801,8 +808,7 @@
             "panels": "#main-content",
             "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content li,#main-content .material-status,#main-content [data-test=\"availability\"]",
             "fonts": ["16px Nunito Variable"],
-            "focus": [],
-            "noFocusReason": "The open cycle has no products, the sent cycle shows state only: no interactive control.",
+            "focus": ["#main-content .pilot-back-link[href$=\"/products\"]"],
             "states": [
                 {
                     "id": "no-products",
@@ -889,7 +895,10 @@
             "panels": "#main-content",
             "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content li,#main-content .material-status,#main-content [data-test=\"availability\"]",
             "fonts": ["16px Nunito Variable"],
-            "focus": ["#main-content [data-test^=\"toggle-\"]"],
+            "focus": [
+                "#main-content .pilot-back-link[href$=\"/products\"]",
+                "#main-content [data-test^=\"toggle-\"]"
+            ],
             "states": [
                 {
                     "id": "long-name",
@@ -1024,8 +1033,8 @@
                                     "data-ev-page-dot-ok": "true",
                                     "data-ev-page-dot-count": "1",
                                     "data-ev-page-border-count": "2",
-                                    "data-ev-page-focus-count": "2",
-                                    "data-ev-page-focus-targets": "2"
+                                    "data-ev-page-focus-count": "3",
+                                    "data-ev-page-focus-targets": "3"
                                 }
                             }
                         ]
@@ -1046,7 +1055,10 @@
             "panels": "#main-content",
             "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content li,#main-content .material-status,#main-content [data-test=\"availability\"]",
             "fonts": ["16px sans-serif"],
-            "focus": ["#main-content [data-test^=\"toggle-\"]"],
+            "focus": [
+                "#main-content .pilot-back-link[href$=\"/products\"]",
+                "#main-content [data-test^=\"toggle-\"]"
+            ],
             "systemFonts": true,
             "states": [
                 {
@@ -1157,8 +1169,8 @@
                                     "data-ev-page-dot-ok": "true",
                                     "data-ev-page-dot-count": "1",
                                     "data-ev-page-border-count": "2",
-                                    "data-ev-page-focus-count": "2",
-                                    "data-ev-page-focus-targets": "2"
+                                    "data-ev-page-focus-count": "3",
+                                    "data-ev-page-focus-targets": "3"
                                 }
                             }
                         ]
@@ -1337,7 +1349,10 @@
             "panels": "#main-content",
             "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content li,#main-content .material-status,#main-content [data-test=\"availability\"]",
             "fonts": ["16px Nunito Variable"],
-            "focus": ["#main-content [data-test^=\"toggle-\"]"],
+            "focus": [
+                "#main-content .pilot-back-link[href$=\"/products\"]",
+                "#main-content [data-test^=\"toggle-\"]"
+            ],
             "states": [
                 {
                     "id": "system-light",
@@ -1801,29 +1816,29 @@
                                 "attributes": {
                                     "data-s1-shell-primary": "rgb(40, 101, 133)",
                                     "data-s1-shell-bg": "rgb(250, 241, 220)",
-                                    "data-s1-h1-ink": "rgb(44, 44, 43)",
+                                    "data-s1-h1-ink": "rgb(21, 63, 84)",
                                     "data-s1-h1-font": "\"Nunito Variable\"",
                                     "data-s1-panel-bg": "rgb(243, 233, 208)",
                                     "data-s1-panel-border": "rgb(44, 44, 43)",
                                     "data-s2-shell-primary": "rgb(40, 101, 133)",
                                     "data-s2-shell-bg": "rgb(250, 241, 220)",
-                                    "data-s2-h1-ink": "rgb(44, 44, 43)",
+                                    "data-s2-h1-ink": "rgb(21, 63, 84)",
                                     "data-s2-h1-font": "\"Nunito Variable\"",
                                     "data-s2-panel-bg": "rgb(255, 250, 240)",
                                     "data-s2-panel-border": "rgb(216, 215, 209)",
                                     "data-s3-shell-primary": "rgb(40, 101, 133)",
                                     "data-s3-shell-bg": "rgb(250, 241, 220)",
-                                    "data-s3-h1-ink": "rgb(44, 44, 43)",
+                                    "data-s3-h1-ink": "rgb(21, 63, 84)",
                                     "data-s3-h1-font": "\"Nunito Variable\"",
                                     "data-s3-panel-bg": "rgb(255, 250, 240)",
                                     "data-s3-panel-border": "rgb(216, 215, 209)",
                                     "data-s4-shell-primary": "rgb(40, 101, 133)",
                                     "data-s4-shell-bg": "rgb(250, 241, 220)",
-                                    "data-s4-h1-ink": "rgb(44, 44, 43)",
+                                    "data-s4-h1-ink": "rgb(21, 63, 84)",
                                     "data-s4-h1-font": "\"Nunito Variable\"",
                                     "data-s5-shell-primary": "rgb(40, 101, 133)",
                                     "data-s5-shell-bg": "rgb(250, 241, 220)",
-                                    "data-s5-h1-ink": "rgb(44, 44, 43)",
+                                    "data-s5-h1-ink": "rgb(21, 63, 84)",
                                     "data-s5-h1-font": "\"Nunito Variable\"",
                                     "data-s5-panel-bg": "rgb(243, 233, 208)",
                                     "data-s5-panel-border": "rgb(44, 44, 43)",

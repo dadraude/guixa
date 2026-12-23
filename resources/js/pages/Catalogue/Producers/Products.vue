@@ -83,10 +83,8 @@ defineOptions({
 
 <template>
     <Head :title="trans('Products of :name', { name: producer.name })" />
-    <div
-        class="pilot-page pilot-layout-page pilot-manager-page pilot-title-compact"
-    >
-        <div class="flex flex-wrap items-start justify-between gap-4">
+    <div class="pilot-page pilot-layout-page pilot-manager-page">
+        <div class="pilot-page-header">
             <Heading
                 :title="trans('Products of :name', { name: producer.name })"
                 :description="
@@ -252,7 +250,7 @@ defineOptions({
         <Button
             as-child
             variant="outline"
-            class="mt-4 h-auto min-h-11 max-w-full min-w-0 py-2 text-center break-words whitespace-normal"
+            class="h-auto min-h-11 max-w-full min-w-0 self-start py-2 text-center break-words whitespace-normal"
         >
             <Link
                 :href="ProducerProductController.index(producer.id)"

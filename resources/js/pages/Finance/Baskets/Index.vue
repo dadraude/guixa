@@ -21,31 +21,37 @@ const statusLabels: Record<string, string> = {
 <template>
     <Head :title="pending ? trans('Pending collections') : trans('Baskets')" />
     <div class="pilot-page pilot-layout-page pilot-manager-page">
-        <Heading
-            :title="pending ? trans('Pending collections') : trans('Baskets')"
-            :description="
-                trans('Record independent stock purchases and collection.')
-            "
-        />
-        <Button
-            v-if="pending"
-            as-child
-            variant="outline"
-            class="min-h-11 self-start"
-            ><Link
-                :href="BasketController.index.url()"
-                data-test="all-baskets"
-                >{{ trans('All baskets') }}</Link
-            ></Button
-        >
-        <Link
-            :href="BasketController.create.url()"
-            data-visual-page-focus-first
-        >
-            <Button type="button" class="min-h-11">{{
-                trans('Create basket')
-            }}</Button>
-        </Link>
+        <div class="pilot-page-header">
+            <Heading
+                :title="
+                    pending ? trans('Pending collections') : trans('Baskets')
+                "
+                :description="
+                    trans('Record independent stock purchases and collection.')
+                "
+            />
+            <div class="pilot-action-row">
+                <Button
+                    v-if="pending"
+                    as-child
+                    variant="outline"
+                    class="min-h-11"
+                    ><Link
+                        :href="BasketController.index.url()"
+                        data-test="all-baskets"
+                        >{{ trans('All baskets') }}</Link
+                    ></Button
+                >
+                <Button as-child>
+                    <Link
+                        :href="BasketController.create.url()"
+                        data-visual-page-focus-first
+                    >
+                        {{ trans('Create basket') }}
+                    </Link>
+                </Button>
+            </div>
+        </div>
         <p
             v-if="baskets.length === 0"
             class="pilot-layout-notice text-sm text-muted-foreground"
@@ -66,7 +72,7 @@ const statusLabels: Record<string, string> = {
                 <div class="pilot-list-row-body min-w-0">
                     <Link
                         :href="BasketController.show.url({ basket: basket.id })"
-                        class="break-all underline"
+                        class="wrap-anywhere underline"
                         data-visual-page-focus-last
                     >
                         {{ basket.householdName }}

@@ -53,6 +53,9 @@ describe('Stock product creation in the Catàleg area', () => {
         const html = await render();
         expect(html).toContain('Producte d’estoc nou');
         expect(html).toContain('La Figuera');
+        expect(html).toContain(
+            'href="/catalogue/producers/producer-1/products"',
+        );
     });
 
     it('offers an enabled create submit with a persistent label per field', async () => {

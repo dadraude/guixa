@@ -11,6 +11,12 @@ const form = vi.hoisted(() => ({
 
 vi.mock('@inertiajs/vue3', () => ({
     Head: () => null,
+    Link: defineComponent({
+        setup:
+            (_, { attrs, slots }) =>
+            () =>
+                h('a', attrs, slots.default?.()),
+    }),
     Form: defineComponent({
         setup:
             (_, { slots }) =>
@@ -37,6 +43,7 @@ describe('Return item creation', () => {
     it('titles the page and offers an enabled create submit', async () => {
         const html = await render();
         expect(html).toContain('Article retornable nou');
+        expect(html).toContain('href="/catalogue/return-items"');
         expect(submit(html)).toMatch(
             />(<!--\[-->)*Crea(<!--\]-->)*<\/button>$/,
         );

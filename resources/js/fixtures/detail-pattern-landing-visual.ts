@@ -6,6 +6,7 @@ import AppLayout from '@/layouts/AppLayout.vue';
 import { initializeTheme } from '@/composables/useAppearance';
 import { installTranslations } from '@/lib/i18n';
 import { financeBasketRow } from '@/fixtures/financeBasketRow';
+import { fixtureRoleAreas } from '@/fixtures/roleAreas';
 
 /*
  * Deterministic review fixture for the slice 8 detail pages (spec 005): reception, basket, household, cycle and wallet statement in the landing identity.
@@ -589,9 +590,7 @@ const page = {
             },
             roles,
         },
-        roleAreas: [
-            { role: 'manager', label: 'Cooperative', href: '/manage/cycles' },
-        ],
+        roleAreas: fixtureRoleAreas(roles),
         sidebarOpen: true,
         ...pageProps(),
     },

@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { Form, Head, Link } from '@inertiajs/vue3';
+import { Form, Head } from '@inertiajs/vue3';
 import { trans } from 'laravel-vue-i18n';
 import BasketController from '@/actions/App/Http/Controllers/Finance/BasketController';
 import FormSelect from '@/components/FormSelect.vue';
 import Heading from '@/components/Heading.vue';
+import TextLink from '@/components/TextLink.vue';
 import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
 
@@ -13,17 +14,20 @@ defineProps<{ households: App.Http.BasketHouseholdRow[] }>();
 <template>
     <Head :title="trans('Create basket')" />
     <div class="pilot-page pilot-layout-page pilot-manager-page">
-        <Heading
-            :title="trans('Create basket')"
-            :description="trans('Select the household taking stock today.')"
-        />
-        <Link
-            :href="BasketController.index.url()"
-            class="pilot-back-link scroll-mt-32 text-sm underline"
-            data-visual-page-focus-first
-        >
-            {{ trans('All baskets') }}
-        </Link>
+        <div class="pilot-page-header">
+            <Heading
+                :title="trans('Create basket')"
+                :description="trans('Select the household taking stock today.')"
+            />
+            <TextLink
+                variant="back"
+                :href="BasketController.index.url()"
+                class="scroll-mt-32"
+                data-visual-page-focus-first
+            >
+                {{ trans('All baskets') }}
+            </TextLink>
+        </div>
         <p
             v-if="households.length === 0"
             class="pilot-layout-notice text-sm text-muted-foreground"
@@ -31,12 +35,13 @@ defineProps<{ households: App.Http.BasketHouseholdRow[] }>();
         >
             {{ trans('There are no active households.') }}
         </p>
-        <section v-else class="pilot-layout-panel max-w-xl">
-            <Form
-                v-bind="BasketController.store.form()"
-                class="pilot-layout-form flex flex-col"
-                v-slot="{ errors, processing }"
-            >
+        <Form
+            v-else
+            v-bind="BasketController.store.form()"
+            class="manager-form-row"
+            v-slot="{ errors, processing }"
+        >
+            <div class="form-field grid min-w-0 gap-2">
                 <label for="basket-household">{{ trans('Household') }}</label>
                 <FormSelect
                     id="basket-household"
@@ -48,21 +53,32 @@ defineProps<{ households: App.Http.BasketHouseholdRow[] }>();
                         }))
                     "
                     :placeholder="trans('Choose a household')"
+                    :aria-invalid="errors.household_id ? true : undefined"
+                    :aria-describedby="
+                        errors.household_id || errors.domain
+                            ? 'basket-household-error'
+                            : undefined
+                    "
                     required
                     class="w-full"
                     data-test="household-select"
                 />
-                <InputError :message="errors.household_id || errors.domain" />
-                <Button
-                    type="submit"
-                    class="min-h-11"
-                    :disabled="processing"
-                    data-test="create-basket"
-                    data-visual-page-focus-last
-                >
-                    {{ trans('Create basket') }}
-                </Button>
-            </Form>
-        </section>
+                <InputError
+                    v-if="errors.household_id || errors.domain"
+                    id="basket-household-error"
+                    role="alert"
+                    :message="errors.household_id || errors.domain"
+                />
+            </div>
+            <Button
+                type="submit"
+                class="min-h-11"
+                :disabled="processing"
+                data-test="create-basket"
+                data-visual-page-focus-last
+            >
+                {{ trans('Create basket') }}
+            </Button>
+        </Form>
     </div>
 </template>

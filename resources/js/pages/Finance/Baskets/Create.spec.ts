@@ -56,6 +56,7 @@ describe('finance basket create form', () => {
         const wrapper = render();
 
         expect(wrapper.get('h1').text()).toBe('Crea una cistella');
+        expect(wrapper.find('#basket-household-error').exists()).toBe(false);
         expect(wrapper.find('label[for="basket-household"]').exists()).toBe(
             true,
         );
@@ -79,6 +80,13 @@ describe('finance basket create form', () => {
             message,
         );
         expect(wrapper.get('p.text-destructive').text()).toBe(message);
+        const select = wrapper.get('[data-test="household-select"]');
+        expect(select.attributes('aria-describedby')).toBe(
+            wrapper.get('[role="alert"]').attributes('id'),
+        );
+        expect(select.attributes('aria-invalid')).toBe(
+            key === 'household_id' ? 'true' : undefined,
+        );
     });
 
     it('disables the primary action while the form is submitting', () => {

@@ -324,11 +324,12 @@ describe('household page', () => {
         await openMenu();
         expect(menuItems()).not.toHaveLength(0);
 
+        const trigger = menuTrigger();
         key(menuItems()[0], 'Escape');
-        await settle();
 
+        // Reka restores focus asynchronously after the menu unmounts.
+        await expect.poll(() => document.activeElement).toBe(trigger);
         expect(menuItems()).toHaveLength(0);
-        expect(document.activeElement).toBe(menuTrigger());
     });
 
     it('a member with an expired invitation shows Resend and the expiry in its row and offers Move, Change email and Unlink', async () => {

@@ -4,7 +4,7 @@ import { computed } from 'vue';
 import OrderController from '@/actions/App/Http/Controllers/OrderController';
 import { trans } from 'laravel-vue-i18n';
 import CycleCard from '@/components/orders/CycleCard.vue';
-import OrderPageHeader from '@/components/orders/OrderPageHeader.vue';
+import Heading from '@/components/Heading.vue';
 
 const props = defineProps<{
     cycles: App.Http.MemberCycleRow[];
@@ -30,8 +30,8 @@ const sections = computed(() =>
 
 <template>
     <Head :title="trans('Orders')" />
-    <div class="pilot-layout-page mx-auto max-w-4xl">
-        <OrderPageHeader
+    <div class="pilot-layout-page">
+        <Heading
             :title="trans('Orders')"
             :description="trans('The cycles your household can order in')"
         />

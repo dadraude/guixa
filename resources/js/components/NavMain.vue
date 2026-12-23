@@ -20,7 +20,7 @@ const props = defineProps<{
 }>();
 
 const page = usePage();
-const { isMobile, setOpen, state } = useSidebar();
+const { isMobile, setOpen, setOpenMobile, state } = useSidebar();
 const { isCurrentUrl } = useCurrentUrl();
 
 const activeSectionTitle = computed(
@@ -99,6 +99,7 @@ function sectionId(title: string): string {
                             <Link
                                 :href="section.items[0].href"
                                 :aria-current="ariaCurrent(section.items[0])"
+                                @success="setOpenMobile(false)"
                             >
                                 <component
                                     :is="section.icon"
@@ -155,6 +156,7 @@ function sectionId(title: string): string {
                                     <Link
                                         :href="item.href"
                                         :aria-current="ariaCurrent(item)"
+                                        @success="setOpenMobile(false)"
                                     >
                                         <component
                                             :is="item.icon"

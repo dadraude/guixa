@@ -25,7 +25,7 @@ defineProps<{
     <Head :title="trans('Products')" />
 
     <div class="pilot-layout-page pilot-t44-page">
-        <div class="flex flex-wrap items-start justify-between gap-4">
+        <div class="pilot-page-header">
             <Heading
                 :title="trans('Products')"
                 :description="trans('What you offer to the cooperative')"
@@ -170,15 +170,15 @@ defineProps<{
             >
                 {{ trans('No stock products yet.') }}
             </p>
-            <ul v-else class="divide-y border-y">
+            <ul v-else class="pilot-layout-panel pilot-stock-offers divide-y">
                 <li
                     v-for="stock in stockProducts"
                     :key="stock.id"
-                    class="grid min-w-0 gap-2 py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center"
+                    class="pilot-list-row"
                     data-test="producer-stock-product"
                 >
                     <div class="min-w-0">
-                        <h3 class="font-medium break-words">
+                        <h3 class="font-semibold wrap-anywhere">
                             {{ stock.name }}
                         </h3>
                         <p class="text-sm text-muted-foreground">

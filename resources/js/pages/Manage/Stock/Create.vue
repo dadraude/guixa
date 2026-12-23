@@ -2,8 +2,10 @@
 import { trans } from 'laravel-vue-i18n';
 import { Form, Head } from '@inertiajs/vue3';
 import ProducerController from '@/actions/App/Http/Controllers/Catalogue/ProducerController';
+import ProducerProductController from '@/actions/App/Http/Controllers/Catalogue/ProducerProductController';
 import StockProductController from '@/actions/App/Http/Controllers/Catalogue/StockProductController';
 import Heading from '@/components/Heading.vue';
+import TextLink from '@/components/TextLink.vue';
 import StockProductFields from '@/components/StockProductFields.vue';
 import { Button } from '@/components/ui/button';
 
@@ -19,17 +21,25 @@ defineProps<{ producer: App.Http.ProducerRow }>();
 <template>
     <Head :title="trans('New stock product')" />
 
-    <div class="pilot-page pilot-layout-page pilot-manager-page max-w-xl">
-        <Heading
-            :title="trans('New stock product')"
-            :description="
-                trans('Supplying producer: :name', { name: producer.name })
-            "
-        />
+    <div class="pilot-page pilot-layout-page pilot-manager-page">
+        <div class="pilot-page-header">
+            <Heading
+                :title="trans('New stock product')"
+                :description="
+                    trans('Supplying producer: :name', { name: producer.name })
+                "
+            />
+            <TextLink
+                variant="back"
+                :href="ProducerProductController.index.url(producer.id)"
+            >
+                {{ trans('Back to products') }}
+            </TextLink>
+        </div>
 
         <Form
             v-bind="StockProductController.store.form(producer.id)"
-            class="space-y-6"
+            class="pilot-layout-panel pilot-editor"
             v-slot="{ errors, processing }"
         >
             <StockProductFields :errors="errors" />

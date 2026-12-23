@@ -3,6 +3,7 @@ import { trans } from 'laravel-vue-i18n';
 import { Form, Head } from '@inertiajs/vue3';
 import ProductController from '@/actions/App/Http/Controllers/Producer/ProductController';
 import Heading from '@/components/Heading.vue';
+import TextLink from '@/components/TextLink.vue';
 import WeeklyProductFields from '@/components/WeeklyProductFields.vue';
 
 defineOptions({
@@ -18,12 +19,17 @@ defineOptions({
 <template>
     <Head :title="trans('New product')" />
 
-    <div class="pilot-layout-page pilot-t44-page max-w-3xl">
-        <Heading :title="trans('New product')" />
+    <div class="pilot-layout-page pilot-t44-page">
+        <div class="pilot-page-header">
+            <Heading :title="trans('New product')" />
+            <TextLink variant="back" :href="ProductController.index.url()">
+                {{ trans('Back to products') }}
+            </TextLink>
+        </div>
 
         <Form
             v-bind="ProductController.store.form()"
-            class="pilot-layout-panel pilot-layout-form max-w-xl"
+            class="pilot-layout-panel pilot-editor"
             v-slot="{ errors, processing }"
         >
             <WeeklyProductFields

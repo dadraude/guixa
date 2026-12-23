@@ -41,6 +41,7 @@ describe('producer product creation', () => {
     it('titles the page and offers an enabled create submit', async () => {
         const html = await render();
         expect(html).toContain('Producte nou');
+        expect(html).toContain('href="/producer/products"');
         expect(submit(html)).toMatch(
             />(<!--\[-->)*Crea(<!--\]-->)*<\/button>$/,
         );

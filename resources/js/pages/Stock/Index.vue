@@ -10,7 +10,7 @@ defineProps<{ products: App.Http.StockOfferRow[] }>();
 
 <template>
     <Head :title="trans('Stock catalogue')" />
-    <div class="pilot-layout-page mx-auto max-w-4xl">
+    <div class="pilot-layout-page">
         <Heading
             :title="trans('Stock catalogue')"
             :description="
@@ -25,11 +25,11 @@ defineProps<{ products: App.Http.StockOfferRow[] }>();
             {{ trans('No stock products are available yet.') }}
         </p>
         <section v-else :aria-label="trans('Stock catalogue')">
-            <ul class="divide-y border-y">
+            <ul class="pilot-layout-panel pilot-stock-offers divide-y">
                 <li
                     v-for="product in products"
                     :key="product.id"
-                    class="grid min-w-0 gap-2 py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center"
+                    class="pilot-list-row"
                     data-test="stock-offer"
                 >
                     <div class="min-w-0">

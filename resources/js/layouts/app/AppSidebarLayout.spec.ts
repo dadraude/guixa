@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { flushPromises, mount } from '@vue/test-utils';
 import { describe, expect, it, vi } from 'vite-plus/test';
 import { createSSRApp, defineComponent, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
@@ -7,6 +8,8 @@ import AppSidebarLayout from './AppSidebarLayout.vue';
 
 vi.mock('@inertiajs/vue3', () => ({
     Link: defineComponent({
+        name: 'InertiaLink',
+        emits: ['success'],
         props: { href: { type: [String, Object], required: true } },
         setup:
             (props, { slots }) =>
@@ -74,4 +77,54 @@ describe('signed-in shell', () => {
                 .map((control) => control.getAttribute('href')),
         ).toContain('/wallet');
     });
+
+    it.each([
+        ['brand', '.reference-sidebar-brand'],
+        ['direct link', 'nav a[href="/dashboard"]'],
+        ['section link', 'nav a[href="/baskets"]'],
+    ])(
+        'dismisses the mobile menu after a successful visit via the %s',
+        async (_, selector) => {
+            vi.stubGlobal('matchMedia', () => ({
+                matches: true,
+                addEventListener: vi.fn(),
+                removeEventListener: vi.fn(),
+            }));
+            vi.stubGlobal(
+                'ResizeObserver',
+                class {
+                    observe() {}
+                    unobserve() {}
+                    disconnect() {}
+                },
+            );
+            const wrapper = mount(AppSidebarLayout, {
+                attachTo: document.body,
+                global: { plugins: [installTranslations] },
+            });
+            try {
+                await flushPromises();
+                const toggle = wrapper.get('button[data-sidebar="trigger"]');
+                await toggle.trigger('click');
+                await flushPromises();
+                const drawer = '[data-mobile="true"][data-sidebar="sidebar"]';
+                expect(toggle.attributes('aria-expanded')).toBe('true');
+                const link = wrapper
+                    .findAllComponents({ name: 'InertiaLink' })
+                    .find(
+                        (item) =>
+                            item.element.matches(selector) &&
+                            item.element.closest(drawer),
+                    );
+                expect(link).toBeDefined();
+                link!.vm.$emit('success');
+                await flushPromises();
+                expect(document.querySelector(drawer)).toBeNull();
+                expect(toggle.attributes('aria-expanded')).toBe('false');
+            } finally {
+                wrapper.unmount();
+                vi.unstubAllGlobals();
+            }
+        },
+    );
 });

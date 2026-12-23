@@ -3,7 +3,9 @@ import { Form, Head } from '@inertiajs/vue3';
 import { trans } from 'laravel-vue-i18n';
 import ProducerAvailabilityController from '@/actions/App/Http/Controllers/Catalogue/ProducerAvailabilityController';
 import ProducerController from '@/actions/App/Http/Controllers/Catalogue/ProducerController';
+import ProducerProductController from '@/actions/App/Http/Controllers/Catalogue/ProducerProductController';
 import Heading from '@/components/Heading.vue';
+import TextLink from '@/components/TextLink.vue';
 import StatusIndicator from '@/components/StatusIndicator.vue';
 import { Button } from '@/components/ui/button';
 import { formatPickupDate } from '@/lib/locale';
@@ -34,21 +36,28 @@ defineOptions({
 
 <template>
     <Head :title="trans('Availability of :name', { name: producer.name })" />
-    <div
-        class="pilot-page pilot-layout-page pilot-manager-page pilot-title-compact"
-    >
-        <Heading
-            :title="trans('Availability of :name', { name: producer.name })"
-            :description="
-                trans(
-                    'Mark a product unavailable in a cycle until the producer order is sent',
-                )
-            "
-        />
+    <div class="pilot-page pilot-layout-page pilot-manager-page">
+        <div class="pilot-page-header">
+            <Heading
+                :title="trans('Availability of :name', { name: producer.name })"
+                :description="
+                    trans(
+                        'Mark a product unavailable in a cycle until the producer order is sent',
+                    )
+                "
+            />
+            <TextLink
+                variant="back"
+                :href="ProducerProductController.index.url(producer.id)"
+            >
+                {{ trans('Back to products') }}
+            </TextLink>
+        </div>
         <StatusIndicator
             v-if="!producer.active"
             :label="trans('Deactivated')"
             tone="danger"
+            class="self-start"
             data-test="producer-deactivated"
         />
         <p

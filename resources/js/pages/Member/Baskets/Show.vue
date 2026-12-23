@@ -6,6 +6,9 @@ import BasketCollectionController from '@/actions/App/Http/Controllers/Member/Ba
 import BasketController from '@/actions/App/Http/Controllers/Member/BasketController';
 import WalletController from '@/actions/App/Http/Controllers/WalletController';
 import Heading from '@/components/Heading.vue';
+import TextLink from '@/components/TextLink.vue';
+import KeyFigures from '@/components/detail/KeyFigures.vue';
+import SectionCard from '@/components/detail/SectionCard.vue';
 import AmountAdjustments from '@/components/baskets/AmountAdjustments.vue';
 import BasketCollectionHistory from '@/components/baskets/BasketCollectionHistory.vue';
 import WeeklyLines from '@/components/baskets/WeeklyLines.vue';
@@ -17,6 +20,26 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 
 const props = defineProps<{ basket: App.Http.BasketRow }>();
+const figures = computed(() => [
+    {
+        key: 'balance',
+        label: trans('Current balance'),
+        value: euros(props.basket.balanceCents),
+    },
+    {
+        key: 'total',
+        label: trans('Basket total'),
+        value: euros(props.basket.totalCents),
+    },
+    {
+        key: 'projected',
+        label: trans('Projected balance'),
+        value:
+            props.basket.projectedBalanceCents === null
+                ? null
+                : euros(props.basket.projectedBalanceCents),
+    },
+]);
 const page = usePage();
 const errors = computed(
     () => (page.props.errors ?? {}) as Record<string, string>,
@@ -67,72 +90,34 @@ const statusLabels: Record<string, string> = {
 <template>
     <Head :title="trans('Basket: :name', { name: basket.householdName })" />
     <div class="pilot-page pilot-layout-page">
-        <Heading
-            :title="trans('Basket: :name', { name: basket.householdName })"
-            :description="
-                !basket.weekly
-                    ? trans('Independent basket')
-                    : basket.late
-                      ? trans('Late basket')
-                      : trans('Weekly basket')
-            "
-        />
-        <Link
-            :href="BasketController.index.url()"
-            class="pilot-back-link inline-flex min-h-11 items-center text-sm underline"
-            data-visual-page-focus-first
-        >
-            {{ trans('All baskets') }}
-        </Link>
-        <Badge
-            variant="secondary"
-            :data-test="`basket-status-${basket.status}`"
-            >{{ statusLabels[basket.status] ?? basket.status }}</Badge
-        >
-        <WeeklyLines
-            v-if="basket.weekly"
-            :lines="basket.weeklyLines"
-            :editable="false"
-            :processing="false"
-        />
-        <StockLines
-            :lines="basket.stockLines"
-            :options="[]"
-            :editable="false"
-            :processing="false"
-            :empty-message="trans('No stock has been added to this basket.')"
-        />
-        <ReturnLines
-            :lines="basket.returnLines"
-            :options="[]"
-            :editable="false"
-            :processing="false"
-            :empty-message="trans('No returns have been added to this basket.')"
-        />
-        <section class="pilot-layout-panel">
-            <dl
-                class="grid grid-cols-2 gap-4 text-sm sm:grid-cols-3"
-                data-test="basket-balance"
-            >
-                <div>
-                    <dt class="text-muted-foreground">
-                        {{ trans('Current balance') }}
-                    </dt>
-                    <dd>{{ euros(basket.balanceCents) }}</dd>
-                </div>
-                <div>
-                    <dt class="text-muted-foreground">
-                        {{ trans('Basket total') }}
-                    </dt>
-                    <dd>{{ euros(basket.totalCents) }}</dd>
-                </div>
-                <div v-if="basket.projectedBalanceCents !== null">
-                    <dt class="text-muted-foreground">
-                        {{ trans('Projected balance') }}
-                    </dt>
-                    <dd>{{ euros(basket.projectedBalanceCents) }}</dd>
-                </div>
-            </dl>
+        <div class="pilot-page-header">
+            <Heading
+                :title="trans('Basket: :name', { name: basket.householdName })"
+                :description="
+                    !basket.weekly
+                        ? trans('Independent basket')
+                        : basket.late
+                          ? trans('Late basket')
+                          : trans('Weekly basket')
+                "
+            />
+            <div class="pilot-action-row">
+                <Badge
+                    variant="secondary"
+                    :data-test="`basket-status-${basket.status}`"
+                    >{{ statusLabels[basket.status] ?? basket.status }}</Badge
+                >
+                <TextLink
+                    variant="back"
+                    :href="BasketController.index.url()"
+                    data-visual-page-focus-first
+                >
+                    {{ trans('All baskets') }}
+                </TextLink>
+            </div>
+        </div>
+        <div class="pilot-layout-panel">
+            <KeyFigures :figures="figures" data-test="basket-balance" />
             <Link
                 :href="WalletController.show.url()"
                 class="inline-flex min-h-11 items-center text-sm underline"
@@ -143,7 +128,43 @@ const statusLabels: Record<string, string> = {
             >
                 {{ trans('View household Wallet statement') }}
             </Link>
-        </section>
+        </div>
+        <SectionCard
+            v-if="basket.weekly"
+            class="pilot-layout-panel"
+            :title="trans('Weekly order')"
+        >
+            <WeeklyLines
+                embedded
+                :lines="basket.weeklyLines"
+                :editable="false"
+                :processing="false"
+            />
+        </SectionCard>
+        <SectionCard class="pilot-layout-panel" :title="trans('Stock')">
+            <StockLines
+                embedded
+                :lines="basket.stockLines"
+                :options="[]"
+                :editable="false"
+                :processing="false"
+                :empty-message="
+                    trans('No stock has been added to this basket.')
+                "
+            />
+        </SectionCard>
+        <SectionCard class="pilot-layout-panel" :title="trans('Returns')">
+            <ReturnLines
+                embedded
+                :lines="basket.returnLines"
+                :options="[]"
+                :editable="false"
+                :processing="false"
+                :empty-message="
+                    trans('No returns have been added to this basket.')
+                "
+            />
+        </SectionCard>
         <AmountAdjustments
             v-if="basket.settled"
             :original-cents="basket.totalCents"
@@ -160,7 +181,7 @@ const statusLabels: Record<string, string> = {
         />
         <div
             v-if="basket.can.markCollected"
-            class="flex flex-col items-start gap-2"
+            class="pilot-layout-panel items-start"
             data-test="pending-collection"
         >
             <p>{{ trans('Validated and pending physical collection.') }}</p>
@@ -176,14 +197,12 @@ const statusLabels: Record<string, string> = {
             </Button>
             <InputError :message="errors.domain" data-test="domain-error" />
         </div>
-        <p v-else :data-test="notices[basket.status]?.test">
+        <p
+            v-else
+            class="pilot-layout-notice"
+            :data-test="notices[basket.status]?.test"
+        >
             {{ notices[basket.status]?.text }}
         </p>
     </div>
 </template>
-
-<style scoped>
-:deep(.pilot-heading) {
-    overflow-wrap: anywhere;
-}
-</style>
