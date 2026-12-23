@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Form, Head, Link } from '@inertiajs/vue3';
+import { ArrowLeft } from '@lucide/vue';
 import { trans } from 'laravel-vue-i18n';
 import BasketController from '@/actions/App/Http/Controllers/Finance/BasketController';
 import FormSelect from '@/components/FormSelect.vue';
@@ -13,17 +14,20 @@ defineProps<{ households: App.Http.BasketHouseholdRow[] }>();
 <template>
     <Head :title="trans('Create basket')" />
     <div class="pilot-page pilot-layout-page pilot-manager-page">
-        <Heading
-            :title="trans('Create basket')"
-            :description="trans('Select the household taking stock today.')"
-        />
-        <Link
-            :href="BasketController.index.url()"
-            class="pilot-back-link scroll-mt-32 text-sm underline"
-            data-visual-page-focus-first
-        >
-            {{ trans('All baskets') }}
-        </Link>
+        <div class="pilot-page-header">
+            <Heading
+                :title="trans('Create basket')"
+                :description="trans('Select the household taking stock today.')"
+            />
+            <Link
+                :href="BasketController.index.url()"
+                class="pilot-back-link scroll-mt-32 text-sm"
+                data-visual-page-focus-first
+            >
+                <ArrowLeft class="size-4 shrink-0" aria-hidden="true" />
+                {{ trans('All baskets') }}
+            </Link>
+        </div>
         <p
             v-if="households.length === 0"
             class="pilot-layout-notice text-sm text-muted-foreground"
@@ -60,6 +64,7 @@ defineProps<{ households: App.Http.BasketHouseholdRow[] }>();
                     data-test="household-select"
                 />
                 <InputError
+                    v-if="errors.household_id || errors.domain"
                     id="basket-household-error"
                     role="alert"
                     :message="errors.household_id || errors.domain"

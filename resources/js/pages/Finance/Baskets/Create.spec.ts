@@ -56,6 +56,7 @@ describe('finance basket create form', () => {
         const wrapper = render();
 
         expect(wrapper.get('h1').text()).toBe('Crea una cistella');
+        expect(wrapper.find('#basket-household-error').exists()).toBe(false);
         expect(wrapper.find('label[for="basket-household"]').exists()).toBe(
             true,
         );

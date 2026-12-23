@@ -91,22 +91,23 @@ function remove(productId: string) {
 <template>
     <Head :title="trans('Order')" />
     <div class="pilot-layout-page">
-        <Link
-            :href="OrderController.index.url()"
-            class="inline-flex min-h-11 w-fit max-w-full items-center gap-2 rounded-md px-2 text-sm font-medium hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-        >
-            <ArrowLeft class="size-4" aria-hidden="true" />{{
-                trans('Back to orders')
-            }}
-        </Link>
-        <Heading
-            :title="trans('Your order')"
-            :description="
-                trans('Pickup on :date', {
-                    date: formatPickupDate(order.pickupDate),
-                })
-            "
-        />
+        <div class="pilot-page-header">
+            <Heading
+                :title="trans('Your order')"
+                :description="
+                    trans('Pickup on :date', {
+                        date: formatPickupDate(order.pickupDate),
+                    })
+                "
+            />
+            <Link
+                :href="OrderController.index.url()"
+                class="pilot-back-link text-sm"
+            >
+                <ArrowLeft class="size-4 shrink-0" aria-hidden="true" />
+                {{ trans('Back to orders') }}
+            </Link>
+        </div>
         <InputError :message="domainError" role="alert" class="pilot-error" />
         <p
             v-if="order.cancelled"

@@ -74,6 +74,30 @@ describe('current navigation entry', () => {
     describe('marks the active entry of a child page as current', () => {
         it.each([
             {
+                entry: 'an order being edited',
+                url: '/cycles/cycle-1/order?preview=1',
+                role: 'member',
+                href: '/',
+            },
+            {
+                entry: 'producer stock history',
+                url: '/producer/stock/product-1/movements',
+                role: 'producer',
+                href: '/producer/products',
+            },
+            {
+                entry: 'catalogue stock history',
+                url: '/catalogue/stock/product-1/movements',
+                role: 'catalogue',
+                href: '/catalogue/producers',
+            },
+            {
+                entry: 'finance stock history opened by a manager',
+                url: '/finance/stock/product-1/movements',
+                role: 'manager',
+                href: '/manage/stock',
+            },
+            {
                 entry: 'a section link',
                 url: '/manage/cycles/cycle-1',
                 role: 'manager',

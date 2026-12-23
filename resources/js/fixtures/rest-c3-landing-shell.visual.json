@@ -3,7 +3,7 @@
     "rootFontPx": 16,
     "darkSelector": "html.dark",
     "matrix": {
-        "widths": [375, 390, 401, 402, 752, 768, 1024, 1280],
+        "widths": [375, 390, 401, 402, 752, 768, 1024, 1280, 1920],
         "modes": ["light", "dark"],
         "text": [100, 200]
     },
@@ -2522,6 +2522,117 @@
                             {
                                 "selector": "[data-test=\"material-app-bar\"] > :last-child",
                                 "minWidth": 192
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "shell-content-width",
+            "path": "/resources/js/fixtures/rest-c3-landing.html",
+            "root": "body[data-visual-ready] .reference-style",
+            "panels": "#main-content",
+            "content": "#main-content h1, .material-app-bar [data-sidebar='trigger'] svg",
+            "fonts": ["16px Nunito Variable"],
+            "focus": ["button[data-sidebar='trigger']"],
+            "states": [
+                {
+                    "id": "wide",
+                    "query": { "page": "Wallet/Statement", "role": "manager" },
+                    "cases": [{ "width": 1920, "mode": "light", "text": 100 }],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".material-app-bar, #main-content, #main-content .pilot-layout-page",
+                                "count": 3,
+                                "styles": { "width": "1280px" }
+                            },
+                            {
+                                "selector": ".material-app-bar, #main-content .pilot-layout-page",
+                                "count": 2,
+                                "styles": { "padding-inline": "24px" }
+                            },
+                            {
+                                "selector": "#main-content h1",
+                                "count": 1,
+                                "fontSizeRem": 1.5
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "wide-collapsed",
+                    "query": {
+                        "page": "Member/Baskets/Show",
+                        "role": "member",
+                        "sidebar": "collapsed"
+                    },
+                    "cases": [{ "width": 1920, "mode": "dark", "text": 100 }],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".material-app-bar, #main-content, #main-content .pilot-layout-page",
+                                "count": 3,
+                                "styles": { "width": "1280px" }
+                            },
+                            {
+                                "selector": ".material-app-bar, #main-content .pilot-layout-page",
+                                "count": 2,
+                                "styles": { "padding-inline": "24px" }
+                            },
+                            {
+                                "selector": "#main-content h1",
+                                "count": 1,
+                                "fontSizeRem": 1.5
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "tablet",
+                    "query": { "page": "Wallet/Statement", "role": "finance" },
+                    "cases": [{ "width": 768, "mode": "light", "text": 100 }],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".material-app-bar, #main-content, #main-content .pilot-layout-page",
+                                "count": 3,
+                                "styles": { "width": "768px" }
+                            },
+                            {
+                                "selector": ".material-app-bar, #main-content .pilot-layout-page",
+                                "count": 2,
+                                "styles": { "padding-inline": "24px" }
+                            },
+                            {
+                                "selector": "#main-content h1",
+                                "count": 1,
+                                "fontSizeRem": 1.5
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "phone-zoomed",
+                    "query": { "page": "Stock/Index", "role": "member" },
+                    "cases": [{ "width": 375, "mode": "dark", "text": 200 }],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".material-app-bar, #main-content, #main-content .pilot-layout-page",
+                                "count": 3,
+                                "styles": { "width": "375px" }
+                            },
+                            {
+                                "selector": ".material-app-bar, #main-content .pilot-layout-page",
+                                "count": 2,
+                                "styles": { "padding-inline": "16px" }
+                            },
+                            {
+                                "selector": "#main-content h1",
+                                "count": 1,
+                                "fontSizeRem": 1.5
                             }
                         ]
                     }

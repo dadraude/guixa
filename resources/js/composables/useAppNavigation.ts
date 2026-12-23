@@ -49,7 +49,12 @@ export type NavigationSection = {
 };
 
 const producerItems: NavItem[] = [
-    { title: 'Products', href: ProductController.index(), icon: Package },
+    {
+        title: 'Products',
+        href: ProductController.index(),
+        icon: Package,
+        alsoActiveOn: ['/producer/stock'],
+    },
     { title: 'Default cutoff', href: CutoffController.show(), icon: Timer },
 ];
 
@@ -60,7 +65,12 @@ const receptionsItem: NavItem = {
 };
 
 const memberItems: NavItem[] = [
-    { title: 'Orders', href: OrderController.index(), icon: CalendarDays },
+    {
+        title: 'Orders',
+        href: OrderController.index(),
+        icon: CalendarDays,
+        alsoActiveOn: ['/cycles'],
+    },
     {
         title: 'My baskets',
         href: MemberBasketController.index(),
@@ -135,6 +145,7 @@ export function navigationSectionsFor(
                               title: 'Producers',
                               href: CatalogueProducerController.index(),
                               icon: Wheat,
+                              alsoActiveOn: ['/catalogue/stock'],
                           },
                           {
                               title: 'Return items',
@@ -184,6 +195,7 @@ export function navigationSectionsFor(
                               title: 'Stock',
                               href: StockProductController.index(),
                               icon: Package,
+                              alsoActiveOn: ['/finance/stock'],
                           },
                           {
                               title: 'Return items',

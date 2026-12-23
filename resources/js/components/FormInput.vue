@@ -31,14 +31,7 @@ const descriptionIds = computed(
             :aria-invalid="error ? true : undefined"
             :aria-describedby="descriptionIds"
         />
-        <div v-if="error || $slots.default" class="grid gap-2 empty:hidden">
-            <InputError
-                v-if="error"
-                :id="errorId"
-                role="alert"
-                :message="error"
-            />
-            <slot />
-        </div>
+        <InputError v-if="error" :id="errorId" role="alert" :message="error" />
+        <slot />
     </div>
 </template>

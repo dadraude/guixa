@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
+import { ArrowLeft } from '@lucide/vue';
 import { trans } from 'laravel-vue-i18n';
 import { computed, ref } from 'vue';
 import BasketCollectionController from '@/actions/App/Http/Controllers/Member/BasketCollectionController';
@@ -108,9 +109,10 @@ const statusLabels: Record<string, string> = {
                 >
                 <Link
                     :href="BasketController.index.url()"
-                    class="pilot-back-link inline-flex min-h-11 items-center text-sm underline"
+                    class="pilot-back-link text-sm"
                     data-visual-page-focus-first
                 >
+                    <ArrowLeft class="size-4 shrink-0" aria-hidden="true" />
                     {{ trans('All baskets') }}
                 </Link>
             </div>

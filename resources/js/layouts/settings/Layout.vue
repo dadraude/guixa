@@ -9,7 +9,11 @@ import { edit as editProfile } from '@/routes/profile';
 import { edit as editSecurity } from '@/routes/security';
 import type { BreadcrumbItem } from '@/types';
 
-defineProps<{ breadcrumbs?: BreadcrumbItem[] }>();
+const props = defineProps<{ breadcrumbs?: BreadcrumbItem[] }>();
+const title = computed(() => {
+    const current = props.breadcrumbs?.at(-1)?.title;
+    return current ? trans(current) : trans('Settings');
+});
 
 const { isCurrentOrParentUrl } = useCurrentUrl();
 const tabs = computed(() => [
@@ -32,7 +36,7 @@ const tabs = computed(() => [
     <div class="pilot-settings">
         <div class="pilot-page pilot-layout-page">
             <Heading
-                :title="trans(breadcrumbs?.at(-1)?.title ?? 'Settings')"
+                :title="title"
                 :description="trans('Manage your profile and account settings')"
             />
             <PageTabs :label="trans('Account settings')" :tabs="tabs">

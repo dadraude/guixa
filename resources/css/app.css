@@ -872,7 +872,12 @@ html[data-font-fallback='true'] .pilot-theme {
 }
 
 .pilot-theme .pilot-back-link {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 0.5rem;
     color: var(--primary);
+    text-decoration: underline;
 }
 
 .pilot-theme .pilot-page .text-red-600 {
@@ -2222,7 +2227,8 @@ html:has(.coop-manager-shell)
         row-gap: 0.5rem;
     }
 
-    .manager-form-row:has([aria-invalid='true']) {
+    /* A server refusal can describe a field without invalidating its value. */
+    .manager-form-row:has([aria-invalid='true'], .form-field [role='alert']) {
         grid-template-rows: auto auto auto;
     }
 
@@ -2279,13 +2285,21 @@ html:has(.coop-manager-shell)
         align-items: start;
     }
 
-    .pilot-editor > .form-field {
+    .pilot-editor > :is(.form-field, .pilot-editor-check) {
         grid-row: span 3;
+    }
+
+    /* A locked stock unit can show both its validation error and a hint. */
+    .pilot-editor:has(.form-field > [role='alert'] + *)
+        > :is(.form-field, .pilot-editor-check) {
+        grid-row: span 4;
+    }
+
+    .pilot-editor > .form-field {
         grid-template-rows: subgrid;
     }
 
     .pilot-editor > .pilot-editor-check {
-        grid-row: span 3;
         align-self: center;
     }
 

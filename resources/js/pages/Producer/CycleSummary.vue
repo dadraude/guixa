@@ -6,6 +6,10 @@ import ProductAvailabilityController from '@/actions/App/Http/Controllers/Produc
 import Heading from '@/components/Heading.vue';
 import { Button } from '@/components/ui/button';
 
+defineOptions({
+    layout: { breadcrumbs: [{ title: 'Summary', href: '#' }] },
+});
+
 defineProps<{
     summary: App.Http.ProducerCycleSummaryRow;
 }>();
