@@ -6,6 +6,7 @@ import ProductAdministrationActions from '@/components/ProductAdministrationActi
 import InputError from '@/components/InputError.vue';
 import ProductController from '@/actions/App/Http/Controllers/Producer/ProductController';
 import Heading from '@/components/Heading.vue';
+import TextLink from '@/components/TextLink.vue';
 import WeeklyProductFields from '@/components/WeeklyProductFields.vue';
 
 defineOptions({
@@ -44,7 +45,12 @@ function deleteUnused(product: App.Http.ProductRow) {
     <Head :title="trans('Edit product')" />
 
     <div class="pilot-layout-page pilot-t44-page">
-        <Heading :title="trans('Edit :name', { name: product.name })" />
+        <div class="pilot-page-header">
+            <Heading :title="trans('Edit :name', { name: product.name })" />
+            <TextLink variant="back" :href="ProductController.index.url()">
+                {{ trans('Back to products') }}
+            </TextLink>
+        </div>
 
         <Form
             v-bind="ProductController.update.form(product.id)"

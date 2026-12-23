@@ -79,6 +79,24 @@ describe('basket correction panel', () => {
         expect(goods[2]).toBe(amountOnly[2]);
     });
 
+    it('clears every correction field, returned goods included, when it is reset', async () => {
+        const wrapper = mountPanel();
+        const fields = [
+            '#correction-amount',
+            '[data-test="returned-oil"]',
+            '#correction-reason',
+        ];
+        for (const field of fields) await wrapper.get(field).setValue('1');
+
+        (wrapper.vm as unknown as { reset: () => void }).reset();
+        await wrapper.vm.$nextTick();
+
+        for (const field of fields)
+            expect((wrapper.get(field).element as HTMLInputElement).value).toBe(
+                '',
+            );
+    });
+
     it('offers no returned-goods field when nothing is left to return or the view is read-only', () => {
         const reversed = {
             ...oil,

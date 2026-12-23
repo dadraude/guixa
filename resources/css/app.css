@@ -843,6 +843,14 @@ html[data-font-fallback='true'] .pilot-theme {
     }
 }
 
+/* Multi-line fields match the inputs at every width and keep room for a sentence. */
+.pilot-theme textarea {
+    min-height: 6rem;
+    border: 1px solid var(--input);
+    border-radius: 0.5rem;
+    background: var(--manager-field, var(--card));
+}
+
 .pilot-theme[data-slot='dialog-content'],
 .pilot-theme.pilot-touch-dialog {
     border: 0;
@@ -1759,7 +1767,8 @@ html[data-font-fallback='true'] .pilot-theme {
     display: block;
 }
 .coop-manager-shell .pilot-manager-page > section .manager-stock-rows > li {
-    padding: 0;
+    row-gap: 0;
+    padding: 0.5rem 0;
 }
 html:has(.coop-manager-shell) {
     scrollbar-gutter: stable;

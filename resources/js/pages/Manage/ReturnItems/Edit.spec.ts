@@ -11,6 +11,12 @@ const form = vi.hoisted(() => ({
 
 vi.mock('@inertiajs/vue3', () => ({
     Head: () => null,
+    Link: defineComponent({
+        setup:
+            (_, { attrs, slots }) =>
+            () =>
+                h('a', attrs, slots.default?.()),
+    }),
     Form: defineComponent({
         setup:
             (_, { slots }) =>
@@ -44,6 +50,7 @@ describe('Return item editing', () => {
     it('titles the page with the item and prefills its fields', async () => {
         const html = await render();
         expect(html).toContain('Edita Pot de vidre');
+        expect(html).toContain('href="/catalogue/return-items"');
         expect(html).toMatch(/<input[^>]*name="name"[^>]*value="Pot de vidre"/);
         expect(html).toMatch(/<input[^>]*name="amount"[^>]*value="0.25"/);
     });

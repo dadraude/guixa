@@ -250,7 +250,7 @@ defineOptions({
         <Button
             as-child
             variant="outline"
-            class="mt-4 h-auto min-h-11 max-w-full min-w-0 py-2 text-center break-words whitespace-normal"
+            class="h-auto min-h-11 max-w-full min-w-0 self-start py-2 text-center break-words whitespace-normal"
         >
             <Link
                 :href="ProducerProductController.index(producer.id)"

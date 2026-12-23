@@ -57,6 +57,7 @@ defineOptions({
             v-if="!producer.active"
             :label="trans('Deactivated')"
             tone="danger"
+            class="self-start"
             data-test="producer-deactivated"
         />
         <p
