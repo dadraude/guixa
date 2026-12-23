@@ -19,14 +19,12 @@ defineOptions({
 <template>
     <Head :title="trans('New return item')" />
 
-    <div
-        class="pilot-page pilot-layout-page pilot-manager-page pilot-title-compact max-w-xl"
-    >
+    <div class="pilot-page pilot-layout-page pilot-manager-page">
         <Heading :title="trans('New return item')" />
 
         <Form
             v-bind="ReturnItemController.store.form()"
-            class="space-y-6"
+            class="pilot-layout-panel pilot-editor"
             v-slot="{ errors, processing }"
         >
             <ReturnItemFields :errors="errors" />

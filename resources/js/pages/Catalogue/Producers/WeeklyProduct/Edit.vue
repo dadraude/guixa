@@ -52,7 +52,7 @@ function deleteUnused() {
 <template>
     <Head :title="trans('Edit product')" />
 
-    <div class="pilot-layout-page pilot-t44-page max-w-3xl">
+    <div class="pilot-layout-page pilot-t44-page">
         <Heading
             :title="trans('Edit :name', { name: product.name })"
             :description="
@@ -67,7 +67,7 @@ function deleteUnused() {
                     product: product.id,
                 })
             "
-            class="pilot-layout-panel pilot-layout-form max-w-xl"
+            class="pilot-layout-panel pilot-editor"
             v-slot="{ errors, processing }"
         >
             <WeeklyProductFields
@@ -77,7 +77,7 @@ function deleteUnused() {
                 :submit-label="trans('Save')"
             />
         </Form>
-        <div v-if="canDelete" class="pilot-layout-panel mt-4 max-w-xl">
+        <div v-if="canDelete" class="pilot-layout-panel">
             <InputError :message="actionError" role="alert" />
             <ProductAdministrationActions
                 :name="product.name"

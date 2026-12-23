@@ -297,10 +297,7 @@ const isProducer = computed(() => props.roles.includes('producer'));
 <template>
     <Head :title="trans('Dashboard')" />
 
-    <div
-        class="pilot-page pilot-layout-page pilot-manager-page"
-        style="max-width: 64rem"
-    >
+    <div class="pilot-page pilot-layout-page pilot-manager-page">
         <Heading :title="trans('Dashboard')" :description="userName" />
 
         <nav

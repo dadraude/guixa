@@ -34,9 +34,7 @@ defineOptions({
 
 <template>
     <Head :title="trans('Availability of :name', { name: producer.name })" />
-    <div
-        class="pilot-page pilot-layout-page pilot-manager-page pilot-title-compact"
-    >
+    <div class="pilot-page pilot-layout-page pilot-manager-page">
         <Heading
             :title="trans('Availability of :name', { name: producer.name })"
             :description="

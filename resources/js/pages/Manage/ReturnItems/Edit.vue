@@ -23,14 +23,12 @@ defineProps<{
 <template>
     <Head :title="trans('Edit return item')" />
 
-    <div
-        class="pilot-page pilot-layout-page pilot-manager-page pilot-title-compact max-w-xl"
-    >
+    <div class="pilot-page pilot-layout-page pilot-manager-page">
         <Heading :title="trans('Edit :name', { name: item.name })" />
 
         <Form
             v-bind="ReturnItemController.update.form(item.id)"
-            class="space-y-6"
+            class="pilot-layout-panel pilot-editor"
             v-slot="{ errors, processing }"
         >
             <ReturnItemFields :item="item" :errors="errors" />

@@ -22,21 +22,21 @@ const statusLabels: Record<string, string> = {
 <template>
     <Head :title="pending ? trans('Pending collections') : trans('Baskets')" />
     <div class="pilot-page pilot-layout-page">
-        <Heading
-            :title="pending ? trans('Pending collections') : trans('Baskets')"
-            :description="trans('Your household baskets')"
-        />
-        <Button
-            v-if="pending"
-            as-child
-            variant="outline"
-            class="min-h-11 self-start"
-            ><Link
-                :href="BasketController.index.url()"
-                data-test="all-baskets"
-                >{{ trans('All baskets') }}</Link
-            ></Button
-        >
+        <div class="pilot-page-header">
+            <Heading
+                :title="
+                    pending ? trans('Pending collections') : trans('Baskets')
+                "
+                :description="trans('Your household baskets')"
+            />
+            <Button v-if="pending" as-child variant="outline" class="min-h-11"
+                ><Link
+                    :href="BasketController.index.url()"
+                    data-test="all-baskets"
+                    >{{ trans('All baskets') }}</Link
+                ></Button
+            >
+        </div>
         <p
             v-if="baskets.length === 0"
             class="pilot-layout-notice text-sm text-muted-foreground"
@@ -48,7 +48,11 @@ const statusLabels: Record<string, string> = {
                     : trans('No baskets yet.')
             }}
         </p>
-        <ul v-else class="pilot-list" data-test="basket-list">
+        <ul
+            v-else
+            class="pilot-layout-panel pilot-list"
+            data-test="basket-list"
+        >
             <li
                 v-for="basket in baskets"
                 :key="basket.id"
@@ -57,7 +61,7 @@ const statusLabels: Record<string, string> = {
                 <div class="pilot-list-row-body min-w-0">
                     <Link
                         :href="BasketController.show.url({ basket: basket.id })"
-                        class="inline-flex min-h-11 items-center break-all underline"
+                        class="inline-flex min-h-11 items-center wrap-anywhere underline"
                         data-visual-page-focus-first
                         data-visual-page-focus-last
                     >

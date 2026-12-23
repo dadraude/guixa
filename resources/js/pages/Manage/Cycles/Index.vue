@@ -169,7 +169,7 @@ function cutoffLabel(value: string | null) {
 <template>
     <Head :title="trans('Cycles')" />
     <div class="pilot-page pilot-layout-page pilot-manager-page">
-        <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="pilot-page-header">
             <Heading :title="trans('Cycles')" :description="pageDescription" />
             <Button
                 class="min-h-11"

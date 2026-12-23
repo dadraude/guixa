@@ -19,10 +19,8 @@ defineOptions({
 <template>
     <Head :title="trans('Appearance settings')" />
 
-    <h1 class="sr-only">{{ trans('Appearance settings') }}</h1>
-
     <div class="pilot-panel space-y-6 p-4 sm:p-6">
-        <Heading variant="small" :title="trans('Appearance settings')" />
+        <Heading variant="small" :title="trans('Theme')" />
         <p class="text-sm text-muted-foreground">
             {{ trans('Select the theme from the top-right menu.') }}
         </p>

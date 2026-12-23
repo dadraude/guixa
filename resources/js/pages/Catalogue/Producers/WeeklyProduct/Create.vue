@@ -21,7 +21,7 @@ defineOptions({
 <template>
     <Head :title="trans('New product')" />
 
-    <div class="pilot-layout-page pilot-t44-page max-w-3xl">
+    <div class="pilot-layout-page pilot-t44-page">
         <Heading
             :title="trans('New product')"
             :description="
@@ -31,7 +31,7 @@ defineOptions({
 
         <Form
             v-bind="WeeklyProductController.store.form(props.producer.id)"
-            class="pilot-layout-panel pilot-layout-form max-w-xl"
+            class="pilot-layout-panel pilot-editor"
             v-slot="{ errors, processing }"
         >
             <WeeklyProductFields

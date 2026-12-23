@@ -31,12 +31,13 @@ defineProps<{ households: App.Http.BasketHouseholdRow[] }>();
         >
             {{ trans('There are no active households.') }}
         </p>
-        <section v-else class="pilot-layout-panel max-w-xl">
-            <Form
-                v-bind="BasketController.store.form()"
-                class="pilot-layout-form flex flex-col"
-                v-slot="{ errors, processing }"
-            >
+        <Form
+            v-else
+            v-bind="BasketController.store.form()"
+            class="manager-form-row"
+            v-slot="{ errors, processing }"
+        >
+            <div class="form-field grid min-w-0 gap-2">
                 <label for="basket-household">{{ trans('Household') }}</label>
                 <FormSelect
                     id="basket-household"
@@ -48,21 +49,31 @@ defineProps<{ households: App.Http.BasketHouseholdRow[] }>();
                         }))
                     "
                     :placeholder="trans('Choose a household')"
+                    :aria-invalid="errors.household_id ? true : undefined"
+                    :aria-describedby="
+                        errors.household_id || errors.domain
+                            ? 'basket-household-error'
+                            : undefined
+                    "
                     required
                     class="w-full"
                     data-test="household-select"
                 />
-                <InputError :message="errors.household_id || errors.domain" />
-                <Button
-                    type="submit"
-                    class="min-h-11"
-                    :disabled="processing"
-                    data-test="create-basket"
-                    data-visual-page-focus-last
-                >
-                    {{ trans('Create basket') }}
-                </Button>
-            </Form>
-        </section>
+                <InputError
+                    id="basket-household-error"
+                    role="alert"
+                    :message="errors.household_id || errors.domain"
+                />
+            </div>
+            <Button
+                type="submit"
+                class="min-h-11"
+                :disabled="processing"
+                data-test="create-basket"
+                data-visual-page-focus-last
+            >
+                {{ trans('Create basket') }}
+            </Button>
+        </Form>
     </div>
 </template>

@@ -9,7 +9,7 @@
     },
     "views": [
         {
-            "id": "leak-member-basket",
+            "id": "member-basket-read-only",
             "path": "/resources/js/fixtures/rest-c3-landing.html",
             "query": {
                 "page": "Member/Baskets/Show",
@@ -20,10 +20,10 @@
             "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content header > p,#main-content a,#main-content li,#main-content span,#main-content dt,#main-content dd,#main-content p,#main-content td",
             "fonts": ["16px Nunito Variable"],
             "focus": [],
-            "noFocusReason": "Leak control: computed values only.",
+            "noFocusReason": "Layout and role controls only. The member journey checks keyboard access.",
             "states": [
                 {
-                    "id": "leak",
+                    "id": "draft",
                     "query": {
                         "state": "default"
                     },
@@ -36,7 +36,15 @@
                                 "count": 1
                             },
                             {
-                                "selector": "#main-content .detail-header,#main-content .detail-figures,#main-content .detail-section,#main-content .detail-menu",
+                                "selector": "#main-content .detail-figures",
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content .detail-section",
+                                "count": 2
+                            },
+                            {
+                                "selector": "#main-content .detail-header,#main-content .detail-menu,#main-content form",
                                 "count": 0
                             },
                             {

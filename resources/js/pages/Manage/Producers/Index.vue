@@ -56,11 +56,9 @@ const daysLabel = (days: number) =>
 <template>
     <Head :title="trans('Producers')" />
 
-    <div
-        class="pilot-page pilot-layout-page pilot-manager-page pilot-title-compact"
-    >
-        <div class="flex flex-wrap items-center justify-between gap-2">
-            <Heading :title="trans('Producers')" class="mb-0" />
+    <div class="pilot-page pilot-layout-page pilot-manager-page">
+        <div class="pilot-page-header">
+            <Heading :title="trans('Producers')" />
             <Button
                 v-if="producers.length"
                 type="button"

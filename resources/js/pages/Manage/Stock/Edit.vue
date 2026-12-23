@@ -73,7 +73,7 @@ function deleteUnused(product: App.Http.StockProductRow) {
 <template>
     <Head :title="trans('Edit stock product')" />
 
-    <div class="pilot-page pilot-layout-page pilot-manager-page max-w-xl">
+    <div class="pilot-page pilot-layout-page pilot-manager-page">
         <Heading :title="trans('Edit :name', { name: product.name })" />
 
         <Form
@@ -83,7 +83,7 @@ function deleteUnused(product: App.Http.StockProductRow) {
                     stockProduct: product.id,
                 })
             "
-            class="space-y-6"
+            class="pilot-layout-panel pilot-editor"
             v-slot="{ errors, processing }"
         >
             <StockProductFields
@@ -100,7 +100,7 @@ function deleteUnused(product: App.Http.StockProductRow) {
                 {{ trans('Save') }}
             </Button>
         </Form>
-        <div class="mt-6 border-t pt-4">
+        <div class="pilot-layout-panel">
             <InputError :message="actionError" role="alert" />
             <ProductAdministrationActions
                 :name="product.name"
@@ -115,7 +115,7 @@ function deleteUnused(product: App.Http.StockProductRow) {
             <Button
                 as-child
                 variant="outline"
-                class="mt-4 h-auto min-h-11 max-w-full min-w-0 py-2 text-center break-words whitespace-normal"
+                class="h-auto min-h-11 max-w-full min-w-0 self-start py-2 text-center break-words whitespace-normal"
             >
                 <Link
                     :href="ProducerProductController.index(product.producerId)"

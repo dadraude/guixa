@@ -99,7 +99,9 @@ export const paintsToken = (colour: string, value: string) => {
 
 const ochreUses = () => {
     const ochre = token('--welcome-ochre');
+    // The current breadcrumb deliberately uses the landing accent in every area.
     return [...document.body.querySelectorAll('*')]
+        .filter((element) => !element.matches('[data-slot="breadcrumb-page"]'))
         .filter(shown)
         .filter((element) =>
             paintedColours(element).some((colour) =>

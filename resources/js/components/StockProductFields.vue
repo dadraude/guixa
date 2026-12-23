@@ -17,15 +17,17 @@ defineProps<{
 <template>
     <InputError v-if="errors.domain" role="alert" :message="errors.domain" />
 
-    <FormInput
-        id="name"
-        name="name"
-        :default-value="product?.name"
-        required
-        :placeholder="trans('Honey')"
-        :label="trans('Name')"
-        :error="errors.name"
-    />
+    <div class="col-span-full">
+        <FormInput
+            id="name"
+            name="name"
+            :default-value="product?.name"
+            required
+            :placeholder="trans('Honey')"
+            :label="trans('Name')"
+            :error="errors.name"
+        />
+    </div>
 
     <FormInput
         id="unit"
@@ -58,7 +60,7 @@ defineProps<{
         :error="errors.price"
     />
 
-    <div class="flex items-center gap-2">
+    <div class="pilot-editor-check flex items-center gap-2">
         <input
             type="hidden"
             name="variable"

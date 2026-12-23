@@ -27,7 +27,6 @@ export const checkedFiles = [
     'pages/Orders/Index.vue',
     'pages/Orders/Edit.vue',
     'components/orders/CycleCard.vue',
-    'components/orders/OrderPageHeader.vue',
     'components/orders/OrderProductRow.vue',
     'layouts/AppLayout.vue',
     'layouts/app/AppSidebarLayout.vue',
@@ -108,7 +107,6 @@ const retainedT46Spacing: Record<string, readonly string[]> = {
     'pages/Finance/Stock/Index.vue': ['gap-3'],
     'pages/auth/Login.vue': ['space-x-3'],
     'layouts/auth/AuthSimpleLayout.vue': ['md:p-10'],
-    'components/Heading.vue': ['space-y-0.5', 'mb-0.5'],
     'components/DeleteUser.vue': ['space-y-0.5', 'space-y-3'],
     'components/TwoFactorRecoveryCodes.vue': ['gap-3', 'mt-3', 'space-y-3'],
 };
@@ -188,6 +186,26 @@ describe('layout rules static check', () => {
         }
     });
 
+    it('leaves the signed-in page width to the shared layout', () => {
+        const pages = Object.entries(sources).filter(
+            ([path, source]) =>
+                (path.includes('/pages/') &&
+                    /<Head\b/.test(source) &&
+                    !path.includes('/auth/') &&
+                    !path.endsWith('/Welcome.vue') &&
+                    !path.includes('/settings/')) ||
+                path.endsWith('/layouts/settings/Layout.vue'),
+        );
+        expect(pages.length).toBeGreaterThan(40);
+        for (const [path, source] of pages) {
+            const container = source.match(
+                /<div\b[^>]*\bpilot-layout-page\b[^>]*>/,
+            )?.[0];
+            expect(container, path).toBeDefined();
+            expect(container, path).not.toMatch(/max-w-|max-width|mx-auto/);
+        }
+    });
+
     it.each(checkedFiles)('%s uses only the spacing grid', (file) => {
         expect(offGridClasses(sources[`/resources/js/${file}`])).toEqual(
             retainedT46Spacing[file] ?? [],
@@ -202,7 +220,6 @@ const appCss = readFileSync('resources/css/app.css', 'utf8');
 const shellReplacementSelectors = [
     '.material-app-column',
     ".material-app-column > [data-slot='sidebar-inset']",
-    ".reference-style:not(:has([data-slot='sidebar'][data-state])) .material-app-bar",
 ];
 
 function selectorsOfSubBlock(css: string, task: string): string[] {

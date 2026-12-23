@@ -19,7 +19,7 @@ defineProps<{ producer: App.Http.ProducerRow }>();
 <template>
     <Head :title="trans('New stock product')" />
 
-    <div class="pilot-page pilot-layout-page pilot-manager-page max-w-xl">
+    <div class="pilot-page pilot-layout-page pilot-manager-page">
         <Heading
             :title="trans('New stock product')"
             :description="
@@ -29,7 +29,7 @@ defineProps<{ producer: App.Http.ProducerRow }>();
 
         <Form
             v-bind="StockProductController.store.form(producer.id)"
-            class="space-y-6"
+            class="pilot-layout-panel pilot-editor"
             v-slot="{ errors, processing }"
         >
             <StockProductFields :errors="errors" />

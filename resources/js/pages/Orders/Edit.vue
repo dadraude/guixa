@@ -5,7 +5,7 @@ import MemberBasketController from '@/actions/App/Http/Controllers/Member/Basket
 import OrderController from '@/actions/App/Http/Controllers/OrderController';
 import { ArrowLeft } from '@lucide/vue';
 import { trans } from 'laravel-vue-i18n';
-import OrderPageHeader from '@/components/orders/OrderPageHeader.vue';
+import Heading from '@/components/Heading.vue';
 import OrderProductRow from '@/components/orders/OrderProductRow.vue';
 import { euros } from '@/components/pickup/euros';
 import { formatPickupDate } from '@/lib/locale';
@@ -90,16 +90,16 @@ function remove(productId: string) {
 
 <template>
     <Head :title="trans('Order')" />
-    <div class="pilot-layout-page mx-auto max-w-5xl">
+    <div class="pilot-layout-page">
         <Link
             :href="OrderController.index.url()"
-            class="-ml-2 inline-flex min-h-11 w-fit items-center gap-2 rounded-md px-2 text-sm font-medium hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            class="inline-flex min-h-11 w-fit max-w-full items-center gap-2 rounded-md px-2 text-sm font-medium hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
             <ArrowLeft class="size-4" aria-hidden="true" />{{
                 trans('Back to orders')
             }}
         </Link>
-        <OrderPageHeader
+        <Heading
             :title="trans('Your order')"
             :description="
                 trans('Pickup on :date', {

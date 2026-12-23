@@ -35,15 +35,17 @@ defineProps<{
             {{ trans('No stock products yet.') }}
         </p>
 
-        <ul v-else class="divide-y border-y">
+        <ul v-else class="pilot-layout-panel pilot-stock-offers divide-y">
             <li
                 v-for="product in products"
                 :key="product.id"
-                class="grid min-w-0 gap-2 py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center"
+                class="pilot-list-row"
                 data-test="finance-stock-product"
             >
                 <div class="min-w-0">
-                    <h2 class="font-medium break-words">{{ product.name }}</h2>
+                    <h2 class="font-semibold wrap-anywhere">
+                        {{ product.name }}
+                    </h2>
                     <p class="text-sm text-muted-foreground">
                         {{ product.unit }} · {{ formatMoney(product.price) }}
                     </p>

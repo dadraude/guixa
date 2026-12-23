@@ -35,8 +35,6 @@ const user = computed(() => page.props.auth.user);
 <template>
     <Head :title="trans('Profile settings')" />
 
-    <h1 class="sr-only">{{ trans('Profile settings') }}</h1>
-
     <div class="pilot-panel flex flex-col space-y-6 p-4 sm:p-6">
         <Heading
             variant="small"

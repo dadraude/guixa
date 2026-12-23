@@ -119,10 +119,6 @@
     font-family: var(--font-body);
 }
 
-.pilot-theme .order-page-header {
-    border-bottom-color: var(--pilot-terracotta);
-}
-
 .pilot-theme .pilot-heading {
     font-family: var(--font-heading);
 }
@@ -142,21 +138,6 @@ html[data-font-fallback='true'] .pilot-theme {
     --font-mono: ui-monospace, monospace;
 }
 
-.pilot-theme .pilot-page {
-    display: flex;
-    width: 100%;
-    flex-direction: column;
-    gap: 1.5rem;
-    padding: 1rem;
-}
-
-@media (min-width: 640px) {
-    .pilot-theme .pilot-page {
-        gap: 2rem;
-        padding: 2rem;
-    }
-}
-
 .pilot-theme .pilot-panel {
     border: 0;
     border-radius: var(--radius);
@@ -172,33 +153,39 @@ html[data-font-fallback='true'] .pilot-theme {
     padding: 1.5rem;
 }
 
-/*
- * Layout rules (plan.md "Layout rules"): one definition per pattern, on the
- * 8 px grid. Pages migrate from .pilot-page / .pilot-panel onto these classes
- * slice by slice; the old rules stay until the last slice retires them.
- */
+/* The signed-in shell owns the width. Pages and settings share one rhythm. */
 .pilot-theme .pilot-layout-page {
     display: flex;
     width: 100%;
+    min-width: 0;
     flex-direction: column;
     gap: 1.5rem;
-    padding: 1.5rem 1rem;
+    padding: 1.5rem var(--app-gutter, 1rem);
 }
 
-.pilot-theme .pilot-t44-page header:has(> h1.pilot-heading) {
-    margin-bottom: 0;
+.pilot-page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
 }
 
-.pilot-theme .pilot-t44-page h1.pilot-heading {
-    font-size: 1.5rem;
-    line-height: 2rem;
+.pilot-page-header > header {
+    flex: 1 1 20rem;
 }
 
-.pilot-theme
-    .pilot-t44-page
-    header[class~='space-y-0.5']:has(> p)
-    > h1.pilot-heading {
-    margin-bottom: 0.5rem;
+.pilot-page-header > *,
+.pilot-layout-page [data-slot='button'],
+.pilot-layout-page [data-slot='badge'] {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.pilot-layout-page [data-slot='button']:not([data-size^='icon']) {
+    min-height: 44px;
+    height: auto;
 }
 
 .pilot-theme .pilot-t44-page :is(button, a, input:not([type='hidden'])) {
@@ -255,6 +242,10 @@ html[data-font-fallback='true'] .pilot-theme {
 
 .pilot-theme a.pilot-layout-panel:hover {
     background: var(--accent);
+}
+
+.pilot-theme .pilot-layout-notice[role='status'] {
+    color: var(--foreground);
 }
 
 .pilot-theme .pilot-layout-notice {
@@ -361,13 +352,27 @@ html[data-font-fallback='true'] .pilot-theme {
 
 @media (min-width: 48rem) {
     .pilot-theme .pilot-layout-page {
-        padding: 2rem 1.5rem;
+        padding-block: 2rem;
     }
 
     .pilot-theme .pilot-layout-panel,
     .pilot-theme .pilot-layout-notice,
     .pilot-theme .pilot-manager-page > :is(form, section, ul) {
         padding: 1.5rem;
+    }
+}
+
+/* Keep space for text on very narrow or enlarged displays. */
+@container app-column (width < 20rem) {
+    .material-app-bar,
+    .material-app-content {
+        --app-gutter: 0.5rem;
+    }
+
+    .pilot-theme .pilot-settings .pilot-panel,
+    .pilot-theme .pilot-layout-panel,
+    .pilot-theme .pilot-manager-page > :is(form, section, ul) {
+        padding-inline: var(--app-gutter);
     }
 }
 
@@ -390,15 +395,6 @@ html[data-font-fallback='true'] .pilot-theme {
 
 .pilot-theme .pilot-manager-page {
     container: manager-page / inline-size;
-}
-
-.pilot-theme .pilot-manager-page > :is(form, section, ul) {
-    min-width: 0;
-    border: 0;
-    border-radius: var(--radius);
-    background: var(--card);
-    color: var(--card-foreground);
-    padding: 1rem;
 }
 
 .pilot-theme .pilot-manager-page > section > ul {
@@ -886,42 +882,6 @@ html[data-font-fallback='true'] .pilot-theme {
 /* Authentication and settings */
 .pilot-theme .pilot-settings {
     container: pilot-settings / inline-size;
-}
-
-/* Gutter follows the content width in the current text size, so it stays 1rem+ until it cannot. */
-.pilot-theme .pilot-settings .pilot-settings-inner {
-    padding: 0.5rem;
-}
-
-@container pilot-settings (min-width: 20rem) {
-    .pilot-theme .pilot-settings .pilot-settings-inner {
-        padding: 1rem;
-    }
-}
-
-@container pilot-settings (min-width: 40rem) {
-    .pilot-theme .pilot-settings .pilot-settings-inner {
-        padding: 2rem;
-    }
-}
-
-.pilot-theme .pilot-settings-body {
-    display: grid;
-    gap: 1.5rem;
-}
-
-.pilot-theme .pilot-settings-nav {
-    width: 100%;
-    min-width: 0;
-}
-
-/* The app sidebar narrows the content, so wide layouts follow its width, not the viewport. */
-@container pilot-settings (min-width: 52rem) {
-    .pilot-theme .pilot-settings-body {
-        grid-template-columns: minmax(13rem, 0.75fr) minmax(0, 2fr);
-        align-items: start;
-        gap: 1.5rem;
-    }
 }
 
 .pilot-theme .material-settings-form {
@@ -1440,12 +1400,8 @@ html[data-font-fallback='true'] .pilot-theme {
     background-color: color-mix(in srgb, var(--destructive) 90%, #000);
 }
 
-.pilot-theme .order-page-header > div:last-child {
-    min-width: min(100%, 12rem);
-}
-
-/* Shared Material 3 scaffold with a cool, layered admin palette. */
 .material-app-shell {
+    --app-gutter: 1rem;
     --material-surface: var(--background);
     --material-surface-container: var(--sidebar-background);
     --material-on-surface: var(--foreground);
@@ -1505,14 +1461,22 @@ html[data-font-fallback='true'] .pilot-theme {
     margin-left: 1.5rem;
 }
 
+/* Both edges follow the space left by the sidebar, even when it collapses. */
+.material-app-bar,
+.material-app-content {
+    width: 100%;
+    max-width: 80rem;
+    min-width: 0;
+    margin-inline: auto;
+}
+
 .material-app-bar {
     position: sticky;
     top: 0;
     z-index: 30;
-    width: 100%;
     min-height: 4rem;
     gap: 1rem;
-    padding-inline: 1rem;
+    padding-inline: var(--app-gutter);
     border-bottom: 1px solid var(--material-divider);
     background: var(--material-surface-container);
 }
@@ -1564,7 +1528,7 @@ html[data-font-fallback='true'] .pilot-theme {
 }
 
 .material-page-trail {
-    padding: 1.5rem 1rem 0;
+    padding: 1.5rem var(--app-gutter) 0;
 }
 
 .material-status {
@@ -1598,18 +1562,7 @@ html[data-font-fallback='true'] .pilot-theme {
 }
 
 .material-app-content {
-    width: 100%;
-    max-width: 96rem;
-    min-width: 0;
     flex: 1;
-    margin-inline: auto;
-}
-
-.material-app-shell
-    .material-app-content
-    > :is(.pilot-page, .pilot-layout-page),
-.material-app-shell .material-app-content > .flex.flex-col.gap-8.p-4 {
-    padding: 1.5rem 1rem;
 }
 
 .material-skip-link {
@@ -1633,8 +1586,8 @@ html[data-font-fallback='true'] .pilot-theme {
 }
 
 @media (min-width: 48rem) {
-    .material-app-bar {
-        padding-inline: 1.5rem;
+    .material-app-shell {
+        --app-gutter: 1.5rem;
     }
 
     .material-app-bar-title {
@@ -1648,17 +1601,6 @@ html[data-font-fallback='true'] .pilot-theme {
     .material-app-bar-user [data-slot='sidebar-menu-button'] > .grid,
     .material-app-bar-user [data-slot='sidebar-menu-button'] > svg:last-child {
         display: grid;
-    }
-
-    .material-page-trail {
-        padding-inline: 1.5rem;
-    }
-
-    .material-app-shell
-        .material-app-content
-        > :is(.pilot-page, .pilot-layout-page),
-    .material-app-shell .material-app-content > .flex.flex-col.gap-8.p-4 {
-        padding: 2rem 1.5rem;
     }
 }
 
@@ -1689,24 +1631,13 @@ html[data-font-fallback='true'] .pilot-theme {
     }
 }
 
-/* Shared cooperative manager typography and layout. */
+/* Shared signed-in typography and management controls. */
 .coop-manager-shell {
     font-family: var(--font-body, ui-sans-serif);
 }
 
 .coop-manager-shell .pilot-heading {
     font-family: var(--font-heading, ui-sans-serif);
-}
-.coop-manager-shell .pilot-layout-page {
-    max-width: 64rem;
-    margin-inline: auto;
-    gap: 1rem;
-    padding: 1rem;
-}
-.coop-manager-shell .pilot-layout-panel,
-.coop-manager-shell .pilot-manager-page > :is(form, section, ul) {
-    padding: 1rem;
-    box-shadow: 0 2px 10px rgb(49 43 33 / 5%);
 }
 .coop-manager-shell
     .pilot-manager-page
@@ -1936,10 +1867,6 @@ html.dark:has(.reference-style) [data-sidebar='sidebar'][data-mobile='true'] {
     color: var(--foreground);
 }
 
-.reference-style .material-app-content {
-    max-width: 90rem;
-}
-
 .reference-style .material-page-trail {
     color: var(--muted-foreground);
 }
@@ -1954,28 +1881,16 @@ html.dark:has(.reference-style) [data-sidebar='sidebar'][data-mobile='true'] {
     color: var(--muted-foreground);
 }
 
-.reference-style .pilot-layout-page {
-    gap: 1.5rem;
-}
-
-.reference-style .pilot-manager-page:not(.max-w-xl) {
-    max-width: 80rem;
-}
-
 .reference-style .dashboard-summary {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
 }
 
-.reference-style .pilot-manager-page > .flex:first-child header {
-    margin-bottom: 0;
-}
-
-.reference-style h1.pilot-heading,
-.reference-style .pilot-settings > .pilot-page > header .pilot-heading {
-    font-size: clamp(1.75rem, 3vw, 2.5rem);
+.reference-style h1.pilot-heading {
+    font-size: 1.5rem;
     font-weight: 800;
     letter-spacing: -0.035em;
-    line-height: 1.15;
+    line-height: 2rem;
+    overflow-wrap: anywhere;
 }
 
 .reference-style .pilot-manager-page > :is(form, section, ul),
@@ -2219,19 +2134,11 @@ html:has(.coop-manager-shell)
     font-weight: 700;
 }
 
-.coop-manager-shell .pilot-manager-page {
+.coop-manager-shell .pilot-layout-page {
     color: var(--manager-ink);
 
-    & > :is(form, section, ul) {
+    & > :is(form, section, ul, .pilot-layout-panel):not(.pilot-layout-total) {
         color: inherit;
-    }
-
-    & > header {
-        margin-bottom: 0;
-    }
-
-    & > header > p {
-        margin-top: 0.5rem;
     }
 
     & h2 {
@@ -2348,59 +2255,54 @@ html:has(.coop-manager-shell)
     font-variant-numeric: tabular-nums;
 }
 
-/* 005 T06 */
-/*
- * Stock product create and edit (Manage/Stock/{Create,Edit}, served to Catalogue). The pages carry the Manager
- * classes, so .coop-manager-shell sizes them differently from the weekly forms (D3). A cross-page probe showed
- * the palette, font family/weight and field border already equal; only scale and width differed, so they are
- * equalised here and nowhere else. Scoped by the form's save button so Manage/Stock/Index is untouched.
- */
-.landing .pilot-manager-page:has(> form [data-test='save-stock-product']) {
-    max-width: 48rem;
-    margin-inline: 0;
+/* Standalone editors share the page edges. Pair fields only when the
+ * column beside the sidebar has room, including with enlarged text. */
+.pilot-theme .pilot-editor {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
 }
 
-.landing
-    .pilot-manager-page:has(> form [data-test='save-stock-product'])
-    > header {
-    margin-bottom: 0;
+.pilot-editor > button[type='submit'],
+.pilot-editor > [role='alert'] {
+    grid-column: 1 / -1;
 }
 
-.landing
-    .pilot-manager-page:has(> form [data-test='save-stock-product'])
-    h1.pilot-heading {
-    font-size: 1.5rem;
-    line-height: 2rem;
+.pilot-editor input[data-slot='input'] {
+    font-size: 1rem;
 }
 
-.landing
-    .pilot-manager-page:has(> form [data-test='save-stock-product'])
-    > header[class~='space-y-0.5']:has(> p)
-    > h1.pilot-heading {
-    margin-bottom: 0.5rem;
-}
-
-.landing .pilot-manager-page > form:has([data-test='save-stock-product']) {
-    max-width: 36rem;
-}
-
-@media (min-width: 48rem) {
-    .landing .pilot-manager-page > form:has([data-test='save-stock-product']) {
-        padding: 1.5rem;
+@container app-column (min-width: 48rem) {
+    .pilot-theme .pilot-editor {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 1rem;
+        align-items: start;
     }
 
-    .landing
-        .pilot-manager-page:has(> form [data-test='save-stock-product'])
-        input:not([type='checkbox'], [type='radio'], [type='hidden']) {
-        font-size: 0.875rem;
+    .pilot-editor > .form-field {
+        grid-row: span 3;
+        grid-template-rows: subgrid;
+    }
+
+    .pilot-editor > .pilot-editor-check {
+        grid-row: span 3;
+        align-self: center;
+    }
+
+    .pilot-editor > .form-field > label {
+        align-self: end;
+    }
+
+    .pilot-editor > button[type='submit'] {
+        justify-self: start;
     }
 }
 
 /* 005 T07 */
 /*
  * Return items (Manage/ReturnItems/Index). Measured at 200% text: the visually hidden table header keeps
- * its cells on one line, so their text sits outside the viewport and the page reads as overflowing; and the
- * non-wrapping create button is wider than a phone at 32px. Both are scoped to this page by its create link.
+ * its cells on one line, so their text sits outside the viewport and the page reads as overflowing; the
+ * page is identified by its create link.
  */
 @container pilot-manager (max-width: 58rem) {
     .landing
@@ -2411,16 +2313,6 @@ html:has(.coop-manager-shell)
         display: block;
         white-space: normal;
     }
-}
-
-.landing
-    .pilot-manager-page
-    > div
-    > a[data-slot='button'][href$='/return-items/create'] {
-    max-width: 100%;
-    height: auto;
-    min-height: 44px;
-    white-space: normal;
 }
 
 /* Amounts line up on their decimal point only when right-aligned; the phone card keeps its left-aligned label/value pairs. */
@@ -2490,17 +2382,6 @@ html:has(.coop-manager-shell)
     }
 }
 
-/* 005 T09 */
-/*
- * One page-title size across the Catalogue pages (R3). The generic .reference-style title (1.75-2.5rem) applied to the
- * list and return-item pages while the weekly and stock forms and the movement history use 1.5rem (.pilot-t44-page, T06).
- * The pages that still carried the larger size take the same 1.5rem; widths and spacing are left as they are.
- */
-.landing .pilot-title-compact h1.pilot-heading {
-    font-size: 1.5rem;
-    line-height: 2rem;
-}
-
 /* 005 T10 */
 /*
  * Producer product list at phone width (R6). The visually hidden table header lays its six labels out as one table row, so
@@ -2519,20 +2400,43 @@ html:has(.coop-manager-shell)
     }
 }
 
-/*
- * Producer stock rows at enlarged text (R6). The row switches to two columns at the viewport's `sm` width, which does not
- * account for the sidebar or for 200% text, so the name column was squeezed to about 35px and its unit and price spilled
- * out of their box. Letting the actions wrap under the name once they no longer fit keeps both readable at every width.
- */
-.landing [data-test='producer-stock-product'] {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
+/* Shared stock lists, including finance and producer history links. */
+.pilot-theme ul.pilot-layout-panel:is(.pilot-stock-offers, .pilot-list) {
+    gap: 0;
 }
 
-.landing [data-test='producer-stock-product'] > :first-child {
+.pilot-layout-panel > .pilot-list-row:first-child {
+    padding-top: 0;
+}
+
+.pilot-layout-panel > .pilot-list-row:last-child {
+    padding-bottom: 0;
+}
+
+.pilot-stock-offers > li > :first-child {
     flex: 1 1 12rem;
+    overflow-wrap: anywhere;
+}
+
+.pilot-stock-offers > li > :first-child > p {
+    font-variant-numeric: tabular-nums;
+}
+
+.pilot-theme .pilot-stock-offers > li:not(:last-child) {
+    border-bottom-color: var(--input);
+}
+
+/* Quantities share an edge even if one of the products has a status badge. */
+@media (width < 40rem) {
+    .pilot-stock-offers > li > :first-child {
+        flex-basis: 100%;
+    }
+}
+
+@media (width >= 40rem) {
+    .pilot-stock-offers > li > :last-child {
+        margin-inline-start: auto;
+    }
 }
 
 /* 005 T13 */
@@ -2586,32 +2490,6 @@ html:has(.coop-manager-shell)
 .landing[data-slot='select-content'] [data-slot='select-item'] {
     white-space: normal;
     overflow-wrap: anywhere;
-}
-
-/* 005 T21 */
-/*
- * Finance stock rows at enlarged text (R6). Same defect and fix as the producer stock rows (T10): the row switches to two
- * columns at the viewport's `sm` width, which ignores the sidebar and 200% text, so at 1024px and 200% the name column
- * collapsed to zero width and its unit and price spilled out of the box. The actions wrap under the name once they no
- * longer fit; the markup, the 44px link height and the tabular quantity are unchanged.
- */
-.landing [data-test='finance-stock-product'] {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.landing [data-test='finance-stock-product'] > :first-child {
-    flex: 1 1 12rem;
-}
-
-/*
- * The unit and price line under each product name (`ampolla · 9,00 €`) is plain text with proportional figures. Prices
- * take tabular figures under `.landing` as the basket unit-price lines do (T19); the quantity already has them.
- */
-.landing [data-test='finance-stock-product'] > :first-child > p {
-    font-variant-numeric: tabular-nums;
 }
 
 /* 005 T25 */
@@ -2699,36 +2577,9 @@ html:has(.coop-manager-shell)
     }
 }
 
-/* 005 T32 */
-/*
- * Member basket detail (Member/Baskets/Show), limited to the member page root: the finance basket carries the same
- * `basket-balance` list but its root has `pilot-manager-page`, so it keeps its own columns. The two fixed columns held a
- * seven-digit amount at 200 % text wider than their cell at phone width; the columns now collapse to one when a cell
- * would be narrower than 9rem, and an amount may break instead of running past the page (R22, R25: only wrapping).
- */
-.landing
-    .pilot-layout-page:not(.pilot-manager-page)
-    [data-test='basket-balance'] {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
-}
-
-.landing
-    .pilot-layout-page:not(.pilot-manager-page)
-    [data-test='basket-balance']
-    dd {
-    overflow-wrap: anywhere;
-}
-
-/*
- * Stock list (Stock/Index): the offer's producer, unit and price line is plain text with proportional figures, so the
- * price takes tabular figures like the quantity beside it (R22, R25: cents unchanged).
- */
-.landing [data-test='stock-offer'] .min-w-0 > p {
-    font-variant-numeric: tabular-nums;
-}
-
 /* 005 T48: the sidebar precedes the app bar in the shell markup (D25), so the app bar and the content share a column. */
 .material-app-column {
+    container: app-column / inline-size;
     display: flex;
     min-width: 0;
     flex: 1;
@@ -2740,18 +2591,8 @@ html:has(.coop-manager-shell)
     flex: 1 0 auto;
 }
 
-/* At 768 px the sidebar is the mobile sheet although the 48rem rules apply: the app bar keeps its offset there. */
+/* Start the trigger beside the first line of a wrapping breadcrumb trail. */
 @media (min-width: 48rem) {
-    .reference-style:not(:has([data-slot='sidebar'][data-state]))
-        .material-app-bar {
-        width: calc(100% - var(--sidebar-width));
-        margin-left: var(--sidebar-width);
-    }
-}
-
-/* A trail taller than the trigger (200 % text) must start beside it, or Tab reads its first crumb too late.
-   Above 48rem only: at 768 px the offset app bar wraps its trail at any text size and already reads in order. */
-@media (width > 48rem) {
     .landing .material-app-bar [data-sidebar='trigger'] {
         align-self: flex-start;
     }
@@ -2828,15 +2669,6 @@ html:has(.coop-manager-shell)
     font-variant-numeric: tabular-nums;
 }
 
-/*
- * Stock list (Stock/Index): `stock-offer` exists on this page only. Its dividers take the field-border token, and from
- * 40rem the sold-out badge sits before the quantity, so every quantity ends on the same edge (below 40rem the row is one
- * column and every quantity starts on the same edge).
- */
-.landing .divide-y > [data-test='stock-offer']:not(:last-child) {
-    border-bottom-color: var(--input);
-}
-
 @media (min-width: 40rem) {
     .landing
         [data-test='stock-offer']
@@ -2882,6 +2714,29 @@ html:has(.coop-manager-shell)
     .landing .material-app-bar > :last-child {
         min-width: 6.25rem;
     }
+}
+
+/* Once the brand or trail would overlap a control, keep the full trail
+ * in the content column and reserve the top row for the three controls. */
+@container app-column (width < 18rem) {
+    .landing .reference-app-bar-trail,
+    .landing .material-app-brand {
+        display: none;
+    }
+
+    .landing .reference-mobile-trail {
+        display: block;
+    }
+
+    .landing .material-app-bar,
+    .landing .material-app-bar > :last-child {
+        gap: 0.25rem;
+    }
+}
+
+.landing [data-slot='breadcrumb-item'] {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 /*

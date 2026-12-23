@@ -5,6 +5,7 @@ import type { DefineComponent } from 'vue';
 import { toast } from 'vue-sonner';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { financeBasketRow } from '@/fixtures/financeBasketRow';
+import { fixtureRoleAreas } from '@/fixtures/roleAreas';
 import { initializeTheme } from '@/composables/useAppearance';
 import { installTranslations } from '@/lib/i18n';
 
@@ -517,9 +518,7 @@ const page = {
             },
             roles,
         },
-        roleAreas: [
-            { role: 'manager', label: 'Cooperative', href: '/manage/cycles' },
-        ],
+        roleAreas: fixtureRoleAreas(roles),
         sidebarOpen: true,
         ...pageProps[pageName],
     },

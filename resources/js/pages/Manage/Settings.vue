@@ -36,7 +36,7 @@ const weekdayOptions = weekdays.map((label, index) => ({
 <template>
     <Head :title="trans('Settings')" />
 
-    <div class="pilot-page pilot-layout-page pilot-manager-page max-w-xl">
+    <div class="pilot-page pilot-layout-page pilot-manager-page">
         <Heading
             :title="trans('Settings')"
             :description="trans('How the cooperative works every week')"

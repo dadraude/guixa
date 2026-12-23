@@ -15,12 +15,10 @@ import { dashboard } from '@/routes';
 
 type Props = {
     breadcrumbs?: BreadcrumbItem[];
-    managerTheme?: boolean;
 };
 
 const props = withDefaults(defineProps<Props>(), {
     breadcrumbs: () => [],
-    managerTheme: false,
 });
 provideLandingIdentity();
 
@@ -48,7 +46,7 @@ const pageBreadcrumbs = computed(() => [
     <AppShell
         variant="sidebar"
         sidebar-width="min(16rem, 42vw)"
-        :class="`material-app-shell reference-style pilot-theme landing bg-background text-foreground ${managerTheme ? 'coop-manager-shell' : ''}`"
+        class="material-app-shell reference-style pilot-theme landing coop-manager-shell bg-background text-foreground"
     >
         <a class="material-skip-link" href="#main-content">
             {{ trans('Skip to content') }}

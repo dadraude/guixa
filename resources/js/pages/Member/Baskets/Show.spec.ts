@@ -75,6 +75,29 @@ async function render(record = basket) {
 }
 
 describe('member basket detail', () => {
+    it('puts the balance before named item sections and omits an unavailable projection', async () => {
+        const root = document.createElement('div');
+        root.innerHTML = await render({
+            ...basket,
+            projectedBalanceCents: null,
+        } as typeof basket);
+
+        const figures = root.querySelector('[data-test="basket-balance"]')!;
+        expect(figures.querySelectorAll('dd')).toHaveLength(2);
+        expect(figures.textContent).toContain('23,00');
+        const sections = [...root.querySelectorAll('.detail-section')];
+        expect(sections).toHaveLength(2);
+        expect(figures.compareDocumentPosition(sections[0])).toBe(
+            Node.DOCUMENT_POSITION_FOLLOWING,
+        );
+        for (const section of sections) {
+            expect(section.querySelector('h2')?.id).toBe(
+                section.getAttribute('aria-labelledby'),
+            );
+        }
+        expect(root.querySelector('form, .detail-menu')).toBeNull();
+    });
+
     it('titles a late weekly basket apart from the base weekly basket (R19)', async () => {
         const base = await render(
             withServerFlags(
