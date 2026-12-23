@@ -5,6 +5,27 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { openChrome } from '../../scripts/visual/chrome.mjs';
 
+void test('a startup timeout reports what the browser printed', async () => {
+    const cwd = await mkdtemp(join(tmpdir(), 'chrome-timeout-test-'));
+    const binary = join(cwd, 'chrome');
+    try {
+        await writeFile(
+            binary,
+            `#!${process.execPath}
+process.stderr.write('still loading');
+setInterval(() => {}, 1000);
+`,
+            { mode: 0o700 },
+        );
+        await assert.rejects(
+            openChrome(binary, { startupTimeout: 2000 }),
+            /Chrome startup timed out after 2000 ms: still loading/,
+        );
+    } finally {
+        await rm(cwd, { recursive: true, force: true, maxRetries: 5 });
+    }
+});
+
 void test(
     'profile cleanup tolerates a late browser writer and preserves startup errors',
     { timeout: 10000 },
