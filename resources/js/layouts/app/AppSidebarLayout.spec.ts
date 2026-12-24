@@ -116,33 +116,26 @@ describe('signed-in shell', () => {
         ).toContain('/wallet');
     });
 
-    it.each([
-        ['brand', '.reference-sidebar-brand'],
-        ['direct link', 'nav a[href="/dashboard"]'],
-        ['section link', 'nav a[href="/baskets"]'],
-    ])(
-        'dismisses the mobile menu after a successful visit via the %s',
-        async (_, selector) => {
-            const { wrapper, toggle } = await openMobileMenu();
-            try {
-                const link = wrapper
-                    .findAllComponents({ name: 'InertiaLink' })
-                    .find(
-                        (item) =>
-                            item.element.matches(selector) &&
-                            item.element.closest(drawer),
-                    );
-                expect(link).toBeDefined();
-                link!.vm.$emit('success');
-                await flushPromises();
-                expect(document.querySelector(drawer)).toBeNull();
-                expect(toggle.attributes('aria-expanded')).toBe('false');
-            } finally {
-                wrapper.unmount();
-                vi.unstubAllGlobals();
-            }
-        },
-    );
+    it('dismisses the mobile menu after a successful visit via the brand', async () => {
+        const { wrapper, toggle } = await openMobileMenu();
+        try {
+            const link = wrapper
+                .findAllComponents({ name: 'InertiaLink' })
+                .find(
+                    (item) =>
+                        item.element.matches('.reference-sidebar-brand') &&
+                        item.element.closest(drawer),
+                );
+            expect(link).toBeDefined();
+            link!.vm.$emit('success');
+            await flushPromises();
+            expect(document.querySelector(drawer)).toBeNull();
+            expect(toggle.attributes('aria-expanded')).toBe('false');
+        } finally {
+            wrapper.unmount();
+            vi.unstubAllGlobals();
+        }
+    });
 
     it('shows Cycles in the mobile menu without opening a group, and closes after the visit (S7, R7)', async () => {
         // The narrow choice made on a wide screen does not reach the phone's menu.

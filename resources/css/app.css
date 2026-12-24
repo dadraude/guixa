@@ -1865,6 +1865,7 @@ html.dark:has(.reference-style) [data-sidebar='sidebar'][data-mobile='true'] {
     cursor: pointer;
 }
 
+/* Not the narrow menu's hidden names: visible overflow would undo sr-only and widen the scroll area. */
 :is(
         .reference-style [data-slot='sidebar'],
         html:has(.reference-style) [data-sidebar='sidebar'][data-mobile='true']
