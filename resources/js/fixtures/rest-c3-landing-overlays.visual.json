@@ -1329,7 +1329,7 @@
                                     {
                                         "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
-                                        "text": "Catàleg d’estoc",
+                                        "text": "Estoc disponible",
                                         "minHeight": 44,
                                         "minWidth": 44
                                     },

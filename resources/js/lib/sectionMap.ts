@@ -97,7 +97,7 @@ export const sectionMap: readonly GroupDefinition[] = [
                 roles: member,
                 href: MemberBasketController.index(),
             }),
-            section('stock-catalogue', 'Stock catalogue', Store, {
+            section('stock-catalogue', 'Available stock', Store, {
                 roles: member,
                 href: StockController.index(),
             }),

@@ -7174,7 +7174,7 @@
                                 "selector": "#main-content h1:not(.sr-only)",
                                 "count": 1,
                                 "contrast": 4.5,
-                                "text": "Catàleg d’estoc"
+                                "text": "Estoc disponible"
                             },
                             {
                                 "selector": "#main-content [data-test=\"stock-offer\"]",
@@ -7251,7 +7251,7 @@
                             {
                                 "selector": "body",
                                 "attributes": {
-                                    "data-ev-visible-data": "Catàleg d’estoc | Estoc disponible actualment a la cooperativa. | Mongetes | Cal Pagès · kg · 4,50 € | 12,000 kg | Oli d’oliva | Cal Pagès · l · 4,50 € | 0,000 l | Esgotat | Llenties | Cal Pagès · kg · 4,50 € | 3,500 kg"
+                                    "data-ev-visible-data": "Estoc disponible | Estoc disponible actualment a la cooperativa. | Mongetes | Cal Pagès · kg · 4,50 € | 12,000 kg | Oli d’oliva | Cal Pagès · l · 4,50 € | 0,000 l | Esgotat | Llenties | Cal Pagès · kg · 4,50 € | 3,500 kg"
                                 }
                             },
                             {
@@ -7329,7 +7329,7 @@
                                 "selector": "#main-content h1:not(.sr-only)",
                                 "count": 1,
                                 "contrast": 4.5,
-                                "text": "Catàleg d’estoc"
+                                "text": "Estoc disponible"
                             },
                             {
                                 "selector": "#main-content [data-test=\"stock-offer\"]",
@@ -7406,7 +7406,7 @@
                             {
                                 "selector": "body",
                                 "attributes": {
-                                    "data-ev-visible-data": "Catàleg d’estoc | Estoc disponible actualment a la cooperativa. | Mongetes | Cal Pagès · kg · 4,50 € | 12,000 kg | Oli d’oliva | Cal Pagès · l · 4,50 € | 0,000 l | Esgotat | Llenties | Cal Pagès · kg · 4,50 € | 3,500 kg"
+                                    "data-ev-visible-data": "Estoc disponible | Estoc disponible actualment a la cooperativa. | Mongetes | Cal Pagès · kg · 4,50 € | 12,000 kg | Oli d’oliva | Cal Pagès · l · 4,50 € | 0,000 l | Esgotat | Llenties | Cal Pagès · kg · 4,50 € | 3,500 kg"
                                 }
                             },
                             {
@@ -7484,7 +7484,7 @@
                                 "selector": "#main-content h1:not(.sr-only)",
                                 "count": 1,
                                 "contrast": 4.5,
-                                "text": "Catàleg d’estoc"
+                                "text": "Estoc disponible"
                             },
                             {
                                 "selector": "#main-content [data-test=\"stock-offer\"]",
@@ -7561,7 +7561,7 @@
                             {
                                 "selector": "body",
                                 "attributes": {
-                                    "data-ev-visible-data": "Catàleg d’estoc | Estoc disponible actualment a la cooperativa. | Mongetes | Cal Pagès · kg · 4,50 € | 12,000 kg | Oli d’oliva | Cal Pagès · l · 4,50 € | 0,000 l | Esgotat | Llenties | Cal Pagès · kg · 4,50 € | 3,500 kg"
+                                    "data-ev-visible-data": "Estoc disponible | Estoc disponible actualment a la cooperativa. | Mongetes | Cal Pagès · kg · 4,50 € | 12,000 kg | Oli d’oliva | Cal Pagès · l · 4,50 € | 0,000 l | Esgotat | Llenties | Cal Pagès · kg · 4,50 € | 3,500 kg"
                                 }
                             },
                             {
@@ -7639,7 +7639,7 @@
                                 "selector": "#main-content h1:not(.sr-only)",
                                 "count": 1,
                                 "contrast": 4.5,
-                                "text": "Catàleg d’estoc"
+                                "text": "Estoc disponible"
                             },
                             {
                                 "selector": "#main-content [data-test=\"stock-offer\"]",
@@ -7714,7 +7714,7 @@
                             {
                                 "selector": "body",
                                 "attributes": {
-                                    "data-ev-visible-data": "Catàleg d’estoc | Estoc disponible actualment a la cooperativa. | Mongetes | Cal Pagès · kg · 4,50 € | 12,000 kg | Oli d’oliva | Cal Pagès · l · 4,50 € | 0,000 l | Esgotat | Llenties | Cal Pagès · kg · 4,50 € | 3,500 kg"
+                                    "data-ev-visible-data": "Estoc disponible | Estoc disponible actualment a la cooperativa. | Mongetes | Cal Pagès · kg · 4,50 € | 12,000 kg | Oli d’oliva | Cal Pagès · l · 4,50 € | 0,000 l | Esgotat | Llenties | Cal Pagès · kg · 4,50 € | 3,500 kg"
                                 }
                             },
                             {
@@ -7792,7 +7792,7 @@
                                 "selector": "#main-content h1:not(.sr-only)",
                                 "count": 1,
                                 "contrast": 4.5,
-                                "text": "Catàleg d’estoc"
+                                "text": "Estoc disponible"
                             },
                             {
                                 "selector": "#main-content [data-test=\"stock-offer\"]",
@@ -7867,7 +7867,7 @@
                             {
                                 "selector": "body",
                                 "attributes": {
-                                    "data-ev-visible-data": "Catàleg d’estoc | Estoc disponible actualment a la cooperativa. | Mongetes | Cal Pagès · kg · 4,50 € | 12,000 kg | Oli d’oliva | Cal Pagès · l · 4,50 € | 0,000 l | Esgotat | Llenties | Cal Pagès · kg · 4,50 € | 3,500 kg"
+                                    "data-ev-visible-data": "Estoc disponible | Estoc disponible actualment a la cooperativa. | Mongetes | Cal Pagès · kg · 4,50 € | 12,000 kg | Oli d’oliva | Cal Pagès · l · 4,50 € | 0,000 l | Esgotat | Llenties | Cal Pagès · kg · 4,50 € | 3,500 kg"
                                 }
                             },
                             {
@@ -7945,7 +7945,7 @@
                                 "selector": "#main-content h1:not(.sr-only)",
                                 "count": 1,
                                 "contrast": 4.5,
-                                "text": "Catàleg d’estoc"
+                                "text": "Estoc disponible"
                             },
                             {
                                 "selector": "#main-content [data-test=\"stock-offer\"]",
@@ -8020,7 +8020,7 @@
                             {
                                 "selector": "body",
                                 "attributes": {
-                                    "data-ev-visible-data": "Catàleg d’estoc | Estoc disponible actualment a la cooperativa. | Mongetes | Cal Pagès · kg · 4,50 € | 12,000 kg | Oli d’oliva | Cal Pagès · l · 4,50 € | 0,000 l | Esgotat | Llenties | Cal Pagès · kg · 4,50 € | 3,500 kg"
+                                    "data-ev-visible-data": "Estoc disponible | Estoc disponible actualment a la cooperativa. | Mongetes | Cal Pagès · kg · 4,50 € | 12,000 kg | Oli d’oliva | Cal Pagès · l · 4,50 € | 0,000 l | Esgotat | Llenties | Cal Pagès · kg · 4,50 € | 3,500 kg"
                                 }
                             },
                             {

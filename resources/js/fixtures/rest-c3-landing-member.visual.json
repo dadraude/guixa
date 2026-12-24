@@ -2030,7 +2030,7 @@
                                 "selector": "#main-content h1:not(.sr-only)",
                                 "count": 1,
                                 "contrast": 4.5,
-                                "text": "Catàleg d’estoc"
+                                "text": "Estoc disponible"
                             },
                             {
                                 "selector": "#main-content [data-test=\"stock-offer\"]",
@@ -2128,7 +2128,7 @@
                                 "selector": "#main-content h1:not(.sr-only)",
                                 "count": 1,
                                 "contrast": 4.5,
-                                "text": "Catàleg d’estoc"
+                                "text": "Estoc disponible"
                             },
                             {
                                 "selector": "#main-content [data-test=\"stock-offer\"]",
@@ -2214,7 +2214,7 @@
                                 "selector": "#main-content h1:not(.sr-only)",
                                 "count": 1,
                                 "contrast": 4.5,
-                                "text": "Catàleg d’estoc"
+                                "text": "Estoc disponible"
                             },
                             {
                                 "selector": "#main-content [data-test=\"stock-empty\"]",
@@ -2277,7 +2277,7 @@
                                 "selector": "#main-content h1:not(.sr-only)",
                                 "count": 1,
                                 "contrast": 4.5,
-                                "text": "Catàleg d’estoc"
+                                "text": "Estoc disponible"
                             },
                             {
                                 "selector": "#main-content [data-test=\"stock-empty\"]",
@@ -2338,7 +2338,7 @@
                                 "selector": "#main-content h1:not(.sr-only)",
                                 "count": 1,
                                 "contrast": 4.5,
-                                "text": "Catàleg d’estoc"
+                                "text": "Estoc disponible"
                             },
                             {
                                 "selector": "#main-content [data-test=\"stock-offer\"]",
@@ -2421,7 +2421,7 @@
                                 "selector": "#main-content h1:not(.sr-only)",
                                 "count": 1,
                                 "contrast": 4.5,
-                                "text": "Catàleg d’estoc"
+                                "text": "Estoc disponible"
                             },
                             {
                                 "selector": "#main-content [data-test=\"stock-offer\"]",

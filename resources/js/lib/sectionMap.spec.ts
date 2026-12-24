@@ -28,7 +28,7 @@ const memberGroup = [
     [
         'Orders / +/cycles',
         'My baskets /baskets',
-        'Stock catalogue /stock',
+        'Available stock /stock',
         'Wallet /wallet',
     ],
 ];
