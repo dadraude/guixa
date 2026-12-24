@@ -12,6 +12,7 @@ import type { BreadcrumbItem } from '@/types';
 import { computed } from 'vue';
 import { provideLandingIdentity } from '@/composables/usePilotTheme';
 import { dashboard } from '@/routes';
+import AppSectionSearch from './AppSectionSearch.vue';
 
 type Props = {
     breadcrumbs?: BreadcrumbItem[];
@@ -51,24 +52,31 @@ const pageBreadcrumbs = computed(() => [
         <a class="material-skip-link" href="#main-content">
             {{ trans('Skip to content') }}
         </a>
-        <div class="material-app-body">
-            <AppSidebar />
-            <div class="material-app-column">
-                <AppSidebarHeader :breadcrumbs="pageBreadcrumbs" />
-                <AppContent variant="sidebar" class="min-w-0 overflow-x-clip">
-                    <div
-                        id="main-content"
-                        class="material-app-content"
-                        tabindex="-1"
+        <AppSectionSearch>
+            <div class="material-app-body">
+                <AppSidebar />
+                <div class="material-app-column">
+                    <AppSidebarHeader :breadcrumbs="pageBreadcrumbs" />
+                    <AppContent
+                        variant="sidebar"
+                        class="min-w-0 overflow-x-clip"
                     >
-                        <div class="material-page-trail reference-mobile-trail">
-                            <Breadcrumbs :breadcrumbs="pageBreadcrumbs" />
+                        <div
+                            id="main-content"
+                            class="material-app-content"
+                            tabindex="-1"
+                        >
+                            <div
+                                class="material-page-trail reference-mobile-trail"
+                            >
+                                <Breadcrumbs :breadcrumbs="pageBreadcrumbs" />
+                            </div>
+                            <slot />
                         </div>
-                        <slot />
-                    </div>
-                </AppContent>
+                    </AppContent>
+                </div>
             </div>
-        </div>
+        </AppSectionSearch>
         <Toaster />
     </AppShell>
 </template>

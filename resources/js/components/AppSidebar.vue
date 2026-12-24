@@ -2,6 +2,7 @@
 import { Link } from '@inertiajs/vue3';
 import AppLogoIcon from '@/components/AppLogoIcon.vue';
 import NavMain from '@/components/NavMain.vue';
+import SectionSearchTrigger from '@/components/SectionSearchTrigger.vue';
 import { useAppNavigation } from '@/composables/useAppNavigation';
 import { Sidebar, SidebarContent, useSidebar } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
@@ -23,7 +24,8 @@ const { setOpenMobile } = useSidebar();
             </span>
             <span class="group-data-[collapsible=icon]:hidden">Guixa</span>
         </Link>
-        <SidebarContent class="pt-4">
+        <SectionSearchTrigger class="pt-4" />
+        <SidebarContent class="pt-2">
             <NavMain :sections="sections" :current-item="currentItem" />
         </SidebarContent>
     </Sidebar>

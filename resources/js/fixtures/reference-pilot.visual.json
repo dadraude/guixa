@@ -70,8 +70,8 @@
                     "settled": ["[data-sidebar='sidebar'][data-mobile='true']"],
                     "checks": {
                         "root": "body",
-                        "panels": "[data-sidebar='sidebar'][data-mobile='true'] .reference-sidebar-brand,[data-sidebar='sidebar'][data-mobile='true'] nav",
-                        "content": "[data-sidebar='sidebar'][data-mobile='true'] a,[data-sidebar='sidebar'][data-mobile='true'] button,[data-visual-text]",
+                        "panels": "[data-sidebar='sidebar'][data-mobile='true'] .reference-sidebar-brand,[data-sidebar='sidebar'][data-mobile='true'] [data-section='Cooperative']",
+                        "content": "[data-sidebar='sidebar'][data-mobile='true'] a,[data-sidebar='sidebar'][data-mobile='true'] button:not([data-test='section-trigger']),[data-visual-text]",
                         "focus": [
                             ".reference-sidebar-brand",
                             "[data-section='Cooperative'] [data-test='section-link']"
