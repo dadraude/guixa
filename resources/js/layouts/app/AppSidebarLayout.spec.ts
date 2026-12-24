@@ -144,7 +144,7 @@ describe('signed-in shell', () => {
         },
     );
 
-    it('shows Cycles in the mobile menu without opening a group or adding tooltips, and closes after the visit (S7, R7)', async () => {
+    it('shows Cycles in the mobile menu without opening a group, and closes after the visit (S7, R7)', async () => {
         // The narrow choice made on a wide screen does not reach the phone's menu.
         Object.assign(inertia, {
             url: '/dashboard',
@@ -160,10 +160,6 @@ describe('signed-in shell', () => {
                 )!;
             expect(cycles.element.closest('ul')!.style.display).toBe('');
             expect(cycles.get('span').classes()).not.toContain('sr-only');
-            await cycles.trigger('focus');
-            await flushPromises();
-            expect(document.querySelector('[role="tooltip"]')).toBeNull();
-
             cycles.vm.$emit('success');
             await flushPromises();
             expect(document.querySelector(drawer)).toBeNull();

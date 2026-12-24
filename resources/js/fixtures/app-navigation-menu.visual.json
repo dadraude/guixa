@@ -21,7 +21,7 @@
             "content": "h1,[data-sidebar=\"sidebar\"] nav a,[data-sidebar=\"sidebar\"] nav [data-sidebar=\"group-label\"],[data-sidebar=\"sidebar\"] nav button",
             "fonts": ["16px Nunito Variable"],
             "focus": [],
-            "noFocusReason": "The tabOrder walk and the keys steps operate focus.",
+            "noFocusReason": "The keys steps of this view operate focus.",
             "states": [
                 {
                     "id": "closed",
@@ -240,7 +240,7 @@
             "content": "h1,[data-sidebar=\"sidebar\"] nav a,[data-sidebar=\"sidebar\"] nav [data-sidebar=\"group-label\"],[data-sidebar=\"sidebar\"] nav button",
             "fonts": ["16px Nunito Variable"],
             "focus": [],
-            "noFocusReason": "The tabOrder walk and the keys steps operate focus.",
+            "noFocusReason": "Same menu controls as the manager view, whose keys steps operate focus; this view only checks which sections a receiver sees.",
             "states": [
                 {
                     "id": "populated",
@@ -305,7 +305,7 @@
             "content": "h1,[data-sidebar=\"sidebar\"] nav a,[data-sidebar=\"sidebar\"] nav [data-sidebar=\"group-label\"],[data-sidebar=\"sidebar\"] nav button",
             "fonts": ["16px Nunito Variable"],
             "focus": [],
-            "noFocusReason": "The tabOrder walk and the keys steps operate focus.",
+            "noFocusReason": "Same menu controls as the manager view, whose keys steps operate focus; this view only checks which sections Finance sees.",
             "states": [
                 {
                     "id": "populated",
@@ -370,7 +370,7 @@
             "content": "h1,[data-sidebar=\"sidebar\"] nav a,[data-sidebar=\"sidebar\"] nav [data-sidebar=\"group-label\"],[data-sidebar=\"sidebar\"] nav button",
             "fonts": ["16px Nunito Variable"],
             "focus": [],
-            "noFocusReason": "The tabOrder walk and the keys steps operate focus.",
+            "noFocusReason": "The keys steps of this view operate focus.",
             "states": [
                 {
                     "id": "wide",
@@ -604,7 +604,7 @@
             "content": "[data-mobile=\"true\"] .reference-sidebar-brand,[data-mobile=\"true\"] nav a[href=\"/manage/cycles\"]",
             "fonts": ["16px Nunito Variable"],
             "focus": [],
-            "noFocusReason": "The tabOrder walk and the keys steps operate focus.",
+            "noFocusReason": "The sheet focus walk and Escape are operated by rest-c3-landing-overlays; this view only measures the sheet.",
             "states": [
                 {
                     "id": "open",

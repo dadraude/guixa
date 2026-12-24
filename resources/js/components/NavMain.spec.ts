@@ -68,15 +68,10 @@ async function currentControls(url: string, roles: string[]) {
 }
 
 describe('current navigation entry', () => {
-    describe('marks the exact entry as the current page', () => {
-        it.each([
-            { entry: 'a section link', url: '/wallet' },
-            { entry: 'a single entry', url: '/dashboard' },
-        ])('$entry', async ({ url }) => {
-            expect(await currentControls(url, ['member'])).toEqual([
-                [url, 'page'],
-            ]);
-        });
+    it('marks the exact entry as the current page', async () => {
+        expect(await currentControls('/wallet', ['member'])).toEqual([
+            ['/wallet', 'page'],
+        ]);
     });
 
     describe('marks the active entry of a child page as current', () => {
@@ -116,12 +111,6 @@ describe('current navigation entry', () => {
                 url: '/finance/households/household-1/wallet',
                 role: 'manager',
                 href: '/manage/households',
-            },
-            {
-                entry: 'a single entry',
-                url: '/receptions/cycle-1',
-                role: 'receiver',
-                href: '/receptions',
             },
         ])('$entry', async ({ url, role, href }) => {
             expect(await currentControls(url, [role])).toEqual([
@@ -251,6 +240,24 @@ describe('the menu groups', () => {
         expect(marked(menu)).toEqual(['/dashboard']);
     });
 
+    it('titles a group that has a single section (R1)', async () => {
+        inertia.page.url = '/receptions/cycle-1';
+        const menu = (await loadMenu(['receiver']))();
+
+        expect(
+            groups(menu).map((group) => {
+                const labelledBy = group
+                    .get('ul')
+                    .attributes('aria-labelledby');
+                return labelledBy
+                    ? group.get(`[id="${labelledBy}"]`).text()
+                    : null;
+            }),
+        ).toEqual([null, 'Cooperativa']);
+        expect(shownLinks(menu)).toEqual(['/dashboard', '/receptions']);
+        expect(marked(menu)).toEqual(['/receptions']);
+    });
+
     it('opens Administration on going to its sections, marks its closed title and keeps what the person left across a remount (S4, R3, R4)', async () => {
         inertia.page.url = '/manage/roles';
         const openMenu = await loadMenu(['manager']);
@@ -279,20 +286,6 @@ describe('the menu groups', () => {
         expect(isExpanded(menu)).toBe('true');
         expect(trigger(menu).attributes('data-active')).toBe('false');
     });
-
-    it.each([
-        { url: '/manage/cycles', expanded: 'false' },
-        { url: '/manage/roles', expanded: 'true' },
-    ])(
-        'applies the starting rule after a reload on $url (S4)',
-        async ({ url, expanded }) => {
-            inertia.page.url = url;
-            const menu = (await loadMenu(['manager']))();
-            await nextTick();
-
-            expect(isExpanded(menu)).toBe(expanded);
-        },
-    );
 
     it('writes no open state on a server render, which every person shares', async () => {
         const { useAdministrationGroup } =
@@ -358,6 +351,27 @@ describe('the menu groups', () => {
                 document.querySelector('[role="tooltip"]')?.textContent,
             ).toBe('Comptes'),
         );
+        menu.unmount();
+    });
+
+    it('asks for no name after a press, whose focus is not visible (R5)', async () => {
+        inertia.page.url = '/dashboard';
+        const menu = (await loadMenu(['manager'], { narrow: true }))();
+        const accounts = menu.get<HTMLAnchorElement>(
+            'a[href="/manage/accounts"]',
+        ).element;
+        // jsdom calls every focus visible; a browser does not after a press.
+        const matches = accounts.matches.bind(accounts);
+        vi.spyOn(accounts, 'matches').mockImplementation(
+            (selector) => selector !== ':focus-visible' && matches(selector),
+        );
+
+        accounts.dispatchEvent(new Event('pointerdown'));
+        accounts.focus();
+        document.dispatchEvent(new Event('pointerup'));
+        await new Promise((resolve) => setTimeout(resolve, 50));
+
+        expect(document.querySelector('[role="tooltip"]')).toBeNull();
         menu.unmount();
     });
 

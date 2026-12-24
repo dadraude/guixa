@@ -53,12 +53,13 @@ function ariaCurrent(item: NavItem): 'page' | 'true' | undefined {
 }
 
 // A tooltip closes when its trigger scrolls, and the browser reports the scroll that brings a focused name into view
-// one frame after the focus. Focus therefore reaches the tooltip only once that report has passed.
+// one frame after the focus. Keyboard focus therefore reaches the tooltip only once that report has passed.
 let delayedFocus: Event | undefined;
 function focusAfterScroll(event: FocusEvent) {
     const link = event.target as HTMLElement;
 
-    if (event === delayedFocus) {
+    // A pointer focus stays with the tooltip, which ignores it: delayed, it would open after the press.
+    if (event === delayedFocus || !link.matches(':focus-visible')) {
         return;
     }
 

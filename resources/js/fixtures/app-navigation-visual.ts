@@ -127,7 +127,6 @@ const recordMenu = () => {
         ),
     );
     const last = [...scroller.querySelectorAll<HTMLElement>('nav a')].at(-1)!;
-    const r = (e: Element) => JSON.stringify(e.getBoundingClientRect());
     const before = scroller.scrollTop;
     scroller.scrollTop = scroller.scrollHeight;
     set('last-reachable', String(last.offsetParent === null || inside(last)));
