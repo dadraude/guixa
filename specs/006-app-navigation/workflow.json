@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "slice": {
+    "id": "menu-and-section-search",
+    "scopeRefs": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R9",
+      "R10",
+      "R11",
+      "R12",
+      "R13",
+      "R14",
+      "R15",
+      "R16",
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S7",
+      "S8",
+      "S9",
+      "S10",
+      "S11",
+      "S12",
+      "S13",
+      "S14",
+      "S15"
+    ],
+    "deferredRefs": []
+  },
+  "stages": {
+    "discovery": {
+      "request": {
+        "path": "specs/006-app-navigation/history/2026-12-23T16-57-46.546Z-no-task-a15a7fa9-b41b-455c-ba36-9cc673774c1f.md",
+        "sha256": "43169f8145bd90326d1cc0256975119c40e95e2b42fe211df1b829a607d00898"
+      },
+      "discovery": {
+        "path": "specs/006-app-navigation/discovery.md",
+        "sha256": "2cd114f3dd7e817e2b8a925b40f1a8823467fc382909b859a784622494203484"
+      }
+    },
+    "scope": {
+      "sliceId": "menu-and-section-search",
+      "slices": {
+        "path": "specs/006-app-navigation/discovery.md",
+        "sha256": "2cd114f3dd7e817e2b8a925b40f1a8823467fc382909b859a784622494203484"
+      },
+      "selectionDecision": {
+        "path": "specs/006-app-navigation/history/2026-12-23T16-57-46.637Z-no-task-0292e524-0a0f-453e-b9b8-66d08284762e.md",
+        "sha256": "04000e78a70b3cc6ca3deb8b81f44e2b0c1c3aef92f39f1d2112419ab40597f2"
+      }
+    },
+    "spec": {
+      "sliceId": "menu-and-section-search",
+      "specification": {
+        "path": "specs/006-app-navigation/spec.md",
+        "sha256": "6954711134f41c2ebd2f07663d467813938321711648c9a72a2ee037c19e1658"
+      },
+      "gapReview": {
+        "path": "specs/006-app-navigation/history/2026-12-23T16-57-49.775Z-no-task-9cb27714-132e-4baf-a4f3-bb48ccca993c.md",
+        "sha256": "8f6c4bd14ab980439635b2287a64aceacab9441c2ab8d4a54374296dc1b58a8d"
+      },
+      "acceptance": {
+        "path": "specs/006-app-navigation/history/2026-12-24T10-48-11.118Z-no-task-4ca9bb6f-94cd-49c2-99d2-47c44d41ca88.md",
+        "sha256": "9cc99a86d0aaf01e8165c00f135b98eca963dc74b611ffc76b453e54c59a2e13"
+      }
+    }
+  }
+}

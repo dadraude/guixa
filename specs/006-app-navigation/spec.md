@@ -1,7 +1,6 @@
 # 006 — App navigation
 
-**Status: Proposed (2026-12-23).** Merging this spec accepts it. It authorizes no plan, tasks, tickets or
-implementation. Selection and boundary are in the [discovery](discovery.md).
+**Status: Accepted (2026-12-23, PR #604).** It authorizes no plan, tasks, tickets or implementation. Selection and boundary are in the [discovery](discovery.md).
 
 A signed-in person sees every section they may use in one menu, always in the same place, and can also find a section
 by typing its name. What each role may do does not change.
