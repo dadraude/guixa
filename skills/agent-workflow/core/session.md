@@ -28,6 +28,8 @@ The user answers between sessions; the next session resumes from that answer.
 ## Discover and admit
 
 Read the configured tracker project through the adapter, verifying workspace/team/project identities.
+First list only its open issues, with identifier, title and status. When there are none, go to the report and
+name the accepted tasks that have no issue. Otherwise request only the fields the selector's snapshot needs.
 Paginate the eligible issues and their dependency and parent/child relations. Only executable leaves
 with a matching task row are candidates: exclude grouping parents even if their title resembles a task;
 include eligible children regardless of parent status. Report unmapped leaves rather than guessing.

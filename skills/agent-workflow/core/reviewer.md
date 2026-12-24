@@ -39,7 +39,8 @@ Check the whole diff for:
   [acceptance-to-test map](handoff.md#acceptance-to-test-map); code and design/spec agree; authorized
   deviations are recorded; no out-of-scope product behavior.
 - Red-proof: a test asserting that something is blocked goes red with the blocking mechanism removed.
-  Ask for that evidence; red because the component does not exist yet does not count.
+  Red because the component does not exist yet does not count. Start from the implementer's red-proof run:
+  check that its list misses no guard, limit, fallback or ordering rule of the diff, rather than repeating it.
 - Test economy: each added test proves something the diff changes that no other test proves at a lower
   level. Report as `fix`, naming the cases to delete or merge: a matrix over an axis the code does not
   branch on; one behavior asserted at several levels; re-assertion of unchanged behavior; copy repeated
@@ -74,6 +75,7 @@ Return a digest of at most 40 lines with `path:line` references; omit a field wh
 verdict: clean | findings
 findings:
   - kind: fix | question
+    mark: behaviour | test-only | mechanical
     where: <file:line>
     what: <problem>
     why: <violated requirement, scenario, standard or invariant>
@@ -83,6 +85,10 @@ findings:
 coverage: <areas inspected and remaining gaps>
 new_findings: <new defects vs unresolved prior findings, for follow-up rounds>
 ```
+
+Mark a finding `behaviour` (behaviour, boundary, security), `test-only` (a missing or weak test or evidence,
+with a concrete fix and no doubt about the behaviour) or `mechanical` (wording, formatting, a rename). The
+first two are substantive.
 
 A question is a product decision the documents leave open; preserve its wording for the user and add,
 under `default`, the conservative reading you would take, or `none`.

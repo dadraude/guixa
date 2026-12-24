@@ -59,7 +59,7 @@ Ask first:
 | Implementation owner record               | `<worktree>/.agent-workflow/implementation-owner.json` (ignored runtime state; retain until integration)                                                                                                                                                  |
 | Task handoff                              | `<worktree>/.agent-workflow/handoff-tnn.md` (ignored runtime state; retain until integration)                                                                                                                                                             |
 | Test database                             | `guixa_test_draNN`; parallel workers may add `_test_N`                                                                                                                                                                                                    |
-| Limits                                    | 3 pipelines; 3 substantive reviews; 2 mechanical follow-up reviews; 2 consecutive product failures per stage; 2 unsuccessful corrections per stable mechanism (`recovery`); 8 total correction attempts per stage (`recoveryTotal`)                       |
+| Limits                                    | 3 pipelines; 3 substantive reviews, plus one `test-only` review when they run out; 2 mechanical follow-up reviews; 2 consecutive product failures per stage; 2 unsuccessful corrections per stable mechanism (`recovery`); 8 total correction attempts per stage (`recoveryTotal`)                       |
 
 Resolve `REPO_ROOT` as the main checkout, the parent of
 `git rev-parse --path-format=absolute --git-common-dir`, so a coordinator started inside a worktree
@@ -88,7 +88,8 @@ Codex pins each tier in `.codex/agents/agent-workflow-<tier>.toml` (efforts: low
 Reviewer B, when required, is the Reviewer role on the alternate review model so it differs from A:
 `sonnet` in Claude Code, `gpt-6-sol` in Codex (an explicit `model` override on the Strong agent).
 Claude Code dispatches each tier as the project agent `.claude/agents/agent-workflow-<tier>.md`; the
-Strong agent cannot Edit or Write. Unattended Claude Code runs merge
+Strong agent cannot Edit or Write. Each agent lists only the file and shell tools it needs: Linear and
+other connector work stays with the coordinator, and graph queries use the `codebase-memory-mcp` CLI. Unattended Claude Code runs merge
 [claude-code-permissions.json](claude-code-permissions.json) into `.claude/settings.local.json`.
 
 The spec-side skills (`spec-flow`, `spec-gaps`, `spec-readiness`), the `weekly-batch` and ticket drafting reuse these roles, so no step runs
@@ -136,6 +137,7 @@ shared `guixa_test` are not task databases. If isolated database configuration c
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Setup                     | `composer install && pnpm install --frozen-lockfile`; build only for a focused-test prerequisite or build reproduction; documents/tooling only: `pnpm install --frozen-lockfile`                                         |
 | Focused test              | `php artisan test --filter=<test>` (run serially initially)                                                                                                                                                              |
+| Red-proof                 | `node .agent-workflow/scripts/red-proof.mjs` inside the guarded wrapper; list the proofs in `.atl/proofs.json` (format in the script header). Every line must be `red`                                                                                   |
 | Focused checks            | Tests for affected behavior and every changed test file; select frontend files/tests using the installed runner's supported selectors; format all changed supported code/docs; type checks when needed                   |
 | Full validation (CI only) | `.github/workflows/tests.yml`: selected `frontend`, `backend` and `tooling` jobs plus the always-on `docs` lint/format check; `ci` aggregates their results; resolve commands from the workflow and dependency manifests |
 

@@ -14,6 +14,10 @@ main checkout stays on `dev` and is for reading only.
    (`## Identities and paths`); without an issue, the slug is the branch's kebab-case description.
 2. Run every command and edit every path inside that worktree.
 
+In Claude Code, `.claude/hooks/worktree-guard.mjs` blocks edits in the main checkout, git writes that act on
+`dev` or `main`, and pushes to them. It looks at the checkout a command acts on, so write the worktree as a
+literal path: `git -C <worktree> commit …`.
+
 Done when `git -C <worktree> status` shows the change and the main checkout's `git status` shows none.
 
 ## Workflow rules

@@ -164,6 +164,29 @@ export function applyEvent(owner, event) {
             throw new Error(
                 'Prerequisite preparation requires stage and evidence',
             );
+    } else if (
+        event.type === 'review' &&
+        event.classification === 'test-only'
+    ) {
+        if (
+            state.blocker !== 'Review budget exhausted' ||
+            state.counters.substantive < state.limits.substantive
+        )
+            throw new Error(
+                'A test-only review needs an exhausted substantive budget with open findings',
+            );
+        if (state.testOnlyReview)
+            throw new Error('The test-only review was already used');
+        if (
+            !['clean', 'findings'].includes(event.verdict) ||
+            !event.evidence?.trim()
+        )
+            throw new Error('A test-only review requires verdict and evidence');
+        state.testOnlyReview = {
+            verdict: event.verdict,
+            evidence: event.evidence,
+        };
+        if (event.verdict === 'clean') delete state.blocker;
     } else if (event.type === 'review') {
         if (
             !['substantive', 'mechanical'].includes(event.classification) ||

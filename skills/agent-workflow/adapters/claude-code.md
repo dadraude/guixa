@@ -13,7 +13,8 @@ For fixes, use the host's supported resume mechanism; `SendMessage` is usable on
 and applicable to that worker. Do not assume `ToolSearch`, team messaging or background tools exist.
 
 Dispatch each role as the profile's project agent for its tier (`subagent_type`), whose definition fixes
-model and effort; the Strong agent's `disallowedTools` enforces read-only review for Edit/Write, while its
+model, effort and the few file and shell tools it needs, so a worker starts with a small context. Tracker,
+connector and question tools stay with the coordinator. The Strong agent has no Edit or Write, while its
 brief covers shell writes. Without a tier agent, pass the role's model from the profile's Model routing
 on every `Agent` call; an omitted `model` inherits the coordinator's and spends a higher tier. Reviewer B
 is the Strong agent with the profile's alternate review model passed as `model`. Host/user policy wins; if a requested model is

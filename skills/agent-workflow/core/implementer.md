@@ -32,7 +32,10 @@ means pause and request coordinator admission before writing it. Do not omit req
    separate user approval or review round.
    Observe a failing public-interface test per requested rule/scenario, implement its passing slice,
    then refactor while green. A test asserting that something is blocked must also go red with the
-   blocking mechanism removed; red from a missing component does not count. Follow the profile's focused runner and code conventions. For genuinely
+   blocking mechanism removed; red from a missing component does not count. List each guard, limit, fallback
+   and ordering rule the task adds and run the profile's red-proof command before every review. A `survived`
+   line needs a test, or the code goes; fix an `invalid` one. For a protection only a browser check holds,
+   remove it by hand, see the check fail and restore it. Follow the profile's focused runner and code conventions. For genuinely
    non-executable changes, state the test-first exception and perform proportionate structural checks.
 4. Run tests for affected behavior and every changed test file, including unchanged tests of changed
    contracts (such as route membership, shared theme scope or portals); use supported file/test selectors.
@@ -92,6 +95,13 @@ falsify the task's riskiest contract. Reuse an existing test, fixture or command
   and what integration remains pending. A double cannot establish the behavior of the component whose
   semantics are in question.
 
+## Long commands
+
+Run a command that may take minutes once, in the foreground, with a timeout that fits it and output limited
+to failures. Name only the affected cases while working. Start independent slow commands together. If a run
+cannot fit in the foreground, start it in the background and wait for its completion notice. Never poll with
+repeated reads or sleeps: each look re-reads your whole context.
+
 ## Fixes
 
 Resume from the coordinator's findings with your context intact. Reproduce each behavioral finding
@@ -125,6 +135,7 @@ scope_request: <additional paths and reason, or none>
 covered: <each allocated requirement/scenario -> task, observable outcome, test assertion/result, verdict and named remainder owner>
 deviations: <each logged deviation, or none>
 checks: <commands and observed results>
+red_proof: <count of red lines and protections checked by hand, or not applicable>
 test_size: <test lines added : production lines added, generated files excluded; above 3:1, the contract that needs it>
 class_size: <each hand-written class the diff takes past about 500 lines -> line count and its one responsibility>
 demo_data: <the profile's demo-data rule -> what changed, or why nothing needed to>
