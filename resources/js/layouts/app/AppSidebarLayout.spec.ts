@@ -9,6 +9,7 @@ import AppSidebarLayout from './AppSidebarLayout.vue';
 const inertia = vi.hoisted(() => ({
     url: '/wallet',
     roles: ['member'],
+    sidebarOpen: true,
 }));
 
 vi.mock('@inertiajs/vue3', () => ({
@@ -33,7 +34,7 @@ vi.mock('@inertiajs/vue3', () => ({
     usePage: () => ({
         url: inertia.url,
         props: {
-            sidebarOpen: true,
+            sidebarOpen: inertia.sidebarOpen,
             roleAreas: inertia.roles.map((role) => ({ role })),
         },
     }),
@@ -144,7 +145,12 @@ describe('signed-in shell', () => {
     );
 
     it('shows Cycles in the mobile menu without opening a group or adding tooltips, and closes after the visit (S7, R7)', async () => {
-        Object.assign(inertia, { url: '/dashboard', roles: ['manager'] });
+        // The narrow choice made on a wide screen does not reach the phone's menu.
+        Object.assign(inertia, {
+            url: '/dashboard',
+            roles: ['manager'],
+            sidebarOpen: false,
+        });
         const { wrapper, toggle } = await openMobileMenu();
         try {
             const cycles = wrapper
@@ -153,6 +159,7 @@ describe('signed-in shell', () => {
                     item.element.matches(`${drawer} a[href="/manage/cycles"]`),
                 )!;
             expect(cycles.element.closest('ul')!.style.display).toBe('');
+            expect(cycles.get('span').classes()).not.toContain('sr-only');
             await cycles.trigger('focus');
             await flushPromises();
             expect(document.querySelector('[role="tooltip"]')).toBeNull();
@@ -164,7 +171,11 @@ describe('signed-in shell', () => {
         } finally {
             wrapper.unmount();
             vi.unstubAllGlobals();
-            Object.assign(inertia, { url: '/wallet', roles: ['member'] });
+            Object.assign(inertia, {
+                url: '/wallet',
+                roles: ['member'],
+                sidebarOpen: true,
+            });
         }
     });
 });

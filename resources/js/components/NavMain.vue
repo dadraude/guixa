@@ -58,11 +58,8 @@ let delayedFocus: Event | undefined;
 function focusAfterScroll(event: FocusEvent) {
     const link = event.target as HTMLElement;
 
-    if (
-        !isNarrow.value ||
-        event === delayedFocus ||
-        !link.matches(':focus-visible')
-    ) {
+    // A pointer focus stays with the tooltip, which ignores it: delayed, it would reopen after the click.
+    if (event === delayedFocus || !link.matches(':focus-visible')) {
         return;
     }
 

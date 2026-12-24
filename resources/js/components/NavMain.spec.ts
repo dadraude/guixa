@@ -336,10 +336,20 @@ describe('the menu groups', () => {
         const menu = (await loadMenu(['manager'], { narrow: true }))();
         const list = menu.get('[data-slot="sidebar-content"]').element;
 
-        menu.get<HTMLAnchorElement>(
+        const accounts = menu.get<HTMLAnchorElement>(
             'a[href="/manage/accounts"]',
-        ).element.focus();
+        ).element;
+
+        // Focus that has already left asks for no name.
+        accounts.focus();
+        accounts.blur();
+        await new Promise((resolve) => setTimeout(resolve, 50));
+        expect(document.querySelector('[role="tooltip"]')).toBeNull();
+
+        accounts.focus();
         await flushPromises();
+        // Not yet: a tooltip open during the focus scroll closes for good.
+        expect(document.querySelector('[role="tooltip"]')).toBeNull();
         // The browser scrolls a focused link into view, and the tooltip closes on that scroll.
         list.dispatchEvent(new Event('scroll'));
 
