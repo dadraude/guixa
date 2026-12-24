@@ -1870,7 +1870,7 @@ html.dark:has(.reference-style) [data-sidebar='sidebar'][data-mobile='true'] {
         html:has(.reference-style) [data-sidebar='sidebar'][data-mobile='true']
     )
     [data-sidebar='menu-button']
-    > span:last-child {
+    > span:last-child:not(.sr-only) {
     overflow: visible;
     text-overflow: clip;
     white-space: normal;

@@ -147,7 +147,7 @@ onMounted(() => {
                             @success="setOpenMobile(false)"
                         >
                             <component :is="item.icon" aria-hidden="true" />
-                            <span class="group-data-[collapsible=icon]:sr-only">
+                            <span :class="{ 'sr-only': isNarrow }">
                                 {{ trans(item.title) }}
                             </span>
                         </Link>

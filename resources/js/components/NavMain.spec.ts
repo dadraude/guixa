@@ -317,7 +317,9 @@ describe('the menu groups', () => {
         ]);
         expect(menu.findAll('button')).toHaveLength(0);
         expect(menu.findAll('[data-slot="sidebar-separator"]')).toHaveLength(3);
-        expect(menu.findAll('a').filter((link) => !link.text())).toEqual([]);
+        for (const link of menu.findAll('a')) {
+            expect(link.get('span').classes()).toContain('sr-only');
+        }
 
         await menu.get('a[href="/manage/accounts"]').trigger('focus');
         await flushPromises();
