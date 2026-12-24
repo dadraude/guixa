@@ -74,7 +74,7 @@
                         "content": "[data-sidebar='sidebar'][data-mobile='true'] a,[data-sidebar='sidebar'][data-mobile='true'] button,[data-visual-text]",
                         "focus": [
                             ".reference-sidebar-brand",
-                            "[data-section='Cooperative'] [data-test='section-trigger']"
+                            "[data-section='Cooperative'] [data-test='section-link']"
                         ]
                     },
                     "cases": [
