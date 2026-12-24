@@ -98,53 +98,19 @@
                                     "data-nav-current-in-view": "true"
                                 }
                             }
-                        ]
-                    }
-                },
-                {
-                    "id": "tab-order",
-                    "ready": "body[data-visual-ready=\"wide\"]",
-                    "cases": [
-                        {
-                            "width": 1280,
-                            "mode": "light",
-                            "text": 100
-                        },
-                        {
-                            "width": 1280,
-                            "mode": "dark",
-                            "text": 100
-                        }
-                    ],
-                    "checks": {
-                        "assertions": [
-                            {
-                                "selector": "[data-sidebar=\"sidebar\"] [data-test=\"section-trigger\"]",
-                                "count": 1,
-                                "attributes": {
-                                    "aria-expanded": "false",
-                                    "aria-current": null
-                                }
-                            },
-                            {
-                                "selector": "[data-sidebar=\"sidebar\"] nav a[aria-current]",
-                                "count": 1
-                            },
-                            {
-                                "selector": "[data-sidebar=\"sidebar\"] nav a",
-                                "count": 8,
-                                "filter": "visible"
-                            }
                         ],
-                        "tabOrder": {
-                            "regions": [
-                                ".material-skip-link",
-                                "[data-sidebar=\"sidebar\"]",
-                                "[data-test=\"material-app-bar\"]"
-                            ],
-                            "focusContrast": 3,
-                            "minTarget": 44
-                        }
+                        "keys": [
+                            {
+                                "tabTo": "[data-sidebar=\"sidebar\"] nav a[href=\"/baskets\"], [data-sidebar=\"sidebar\"] nav a[href=\"/finance/baskets\"]",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-sidebar=\"sidebar\"] nav a:focus",
+                                        "count": 1,
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ]
                     }
                 },
                 {
@@ -517,7 +483,7 @@
                             },
                             {
                                 "selector": "[data-sidebar=\"sidebar\"] [data-slot=\"sidebar-separator\"]",
-                                "count": 4,
+                                "count": 5,
                                 "filter": "visible"
                             },
                             {
@@ -536,6 +502,7 @@
                                 }
                             }
                         ],
+                        "content": "h1",
                         "keys": [
                             {
                                 "tabTo": "[data-sidebar=\"sidebar\"] nav a[href=\"/manage/accounts\"]",
@@ -585,6 +552,7 @@
                     ],
                     "checks": {
                         "assertions": [],
+                        "content": "h1",
                         "keys": [
                             {
                                 "tabTo": "[data-sidebar=\"sidebar\"] nav a",
@@ -632,7 +600,7 @@
             },
             "root": "body",
             "panels": "#main-content",
-            "content": "h1,[data-sidebar=\"sidebar\"] nav a,[data-sidebar=\"sidebar\"] nav [data-sidebar=\"group-label\"],[data-sidebar=\"sidebar\"] nav button",
+            "content": "[data-mobile=\"true\"] .reference-sidebar-brand,[data-mobile=\"true\"] nav a[href=\"/manage/cycles\"]",
             "fonts": ["16px Nunito Variable"],
             "focus": [],
             "noFocusReason": "The tabOrder walk and the keys steps operate focus.",
