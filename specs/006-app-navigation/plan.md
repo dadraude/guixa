@@ -1,6 +1,6 @@
 # 006 — App navigation · Plan
 
-**Status: Proposed (2026-12-24).** Merging this plan accepts it, with decisions D1 to D7. It covers the whole
+**Status: Accepted (2026-12-24, PR #609), with decisions D1 to D7.** It covers the whole
 [spec](spec.md) (R1 to R16, S1 to S15), which is one delivery slice. It authorizes no tasks, tickets or implementation.
 
 Paths are relative to the repository root and were read on `origin/dev` at 6ec9eff1; new files are marked *(planned)*.
