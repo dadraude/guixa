@@ -28,7 +28,7 @@ const offer = (
     ...overrides,
 });
 
-describe('member stock list (R26)', () => {
+describe('member stock list (R26, 006 R8/S14)', () => {
     it('lists each offer with producer, unit, price and quantity, marks sold out as text and offers no write control', async () => {
         const html = await render([
             offer({}),
@@ -40,7 +40,9 @@ describe('member stock list (R26)', () => {
             }),
         ]);
 
-        expect(html).toContain('<title>Catàleg d’estoc</title>');
+        expect(html).toContain('<title>Estoc disponible</title>');
+        expect(html).toMatch(/<h1[^>]*>\s*Estoc disponible\s*<\/h1>/);
+        expect(html).toContain('<section aria-label="Estoc disponible"');
         expect(html.match(/data-test="stock-offer"/g)).toHaveLength(2);
         expect(html).toContain('Mongetes');
         expect(html).toMatch(/Cal Pagès · kg ·/);
