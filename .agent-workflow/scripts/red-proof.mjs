@@ -55,7 +55,9 @@ export function failedCases(junit, test) {
         ),
     ]
         .filter(([, , body]) => /<(failure|error)\b/.test(body ?? ''))
-        .map(([, attributes]) => attributes.match(/(?:^|\s)name="([^"]*)"/)?.[1])
+        .map(
+            ([, attributes]) => attributes.match(/(?:^|\s)name="([^"]*)"/)?.[1],
+        )
         .filter((name) => name && !name.endsWith(test));
 }
 
