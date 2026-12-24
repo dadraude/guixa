@@ -1,0 +1,58 @@
+{
+    "baseUrl": "http://127.0.0.1:5391",
+    "rootFontPx": 16,
+    "darkSelector": "html.dark",
+    "matrix": {
+        "widths": [375, 1024, 1280],
+        "modes": ["light", "dark"],
+        "text": [100, 200]
+    },
+    "views": [
+        {
+            "id": "checks",
+            "path": "/resources/js/fixtures/app-navigation.html",
+            "query": { "account": "all", "menu": "narrow", "probe": "dialog" },
+            "root": "body",
+            "panels": "#main-content",
+            "content": "h1",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "Focus is operated by the keys steps.",
+            "states": [
+                {
+                    "id": "narrow",
+                    "ready": "body[data-visual-ready=\"narrow\"]",
+                    "cases": [{ "width": 1280, "mode": "light", "text": 100 }],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "body",
+                                "attributes": { "data-nav-overflow-y": "auto" }
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "[data-sidebar=\"sidebar\"] nav [data-sidebar=\"menu-button\"]",
+                                "assertions": [
+                                    { "selector": "[role=\"tooltip\"]", "count": 1 }
+                                ]
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    { "selector": "[role=\"dialog\"]", "count": 1 }
+                                ]
+                            },
+                            {
+                                "press": "Escape",
+                                "assertions": [
+                                    { "selector": "[role=\"dialog\"]", "count": 0 }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}
