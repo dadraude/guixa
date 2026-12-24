@@ -1,6 +1,13 @@
 // @vitest-environment jsdom
 import { flushPromises, mount } from '@vue/test-utils';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test';
+import {
+    afterEach,
+    beforeEach,
+    describe,
+    expect,
+    it,
+    vi,
+} from 'vite-plus/test';
 import { createSSRApp, defineComponent, h, nextTick } from 'vue';
 import { renderToString } from 'vue/server-renderer';
 import { SidebarProvider } from '@/components/ui/sidebar';
@@ -180,7 +187,8 @@ const marked = (menu: Menu) =>
     menu
         .findAll('[aria-current]')
         .filter(
-            (control) => control.element.tagName !== 'A' || isShown(control.element),
+            (control) =>
+                control.element.tagName !== 'A' || isShown(control.element),
         )
         .map((control) => control.attributes('href') ?? control.text());
 const trigger = (menu: Menu) => menu.get('[data-test="section-trigger"]');
@@ -212,7 +220,6 @@ describe('the menu groups', () => {
         );
     });
     afterEach(() => {
-        document.body.innerHTML = '';
         vi.unstubAllGlobals();
     });
 
@@ -227,7 +234,9 @@ describe('the menu groups', () => {
         ]);
         expect(
             groups(menu).map((group) => {
-                const labelledBy = group.get('ul').attributes('aria-labelledby');
+                const labelledBy = group
+                    .get('ul')
+                    .attributes('aria-labelledby');
                 return labelledBy
                     ? group.get(`[id="${labelledBy}"]`).text()
                     : null;
@@ -320,12 +329,26 @@ describe('the menu groups', () => {
         for (const link of menu.findAll('a')) {
             expect(link.get('span').classes()).toContain('sr-only');
         }
+    });
 
-        await menu.get('a[href="/manage/accounts"]').trigger('focus');
+    it('shows the name on keyboard focus, also when the focus scrolls the narrow menu (S6, R5)', async () => {
+        inertia.page.url = '/dashboard';
+        const menu = (await loadMenu(['manager'], { narrow: true }))();
+        const list = menu.get('[data-slot="sidebar-content"]').element;
+
+        menu.get<HTMLAnchorElement>(
+            'a[href="/manage/accounts"]',
+        ).element.focus();
         await flushPromises();
-        expect(document.querySelector('[role="tooltip"]')?.textContent).toBe(
-            'Comptes',
+        // The browser scrolls a focused link into view, and the tooltip closes on that scroll.
+        list.dispatchEvent(new Event('scroll'));
+
+        await vi.waitFor(() =>
+            expect(
+                document.querySelector('[role="tooltip"]')?.textContent,
+            ).toBe('Comptes'),
         );
+        menu.unmount();
     });
 
     it.each([

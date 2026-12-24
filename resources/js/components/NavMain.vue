@@ -37,9 +37,7 @@ const { isOpen, toggle } = useAdministrationGroup(
     () => isInAdministration.value,
 );
 // A closed group hides its current section, so its title carries the mark.
-const isTitleMarked = computed(
-    () => !isOpen.value && isInAdministration.value,
-);
+const isTitleMarked = computed(() => !isOpen.value && isInAdministration.value);
 
 function isCurrent(item: NavItem): boolean {
     return props.currentItem === item;
@@ -52,6 +50,31 @@ function ariaCurrent(item: NavItem): 'page' | 'true' | undefined {
     }
 
     return isCurrent(item) ? 'true' : undefined;
+}
+
+// A tooltip closes when its trigger scrolls, and the browser reports the scroll that brings a focused name into view
+// one frame after the focus. Keyboard focus therefore reaches the tooltip only once that report has passed.
+let delayedFocus: Event | undefined;
+function focusAfterScroll(event: FocusEvent) {
+    const link = event.target as HTMLElement;
+
+    if (
+        !isNarrow.value ||
+        event === delayedFocus ||
+        !link.matches(':focus-visible')
+    ) {
+        return;
+    }
+
+    event.stopPropagation();
+    requestAnimationFrame(() =>
+        setTimeout(() => {
+            if (document.activeElement === link) {
+                delayedFocus = new FocusEvent('focus');
+                link.dispatchEvent(delayedFocus);
+            }
+        }),
+    );
 }
 
 // Only the menu scrolls: `scrollIntoView` would move the page too.
@@ -76,7 +99,12 @@ onMounted(() => {
 </script>
 
 <template>
-    <nav ref="nav" :aria-label="trans('Navigation')" class="flex flex-col gap-2">
+    <nav
+        ref="nav"
+        :aria-label="trans('Navigation')"
+        class="flex flex-col gap-2"
+        @focus.capture="focusAfterScroll"
+    >
         <SidebarGroup
             v-for="(group, index) in sections"
             :key="group.id"
