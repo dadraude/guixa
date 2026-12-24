@@ -31,7 +31,8 @@ Return a missing invariant to the same owner without creating another independen
 For changed contracts, check the consumer inventory before implementation widens: graph callers,
 exact literals, fixtures and dynamic HTTP paths, with exclusions explained in the check plan.
 
-Accept `committed` only after comparing actual paths with admitted scope. A scope request pauses writes
+Accept `committed` only after comparing actual paths with admitted scope and with every line of the
+red-proof run `red`; a survivor goes back to the implementer before any review. A scope request pauses writes
 until the coordinator readmits it; a product question goes to the user. `stopped` goes to Stop.
 
 ## 3. Focused local verification
@@ -69,7 +70,10 @@ recheck result there, and pass the file to the next reviewer.
 Clean proceeds to preparation for publication. Product questions stop. Fixes while the applicable budget remains return to
 the implementer for the [whole-pattern correction](../references/visual.md#correct-a-defect-pattern)
 when visual findings apply, then focused verification, then a fresh reviewer. Require the instance
-sweep and remaining-gap report before relaunching review. Any unresolved finding at the applicable review limit stops.
+sweep and remaining-gap report before relaunching review. Any unresolved finding at the applicable review limit stops, with one exception: when the substantive budget
+runs out and every open finding is marked `test-only`, run one more fix and one fresh focused review without
+asking, once per task. Record it as a `review` event classified `test-only` with its `evidence`, and list it
+in the PR body. If the fix exposes a behaviour defect or the review is not clean, stop.
 This task-level review does not replace any applicable repository-native review/consent requirement.
 
 ## 5. Prepare publication (no push)
@@ -207,7 +211,7 @@ history with the coordinator; do not reset counters or initialize it again. Prod
 usable. Optional owner `workflowLimits` initializes profile limits (`recovery` is unsuccessful
 corrections per mechanism; `recoveryTotal` is all corrections per stage);
 existing pipeline limits/counters are retained. JSON events support `review` (classification
-`substantive|mechanical`, verdict `clean|findings`), `failure|success|recovery` (stage `local|visual|ci`,
+`substantive|mechanical|test-only`, verdict `clean|findings`), `failure|success|recovery` (stage `local|visual|ci`,
 classification `product|harness|infrastructure|mechanical`, stable `mechanism`), `preparation`,
 `recovery-result` and `recovery-authorization` as described above,
 `disposition` (value and decision `evidence`), `reservations` (paths and ownership `evidence`),

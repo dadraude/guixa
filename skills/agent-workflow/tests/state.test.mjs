@@ -795,3 +795,27 @@ void test('CLI refuses to write while another writer holds the record lock', () 
         rmSync(dir, { recursive: true, force: true });
     }
 });
+
+void test('one test-only review can close an exhausted substantive budget, once', () => {
+    const review = (classification, verdict) => ({
+        type: 'review',
+        classification,
+        verdict,
+        evidence: 'review3-findings.md: only missing tests remain',
+    });
+    const testOnly = (verdict) => review('test-only', verdict);
+    let owner = initialize();
+    for (let i = 0; i < 2; i++)
+        owner = applyEvent(owner, review('substantive', 'findings'));
+    assert.throws(() => applyEvent(owner, testOnly('clean')), /exhausted/);
+    owner = applyEvent(owner, review('substantive', 'findings'));
+    assert.match(owner.pipeline.blocker, /Review budget/);
+
+    const closed = applyEvent(owner, testOnly('clean'));
+    assert.equal(closed.pipeline.blocker, undefined);
+    assert.equal(closed.pipeline.counters.substantive, 3);
+
+    const open = applyEvent(owner, testOnly('findings'));
+    assert.match(open.pipeline.blocker, /Review budget/);
+    assert.throws(() => applyEvent(open, testOnly('clean')), /already used/);
+});
