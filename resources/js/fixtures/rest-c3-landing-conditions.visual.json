@@ -8301,7 +8301,7 @@
                             },
                             {
                                 "selector": "[data-sidebar=\"sidebar\"] [data-test=\"section-link\"]",
-                                "count": 14,
+                                "count": 15,
                                 "filter": "visible"
                             }
                         ],
@@ -8388,7 +8388,7 @@
                             },
                             {
                                 "selector": "[data-sidebar=\"sidebar\"] [data-test=\"section-link\"]",
-                                "count": 14,
+                                "count": 15,
                                 "filter": "visible"
                             }
                         ],
@@ -8491,7 +8491,7 @@
                             },
                             {
                                 "selector": "[data-sidebar=\"sidebar\"] [data-test=\"section-link\"]",
-                                "count": 2,
+                                "count": 4,
                                 "filter": "visible"
                             }
                         ],
@@ -8578,7 +8578,7 @@
                             },
                             {
                                 "selector": "[data-sidebar=\"sidebar\"] [data-test=\"section-link\"]",
-                                "count": 2,
+                                "count": 4,
                                 "filter": "visible"
                             }
                         ],

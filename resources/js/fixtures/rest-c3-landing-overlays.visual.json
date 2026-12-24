@@ -960,7 +960,7 @@
                                     },
                                     {
                                         "selector": "[data-mobile=\"true\"] :is(.reference-sidebar-brand,[data-sidebar=\"menu-button\"])",
-                                        "count": 10,
+                                        "count": 14,
                                         "minHeight": 44,
                                         "minWidth": 44,
                                         "filter": "visible"
@@ -1026,7 +1026,7 @@
                                     {
                                         "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
-                                        "text": "La meva unitat"
+                                        "text": "Comandes"
                                     },
                                     {
                                         "selector": ":focus",
@@ -1044,7 +1044,43 @@
                                     {
                                         "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
-                                        "text": "Cooperativa"
+                                        "text": "Les meves cistelles"
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    },
+                                    {
+                                        "selector": ":focus-visible",
+                                        "count": 1
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
+                                        "count": 1,
+                                        "text": "Estoc disponible"
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    },
+                                    {
+                                        "selector": ":focus-visible",
+                                        "count": 1
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
+                                        "count": 1,
+                                        "text": "Moneder"
                                     },
                                     {
                                         "selector": ":focus",
@@ -1134,7 +1170,43 @@
                                     {
                                         "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
-                                        "text": "Catàleg i estoc"
+                                        "text": "Productors"
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    },
+                                    {
+                                        "selector": ":focus-visible",
+                                        "count": 1
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
+                                        "count": 1,
+                                        "text": "Estoc"
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    },
+                                    {
+                                        "selector": ":focus-visible",
+                                        "count": 1
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
+                                        "count": 1,
+                                        "text": "Envasos retornables"
                                     },
                                     {
                                         "selector": ":focus",
@@ -1258,37 +1330,6 @@
                                     {
                                         "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
-                                        "text": "La meva unitat",
-                                        "minHeight": 44,
-                                        "minWidth": 44
-                                    },
-                                    {
-                                        "selector": ":focus",
-                                        "focusContrast": 3
-                                    },
-                                    {
-                                        "selector": ":focus-visible",
-                                        "count": 1
-                                    }
-                                ]
-                            },
-                            {
-                                "press": "Enter",
-                                "assertions": [
-                                    {
-                                        "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
-                                        "attributes": {
-                                            "aria-expanded": "true"
-                                        }
-                                    }
-                                ]
-                            },
-                            {
-                                "press": "Tab",
-                                "assertions": [
-                                    {
-                                        "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
-                                        "count": 1,
                                         "text": "Comandes",
                                         "minHeight": 44,
                                         "minWidth": 44
@@ -1350,26 +1391,6 @@
                                         "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
                                         "text": "Moneder",
-                                        "minHeight": 44,
-                                        "minWidth": 44
-                                    },
-                                    {
-                                        "selector": ":focus",
-                                        "focusContrast": 3
-                                    },
-                                    {
-                                        "selector": ":focus-visible",
-                                        "count": 1
-                                    }
-                                ]
-                            },
-                            {
-                                "press": "Tab",
-                                "assertions": [
-                                    {
-                                        "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
-                                        "count": 1,
-                                        "text": "Cooperativa",
                                         "minHeight": 44,
                                         "minWidth": 44
                                     },
@@ -1460,37 +1481,6 @@
                                     {
                                         "selector": ":focus-visible",
                                         "count": 1
-                                    }
-                                ]
-                            },
-                            {
-                                "press": "Tab",
-                                "assertions": [
-                                    {
-                                        "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
-                                        "count": 1,
-                                        "text": "Catàleg i estoc",
-                                        "minHeight": 44,
-                                        "minWidth": 44
-                                    },
-                                    {
-                                        "selector": ":focus",
-                                        "focusContrast": 3
-                                    },
-                                    {
-                                        "selector": ":focus-visible",
-                                        "count": 1
-                                    }
-                                ]
-                            },
-                            {
-                                "press": "Enter",
-                                "assertions": [
-                                    {
-                                        "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
-                                        "attributes": {
-                                            "aria-expanded": "true"
-                                        }
                                     }
                                 ]
                             },
@@ -1826,37 +1816,6 @@
                                     {
                                         "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
-                                        "text": "Cooperativa",
-                                        "minHeight": 44,
-                                        "minWidth": 44
-                                    },
-                                    {
-                                        "selector": ":focus",
-                                        "focusContrast": 3
-                                    },
-                                    {
-                                        "selector": ":focus-visible",
-                                        "count": 1
-                                    }
-                                ]
-                            },
-                            {
-                                "press": "Enter",
-                                "assertions": [
-                                    {
-                                        "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
-                                        "attributes": {
-                                            "aria-expanded": "true"
-                                        }
-                                    }
-                                ]
-                            },
-                            {
-                                "press": "Tab",
-                                "assertions": [
-                                    {
-                                        "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
-                                        "count": 1,
                                         "text": "Recepcions",
                                         "minHeight": 44,
                                         "minWidth": 44
@@ -2025,7 +1984,7 @@
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
                                         "count": 1,
-                                        "text": "La meva unitat"
+                                        "text": "Comandes"
                                     },
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
@@ -2063,7 +2022,7 @@
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
                                         "count": 1,
-                                        "text": "Cooperativa"
+                                        "text": "Les meves cistelles"
                                     },
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
@@ -2101,7 +2060,7 @@
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
                                         "count": 1,
-                                        "text": "Catàleg i estoc"
+                                        "text": "Estoc disponible"
                                     },
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
@@ -2139,7 +2098,387 @@
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
                                         "count": 1,
-                                        "text": "Administració"
+                                        "text": "Moneder"
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
+                                        "contrast": 4.5,
+                                        "filter": "text"
+                                    },
+                                    {
+                                        "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    },
+                                    {
+                                        "selector": ":focus-visible",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-ochre-uses": "0",
+                                            "data-ev-tooltip-fits": "true"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
+                                        "count": 1,
+                                        "text": "Cicles"
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
+                                        "contrast": 4.5,
+                                        "filter": "text"
+                                    },
+                                    {
+                                        "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    },
+                                    {
+                                        "selector": ":focus-visible",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-ochre-uses": "0",
+                                            "data-ev-tooltip-fits": "true"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
+                                        "count": 1,
+                                        "text": "Recepcions"
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
+                                        "contrast": 4.5,
+                                        "filter": "text"
+                                    },
+                                    {
+                                        "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    },
+                                    {
+                                        "selector": ":focus-visible",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-ochre-uses": "0",
+                                            "data-ev-tooltip-fits": "true"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
+                                        "count": 1,
+                                        "text": "Cistelles"
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
+                                        "contrast": 4.5,
+                                        "filter": "text"
+                                    },
+                                    {
+                                        "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    },
+                                    {
+                                        "selector": ":focus-visible",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-ochre-uses": "0",
+                                            "data-ev-tooltip-fits": "true"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
+                                        "count": 1,
+                                        "text": "Unitats de convivència"
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
+                                        "contrast": 4.5,
+                                        "filter": "text"
+                                    },
+                                    {
+                                        "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    },
+                                    {
+                                        "selector": ":focus-visible",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-ochre-uses": "0",
+                                            "data-ev-tooltip-fits": "true"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
+                                        "count": 1,
+                                        "text": "Productors"
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
+                                        "contrast": 4.5,
+                                        "filter": "text"
+                                    },
+                                    {
+                                        "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    },
+                                    {
+                                        "selector": ":focus-visible",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-ochre-uses": "0",
+                                            "data-ev-tooltip-fits": "true"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
+                                        "count": 1,
+                                        "text": "Estoc"
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
+                                        "contrast": 4.5,
+                                        "filter": "text"
+                                    },
+                                    {
+                                        "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    },
+                                    {
+                                        "selector": ":focus-visible",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-ochre-uses": "0",
+                                            "data-ev-tooltip-fits": "true"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
+                                        "count": 1,
+                                        "text": "Envasos retornables"
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
+                                        "contrast": 4.5,
+                                        "filter": "text"
+                                    },
+                                    {
+                                        "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    },
+                                    {
+                                        "selector": ":focus-visible",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-ochre-uses": "0",
+                                            "data-ev-tooltip-fits": "true"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
+                                        "count": 1,
+                                        "text": "Comptes"
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
+                                        "contrast": 4.5,
+                                        "filter": "text"
+                                    },
+                                    {
+                                        "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    },
+                                    {
+                                        "selector": ":focus-visible",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-ochre-uses": "0",
+                                            "data-ev-tooltip-fits": "true"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
+                                        "count": 1,
+                                        "text": "Rols"
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
+                                        "contrast": 4.5,
+                                        "filter": "text"
+                                    },
+                                    {
+                                        "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    },
+                                    {
+                                        "selector": ":focus-visible",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-ochre-uses": "0",
+                                            "data-ev-tooltip-fits": "true"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
+                                        "count": 1,
+                                        "text": "Configuració"
                                     },
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
@@ -2177,12 +2516,13 @@
                                     {
                                         "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
-                                        "text": "Administració"
+                                        "text": "Configuració"
                                     }
                                 ]
                             }
                         ]
-                    }
+                    },
+                    "reducedMotion": true
                 },
                 {
                     "id": "dark",
@@ -2263,7 +2603,7 @@
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
                                         "count": 1,
-                                        "text": "La meva unitat"
+                                        "text": "Comandes"
                                     },
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
@@ -2301,7 +2641,7 @@
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
                                         "count": 1,
-                                        "text": "Cooperativa"
+                                        "text": "Les meves cistelles"
                                     },
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
@@ -2339,7 +2679,7 @@
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
                                         "count": 1,
-                                        "text": "Catàleg i estoc"
+                                        "text": "Estoc disponible"
                                     },
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
@@ -2377,7 +2717,387 @@
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
                                         "count": 1,
-                                        "text": "Administració"
+                                        "text": "Moneder"
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
+                                        "contrast": 4.5,
+                                        "filter": "text"
+                                    },
+                                    {
+                                        "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    },
+                                    {
+                                        "selector": ":focus-visible",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-ochre-uses": "0",
+                                            "data-ev-tooltip-fits": "true"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
+                                        "count": 1,
+                                        "text": "Cicles"
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
+                                        "contrast": 4.5,
+                                        "filter": "text"
+                                    },
+                                    {
+                                        "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    },
+                                    {
+                                        "selector": ":focus-visible",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-ochre-uses": "0",
+                                            "data-ev-tooltip-fits": "true"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
+                                        "count": 1,
+                                        "text": "Recepcions"
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
+                                        "contrast": 4.5,
+                                        "filter": "text"
+                                    },
+                                    {
+                                        "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    },
+                                    {
+                                        "selector": ":focus-visible",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-ochre-uses": "0",
+                                            "data-ev-tooltip-fits": "true"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
+                                        "count": 1,
+                                        "text": "Cistelles"
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
+                                        "contrast": 4.5,
+                                        "filter": "text"
+                                    },
+                                    {
+                                        "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    },
+                                    {
+                                        "selector": ":focus-visible",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-ochre-uses": "0",
+                                            "data-ev-tooltip-fits": "true"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
+                                        "count": 1,
+                                        "text": "Unitats de convivència"
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
+                                        "contrast": 4.5,
+                                        "filter": "text"
+                                    },
+                                    {
+                                        "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    },
+                                    {
+                                        "selector": ":focus-visible",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-ochre-uses": "0",
+                                            "data-ev-tooltip-fits": "true"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
+                                        "count": 1,
+                                        "text": "Productors"
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
+                                        "contrast": 4.5,
+                                        "filter": "text"
+                                    },
+                                    {
+                                        "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    },
+                                    {
+                                        "selector": ":focus-visible",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-ochre-uses": "0",
+                                            "data-ev-tooltip-fits": "true"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
+                                        "count": 1,
+                                        "text": "Estoc"
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
+                                        "contrast": 4.5,
+                                        "filter": "text"
+                                    },
+                                    {
+                                        "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    },
+                                    {
+                                        "selector": ":focus-visible",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-ochre-uses": "0",
+                                            "data-ev-tooltip-fits": "true"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
+                                        "count": 1,
+                                        "text": "Envasos retornables"
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
+                                        "contrast": 4.5,
+                                        "filter": "text"
+                                    },
+                                    {
+                                        "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    },
+                                    {
+                                        "selector": ":focus-visible",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-ochre-uses": "0",
+                                            "data-ev-tooltip-fits": "true"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
+                                        "count": 1,
+                                        "text": "Comptes"
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
+                                        "contrast": 4.5,
+                                        "filter": "text"
+                                    },
+                                    {
+                                        "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    },
+                                    {
+                                        "selector": ":focus-visible",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-ochre-uses": "0",
+                                            "data-ev-tooltip-fits": "true"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
+                                        "count": 1,
+                                        "text": "Rols"
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
+                                        "contrast": 4.5,
+                                        "filter": "text"
+                                    },
+                                    {
+                                        "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    },
+                                    {
+                                        "selector": ":focus-visible",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-ochre-uses": "0",
+                                            "data-ev-tooltip-fits": "true"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
+                                        "count": 1,
+                                        "text": "Configuració"
                                     },
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
@@ -2415,12 +3135,13 @@
                                     {
                                         "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
-                                        "text": "Administració"
+                                        "text": "Configuració"
                                     }
                                 ]
                             }
                         ]
-                    }
+                    },
+                    "reducedMotion": true
                 }
             ]
         },
@@ -2517,7 +3238,83 @@
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
                                         "count": 1,
-                                        "text": "Cooperativa"
+                                        "text": "Recepcions"
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
+                                        "contrast": 4.5,
+                                        "filter": "text"
+                                    },
+                                    {
+                                        "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    },
+                                    {
+                                        "selector": ":focus-visible",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-ochre-uses": "0",
+                                            "data-ev-tooltip-fits": "true"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
+                                        "count": 1,
+                                        "text": "Cistelles"
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
+                                        "contrast": 4.5,
+                                        "filter": "text"
+                                    },
+                                    {
+                                        "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    },
+                                    {
+                                        "selector": ":focus-visible",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-ochre-uses": "0",
+                                            "data-ev-tooltip-fits": "true"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
+                                        "count": 1,
+                                        "text": "Estoc"
                                     },
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
@@ -2555,12 +3352,13 @@
                                     {
                                         "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
-                                        "text": "Cooperativa"
+                                        "text": "Estoc"
                                     }
                                 ]
                             }
                         ]
-                    }
+                    },
+                    "reducedMotion": true
                 },
                 {
                     "id": "dark",
@@ -2641,7 +3439,83 @@
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
                                         "count": 1,
-                                        "text": "Cooperativa"
+                                        "text": "Recepcions"
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
+                                        "contrast": 4.5,
+                                        "filter": "text"
+                                    },
+                                    {
+                                        "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    },
+                                    {
+                                        "selector": ":focus-visible",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-ochre-uses": "0",
+                                            "data-ev-tooltip-fits": "true"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
+                                        "count": 1,
+                                        "text": "Cistelles"
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
+                                        "contrast": 4.5,
+                                        "filter": "text"
+                                    },
+                                    {
+                                        "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    },
+                                    {
+                                        "selector": ":focus-visible",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-ochre-uses": "0",
+                                            "data-ev-tooltip-fits": "true"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
+                                        "count": 1,
+                                        "text": "Estoc"
                                     },
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
@@ -2679,12 +3553,13 @@
                                     {
                                         "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
-                                        "text": "Cooperativa"
+                                        "text": "Estoc"
                                     }
                                 ]
                             }
                         ]
-                    }
+                    },
+                    "reducedMotion": true
                 }
             ]
         },

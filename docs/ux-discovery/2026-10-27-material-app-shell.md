@@ -12,6 +12,10 @@
 
 ## Guixa decisions
 
+> Three decisions below are replaced by [006 App navigation](../../specs/006-app-navigation/spec.md#supersedes): the
+> collapsible navigation groups, the narrow sidebar of six group icons, and no search field without an application-wide
+> search feature.
+
 Guixa can expose more than five destinations across member, manager, and producer roles. The application shell will therefore keep a modal navigation drawer on narrow windows and a persistent leading drawer on wide windows. This is a product-specific application of Material's guidance, not a fixed Material component prescription.
 
 Every authenticated route will share the same app bar, navigation location, content region, responsive gutters, and active-section indicator. Page content may remain a form, list, detail view, or supporting pane. The current route determines the section label in the app bar; detail and edit routes keep their parent destination selected.

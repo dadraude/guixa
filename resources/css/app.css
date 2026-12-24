@@ -1498,11 +1498,6 @@ html[data-font-fallback='true'] .pilot-theme {
     color: var(--sidebar-accent-foreground);
 }
 
-.material-nav-submenu {
-    width: calc(100% - 1.5rem);
-    margin-left: 1.5rem;
-}
-
 /* Both edges follow the space left by the sidebar, even when it collapses. */
 .material-app-bar,
 .material-app-content {
@@ -1870,12 +1865,13 @@ html.dark:has(.reference-style) [data-sidebar='sidebar'][data-mobile='true'] {
     cursor: pointer;
 }
 
+/* Not the narrow menu's hidden names: visible overflow would undo sr-only and widen the scroll area. */
 :is(
         .reference-style [data-slot='sidebar'],
         html:has(.reference-style) [data-sidebar='sidebar'][data-mobile='true']
     )
     [data-sidebar='menu-button']
-    > span:last-child {
+    > span:last-child:not(.sr-only) {
     overflow: visible;
     text-overflow: clip;
     white-space: normal;
@@ -2155,7 +2151,8 @@ html:has(.coop-manager-shell)
     [data-sidebar='sidebar'][data-mobile='true'].landing {
     --sidebar-background: var(--welcome-deep-blue);
 
-    & a[aria-current] {
+    /* A link, or the title of a closed group that holds it. */
+    & :is(a, button)[aria-current] {
         background: var(--welcome-feature-cream);
         color: var(--welcome-deep-blue);
         font-weight: 800;
