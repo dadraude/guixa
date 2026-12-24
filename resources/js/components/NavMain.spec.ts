@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
-import { describe, expect, it, vi } from 'vite-plus/test';
-import { createSSRApp, h } from 'vue';
+import { flushPromises, mount } from '@vue/test-utils';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test';
+import { createSSRApp, defineComponent, h, nextTick } from 'vue';
 import { renderToString } from 'vue/server-renderer';
 import { SidebarProvider } from '@/components/ui/sidebar';
 import {
@@ -127,4 +128,229 @@ describe('current navigation entry', () => {
             [],
         );
     });
+});
+
+// A fresh module registry is what a page reload gives the menu.
+async function loadMenu(roles: string[], { narrow = false } = {}) {
+    const { SidebarProvider } = await import('@/components/ui/sidebar');
+    const { currentNavigationItem, navigationGroupsFor } =
+        await import('@/composables/useAppNavigation');
+    const { installTranslations } = await import('@/lib/i18n');
+    const { default: NavMain } = await import('./NavMain.vue');
+    const sections = navigationGroupsFor(roles.map((role) => ({ role })));
+    const items = sections.flatMap((section) => section.items);
+    const Menu = defineComponent({
+        render: () =>
+            h(SidebarProvider, { open: !narrow }, () =>
+                h('div', { 'data-slot': 'sidebar-content' }, [
+                    h(NavMain, {
+                        sections,
+                        currentItem: currentNavigationItem(
+                            items,
+                            inertia.page.url,
+                        ),
+                    }),
+                ]),
+            ),
+    });
+
+    return () =>
+        mount(Menu, {
+            attachTo: document.body,
+            global: { plugins: [installTranslations] },
+        });
+}
+
+async function visit(url: string) {
+    inertia.page.url = url;
+    await flushPromises();
+}
+
+type Menu = ReturnType<Awaited<ReturnType<typeof loadMenu>>>;
+
+const groups = (menu: Menu) => menu.findAll('[data-test="navigation-section"]');
+const isShown = (element: Element) =>
+    !element.closest<HTMLElement>('ul')!.style.display;
+const shownLinks = (menu: Menu) =>
+    menu
+        .findAll('a')
+        .filter((link) => isShown(link.element))
+        .map((link) => link.attributes('href'));
+const marked = (menu: Menu) =>
+    menu
+        .findAll('[aria-current]')
+        .filter(
+            (control) => control.element.tagName !== 'A' || isShown(control.element),
+        )
+        .map((control) => control.attributes('href') ?? control.text());
+const trigger = (menu: Menu) => menu.get('[data-test="section-trigger"]');
+const isExpanded = (menu: Menu) => trigger(menu).attributes('aria-expanded');
+
+const cooperative = [
+    '/manage/cycles',
+    '/receptions',
+    '/finance/baskets',
+    '/manage/households',
+];
+const catalogue = [
+    '/manage/producers',
+    '/manage/stock',
+    '/catalogue/return-items',
+];
+
+describe('the menu groups', () => {
+    // jsdom has none, and the tooltip measures its anchor with it.
+    beforeEach(() => {
+        vi.resetModules();
+        vi.stubGlobal(
+            'ResizeObserver',
+            class {
+                observe() {}
+                unobserve() {}
+                disconnect() {}
+            },
+        );
+    });
+    afterEach(() => {
+        document.body.innerHTML = '';
+        vi.unstubAllGlobals();
+    });
+
+    it('opens every titled group and keeps Administration closed, the only title with a control (S1, R1, R3)', async () => {
+        inertia.page.url = '/dashboard';
+        const menu = (await loadMenu(['manager']))();
+
+        expect(shownLinks(menu)).toEqual([
+            '/dashboard',
+            ...cooperative,
+            ...catalogue,
+        ]);
+        expect(
+            groups(menu).map((group) => {
+                const labelledBy = group.get('ul').attributes('aria-labelledby');
+                return labelledBy
+                    ? group.get(`[id="${labelledBy}"]`).text()
+                    : null;
+            }),
+        ).toEqual([null, 'Cooperativa', 'Catàleg i estoc', 'Administració']);
+        expect(menu.findAll('button')).toHaveLength(1);
+        expect(isExpanded(menu)).toBe('false');
+        expect(
+            menu.find(`[id="${trigger(menu).attributes('aria-controls')}"]`)
+                .element.tagName,
+        ).toBe('UL');
+        expect(marked(menu)).toEqual(['/dashboard']);
+    });
+
+    it('opens Administration on going to its sections, marks its closed title and keeps what the person left across a remount (S4, R3, R4)', async () => {
+        inertia.page.url = '/manage/roles';
+        const openMenu = await loadMenu(['manager']);
+        let menu = openMenu();
+        await nextTick();
+
+        expect(isExpanded(menu)).toBe('true');
+        expect(marked(menu)).toEqual(['/manage/roles']);
+
+        await trigger(menu).trigger('click');
+        expect(isExpanded(menu)).toBe('false');
+        expect(marked(menu)).toEqual(['Administració']);
+        expect(trigger(menu).attributes('data-active')).toBe('true');
+
+        // A filter on the same page is not going to the section again.
+        await visit('/manage/roles?search=a');
+        menu.unmount();
+        menu = openMenu();
+        expect(isExpanded(menu)).toBe('false');
+
+        await visit('/manage/settings');
+        expect(isExpanded(menu)).toBe('true');
+        expect(marked(menu)).toEqual(['/manage/settings']);
+
+        await visit('/manage/cycles');
+        expect(isExpanded(menu)).toBe('true');
+        expect(trigger(menu).attributes('data-active')).toBe('false');
+    });
+
+    it.each([
+        { url: '/manage/cycles', expanded: 'false' },
+        { url: '/manage/roles', expanded: 'true' },
+    ])(
+        'applies the starting rule after a reload on $url (S4)',
+        async ({ url, expanded }) => {
+            inertia.page.url = url;
+            const menu = (await loadMenu(['manager']))();
+            await nextTick();
+
+            expect(isExpanded(menu)).toBe(expanded);
+        },
+    );
+
+    it('writes no open state on a server render, which every person shares', async () => {
+        const { useAdministrationGroup } =
+            await import('@/composables/useAdministrationGroup');
+        vi.stubGlobal('window', undefined);
+        const server = useAdministrationGroup(
+            () => 'roles',
+            () => true,
+        );
+        vi.unstubAllGlobals();
+        const nextPerson = useAdministrationGroup(
+            () => 'cycles',
+            () => false,
+        );
+
+        expect(server.isOpen.value).toBe(true);
+        expect(nextPerson.isOpen.value).toBe(false);
+    });
+
+    it('shows one named icon per section in the narrow menu, groups apart and Administration included (S6, R5)', async () => {
+        inertia.page.url = '/manage/cycles';
+        const menu = (await loadMenu(['manager'], { narrow: true }))();
+
+        expect(shownLinks(menu)).toEqual([
+            '/dashboard',
+            ...cooperative,
+            ...catalogue,
+            '/manage/accounts',
+            '/manage/roles',
+            '/manage/settings',
+        ]);
+        expect(menu.findAll('button')).toHaveLength(0);
+        expect(menu.findAll('[data-slot="sidebar-separator"]')).toHaveLength(3);
+        expect(menu.findAll('a').filter((link) => !link.text())).toEqual([]);
+
+        await menu.get('a[href="/manage/accounts"]').trigger('focus');
+        await flushPromises();
+        expect(document.querySelector('[role="tooltip"]')?.textContent).toBe(
+            'Comptes',
+        );
+    });
+
+    it.each([
+        { place: 'above', top: 40, scrollTop: 140 },
+        { place: 'below', top: 400, scrollTop: 344 },
+        { place: 'inside', top: 150, scrollTop: 200 },
+    ])(
+        'brings the current section into view when it is $place the list (R16)',
+        async ({ top, scrollTop }) => {
+            vi.spyOn(
+                HTMLElement.prototype,
+                'getBoundingClientRect',
+            ).mockImplementation(function (this: HTMLElement) {
+                if (this.dataset.slot === 'sidebar-content') {
+                    this.scrollTop ||= 200;
+                    return new DOMRect(0, 100, 250, 200);
+                }
+                return new DOMRect(0, top, 250, 44);
+            });
+            inertia.page.url = '/manage/stock';
+            const menu = (await loadMenu(['manager']))();
+            await nextTick();
+
+            expect(
+                menu.get('[data-slot="sidebar-content"]').element.scrollTop,
+            ).toBe(scrollTop);
+            vi.restoreAllMocks();
+        },
+    );
 });

@@ -1498,11 +1498,6 @@ html[data-font-fallback='true'] .pilot-theme {
     color: var(--sidebar-accent-foreground);
 }
 
-.material-nav-submenu {
-    width: calc(100% - 1.5rem);
-    margin-left: 1.5rem;
-}
-
 /* Both edges follow the space left by the sidebar, even when it collapses. */
 .material-app-bar,
 .material-app-content {
@@ -2155,7 +2150,8 @@ html:has(.coop-manager-shell)
     [data-sidebar='sidebar'][data-mobile='true'].landing {
     --sidebar-background: var(--welcome-deep-blue);
 
-    & a[aria-current] {
+    /* A link, or the title of a closed group that holds it. */
+    & :is(a, button)[aria-current] {
         background: var(--welcome-feature-cream);
         color: var(--welcome-deep-blue);
         font-weight: 800;

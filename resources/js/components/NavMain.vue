@@ -1,15 +1,18 @@
 <script setup lang="ts">
-import { Link, usePage } from '@inertiajs/vue3';
+import { Link } from '@inertiajs/vue3';
 import { ChevronDown } from '@lucide/vue';
 import { trans } from 'laravel-vue-i18n';
-import { computed, ref, watch } from 'vue';
+import { computed, onMounted, useTemplateRef } from 'vue';
 import {
     SidebarGroup,
+    SidebarGroupLabel,
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
+    SidebarSeparator,
     useSidebar,
 } from '@/components/ui/sidebar';
+import { useAdministrationGroup } from '@/composables/useAdministrationGroup';
 import type { NavigationGroup } from '@/composables/useAppNavigation';
 import { useCurrentUrl } from '@/composables/useCurrentUrl';
 import type { NavItem } from '@/types';
@@ -19,42 +22,27 @@ const props = defineProps<{
     currentItem?: NavItem;
 }>();
 
-const page = usePage();
-const { isMobile, setOpen, setOpenMobile, state } = useSidebar();
+const { isMobile, setOpenMobile, state } = useSidebar();
 const { isCurrentUrl } = useCurrentUrl();
+const isNarrow = computed(() => !isMobile.value && state.value === 'collapsed');
 
-const activeSectionId = computed(
-    () =>
-        props.sections.find((section) =>
-            section.items.some((item) => item === props.currentItem),
-        )?.id,
+// The one collapsible group is Administration.
+const isInAdministration = computed(() =>
+    props.sections.some(
+        (group) => group.collapsible && group.items.some(isCurrent),
+    ),
 );
-const openSections = ref(
-    new Set(activeSectionId.value ? [activeSectionId.value] : []),
+const { isOpen, toggle } = useAdministrationGroup(
+    () => props.sections.flatMap((group) => group.items).find(isCurrent)?.id,
+    () => isInAdministration.value,
+);
+// A closed group hides its current section, so its title carries the mark.
+const isTitleMarked = computed(
+    () => !isOpen.value && isInAdministration.value,
 );
 
-watch([() => page.url, activeSectionId], () => {
-    if (activeSectionId.value) {
-        openSections.value = new Set([
-            ...openSections.value,
-            activeSectionId.value,
-        ]);
-    }
-});
-
-function toggleSection(id: string) {
-    const next = new Set(openSections.value);
-
-    if (!isMobile.value && state.value === 'collapsed') {
-        setOpen(true);
-        next.add(id);
-    } else if (next.has(id)) {
-        next.delete(id);
-    } else {
-        next.add(id);
-    }
-
-    openSections.value = next;
+function isCurrent(item: NavItem): boolean {
+    return props.currentItem === item;
 }
 
 // `true` marks the active entry while the page is one below it.
@@ -63,114 +51,107 @@ function ariaCurrent(item: NavItem): 'page' | 'true' | undefined {
         return 'page';
     }
 
-    return props.currentItem === item ? 'true' : undefined;
+    return isCurrent(item) ? 'true' : undefined;
 }
 
-function isOpen(id: string): boolean {
-    return openSections.value.has(id);
-}
+// Only the menu scrolls: `scrollIntoView` would move the page too.
+const nav = useTemplateRef<HTMLElement>('nav');
+onMounted(() => {
+    const current = nav.value?.querySelector('[aria-current]');
+    const list = current?.closest('[data-slot="sidebar-content"]');
+
+    if (!current || !list) {
+        return;
+    }
+
+    const view = list.getBoundingClientRect();
+    const box = current.getBoundingClientRect();
+
+    if (box.top < view.top) {
+        list.scrollTop -= view.top - box.top;
+    } else if (box.bottom > view.bottom) {
+        list.scrollTop += box.bottom - view.bottom;
+    }
+});
 </script>
 
 <template>
-    <nav :aria-label="trans('Navigation')">
-        <SidebarGroup class="px-2 py-0 group-data-[collapsible=icon]:px-0">
+    <nav ref="nav" :aria-label="trans('Navigation')" class="flex flex-col gap-2">
+        <SidebarGroup
+            v-for="(group, index) in sections"
+            :key="group.id"
+            class="gap-1 px-2 py-0 group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:px-0"
+            data-test="navigation-section"
+            :data-section="group.title"
+        >
+            <SidebarSeparator v-if="isNarrow && index > 0" class="mb-1" />
+            <template v-if="group.title">
+                <span
+                    v-if="isNarrow"
+                    :id="`navigation-title-${group.id}`"
+                    class="sr-only"
+                >
+                    {{ trans(group.title) }}
+                </span>
+                <SidebarMenuButton
+                    v-else-if="group.collapsible"
+                    :id="`navigation-title-${group.id}`"
+                    type="button"
+                    class="min-h-11 text-xs font-bold"
+                    data-test="section-trigger"
+                    :is-active="isTitleMarked"
+                    :aria-current="isTitleMarked ? 'true' : undefined"
+                    :aria-expanded="isOpen"
+                    :aria-controls="`navigation-${group.id}`"
+                    @click="toggle"
+                >
+                    <span>{{ trans(group.title) }}</span>
+                    <ChevronDown
+                        class="ml-auto size-4 transition-transform"
+                        :class="{ 'rotate-180': isOpen }"
+                        aria-hidden="true"
+                    />
+                </SidebarMenuButton>
+                <SidebarGroupLabel
+                    v-else
+                    :id="`navigation-title-${group.id}`"
+                    as="div"
+                    class="h-auto min-h-8 py-1 font-bold text-sidebar-foreground"
+                >
+                    {{ trans(group.title) }}
+                </SidebarGroupLabel>
+            </template>
             <SidebarMenu
+                v-show="isNarrow || !group.collapsible || isOpen"
+                :id="`navigation-${group.id}`"
                 class="gap-1 group-data-[collapsible=icon]:items-center"
+                :aria-labelledby="
+                    group.title ? `navigation-title-${group.id}` : undefined
+                "
             >
                 <SidebarMenuItem
-                    v-for="section in sections"
-                    :key="section.id"
+                    v-for="item in group.items"
+                    :key="item.id"
                     class="min-w-0 group-data-[collapsible=icon]:w-11"
-                    data-test="navigation-section"
-                    :data-section="section.title"
-                    :data-active="activeSectionId === section.id"
                 >
-                    <template v-if="section.items.length === 1">
-                        <SidebarMenuButton
-                            as-child
-                            class="min-h-11 group-data-[collapsible=icon]:min-h-11 group-data-[collapsible=icon]:min-w-11 group-data-[collapsible=icon]:justify-center"
-                            :is-active="currentItem === section.items[0]"
-                            :tooltip="trans(section.items[0].title)"
+                    <SidebarMenuButton
+                        as-child
+                        class="min-h-11 group-data-[collapsible=icon]:min-h-11 group-data-[collapsible=icon]:min-w-11 group-data-[collapsible=icon]:justify-center"
+                        data-test="section-link"
+                        :is-active="isCurrent(item)"
+                        :tooltip="trans(item.title)"
+                    >
+                        <Link
+                            :href="item.href"
+                            :aria-current="ariaCurrent(item)"
+                            @success="setOpenMobile(false)"
                         >
-                            <Link
-                                :href="section.items[0].href"
-                                :aria-current="ariaCurrent(section.items[0])"
-                                @success="setOpenMobile(false)"
-                            >
-                                <component
-                                    :is="section.items[0].icon"
-                                    aria-hidden="true"
-                                />
-                                <span
-                                    class="group-data-[collapsible=icon]:sr-only"
-                                >
-                                    {{ trans(section.items[0].title) }}
-                                </span>
-                            </Link>
-                        </SidebarMenuButton>
-                    </template>
-                    <!-- A group with several sections always has a title (only Inici's
-                         single-section group has none). It shows its first section's
-                         icon until T02 replaces the group button with a heading. -->
-                    <template v-else>
-                        <SidebarMenuButton
-                            type="button"
-                            class="min-h-11 group-data-[collapsible=icon]:min-h-11 group-data-[collapsible=icon]:min-w-11 group-data-[collapsible=icon]:justify-center"
-                            data-test="section-trigger"
-                            :is-active="activeSectionId === section.id"
-                            :tooltip="trans(section.title!)"
-                            :aria-expanded="isOpen(section.id)"
-                            :aria-controls="`navigation-${section.id}`"
-                            @click="toggleSection(section.id)"
-                        >
-                            <component
-                                :is="section.items[0].icon"
-                                aria-hidden="true"
-                            />
+                            <component :is="item.icon" aria-hidden="true" />
                             <span class="group-data-[collapsible=icon]:sr-only">
-                                {{ trans(section.title!) }}
+                                {{ trans(item.title) }}
                             </span>
-                            <ChevronDown
-                                class="ml-auto size-4 transition-transform group-data-[collapsible=icon]:hidden"
-                                :class="{
-                                    'rotate-180': isOpen(section.id),
-                                }"
-                                aria-hidden="true"
-                            />
-                        </SidebarMenuButton>
-                        <ul
-                            :id="`navigation-${section.id}`"
-                            v-show="isOpen(section.id)"
-                            class="material-nav-submenu mt-1 flex min-w-0 flex-col gap-1 group-data-[collapsible=icon]:hidden"
-                            :aria-label="trans(section.title!)"
-                        >
-                            <li
-                                v-for="item in section.items"
-                                :key="item.title"
-                                class="min-w-0"
-                            >
-                                <SidebarMenuButton
-                                    as-child
-                                    class="min-h-11 pl-4"
-                                    data-test="section-link"
-                                    :is-active="currentItem === item"
-                                >
-                                    <Link
-                                        :href="item.href"
-                                        :aria-current="ariaCurrent(item)"
-                                        @success="setOpenMobile(false)"
-                                    >
-                                        <component
-                                            :is="item.icon"
-                                            v-if="item.icon"
-                                            aria-hidden="true"
-                                        />
-                                        <span>{{ trans(item.title) }}</span>
-                                    </Link>
-                                </SidebarMenuButton>
-                            </li>
-                        </ul>
-                    </template>
+                        </Link>
+                    </SidebarMenuButton>
                 </SidebarMenuItem>
             </SidebarMenu>
         </SidebarGroup>

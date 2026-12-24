@@ -6,6 +6,11 @@ import { renderToString } from 'vue/server-renderer';
 import { installTranslations } from '@/lib/i18n';
 import AppSidebarLayout from './AppSidebarLayout.vue';
 
+const inertia = vi.hoisted(() => ({
+    url: '/wallet',
+    roles: ['member'],
+}));
+
 vi.mock('@inertiajs/vue3', () => ({
     Link: defineComponent({
         name: 'InertiaLink',
@@ -26,8 +31,11 @@ vi.mock('@inertiajs/vue3', () => ({
                 ),
     }),
     usePage: () => ({
-        url: '/wallet',
-        props: { sidebarOpen: true, roleAreas: [{ role: 'member' }] },
+        url: inertia.url,
+        props: {
+            sidebarOpen: true,
+            roleAreas: inertia.roles.map((role) => ({ role })),
+        },
     }),
 }));
 
@@ -59,6 +67,35 @@ function regionOf(control: Element): string {
     return control.closest('#main-content') ? 'content' : 'outside';
 }
 
+const drawer = '[data-mobile="true"][data-sidebar="sidebar"]';
+
+// A phone-sized window with the menu sheet open.
+async function openMobileMenu() {
+    vi.stubGlobal('matchMedia', () => ({
+        matches: true,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+    }));
+    vi.stubGlobal(
+        'ResizeObserver',
+        class {
+            observe() {}
+            unobserve() {}
+            disconnect() {}
+        },
+    );
+    const wrapper = mount(AppSidebarLayout, {
+        attachTo: document.body,
+        global: { plugins: [installTranslations] },
+    });
+    await flushPromises();
+    const toggle = wrapper.get('button[data-sidebar="trigger"]');
+    await toggle.trigger('click');
+    await flushPromises();
+    expect(toggle.attributes('aria-expanded')).toBe('true');
+    return { wrapper, toggle };
+}
+
 describe('signed-in shell', () => {
     it('reads the skip link, the sidebar, the app bar and the content in that order', async () => {
         const controls = [
@@ -85,30 +122,8 @@ describe('signed-in shell', () => {
     ])(
         'dismisses the mobile menu after a successful visit via the %s',
         async (_, selector) => {
-            vi.stubGlobal('matchMedia', () => ({
-                matches: true,
-                addEventListener: vi.fn(),
-                removeEventListener: vi.fn(),
-            }));
-            vi.stubGlobal(
-                'ResizeObserver',
-                class {
-                    observe() {}
-                    unobserve() {}
-                    disconnect() {}
-                },
-            );
-            const wrapper = mount(AppSidebarLayout, {
-                attachTo: document.body,
-                global: { plugins: [installTranslations] },
-            });
+            const { wrapper, toggle } = await openMobileMenu();
             try {
-                await flushPromises();
-                const toggle = wrapper.get('button[data-sidebar="trigger"]');
-                await toggle.trigger('click');
-                await flushPromises();
-                const drawer = '[data-mobile="true"][data-sidebar="sidebar"]';
-                expect(toggle.attributes('aria-expanded')).toBe('true');
                 const link = wrapper
                     .findAllComponents({ name: 'InertiaLink' })
                     .find(
@@ -127,4 +142,29 @@ describe('signed-in shell', () => {
             }
         },
     );
+
+    it('shows Cycles in the mobile menu without opening a group or adding tooltips, and closes after the visit (S7, R7)', async () => {
+        Object.assign(inertia, { url: '/dashboard', roles: ['manager'] });
+        const { wrapper, toggle } = await openMobileMenu();
+        try {
+            const cycles = wrapper
+                .findAllComponents({ name: 'InertiaLink' })
+                .find((item) =>
+                    item.element.matches(`${drawer} a[href="/manage/cycles"]`),
+                )!;
+            expect(cycles.element.closest('ul')!.style.display).toBe('');
+            await cycles.trigger('focus');
+            await flushPromises();
+            expect(document.querySelector('[role="tooltip"]')).toBeNull();
+
+            cycles.vm.$emit('success');
+            await flushPromises();
+            expect(document.querySelector(drawer)).toBeNull();
+            expect(toggle.attributes('aria-expanded')).toBe('false');
+        } finally {
+            wrapper.unmount();
+            vi.unstubAllGlobals();
+            Object.assign(inertia, { url: '/wallet', roles: ['member'] });
+        }
+    });
 });

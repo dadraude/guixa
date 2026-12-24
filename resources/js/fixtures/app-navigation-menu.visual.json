@@ -2,6 +2,7 @@
     "baseUrl": "http://127.0.0.1:5391",
     "rootFontPx": 16,
     "darkSelector": "html.dark",
+    "height": 640,
     "matrix": {
         "widths": [375, 1024, 1280],
         "modes": ["light", "dark"],
@@ -9,45 +10,709 @@
     },
     "views": [
         {
-            "id": "checks",
+            "id": "manager",
             "path": "/resources/js/fixtures/app-navigation.html",
-            "query": { "account": "all", "menu": "narrow", "probe": "dialog" },
+            "query": {
+                "account": "manager",
+                "at": "/manage/cycles"
+            },
             "root": "body",
             "panels": "#main-content",
-            "content": "h1",
+            "content": "h1,[data-sidebar=\"sidebar\"] nav a,[data-sidebar=\"sidebar\"] nav [data-sidebar=\"group-label\"],[data-sidebar=\"sidebar\"] nav button",
             "fonts": ["16px Nunito Variable"],
             "focus": [],
-            "noFocusReason": "Focus is operated by the keys steps.",
+            "noFocusReason": "The tabOrder walk and the keys steps operate focus.",
             "states": [
                 {
-                    "id": "narrow",
-                    "ready": "body[data-visual-ready=\"narrow\"]",
-                    "cases": [{ "width": 1280, "mode": "light", "text": 100 }],
+                    "id": "closed",
+                    "ready": "body[data-visual-ready=\"wide\"]",
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ],
                     "checks": {
                         "assertions": [
                             {
+                                "selector": "[data-sidebar=\"sidebar\"] nav :is([data-sidebar=\"menu-button\"] > span, [data-sidebar=\"group-label\"])",
+                                "contrast": 4.5,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] nav [data-sidebar=\"menu-button\"] > svg",
+                                "contrast": 3,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] nav [data-sidebar=\"menu-button\"]",
+                                "minHeight": 44,
+                                "minWidth": 44,
+                                "filter": "visible"
+                            },
+                            {
                                 "selector": "body",
-                                "attributes": { "data-nav-overflow-y": "auto" }
+                                "attributes": {
+                                    "data-nav-horizontal-overflow": "false",
+                                    "data-nav-page-scroll": "0",
+                                    "data-nav-last-reachable": "true",
+                                    "data-nav-cut-names": "0"
+                                }
+                            },
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] [data-test=\"section-trigger\"]",
+                                "count": 1,
+                                "attributes": {
+                                    "aria-expanded": "false",
+                                    "aria-current": null
+                                }
+                            },
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] nav a[aria-current]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] nav a",
+                                "count": 8,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-nav-current-in-view": "true"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "tab-order",
+                    "ready": "body[data-visual-ready=\"wide\"]",
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] [data-test=\"section-trigger\"]",
+                                "count": 1,
+                                "attributes": {
+                                    "aria-expanded": "false",
+                                    "aria-current": null
+                                }
+                            },
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] nav a[aria-current]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] nav a",
+                                "count": 8,
+                                "filter": "visible"
+                            }
+                        ],
+                        "tabOrder": {
+                            "regions": [
+                                ".material-skip-link",
+                                "[data-sidebar=\"sidebar\"]",
+                                "[data-test=\"material-app-bar\"]"
+                            ],
+                            "focusContrast": 3,
+                            "minTarget": 44
+                        }
+                    }
+                },
+                {
+                    "id": "administration",
+                    "ready": "body[data-visual-ready=\"wide\"]",
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] nav :is([data-sidebar=\"menu-button\"] > span, [data-sidebar=\"group-label\"])",
+                                "contrast": 4.5,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] nav [data-sidebar=\"menu-button\"] > svg",
+                                "contrast": 3,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] nav [data-sidebar=\"menu-button\"]",
+                                "minHeight": 44,
+                                "minWidth": 44,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-nav-horizontal-overflow": "false",
+                                    "data-nav-page-scroll": "0",
+                                    "data-nav-last-reachable": "true",
+                                    "data-nav-cut-names": "0"
+                                }
+                            },
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] [data-test=\"section-trigger\"]",
+                                "attributes": {
+                                    "aria-expanded": "true",
+                                    "aria-current": null
+                                }
+                            },
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] nav a[aria-current=\"page\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-nav-current-in-view": "true"
+                                }
                             }
                         ],
                         "keys": [
                             {
-                                "tabTo": "[data-sidebar=\"sidebar\"] nav [data-sidebar=\"menu-button\"]",
+                                "tabTo": "[data-sidebar=\"sidebar\"] [data-test=\"section-trigger\"]",
                                 "assertions": [
-                                    { "selector": "[role=\"tooltip\"]", "count": 1 }
+                                    {
+                                        "selector": "[data-sidebar=\"sidebar\"] [data-test=\"section-trigger\"]:focus",
+                                        "count": 1,
+                                        "focusContrast": 3
+                                    }
                                 ]
                             },
                             {
                                 "press": "Enter",
                                 "assertions": [
-                                    { "selector": "[role=\"dialog\"]", "count": 1 }
+                                    {
+                                        "selector": "[data-sidebar=\"sidebar\"] [data-test=\"section-trigger\"]",
+                                        "attributes": {
+                                            "aria-expanded": "false",
+                                            "aria-current": "true",
+                                            "data-active": "true"
+                                        },
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "[data-sidebar=\"sidebar\"] nav a",
+                                        "count": 8,
+                                        "filter": "visible"
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Space",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-sidebar=\"sidebar\"] [data-test=\"section-trigger\"]",
+                                        "attributes": {
+                                            "aria-expanded": "true",
+                                            "aria-current": null
+                                        }
+                                    },
+                                    {
+                                        "selector": "[data-sidebar=\"sidebar\"] nav a",
+                                        "count": 11,
+                                        "filter": "visible"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "query": {
+                        "at": "/manage/roles"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "receiver",
+            "path": "/resources/js/fixtures/app-navigation.html",
+            "query": {
+                "account": "receiver",
+                "at": "/receptions"
+            },
+            "root": "body",
+            "panels": "#main-content",
+            "content": "h1,[data-sidebar=\"sidebar\"] nav a,[data-sidebar=\"sidebar\"] nav [data-sidebar=\"group-label\"],[data-sidebar=\"sidebar\"] nav button",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "The tabOrder walk and the keys steps operate focus.",
+            "states": [
+                {
+                    "id": "populated",
+                    "ready": "body[data-visual-ready=\"wide\"]",
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] nav :is([data-sidebar=\"menu-button\"] > span, [data-sidebar=\"group-label\"])",
+                                "contrast": 4.5,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] nav [data-sidebar=\"menu-button\"] > svg",
+                                "contrast": 3,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] nav [data-sidebar=\"menu-button\"]",
+                                "minHeight": 44,
+                                "minWidth": 44,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-nav-horizontal-overflow": "false",
+                                    "data-nav-page-scroll": "0",
+                                    "data-nav-last-reachable": "true",
+                                    "data-nav-cut-names": "0"
+                                }
+                            },
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] nav a",
+                                "count": 2,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] [data-test=\"section-trigger\"]",
+                                "count": 0
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "finance",
+            "path": "/resources/js/fixtures/app-navigation.html",
+            "query": {
+                "account": "finance",
+                "at": "/receptions"
+            },
+            "root": "body",
+            "panels": "#main-content",
+            "content": "h1,[data-sidebar=\"sidebar\"] nav a,[data-sidebar=\"sidebar\"] nav [data-sidebar=\"group-label\"],[data-sidebar=\"sidebar\"] nav button",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "The tabOrder walk and the keys steps operate focus.",
+            "states": [
+                {
+                    "id": "populated",
+                    "ready": "body[data-visual-ready=\"wide\"]",
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] nav :is([data-sidebar=\"menu-button\"] > span, [data-sidebar=\"group-label\"])",
+                                "contrast": 4.5,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] nav [data-sidebar=\"menu-button\"] > svg",
+                                "contrast": 3,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] nav [data-sidebar=\"menu-button\"]",
+                                "minHeight": 44,
+                                "minWidth": 44,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-nav-horizontal-overflow": "false",
+                                    "data-nav-page-scroll": "0",
+                                    "data-nav-last-reachable": "true",
+                                    "data-nav-cut-names": "0"
+                                }
+                            },
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] nav a",
+                                "count": 4,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] [data-test=\"section-trigger\"]",
+                                "count": 0
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "all",
+            "path": "/resources/js/fixtures/app-navigation.html",
+            "query": {
+                "account": "all",
+                "at": "/manage/settings"
+            },
+            "root": "body",
+            "panels": "#main-content",
+            "content": "h1,[data-sidebar=\"sidebar\"] nav a,[data-sidebar=\"sidebar\"] nav [data-sidebar=\"group-label\"],[data-sidebar=\"sidebar\"] nav button",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "The tabOrder walk and the keys steps operate focus.",
+            "states": [
+                {
+                    "id": "wide",
+                    "ready": "body[data-visual-ready=\"wide\"]",
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] nav :is([data-sidebar=\"menu-button\"] > span, [data-sidebar=\"group-label\"])",
+                                "contrast": 4.5,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] nav [data-sidebar=\"menu-button\"] > svg",
+                                "contrast": 3,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] nav [data-sidebar=\"menu-button\"]",
+                                "minHeight": 44,
+                                "minWidth": 44,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-nav-horizontal-overflow": "false",
+                                    "data-nav-page-scroll": "0",
+                                    "data-nav-last-reachable": "true",
+                                    "data-nav-cut-names": "0"
+                                }
+                            },
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] nav a",
+                                "count": 17,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-nav-current-in-view": "true",
+                                    "data-nav-scrollable": "true"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "narrow",
+                    "ready": "body[data-visual-ready=\"narrow\"]",
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] nav [data-sidebar=\"menu-button\"] > svg",
+                                "contrast": 3,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] nav [data-sidebar=\"menu-button\"]",
+                                "minHeight": 44,
+                                "minWidth": 44,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] nav a",
+                                "count": 17,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] [data-test=\"section-trigger\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] [data-slot=\"sidebar-separator\"]",
+                                "count": 4,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "[data-slot=\"sidebar\"][data-collapsible=\"icon\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-nav-horizontal-overflow": "false",
+                                    "data-nav-page-scroll": "0",
+                                    "data-nav-last-reachable": "true",
+                                    "data-nav-current-in-view": "true",
+                                    "data-nav-scrollable": "true",
+                                    "data-nav-overflow-y": "auto"
+                                }
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "[data-sidebar=\"sidebar\"] nav a[href=\"/manage/accounts\"]",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"tooltip\"]",
+                                        "count": 1,
+                                        "text": "Comptes"
+                                    },
+                                    {
+                                        "selector": "[data-sidebar=\"sidebar\"] nav a:focus",
+                                        "count": 1,
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-nav-visit": "/manage/accounts"
+                                        }
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"sidebar\"][data-collapsible=\"icon\"]",
+                                        "count": 1
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "query": {
+                        "menu": "narrow"
+                    }
+                },
+                {
+                    "id": "tooltip-dialog",
+                    "ready": "body[data-visual-ready=\"narrow\"]",
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [],
+                        "keys": [
+                            {
+                                "tabTo": "[data-sidebar=\"sidebar\"] nav a",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"tooltip\"]",
+                                        "count": 1
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=\"dialog\"]",
+                                        "count": 1
+                                    }
                                 ]
                             },
                             {
                                 "press": "Escape",
                                 "assertions": [
-                                    { "selector": "[role=\"dialog\"]", "count": 0 }
+                                    {
+                                        "selector": "[role=\"dialog\"]",
+                                        "count": 0
+                                    }
                                 ]
+                            }
+                        ]
+                    },
+                    "query": {
+                        "menu": "narrow",
+                        "probe": "dialog"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "mobile",
+            "path": "/resources/js/fixtures/app-navigation.html",
+            "query": {
+                "account": "all",
+                "at": "/manage/cycles",
+                "menu": "drawer"
+            },
+            "root": "body",
+            "panels": "#main-content",
+            "content": "h1,[data-sidebar=\"sidebar\"] nav a,[data-sidebar=\"sidebar\"] nav [data-sidebar=\"group-label\"],[data-sidebar=\"sidebar\"] nav button",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "The tabOrder walk and the keys steps operate focus.",
+            "states": [
+                {
+                    "id": "open",
+                    "ready": "body[data-visual-ready=\"drawer\"]",
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] nav :is([data-sidebar=\"menu-button\"] > span, [data-sidebar=\"group-label\"])",
+                                "contrast": 4.5,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] nav [data-sidebar=\"menu-button\"] > svg",
+                                "contrast": 3,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] nav [data-sidebar=\"menu-button\"]",
+                                "minHeight": 44,
+                                "minWidth": 44,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-nav-horizontal-overflow": "false",
+                                    "data-nav-page-scroll": "0",
+                                    "data-nav-last-reachable": "true",
+                                    "data-nav-cut-names": "0"
+                                }
+                            },
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] nav a[href=\"/manage/cycles\"]",
+                                "count": 1,
+                                "filter": "visible",
+                                "attributes": {
+                                    "aria-current": "page"
+                                }
+                            },
+                            {
+                                "selector": "[role=\"tooltip\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-sidebar=\"sidebar\"] [data-test=\"section-trigger\"]",
+                                "count": 1,
+                                "attributes": {
+                                    "aria-expanded": "false"
+                                }
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-nav-current-in-view": "true"
+                                }
                             }
                         ]
                     }
