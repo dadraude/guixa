@@ -537,7 +537,8 @@
                         ]
                     },
                     "query": {
-                        "menu": "narrow"
+                        "menu": "narrow",
+                        "at": "/dashboard"
                     }
                 },
                 {
