@@ -165,6 +165,11 @@ async function visit(url: string) {
 type Menu = ReturnType<Awaited<ReturnType<typeof loadMenu>>>;
 
 const groups = (menu: Menu) => menu.findAll('[data-test="navigation-section"]');
+const titles = (menu: Menu) =>
+    groups(menu).map((group) => {
+        const labelledBy = group.get('ul').attributes('aria-labelledby');
+        return labelledBy ? group.get(`[id="${labelledBy}"]`).text() : null;
+    });
 const isShown = (element: Element) =>
     !element.closest<HTMLElement>('ul')!.style.display;
 const shownLinks = (menu: Menu) =>
@@ -221,16 +226,12 @@ describe('the menu groups', () => {
             ...cooperative,
             ...catalogue,
         ]);
-        expect(
-            groups(menu).map((group) => {
-                const labelledBy = group
-                    .get('ul')
-                    .attributes('aria-labelledby');
-                return labelledBy
-                    ? group.get(`[id="${labelledBy}"]`).text()
-                    : null;
-            }),
-        ).toEqual([null, 'Cooperativa', 'Catàleg i estoc', 'Administració']);
+        expect(titles(menu)).toEqual([
+            null,
+            'Cooperativa',
+            'Catàleg i estoc',
+            'Administració',
+        ]);
         expect(menu.findAll('button')).toHaveLength(1);
         expect(isExpanded(menu)).toBe('false');
         expect(
@@ -244,16 +245,7 @@ describe('the menu groups', () => {
         inertia.page.url = '/receptions/cycle-1';
         const menu = (await loadMenu(['receiver']))();
 
-        expect(
-            groups(menu).map((group) => {
-                const labelledBy = group
-                    .get('ul')
-                    .attributes('aria-labelledby');
-                return labelledBy
-                    ? group.get(`[id="${labelledBy}"]`).text()
-                    : null;
-            }),
-        ).toEqual([null, 'Cooperativa']);
+        expect(titles(menu)).toEqual([null, 'Cooperativa']);
         expect(shownLinks(menu)).toEqual(['/dashboard', '/receptions']);
         expect(marked(menu)).toEqual(['/receptions']);
     });
