@@ -10,12 +10,12 @@ import {
     SidebarMenuItem,
     useSidebar,
 } from '@/components/ui/sidebar';
-import type { NavigationSection } from '@/composables/useAppNavigation';
+import type { NavigationGroup } from '@/composables/useAppNavigation';
 import { useCurrentUrl } from '@/composables/useCurrentUrl';
 import type { NavItem } from '@/types';
 
 const props = defineProps<{
-    sections: NavigationSection[];
+    sections: NavigationGroup[];
     currentItem?: NavItem;
 }>();
 
@@ -23,35 +23,35 @@ const page = usePage();
 const { isMobile, setOpen, setOpenMobile, state } = useSidebar();
 const { isCurrentUrl } = useCurrentUrl();
 
-const activeSectionTitle = computed(
+const activeSectionId = computed(
     () =>
         props.sections.find((section) =>
             section.items.some((item) => item === props.currentItem),
-        )?.title,
+        )?.id,
 );
 const openSections = ref(
-    new Set(activeSectionTitle.value ? [activeSectionTitle.value] : []),
+    new Set(activeSectionId.value ? [activeSectionId.value] : []),
 );
 
-watch([() => page.url, activeSectionTitle], () => {
-    if (activeSectionTitle.value) {
+watch([() => page.url, activeSectionId], () => {
+    if (activeSectionId.value) {
         openSections.value = new Set([
             ...openSections.value,
-            activeSectionTitle.value,
+            activeSectionId.value,
         ]);
     }
 });
 
-function toggleSection(title: string) {
+function toggleSection(id: string) {
     const next = new Set(openSections.value);
 
     if (!isMobile.value && state.value === 'collapsed') {
         setOpen(true);
-        next.add(title);
-    } else if (next.has(title)) {
-        next.delete(title);
+        next.add(id);
+    } else if (next.has(id)) {
+        next.delete(id);
     } else {
-        next.add(title);
+        next.add(id);
     }
 
     openSections.value = next;
@@ -66,12 +66,8 @@ function ariaCurrent(item: NavItem): 'page' | 'true' | undefined {
     return props.currentItem === item ? 'true' : undefined;
 }
 
-function isOpen(title: string): boolean {
-    return openSections.value.has(title);
-}
-
-function sectionId(title: string): string {
-    return `navigation-${title.toLowerCase().replaceAll(' ', '-')}`;
+function isOpen(id: string): boolean {
+    return openSections.value.has(id);
 }
 </script>
 
@@ -83,11 +79,11 @@ function sectionId(title: string): string {
             >
                 <SidebarMenuItem
                     v-for="section in sections"
-                    :key="section.title"
+                    :key="section.id"
                     class="min-w-0 group-data-[collapsible=icon]:w-11"
                     data-test="navigation-section"
                     :data-section="section.title"
-                    :data-active="activeSectionTitle === section.title"
+                    :data-active="activeSectionId === section.id"
                 >
                     <template v-if="section.items.length === 1">
                         <SidebarMenuButton
@@ -102,7 +98,7 @@ function sectionId(title: string): string {
                                 @success="setOpenMobile(false)"
                             >
                                 <component
-                                    :is="section.icon"
+                                    :is="section.items[0].icon"
                                     aria-hidden="true"
                                 />
                                 <span
@@ -113,34 +109,40 @@ function sectionId(title: string): string {
                             </Link>
                         </SidebarMenuButton>
                     </template>
+                    <!-- A group with several sections always has a title (only Inici's
+                         single-section group has none). It shows its first section's
+                         icon until T02 replaces the group button with a heading. -->
                     <template v-else>
                         <SidebarMenuButton
                             type="button"
                             class="min-h-11 group-data-[collapsible=icon]:min-h-11 group-data-[collapsible=icon]:min-w-11 group-data-[collapsible=icon]:justify-center"
                             data-test="section-trigger"
-                            :is-active="activeSectionTitle === section.title"
-                            :tooltip="trans(section.title)"
-                            :aria-expanded="isOpen(section.title)"
-                            :aria-controls="sectionId(section.title)"
-                            @click="toggleSection(section.title)"
+                            :is-active="activeSectionId === section.id"
+                            :tooltip="trans(section.title!)"
+                            :aria-expanded="isOpen(section.id)"
+                            :aria-controls="`navigation-${section.id}`"
+                            @click="toggleSection(section.id)"
                         >
-                            <component :is="section.icon" aria-hidden="true" />
+                            <component
+                                :is="section.items[0].icon"
+                                aria-hidden="true"
+                            />
                             <span class="group-data-[collapsible=icon]:sr-only">
-                                {{ trans(section.title) }}
+                                {{ trans(section.title!) }}
                             </span>
                             <ChevronDown
                                 class="ml-auto size-4 transition-transform group-data-[collapsible=icon]:hidden"
                                 :class="{
-                                    'rotate-180': isOpen(section.title),
+                                    'rotate-180': isOpen(section.id),
                                 }"
                                 aria-hidden="true"
                             />
                         </SidebarMenuButton>
                         <ul
-                            :id="sectionId(section.title)"
-                            v-show="isOpen(section.title)"
+                            :id="`navigation-${section.id}`"
+                            v-show="isOpen(section.id)"
                             class="material-nav-submenu mt-1 flex min-w-0 flex-col gap-1 group-data-[collapsible=icon]:hidden"
-                            :aria-label="trans(section.title)"
+                            :aria-label="trans(section.title!)"
                         >
                             <li
                                 v-for="item in section.items"

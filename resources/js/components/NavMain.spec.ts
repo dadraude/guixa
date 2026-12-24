@@ -5,7 +5,7 @@ import { renderToString } from 'vue/server-renderer';
 import { SidebarProvider } from '@/components/ui/sidebar';
 import {
     currentNavigationItem,
-    navigationSectionsFor,
+    navigationGroupsFor,
 } from '@/composables/useAppNavigation';
 import { installTranslations } from '@/lib/i18n';
 import NavMain from './NavMain.vue';
@@ -39,7 +39,7 @@ vi.mock('@inertiajs/vue3', async () => {
 
 async function currentControls(url: string, roles: string[]) {
     inertia.page.url = url;
-    const sections = navigationSectionsFor(roles.map((role) => ({ role })));
+    const sections = navigationGroupsFor(roles.map((role) => ({ role })));
     const currentItem = currentNavigationItem(
         sections.flatMap((section) => section.items),
         url,

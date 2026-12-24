@@ -188,7 +188,7 @@ try {
                 expectedRole === 'producer'
                     ? 'Producció'
                     : expectedRole === 'member'
-                      ? 'Comandes i moneder'
+                      ? 'La meva unitat'
                       : 'Cooperativa',
             )
         )

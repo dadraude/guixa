@@ -8491,7 +8491,7 @@
                             },
                             {
                                 "selector": "[data-sidebar=\"sidebar\"] [data-test=\"section-link\"]",
-                                "count": 3,
+                                "count": 2,
                                 "filter": "visible"
                             }
                         ],
@@ -8578,7 +8578,7 @@
                             },
                             {
                                 "selector": "[data-sidebar=\"sidebar\"] [data-test=\"section-link\"]",
-                                "count": 3,
+                                "count": 2,
                                 "filter": "visible"
                             }
                         ],

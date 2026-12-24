@@ -1026,7 +1026,7 @@
                                     {
                                         "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
-                                        "text": "Comandes i moneder"
+                                        "text": "La meva unitat"
                                     },
                                     {
                                         "selector": ":focus",
@@ -1098,7 +1098,7 @@
                                     {
                                         "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
-                                        "text": "Unitats de convivència"
+                                        "text": "Cistelles"
                                     },
                                     {
                                         "selector": ":focus",
@@ -1116,7 +1116,7 @@
                                     {
                                         "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
-                                        "text": "Cistelles"
+                                        "text": "Unitats de convivència"
                                     },
                                     {
                                         "selector": ":focus",
@@ -1258,7 +1258,7 @@
                                     {
                                         "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
-                                        "text": "Comandes i moneder",
+                                        "text": "La meva unitat",
                                         "minHeight": 44,
                                         "minWidth": 44
                                     },
@@ -1429,7 +1429,7 @@
                                     {
                                         "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
-                                        "text": "Unitats de convivència",
+                                        "text": "Cistelles",
                                         "minHeight": 44,
                                         "minWidth": 44
                                     },
@@ -1449,7 +1449,7 @@
                                     {
                                         "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
-                                        "text": "Cistelles",
+                                        "text": "Unitats de convivència",
                                         "minHeight": 44,
                                         "minWidth": 44
                                     },
@@ -1826,7 +1826,7 @@
                                     {
                                         "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
-                                        "text": "Economia",
+                                        "text": "Cooperativa",
                                         "minHeight": 44,
                                         "minWidth": 44
                                     },
@@ -1857,6 +1857,26 @@
                                     {
                                         "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
+                                        "text": "Recepcions",
+                                        "minHeight": 44,
+                                        "minWidth": 44
+                                    },
+                                    {
+                                        "selector": ":focus",
+                                        "focusContrast": 3
+                                    },
+                                    {
+                                        "selector": ":focus-visible",
+                                        "count": 1
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
+                                        "count": 1,
                                         "text": "Cistelles",
                                         "minHeight": 44,
                                         "minWidth": 44
@@ -1878,26 +1898,6 @@
                                         "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
                                         "text": "Estoc",
-                                        "minHeight": 44,
-                                        "minWidth": 44
-                                    },
-                                    {
-                                        "selector": ":focus",
-                                        "focusContrast": 3
-                                    },
-                                    {
-                                        "selector": ":focus-visible",
-                                        "count": 1
-                                    }
-                                ]
-                            },
-                            {
-                                "press": "Tab",
-                                "assertions": [
-                                    {
-                                        "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
-                                        "count": 1,
-                                        "text": "Recepcions",
                                         "minHeight": 44,
                                         "minWidth": 44
                                     },
@@ -2025,7 +2025,7 @@
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
                                         "count": 1,
-                                        "text": "Comandes i moneder"
+                                        "text": "La meva unitat"
                                     },
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
@@ -2263,7 +2263,7 @@
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
                                         "count": 1,
-                                        "text": "Comandes i moneder"
+                                        "text": "La meva unitat"
                                     },
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
@@ -2517,7 +2517,7 @@
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
                                         "count": 1,
-                                        "text": "Economia"
+                                        "text": "Cooperativa"
                                     },
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
@@ -2555,7 +2555,7 @@
                                     {
                                         "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
-                                        "text": "Economia"
+                                        "text": "Cooperativa"
                                     }
                                 ]
                             }
@@ -2641,7 +2641,7 @@
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
                                         "count": 1,
-                                        "text": "Economia"
+                                        "text": "Cooperativa"
                                     },
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"], [data-slot=\"tooltip-content\"] *",
@@ -2679,7 +2679,7 @@
                                     {
                                         "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
-                                        "text": "Economia"
+                                        "text": "Cooperativa"
                                     }
                                 ]
                             }

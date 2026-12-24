@@ -1,242 +1,60 @@
 import { usePage } from '@inertiajs/vue3';
-import {
-    Boxes,
-    CalendarDays,
-    Home,
-    LayoutGrid,
-    Package,
-    PackageCheck,
-    Settings,
-    Settings2,
-    ShieldCheck,
-    ShoppingBasket,
-    Sprout,
-    Timer,
-    Undo2,
-    UserCog,
-    UsersRound,
-    Wallet,
-    Wheat,
-} from '@lucide/vue';
-import type { LucideIcon } from '@lucide/vue';
 import { computed } from 'vue';
-import CatalogueProducerController from '@/actions/App/Http/Controllers/Catalogue/ProducerController';
-import OrderController from '@/actions/App/Http/Controllers/OrderController';
-import ReceptionCycleController from '@/actions/App/Http/Controllers/Receptions/ReceptionCycleController';
-import StockController from '@/actions/App/Http/Controllers/StockController';
-import AccountController from '@/actions/App/Http/Controllers/Manage/AccountController';
-import CycleController from '@/actions/App/Http/Controllers/Manage/CycleController';
-import HouseholdController from '@/actions/App/Http/Controllers/Manage/HouseholdController';
-import ProducerController from '@/actions/App/Http/Controllers/Manage/ProducerController';
-import ReturnItemController from '@/actions/App/Http/Controllers/Catalogue/ReturnItemController';
-import RoleController from '@/actions/App/Http/Controllers/Manage/RoleController';
-import SettingsController from '@/actions/App/Http/Controllers/Manage/SettingsController';
-import StockProductController from '@/actions/App/Http/Controllers/Manage/StockProductController';
-import CutoffController from '@/actions/App/Http/Controllers/Producer/CutoffController';
-import ProductController from '@/actions/App/Http/Controllers/Producer/ProductController';
-import WalletController from '@/actions/App/Http/Controllers/WalletController';
-import BasketController from '@/actions/App/Http/Controllers/Finance/BasketController';
-import FinanceStockController from '@/actions/App/Http/Controllers/Finance/StockController';
-import MemberBasketController from '@/actions/App/Http/Controllers/Member/BasketController';
+import { sectionMap } from '@/lib/sectionMap';
+import type { Destination, SectionDefinition } from '@/lib/sectionMap';
 import { toUrl } from '@/lib/utils';
-import { dashboard } from '@/routes';
 import type { NavItem } from '@/types';
 
-export type NavigationSection = {
-    title: string;
-    icon: LucideIcon;
-    items: NavItem[];
+// A section's id outlives its translated title: it names the section to the menu and the search.
+export type NavigationItem = NavItem & { id: string };
+
+export type NavigationGroup = {
+    id: string;
+    title?: string;
+    collapsible?: boolean;
+    items: NavigationItem[];
 };
 
-const producerItems: NavItem[] = [
-    {
-        title: 'Products',
-        href: ProductController.index(),
-        icon: Package,
-        alsoActiveOn: ['/producer/stock'],
-    },
-    { title: 'Default cutoff', href: CutoffController.show(), icon: Timer },
-];
+// The first destination one of the roles opens wins; a section with none is left out.
+function itemsFor(
+    section: SectionDefinition,
+    roles: ReadonlySet<string>,
+): NavigationItem[] {
+    const destination = section.destinations.find(
+        (candidate: Destination) =>
+            !candidate.roles || candidate.roles.some((role) => roles.has(role)),
+    );
 
-const receptionsItem: NavItem = {
-    title: 'Receptions',
-    href: ReceptionCycleController.index(),
-    icon: PackageCheck,
-};
+    if (!destination) {
+        return [];
+    }
 
-const memberItems: NavItem[] = [
-    {
-        title: 'Orders',
-        href: OrderController.index(),
-        icon: CalendarDays,
-        alsoActiveOn: ['/cycles'],
-    },
-    {
-        title: 'My baskets',
-        href: MemberBasketController.index(),
-        icon: ShoppingBasket,
-    },
-    { title: 'Stock catalogue', href: StockController.index(), icon: Package },
-    { title: 'Wallet', href: WalletController.show(), icon: Wallet },
-];
+    const { href, alsoActiveOn } = destination;
 
-export function navigationSectionsFor(
+    const { id, title, icon } = section;
+
+    return [{ id, title, icon, href, alsoActiveOn }];
+}
+
+export function navigationGroupsFor(
     areas: readonly { role: string }[],
-): NavigationSection[] {
+): NavigationGroup[] {
     const roles = new Set(areas.map((area) => area.role));
 
-    return [
-        {
-            title: 'Overview',
-            icon: LayoutGrid,
-            items: [
-                { title: 'Dashboard', href: dashboard(), icon: LayoutGrid },
-            ],
-        },
-        ...(roles.has('member')
-            ? [
-                  {
-                      title: 'Orders and wallet',
-                      icon: ShoppingBasket,
-                      items: memberItems,
-                  },
-              ]
-            : []),
-        ...(roles.has('finance') && !roles.has('manager')
-            ? [
-                  {
-                      title: 'Finance',
-                      icon: Wallet,
-                      items: [
-                          {
-                              title: 'Baskets',
-                              href: BasketController.index(),
-                              icon: ShoppingBasket,
-                          },
-                          {
-                              title: 'Stock',
-                              href: FinanceStockController.index(),
-                              icon: Package,
-                              alsoActiveOn: ['/finance/stock'],
-                          },
-                          receptionsItem,
-                      ],
-                  },
-              ]
-            : []),
-        ...(roles.has('receiver') &&
-        !roles.has('manager') &&
-        !roles.has('finance')
-            ? [
-                  {
-                      title: 'Reception',
-                      icon: PackageCheck,
-                      items: [receptionsItem],
-                  },
-              ]
-            : []),
-        ...(roles.has('catalogue') && !roles.has('manager')
-            ? [
-                  {
-                      title: 'Catalogue',
-                      icon: Boxes,
-                      items: [
-                          {
-                              title: 'Producers',
-                              href: CatalogueProducerController.index(),
-                              icon: Wheat,
-                              alsoActiveOn: ['/catalogue/stock'],
-                          },
-                          {
-                              title: 'Return items',
-                              href: ReturnItemController.index(),
-                              icon: Undo2,
-                          },
-                      ],
-                  },
-              ]
-            : []),
-        ...(roles.has('manager')
-            ? [
-                  {
-                      title: 'Cooperative',
-                      icon: UsersRound,
-                      items: [
-                          {
-                              title: 'Cycles',
-                              href: CycleController.index(),
-                              icon: CalendarDays,
-                          },
-                          receptionsItem,
-                          {
-                              title: 'Households',
-                              href: HouseholdController.index(),
-                              icon: Home,
-                              alsoActiveOn: ['/finance/households'],
-                          },
-                          {
-                              title: 'Baskets',
-                              href: BasketController.index(),
-                              icon: ShoppingBasket,
-                          },
-                      ],
-                  },
-                  {
-                      title: 'Catalog and stock',
-                      icon: Boxes,
-                      items: [
-                          {
-                              title: 'Producers',
-                              href: ProducerController.index(),
-                              icon: Wheat,
-                              alsoActiveOn: ['/catalogue'],
-                          },
-                          {
-                              title: 'Stock',
-                              href: StockProductController.index(),
-                              icon: Package,
-                              alsoActiveOn: ['/finance/stock'],
-                          },
-                          {
-                              title: 'Return items',
-                              href: ReturnItemController.index(),
-                              icon: Undo2,
-                          },
-                      ],
-                  },
-                  {
-                      title: 'Administration',
-                      icon: Settings2,
-                      items: [
-                          {
-                              title: 'Accounts',
-                              href: AccountController.index(),
-                              icon: UserCog,
-                          },
-                          {
-                              title: 'Roles',
-                              href: RoleController.index(),
-                              icon: ShieldCheck,
-                          },
-                          {
-                              title: 'Settings',
-                              href: SettingsController.show(),
-                              icon: Settings,
-                          },
-                      ],
-                  },
-              ]
-            : []),
-        ...(roles.has('producer')
-            ? [{ title: 'Production', icon: Sprout, items: producerItems }]
-            : []),
-    ];
+    return sectionMap
+        .map(({ id, title, collapsible, sections }) => ({
+            id,
+            title,
+            collapsible,
+            items: sections.flatMap((section) => itemsFor(section, roles)),
+        }))
+        .filter((group) => group.items.length > 0);
 }
 
 export function navigationItemsFor(
     areas: readonly { role: string }[],
-): NavItem[] {
-    return navigationSectionsFor(areas).flatMap((section) => section.items);
+): NavigationItem[] {
+    return navigationGroupsFor(areas).flatMap((group) => group.items);
 }
 
 function pathOf(url: string): string {
@@ -272,9 +90,9 @@ export function currentNavigationItem(
 export function useAppNavigation() {
     const page = usePage();
     const areas = computed(() => page.props.roleAreas ?? []);
-    const sections = computed(() => navigationSectionsFor(areas.value));
+    const sections = computed(() => navigationGroupsFor(areas.value));
     const items = computed(() =>
-        sections.value.flatMap((section) => section.items),
+        sections.value.flatMap((group) => group.items),
     );
     const currentItem = computed(() =>
         currentNavigationItem(items.value, page.url),

@@ -1250,12 +1250,12 @@
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
                                         "count": 1,
-                                        "text": "Comandes i moneder"
+                                        "text": "La meva unitat"
                                     },
                                     {
                                         "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
-                                        "text": "Comandes i moneder"
+                                        "text": "La meva unitat"
                                     }
                                 ],
                                 "layout": {
@@ -1274,7 +1274,7 @@
                                     {
                                         "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
-                                        "text": "Comandes i moneder"
+                                        "text": "La meva unitat"
                                     }
                                 ]
                             },
@@ -1499,12 +1499,12 @@
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"] [role=\"tooltip\"]",
                                         "count": 1,
-                                        "text": "Economia"
+                                        "text": "Cooperativa"
                                     },
                                     {
                                         "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
-                                        "text": "Economia"
+                                        "text": "Cooperativa"
                                     }
                                 ],
                                 "layout": {
@@ -1523,7 +1523,7 @@
                                     {
                                         "selector": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
-                                        "text": "Economia"
+                                        "text": "Cooperativa"
                                     }
                                 ]
                             }
@@ -1893,7 +1893,7 @@
                                     {
                                         "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
-                                        "text": "Comandes i moneder"
+                                        "text": "La meva unitat"
                                     }
                                 ],
                                 "layout": {
@@ -2024,7 +2024,7 @@
                                     {
                                         "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
-                                        "text": "Unitats de convivència"
+                                        "text": "Cistelles"
                                     }
                                 ],
                                 "layout": {
@@ -2039,7 +2039,7 @@
                                     {
                                         "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
-                                        "text": "Cistelles"
+                                        "text": "Unitats de convivència"
                                     }
                                 ],
                                 "layout": {
@@ -2279,7 +2279,7 @@
                                     {
                                         "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
-                                        "text": "Economia"
+                                        "text": "Cooperativa"
                                     }
                                 ]
                             },
@@ -2300,6 +2300,16 @@
                                     {
                                         "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
+                                        "text": "Recepcions"
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
+                                        "count": 1,
                                         "text": "Cistelles"
                                     }
                                 ]
@@ -2311,16 +2321,6 @@
                                         "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
                                         "text": "Estoc"
-                                    }
-                                ]
-                            },
-                            {
-                                "press": "Tab",
-                                "assertions": [
-                                    {
-                                        "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
-                                        "count": 1,
-                                        "text": "Recepcions"
                                     },
                                     {
                                         "selector": "[data-mobile=\"true\"] :is(.reference-sidebar-brand,[data-sidebar=\"menu-button\"])",
