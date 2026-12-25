@@ -10,6 +10,8 @@ import {
 } from 'vite-plus/test';
 import { defineComponent, h, reactive } from 'vue';
 import { installTranslations } from '@/lib/i18n';
+import { sectionMap } from '@/lib/sectionMap';
+import dictionary from '../../../../lang/ca.json';
 import AppSidebarLayout from './AppSidebarLayout.vue';
 
 const inertia = vi.hoisted(() => ({
@@ -228,11 +230,65 @@ describe('section search', () => {
         await type('cist');
         expect(selected()).toBe('Cistelles');
         expect(find('[role="status"]')!.textContent).toBe('Resultats: 1');
+    });
 
-        await type('zzz');
-        await press('Enter');
-        expect(inertia.visit).not.toHaveBeenCalled();
-        expect(searchDialog()).not.toBeNull();
+    it.each(['rols', 'cicles'])(
+        'tells a Catalogue-only account that no section matches %o, keeps the text and ignores Enter (S10)',
+        async (text) => {
+            await signIn({
+                roles: ['catalogue'],
+                at: '/catalogue/stock/items',
+            });
+            await openFromControl();
+
+            await type(text);
+            await press('Enter');
+
+            expect(options()).toHaveLength(0);
+            const status = find('[role="status"]')!;
+            expect(status.textContent).toBe('Cap secció coincideix.');
+            expect(status.classList).not.toContain('sr-only');
+            expect(field().value).toBe(text);
+            expect(searchDialog()).not.toBeNull();
+            expect(inertia.visit).not.toHaveBeenCalled();
+        },
+    );
+
+    it.each([
+        ['saldo', ['Unitats de convivència']],
+        ['cataleg', ['Productors', 'Estoc', 'Envasos retornables']],
+    ])(
+        'finds the sections of the signed-in roles for %o by synonym or group (R11, R12)',
+        async (text, expected) => {
+            await signIn();
+            await openFromControl();
+
+            await type(text);
+
+            expect(names()).toEqual(expected);
+        },
+    );
+
+    it('has Catalan synonyms for every section and account page (R12)', async () => {
+        await signIn({
+            roles: ['member', 'manager', 'finance', 'catalogue', 'producer'],
+        });
+        await openFromControl();
+
+        const listed = options().map((option) => option.dataset.section!);
+
+        // A new section that these roles do not reach must not slip past the check.
+        expect(listed).toEqual(
+            expect.arrayContaining(
+                sectionMap.flatMap((group) =>
+                    group.sections.map((section) => section.id),
+                ),
+            ),
+        );
+        const words = dictionary as Record<string, string>;
+        expect(
+            listed.filter((id) => !words[`navigation.synonyms.${id}`]?.trim()),
+        ).toEqual([]);
     });
 
     it('goes to a pressed result and keeps the typed text out of the visit and the field (R10, R14)', async () => {

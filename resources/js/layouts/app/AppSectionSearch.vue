@@ -12,7 +12,7 @@ import {
 import type { NavigationItem } from '@/composables/useAppNavigation';
 import { useCurrentUrl } from '@/composables/useCurrentUrl';
 import { provideSectionSearch } from '@/composables/useSectionSearch';
-import { matchByName } from '@/lib/sectionSearch';
+import { searchSections } from '@/lib/sectionSearch';
 import { edit as editAppearance } from '@/routes/appearance';
 import { edit as editProfile } from '@/routes/profile';
 import { edit as editSecurity } from '@/routes/security';
@@ -25,6 +25,13 @@ const { isOpen, close, restoreFocus, recoverFocus } = provideSectionSearch();
 const query = ref('');
 watch(isOpen, () => (query.value = ''));
 
+function searchable(item: NavigationItem, title: string, group?: string) {
+    // One key per section; concatenated because the key is a machine value, not copy.
+    const synonymsKey = 'navigation.synonyms.' + item.id;
+
+    return { item, title, group, synonyms: trans(synonymsKey) };
+}
+
 // Built in a computed so the account pages' names follow the language, like the sections'.
 const entries = computed(() => {
     const account = trans('My account');
@@ -33,15 +40,13 @@ const entries = computed(() => {
         title: string,
         icon: LucideIcon,
         href: NavigationItem['href'],
-    ) => ({ item: { id, title, icon, href }, title, group: account });
+    ) => searchable({ id, title, icon, href }, title, account);
 
     return [
         ...sections.value.flatMap(({ title: group, items }) =>
-            items.map((item) => ({
-                item,
-                title: trans(item.title),
-                group: group && trans(group),
-            })),
+            items.map((item) =>
+                searchable(item, trans(item.title), group && trans(group)),
+            ),
         ),
         accountPage('profile', trans('Profile'), CircleUser, editProfile()),
         accountPage('security', trans('Security'), KeyRound, editSecurity()),
@@ -59,7 +64,7 @@ const results = computed(() => {
         page.url,
     );
 
-    return matchByName(entries.value, query.value).map((entry) => ({
+    return searchSections(entries.value, query.value).map((entry) => ({
         id: entry.item.id,
         name: entry.title,
         icon: entry.item.icon!,

@@ -481,6 +481,114 @@
                     "query": {
                         "type": "cist"
                     }
+                },
+                {
+                    "id": "none",
+                    "ready": "body[data-visual-ready=\"drawer\"]",
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ],
+                    "query": {
+                        "menu": "drawer",
+                        "account": "catalogue",
+                        "at": "/catalogue/stock/items",
+                        "type": "rols"
+                    },
+                    "checks": {
+                        "content": "[data-test=\"section-search-dialog\"] :is(h2,input,[role=\"status\"])",
+                        "assertions": [
+                            {
+                                "selector": "[data-test=\"section-search-dialog\"] [role=\"status\"]",
+                                "count": 1,
+                                "text": "Cap secció coincideix.",
+                                "contrast": 4.5,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "[data-test=\"section-search-dialog\"] input",
+                                "attributes": {
+                                    "aria-expanded": "false"
+                                },
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "[data-test=\"section-search-dialog\"] [role=\"option\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"section-search-dialog\"] :is(input,[data-slot=\"dialog-close\"])",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-nav-overflow": "false",
+                                    "data-nav-visit": null,
+                                    "data-nav-split": "0"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "grouped",
+                    "ready": "body[data-visual-ready=\"drawer\"]",
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ],
+                    "query": {
+                        "menu": "drawer",
+                        "type": "estoc"
+                    },
+                    "checks": {
+                        "content": "[data-test=\"section-search-dialog\"] :is(h2,input)",
+                        "assertions": [
+                            {
+                                "selector": "[data-test=\"section-search-dialog\"] :is(h2,[data-part],input)",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "[data-test=\"section-search-dialog\"] [role=\"option\"]",
+                                "count": 4,
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": "[data-test=\"section-search-dialog\"] [role=\"option\"]:nth-child(3) [data-part=\"group\"]",
+                                "text": "Catàleg i estoc"
+                            },
+                            {
+                                "selector": "[data-test=\"section-search-dialog\"] :is(input,[data-slot=\"dialog-close\"])",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-nav-overflow": "false",
+                                    "data-nav-visit": null
+                                }
+                            }
+                        ]
+                    }
                 }
             ]
         }
