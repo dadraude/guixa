@@ -960,7 +960,7 @@
                                     },
                                     {
                                         "selector": "[data-mobile=\"true\"] :is(.reference-sidebar-brand,[data-sidebar=\"menu-button\"])",
-                                        "count": 14,
+                                        "count": 15,
                                         "minHeight": 44,
                                         "minWidth": 44,
                                         "filter": "visible"
@@ -1001,6 +1001,15 @@
                                     "panels": "[data-mobile=\"true\"]",
                                     "content": "[data-mobile=\"true\"] :is(.reference-sidebar-brand,[data-sidebar=\"menu-button\"])"
                                 }
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-mobile=\"true\"] [data-test=\"section-search\"]:focus-visible",
+                                        "count": 1
+                                    }
+                                ]
                             },
                             {
                                 "press": "Tab",
@@ -1300,6 +1309,15 @@
                                 "assertions": [
                                     {
                                         "selector": "[data-mobile=\"true\"]",
+                                        "count": 1
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-mobile=\"true\"] [data-test=\"section-search\"]:focus-visible",
                                         "count": 1
                                     }
                                 ]
@@ -1701,6 +1719,15 @@
                                 "press": "Tab",
                                 "assertions": [
                                     {
+                                        "selector": "[data-mobile=\"true\"] [data-test=\"section-search\"]:focus-visible",
+                                        "count": 1
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
                                         "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
                                         "text": "Inici"
@@ -1786,6 +1813,15 @@
                                 "assertions": [
                                     {
                                         "selector": "[data-mobile=\"true\"]",
+                                        "count": 1
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-mobile=\"true\"] [data-test=\"section-search\"]:focus-visible",
                                         "count": 1
                                     }
                                 ]
@@ -1937,7 +1973,7 @@
                         ],
                         "keys": [
                             {
-                                "tabTo": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]",
+                                "tabTo": "[data-sidebar=\"sidebar\"] nav [data-sidebar=\"menu-button\"]",
                                 "assertions": [
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"]",
@@ -2556,7 +2592,7 @@
                         ],
                         "keys": [
                             {
-                                "tabTo": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]",
+                                "tabTo": "[data-sidebar=\"sidebar\"] nav [data-sidebar=\"menu-button\"]",
                                 "assertions": [
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"]",
@@ -3191,7 +3227,7 @@
                         ],
                         "keys": [
                             {
-                                "tabTo": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]",
+                                "tabTo": "[data-sidebar=\"sidebar\"] nav [data-sidebar=\"menu-button\"]",
                                 "assertions": [
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"]",
@@ -3392,7 +3428,7 @@
                         ],
                         "keys": [
                             {
-                                "tabTo": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]",
+                                "tabTo": "[data-sidebar=\"sidebar\"] nav [data-sidebar=\"menu-button\"]",
                                 "assertions": [
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"]",

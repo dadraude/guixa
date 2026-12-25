@@ -852,5 +852,12 @@
     ":pending pending, :expired expired": "Pendents: :pending · caducades: :expired",
     "Invite member": "Convida un membre",
     "Household sections": "Seccions de la unitat de convivència",
-    "Deactivate the household :name?": "Vols desactivar la llar :name?"
+    "Deactivate the household :name?": "Vols desactivar la llar :name?",
+    "Search sections": "Cerca seccions",
+    "Sections of your menu and your account pages": "Seccions del teu menú i pàgines del compte",
+    "Results: :count": "Resultats: :count",
+    "Results": "Resultats",
+    "Current section": "Secció actual",
+    "My account": "El meu compte",
+    "Appearance": "Aparença"
 }

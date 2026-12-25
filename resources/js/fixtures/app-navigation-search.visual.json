@@ -1,0 +1,488 @@
+{
+    "baseUrl": "http://127.0.0.1:5392",
+    "rootFontPx": 16,
+    "darkSelector": "html.dark",
+    "height": 640,
+    "matrix": {
+        "widths": [375, 1024, 1280],
+        "modes": ["light", "dark"],
+        "text": [100, 200]
+    },
+    "views": [
+        {
+            "id": "control",
+            "path": "/resources/js/fixtures/app-navigation-search.html",
+            "query": {},
+            "root": "body",
+            "panels": "#main-content",
+            "content": "h1,[data-test=\"section-search\"]",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "The dialog view's keys steps return focus to this control and measure it.",
+            "states": [
+                {
+                    "id": "wide",
+                    "ready": "body[data-visual-ready=\"wide\"]",
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[data-test=\"section-search\"]",
+                                "count": 1,
+                                "minHeight": 44,
+                                "minWidth": 44,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "[data-test=\"section-search\"] > svg",
+                                "contrast": 3,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "[data-test=\"section-search\"] kbd",
+                                "count": 1
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-nav-overflow": "false"
+                                }
+                            },
+                            {
+                                "selector": "[data-test=\"section-search\"] :is(span,kbd)",
+                                "contrast": 4.5
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "narrow",
+                    "ready": "body[data-visual-ready=\"narrow\"]",
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[data-test=\"section-search\"]",
+                                "count": 1,
+                                "minHeight": 44,
+                                "minWidth": 44,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "[data-test=\"section-search\"] > svg",
+                                "contrast": 3,
+                                "filter": "visible"
+                            },
+                            {
+                                "selector": "[data-test=\"section-search\"] kbd",
+                                "count": 0
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-nav-overflow": "false"
+                                }
+                            }
+                        ],
+                        "content": "h1"
+                    },
+                    "query": {
+                        "menu": "narrow"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "dialog",
+            "path": "/resources/js/fixtures/app-navigation-search.html",
+            "query": {
+                "search": "open",
+                "account": "all",
+                "at": "/manage/cycles"
+            },
+            "root": "body",
+            "panels": "#main-content",
+            "content": "h1,[data-test=\"section-search-dialog\"] :is(h2,input)",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "The keys steps of this view operate focus.",
+            "states": [
+                {
+                    "id": "results",
+                    "ready": "body[data-visual-ready=\"wide\"]",
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[data-test=\"section-search-dialog\"] :is(h2,[data-part],input)",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "[data-test=\"section-search-dialog\"] [role=\"option\"] svg",
+                                "contrast": 3
+                            },
+                            {
+                                "selector": "[data-test=\"section-search-dialog\"] [role=\"option\"], [data-test=\"section-search-dialog\"] :is(input,[data-slot=\"dialog-close\"])",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "[data-test=\"section-search-dialog\"] [role=\"option\"][data-highlighted]",
+                                "count": 1,
+                                "attributes": {
+                                    "aria-selected": "true"
+                                },
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "[data-test=\"section-search-dialog\"] input",
+                                "borderContrast": 3,
+                                "attributes": {
+                                    "role": "combobox",
+                                    "aria-expanded": "true"
+                                }
+                            },
+                            {
+                                "selector": "[data-test=\"section-search-dialog\"] [role=\"listbox\"]",
+                                "minHeight": 88
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-nav-overflow": "false",
+                                    "data-nav-visit": null
+                                }
+                            },
+                            {
+                                "selector": "[data-test=\"section-search-dialog\"] [role=\"option\"]",
+                                "count": 20
+                            },
+                            {
+                                "selector": "[data-part=\"current\"]",
+                                "count": 1,
+                                "text": "Secció actual"
+                            },
+                            {
+                                "selector": "[role=\"status\"]",
+                                "text": "Resultats: 20"
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"section-search-dialog\"] input"
+                            },
+                            {
+                                "press": "ArrowDown",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-test=\"section-search-dialog\"] [role=\"option\"]:nth-child(2)[data-highlighted]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-test=\"section-search-dialog\"] input:focus",
+                                        "count": 1,
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"dialog-close\"]:focus",
+                                        "count": 1,
+                                        "styles": {
+                                            "outline-style": "solid",
+                                            "outline-width": "2px"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Escape",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-test=\"section-search-dialog\"]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "[data-test=\"section-search\"]:focus, button[data-sidebar=\"trigger\"]:focus",
+                                        "count": 1,
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "mobile",
+                    "ready": "body[data-visual-ready=\"drawer\"]",
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[data-test=\"section-search-dialog\"] :is(h2,[data-part],input)",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "[data-test=\"section-search-dialog\"] [role=\"option\"] svg",
+                                "contrast": 3
+                            },
+                            {
+                                "selector": "[data-test=\"section-search-dialog\"] [role=\"option\"], [data-test=\"section-search-dialog\"] :is(input,[data-slot=\"dialog-close\"])",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "[data-test=\"section-search-dialog\"] [role=\"option\"][data-highlighted]",
+                                "count": 1,
+                                "attributes": {
+                                    "aria-selected": "true"
+                                },
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "[data-test=\"section-search-dialog\"] input",
+                                "borderContrast": 3,
+                                "attributes": {
+                                    "role": "combobox",
+                                    "aria-expanded": "true"
+                                }
+                            },
+                            {
+                                "selector": "[data-test=\"section-search-dialog\"] [role=\"listbox\"]",
+                                "minHeight": 88
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-nav-overflow": "false",
+                                    "data-nav-visit": null
+                                }
+                            },
+                            {
+                                "selector": "[data-mobile=\"true\"]",
+                                "count": 0
+                            },
+                            {
+                                "selector": "[data-test=\"section-search-dialog\"] [role=\"option\"]",
+                                "count": 20
+                            },
+                            {
+                                "selector": "[data-test=\"section-search-dialog\"] [role=\"option\"]:nth-child(3) > span",
+                                "minWidth": 110
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"section-search-dialog\"] input"
+                            },
+                            {
+                                "press": "ArrowDown",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-test=\"section-search-dialog\"] [role=\"option\"]:nth-child(2)[data-highlighted]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-test=\"section-search-dialog\"] input:focus",
+                                        "count": 1,
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"dialog-close\"]:focus",
+                                        "count": 1,
+                                        "styles": {
+                                            "outline-style": "solid",
+                                            "outline-width": "2px"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Escape",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-test=\"section-search-dialog\"]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "[data-test=\"section-search\"]:focus, button[data-sidebar=\"trigger\"]:focus",
+                                        "count": 1
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab"
+                            },
+                            {
+                                "press": "ShiftTab",
+                                "assertions": [
+                                    {
+                                        "selector": "button[data-sidebar=\"trigger\"]:focus",
+                                        "count": 1,
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "query": {
+                        "menu": "drawer"
+                    }
+                },
+                {
+                    "id": "typed",
+                    "ready": "body[data-visual-ready=\"wide\"]",
+                    "cases": [
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[data-test=\"section-search-dialog\"] :is(h2,[data-part],input)",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "[data-test=\"section-search-dialog\"] [role=\"option\"] svg",
+                                "contrast": 3
+                            },
+                            {
+                                "selector": "[data-test=\"section-search-dialog\"] [role=\"option\"], [data-test=\"section-search-dialog\"] :is(input,[data-slot=\"dialog-close\"])",
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "[data-test=\"section-search-dialog\"] [role=\"option\"][data-highlighted]",
+                                "count": 1,
+                                "attributes": {
+                                    "aria-selected": "true"
+                                },
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "[data-test=\"section-search-dialog\"] input",
+                                "borderContrast": 3,
+                                "attributes": {
+                                    "role": "combobox",
+                                    "aria-expanded": "true"
+                                }
+                            },
+                            {
+                                "selector": "[data-test=\"section-search-dialog\"] [role=\"listbox\"]",
+                                "minHeight": 88
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-nav-overflow": "false",
+                                    "data-nav-visit": null
+                                }
+                            },
+                            {
+                                "selector": "[data-test=\"section-search-dialog\"] [role=\"option\"]",
+                                "count": 2
+                            },
+                            {
+                                "selector": "[role=\"status\"]",
+                                "text": "Resultats: 2"
+                            }
+                        ]
+                    },
+                    "query": {
+                        "type": "cist"
+                    }
+                }
+            ]
+        }
+    ]
+}

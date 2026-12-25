@@ -99,9 +99,8 @@ async function openMobileMenu() {
 
 describe('signed-in shell', () => {
     it('reads the skip link, the sidebar, the app bar and the content in that order', async () => {
-        const controls = [
-            ...(await renderLayout()).querySelectorAll('a[href], button'),
-        ];
+        const root = await renderLayout();
+        const controls = [...root.querySelectorAll('a[href], button')];
         const regions = controls
             .map(regionOf)
             .filter((region, index, all) => region !== all[index - 1]);
@@ -114,6 +113,12 @@ describe('signed-in shell', () => {
                 .filter((control) => regionOf(control) === 'sidebar')
                 .map((control) => control.getAttribute('href')),
         ).toContain('/wallet');
+        // The server knows no device, so it names no shortcut.
+        expect(
+            root
+                .querySelector('[data-test="section-search"] kbd')!
+                .textContent!.trim(),
+        ).toBe('');
     });
 
     it('dismisses the mobile menu after a successful visit via the brand', async () => {

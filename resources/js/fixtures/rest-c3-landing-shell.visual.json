@@ -1203,7 +1203,7 @@
                         ],
                         "keys": [
                             {
-                                "tabTo": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]",
+                                "tabTo": "[data-sidebar=\"sidebar\"] nav [data-sidebar=\"menu-button\"]",
                                 "assertions": [
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"]",
@@ -1832,7 +1832,7 @@
                         ],
                         "keys": [
                             {
-                                "tabTo": "[data-sidebar=\"sidebar\"] [data-sidebar=\"menu-button\"]",
+                                "tabTo": "[data-sidebar=\"sidebar\"] nav [data-sidebar=\"menu-button\"]",
                                 "assertions": [
                                     {
                                         "selector": "[data-slot=\"tooltip-content\"]",
@@ -2334,6 +2334,15 @@
                                 "press": "Tab",
                                 "assertions": [
                                     {
+                                        "selector": "[data-mobile=\"true\"] [data-test=\"section-search\"]:focus-visible",
+                                        "count": 1
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
                                         "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
                                         "text": "Inici"
@@ -2576,7 +2585,7 @@
                                     },
                                     {
                                         "selector": "[data-mobile=\"true\"] :is(.reference-sidebar-brand,[data-sidebar=\"menu-button\"])",
-                                        "count": 17,
+                                        "count": 18,
                                         "filter": "visible"
                                     }
                                 ],
@@ -2660,6 +2669,15 @@
                                 "press": "Tab",
                                 "assertions": [
                                     {
+                                        "selector": "[data-mobile=\"true\"] [data-test=\"section-search\"]:focus-visible",
+                                        "count": 1
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
                                         "selector": "[data-mobile=\"true\"] [data-sidebar=\"menu-button\"]:focus",
                                         "count": 1,
                                         "text": "Inici"
@@ -2696,7 +2714,7 @@
                                     },
                                     {
                                         "selector": "[data-mobile=\"true\"] :is(.reference-sidebar-brand,[data-sidebar=\"menu-button\"])",
-                                        "count": 5,
+                                        "count": 6,
                                         "filter": "visible"
                                     }
                                 ],
