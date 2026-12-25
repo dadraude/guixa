@@ -1,6 +1,6 @@
 # 006 — App navigation · Tasks
 
-**Status: Accepted (2026-12-24, PR #610); T01 to T05 integrated (PRs #611 to #615).** It covers R1 to R16 and S1 to S15 of the
+**Status: Accepted (2026-12-24, PR #610); T01 to T05 integrated (PRs #611 to #615). Feature accepted by the user (2026-12-25).** It covers R1 to R16 and S1 to S15 of the
 [spec](spec.md), following the accepted [plan](plan.md) (D1 to D7).
 
 IDs are local to 006. Paths were read on `origin/dev` at 0668bd77; files marked *(planned)* do not exist yet.
