@@ -11,7 +11,8 @@ import { installTranslations } from '@/lib/i18n';
  * Deterministic review fixture for the section search (spec 006). The real layout, menu and dialog run; every visit
  * is cancelled, so it proves presentation and interaction, never persistence or authorization.
  * `account` picks the roles, `at` the current path, `menu` is wide (default), narrow or drawer. With `search=open`
- * the dialog is opened from the menu's control, and `type` is then written in its field.
+ * the dialog is opened from the menu's control, and `type` is then written in its field. `data-nav-split` lists the
+ * words of the no-match message that break across lines.
  */
 const query = new URLSearchParams(window.location.search);
 const fixtureUrl = window.location.href;
@@ -92,6 +93,25 @@ void createInertiaApp({
     progress: false,
 });
 
+// A word drawn on two lines has two boxes; in narrow enlarged text the no-match message must not break inside one.
+function splitWords(root: Element): string[] {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const split: string[] = [];
+
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        for (const match of node.textContent!.matchAll(/\p{L}+/gu)) {
+            const range = document.createRange();
+            range.setStart(node, match.index);
+            range.setEnd(node, match.index + match[0].length);
+            if (range.getClientRects().length > 1) {
+                split.push(match[0]);
+            }
+        }
+    }
+
+    return split;
+}
+
 async function ready() {
     await document.fonts.ready;
     await sleep(500);
@@ -113,6 +133,14 @@ async function ready() {
             field.dispatchEvent(new Event('input', { bubbles: true }));
             await sleep(100);
         }
+    }
+    const dialog = document.querySelector(
+        '[data-test="section-search-dialog"]',
+    );
+    if (dialog) {
+        const message = dialog.querySelector('[role="status"]:not(.sr-only)');
+        document.body.dataset.navSplit =
+            (message && splitWords(message).join(',')) || '0';
     }
     document.body.dataset.navOverflow = String(
         document.documentElement.scrollWidth > window.innerWidth,

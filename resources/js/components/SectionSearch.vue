@@ -88,9 +88,17 @@ function keepHighlight() {
                     autocomplete="off"
                     spellcheck="false"
                 />
-                <p role="status" class="sr-only">
+                <!-- Always present, so that its changes are announced; shown only when there is nothing else to read. -->
+                <p
+                    role="status"
+                    :class="results.length ? 'sr-only' : 'px-1 text-sm'"
+                >
                     {{
-                        trans('Results: :count', { count: `${results.length}` })
+                        results.length
+                            ? trans('Results: :count', {
+                                  count: `${results.length}`,
+                              })
+                            : trans('No section matches.')
                     }}
                 </p>
                 <ListboxContent
@@ -102,6 +110,7 @@ function keepHighlight() {
                         v-for="result in results"
                         :key="result.id"
                         :value="result.id"
+                        :data-section="result.id"
                         class="flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-md border-2 border-transparent px-2 py-2 data-[highlighted]:border-ring data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground"
                         @select.prevent="emit('choose', result.id)"
                     >
