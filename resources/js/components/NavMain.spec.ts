@@ -241,6 +241,19 @@ describe('the menu groups', () => {
         expect(marked(menu)).toEqual(['/dashboard']);
     });
 
+    it('sets every group apart and styles its title unlike a link, in the wide menu (R1)', async () => {
+        inertia.page.url = '/dashboard';
+        const menu = (await loadMenu(['manager']))();
+
+        expect(menu.findAll('[data-slot="sidebar-separator"]')).toHaveLength(3);
+        for (const title of titles(menu).slice(1)) {
+            const heading = menu
+                .findAll('[id^="navigation-title-"]')
+                .find((element) => element.text() === title);
+            expect(heading?.classes()).toContain('uppercase');
+        }
+    });
+
     it('titles a group that has a single section (R1)', async () => {
         inertia.page.url = '/receptions/cycle-1';
         const menu = (await loadMenu(['receiver']))();

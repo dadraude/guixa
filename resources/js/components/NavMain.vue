@@ -26,6 +26,10 @@ const { isMobile, setOpenMobile, state } = useSidebar();
 const { isCurrentUrl } = useCurrentUrl();
 const isNarrow = computed(() => !isMobile.value && state.value === 'collapsed');
 
+// Titles must not read as one more link: smaller, spaced capitals.
+const titleStyle =
+    'text-xs font-bold tracking-wider text-sidebar-foreground uppercase';
+
 // The one collapsible group is Administration.
 const isInAdministration = computed(() =>
     props.sections.some(
@@ -109,7 +113,7 @@ onMounted(() => {
             data-test="navigation-section"
             :data-section="group.title"
         >
-            <SidebarSeparator v-if="isNarrow && index > 0" class="mb-1" />
+            <SidebarSeparator v-if="index > 0" class="mb-1" />
             <template v-if="group.title">
                 <span
                     v-if="isNarrow"
@@ -122,7 +126,8 @@ onMounted(() => {
                     v-else-if="group.collapsible"
                     :id="`navigation-title-${group.id}`"
                     type="button"
-                    class="min-h-11 text-xs font-bold"
+                    class="min-h-11"
+                    :class="titleStyle"
                     data-test="section-trigger"
                     :is-active="isTitleMarked"
                     :aria-current="isTitleMarked ? 'true' : undefined"
@@ -141,7 +146,8 @@ onMounted(() => {
                     v-else
                     :id="`navigation-title-${group.id}`"
                     as="div"
-                    class="h-auto min-h-8 py-1 font-bold text-sidebar-foreground"
+                    class="h-auto min-h-8 py-1"
+                    :class="titleStyle"
                 >
                     {{ trans(group.title) }}
                 </SidebarGroupLabel>
