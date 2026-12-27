@@ -53,8 +53,8 @@
                 color: var(--ink);
                 background: var(--surface);
                 font:
-                    15px/1.48 "Nunito Variable",
-                    "Avenir Next",
+                    15px/1.48 'Nunito Variable',
+                    'Avenir Next',
                     system-ui,
                     sans-serif;
                 overflow-wrap: anywhere;
@@ -112,7 +112,7 @@
                 outline: none;
             }
             button:focus-visible,
-            label:has(input[type="checkbox"]:focus-visible) {
+            label:has(input[type='checkbox']:focus-visible) {
                 text-decoration: underline 2px;
                 text-underline-offset: 4px;
             }
@@ -197,7 +197,7 @@
                 color: var(--muted);
                 font-size: 15px;
             }
-            nav [aria-pressed="true"] {
+            nav [aria-pressed='true'] {
                 color: var(--primary);
                 border-color: currentColor;
             }
@@ -235,7 +235,7 @@
                 gap: 2px;
                 padding: 3px;
             }
-            .switch [aria-pressed="true"] {
+            .switch [aria-pressed='true'] {
                 background: var(--surface);
                 box-shadow: 0 1px 4px #172e5226;
                 color: var(--primary);
@@ -357,11 +357,16 @@
     </head>
     <body>
         <header>
-            <div class="flex between">
+            <div class="between flex">
                 <div class="flex">
                     <strong class="logo flex"
                         ><svg viewBox="0 0 36 36" aria-hidden="true">
-                            <rect width="36" height="36" rx="11" fill="#215ac9" />
+                            <rect
+                                width="36"
+                                height="36"
+                                rx="11"
+                                fill="#215ac9"
+                            />
                             <path
                                 d="M10 26Q21 25 26 9M18 22Q7 21 9 10Q19 11 18 22M20 17Q18 7 28 7Q28 16 20 17"
                                 stroke="white"
@@ -380,11 +385,14 @@
         </header>
         <main>
             <h1>Patrons de formulari</h1>
-            <p>Com organitzem els camps, on situem les accions i com ajudem a corregir errors.</p>
+            <p>
+                Com organitzem els camps, on situem les accions i com ajudem a
+                corregir errors.
+            </p>
             <nav aria-label="Patrons"></nav>
             <div class="layout">
                 <section class="preview" aria-label="Exemple interactiu">
-                    <div class="tools flex between">
+                    <div class="tools between flex">
                         <div class="switch flex">
                             <button id="desktop">Escriptori</button
                             ><button id="mobile">Mòbil</button>
@@ -399,8 +407,8 @@
                 <aside aria-live="polite"></aside>
             </div>
             <footer>
-                Simulació local · Les dades es reinicien en canviar de patró. Els colors són
-                provisionals.
+                Simulació local · Les dades es reinicien en canviar de patró.
+                Els colors són provisionals.
             </footer>
         </main>
         <template id="example">
@@ -448,7 +456,7 @@
                     font-size: 0.875rem;
                 }
                 select,
-                input:not([type="checkbox"], [type="radio"]) {
+                input:not([type='checkbox'], [type='radio']) {
                     display: block;
                     min-width: 0;
                     width: 100%;
@@ -462,12 +470,14 @@
                     min-height: 44px;
                 }
 
-                select:enabled:hover:not(:focus):not([aria-invalid="true"]),
-                input:not([type="checkbox"]):enabled:hover:not(:focus):not([aria-invalid="true"]) {
+                select:enabled:hover:not(:focus):not([aria-invalid='true']),
+                input:not([type='checkbox']):enabled:hover:not(:focus):not(
+                        [aria-invalid='true']
+                    ) {
                     border-color: var(--ink);
                 }
                 select:disabled,
-                input:not([type="checkbox"]):disabled {
+                input:not([type='checkbox']):disabled {
                     background: var(--canvas);
                     color: var(--muted);
                     opacity: 1;
@@ -480,7 +490,7 @@
                 button:disabled {
                     cursor: not-allowed;
                 }
-                [aria-busy="true"] button:disabled {
+                [aria-busy='true'] button:disabled {
                     cursor: wait;
                 }
                 .states {
@@ -490,7 +500,7 @@
                 .states button {
                     padding: 8px 12px;
                 }
-                .states [aria-pressed="true"] {
+                .states [aria-pressed='true'] {
                     color: var(--primary);
                     background: var(--soft);
                     border-color: var(--primary);
@@ -520,8 +530,8 @@
                 input::placeholder {
                     color: var(--muted);
                 }
-                input[type="checkbox"],
-                input[type="radio"] {
+                input[type='checkbox'],
+                input[type='radio'] {
                     accent-color: var(--primary);
                     width: 19px;
                     height: 19px;
@@ -563,17 +573,17 @@
                 [hidden] {
                     display: none;
                 }
-                select[aria-invalid="true"],
-                input:not([type="checkbox"])[aria-invalid="true"] {
+                select[aria-invalid='true'],
+                input:not([type='checkbox'])[aria-invalid='true'] {
                     border-color: var(--danger);
                 }
                 select:focus,
-                input:not([type="checkbox"]):focus {
+                input:not([type='checkbox']):focus {
                     border-color: var(--primary);
                     box-shadow: inset 0 0 0 1px var(--primary);
                 }
-                select[aria-invalid="true"]:focus,
-                input:not([type="checkbox"])[aria-invalid="true"]:focus {
+                select[aria-invalid='true']:focus,
+                input:not([type='checkbox'])[aria-invalid='true']:focus {
                     border-color: var(--danger);
                     box-shadow: inset 0 -2px var(--danger);
                     background: var(--danger-bg);
@@ -626,7 +636,7 @@
                     gap: 8px;
                     margin-left: auto;
                 }
-                .toggle input[type="checkbox"] {
+                .toggle input[type='checkbox'] {
                     appearance: none;
                     width: 44px;
                     height: 24px;
@@ -636,7 +646,7 @@
                     position: relative;
                 }
                 .toggle input::before {
-                    content: "";
+                    content: '';
                     position: absolute;
                     top: 2px;
                     left: 2px;
@@ -728,15 +738,15 @@
         <script>
             const $ = (s) => document.querySelector(s);
             const icons = [
-                "M5 3h10l4 4v14H5z M9 11h6M9 15h6",
-                "M8 6h8a6 6 0 0 1 0 12H8A6 6 0 0 1 8 6z M16 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6",
-                "M4 20l5-1L21 7l-4-4L5 15z M14 6l4 4",
-                "M3 4h18v16H3z M3 10h18M3 15h18M10 4v16",
-                "M3 4h18v13H3z M12 17v4M8 21h8",
-                "M6 2h12v20H6z M11 19h2",
-                "M3 12a9 9 0 1 1 3 6M3 5v7h7",
-                "M12 3 2 21h20z M12 10v4M12 17v.2",
-                "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
+                'M5 3h10l4 4v14H5z M9 11h6M9 15h6',
+                'M8 6h8a6 6 0 0 1 0 12H8A6 6 0 0 1 8 6z M16 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6',
+                'M4 20l5-1L21 7l-4-4L5 15z M14 6l4 4',
+                'M3 4h18v16H3z M3 10h18M3 15h18M10 4v16',
+                'M3 4h18v13H3z M12 17v4M8 21h8',
+                'M6 2h12v20H6z M11 19h2',
+                'M3 12a9 9 0 1 1 3 6M3 5v7h7',
+                'M12 3 2 21h20z M12 10v4M12 17v.2',
+                'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
             ];
             const icon = (i) =>
                 '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' +
@@ -744,147 +754,160 @@
                 '"/></svg>';
             const patterns = [
                 [
-                    "Pàgina completa",
-                    "Crear un producte",
-                    "Per donar d’alta un registre amb diversos camps relacionats. El productor queda visible mentre s’omplen les dades.",
-                    "Nom a tota l’amplada. Unitat i preu comparteixen fila i s’apilen al mòbil.",
-                    "24 px de marge interior, 16 px entre camps i 6 px entre etiqueta i control. El peu separa la creació de la cancel·lació.",
-                    "StockProductFields",
-                    "Conserva els cinc camps i els errors de FormInput. Reutilitza Heading i Button per al títol i el peu.",
-                    "Escriu 6,555 al preu. Corregeix-lo a 6,55 i crea el producte.",
+                    'Pàgina completa',
+                    'Crear un producte',
+                    'Per donar d’alta un registre amb diversos camps relacionats. El productor queda visible mentre s’omplen les dades.',
+                    'Nom a tota l’amplada. Unitat i preu comparteixen fila i s’apilen al mòbil.',
+                    '24 px de marge interior, 16 px entre camps i 6 px entre etiqueta i control. El peu separa la creació de la cancel·lació.',
+                    'StockProductFields',
+                    'Conserva els cinc camps i els errors de FormInput. Reutilitza Heading i Button per al títol i el peu.',
+                    'Escriu 6,555 al preu. Corregeix-lo a 6,55 i crea el producte.',
                 ],
                 [
-                    "Disponibilitat",
-                    "Canviar la disponibilitat",
-                    "Per activar o desactivar una opció reversible amb un sol gest. El canvi s’aplica al producte i a la recollida de la fila.",
-                    "Interruptor de 44 × 24 px amb una zona de pulsació de 44 px d’alt i l’estat escrit al costat. La tecla Espai també el canvia.",
-                    "Mentre es desa, bloqueja només aquell interruptor. Si falla, conserva el valor anterior i mostra l’error a la fila. En una altra pantalla, obre la llista en un diàleg per conservar el context. Tancar-lo no desfà els canvis.",
-                    "ActiveSwitch · InputError",
-                    "Adapta les etiquetes d’ActiveSwitch a la disponibilitat de cada recollida. Segueix ProductStatusForm per gestionar l’espera i l’error per fila. Si l’opció es desa amb el formulari, utilitza una casella.",
-                    "Activa l’enciam i obre la llista en diàleg. Prem «Mostra errors» per simular una fallada al tomàquet. Esc tanca la vista i manté els canvis desats.",
+                    'Disponibilitat',
+                    'Canviar la disponibilitat',
+                    'Per activar o desactivar una opció reversible amb un sol gest. El canvi s’aplica al producte i a la recollida de la fila.',
+                    'Interruptor de 44 × 24 px amb una zona de pulsació de 44 px d’alt i l’estat escrit al costat. La tecla Espai també el canvia.',
+                    'Mentre es desa, bloqueja només aquell interruptor. Si falla, conserva el valor anterior i mostra l’error a la fila. En una altra pantalla, obre la llista en un diàleg per conservar el context. Tancar-lo no desfà els canvis.',
+                    'ActiveSwitch · InputError',
+                    'Adapta les etiquetes d’ActiveSwitch a la disponibilitat de cada recollida. Segueix ProductStatusForm per gestionar l’espera i l’error per fila. Si l’opció es desa amb el formulari, utilitza una casella.',
+                    'Activa l’enciam i obre la llista en diàleg. Prem «Mostra errors» per simular una fallada al tomàquet. Esc tanca la vista i manté els canvis desats.',
                 ],
                 [
-                    "Edició en línia",
-                    "Canviar el nom",
-                    "Per corregir un sol valor sense perdre de vista la fitxa de la unitat de convivència.",
-                    "Mantén el títol i l’estat. Substitueix només el valor de la secció pel camp i situa-hi el focus.",
-                    "Accions a 10 px de distància. Retorn desa i Esc recupera el nom anterior. El missatge queda sota el camp.",
-                    "HouseholdRename",
-                    "Reutilitza FormInput, InputError i Button. Mantén el nom confirmat a la capçalera fins que es desi.",
-                    "Edita el nom, deixa-hi només espais i prem Retorn. Prova també de cancel·lar amb Esc.",
+                    'Edició en línia',
+                    'Canviar el nom',
+                    'Per corregir un sol valor sense perdre de vista la fitxa de la unitat de convivència.',
+                    'Mantén el títol i l’estat. Substitueix només el valor de la secció pel camp i situa-hi el focus.',
+                    'Accions a 10 px de distància. Retorn desa i Esc recupera el nom anterior. El missatge queda sota el camp.',
+                    'HouseholdRename',
+                    'Reutilitza FormInput, InputError i Button. Mantén el nom confirmat a la capçalera fins que es desi.',
+                    'Edita el nom, deixa-hi només espais i prem Retorn. Prova també de cancel·lar amb Esc.',
                 ],
                 [
-                    "Operatiu",
-                    "Rebre productes",
-                    "Per registrar totals un a un. La previsió, la unitat i el resultat han de ser visibles durant la recepció.",
-                    "Xifres tabulars a la dreta. Camp de 110 px i acció a cada fila. Al mòbil, el producte passa a sobre dels controls.",
-                    "16 px entre el separador i el contingut. Desar només afecta la fila activa. Confirma abans de substituir un repartiment manual.",
-                    "ReceivedTotalForm",
-                    "Conserva Input, Label, Button i el Dialog d’avís. Reutilitza formatQuantity per presentar els totals i mantén els errors a la fila.",
-                    "Registra 8,5 kg de tomàquets. Canvia els enciams i cancel·la l’avís per recuperar el total desat.",
+                    'Operatiu',
+                    'Rebre productes',
+                    'Per registrar totals un a un. La previsió, la unitat i el resultat han de ser visibles durant la recepció.',
+                    'Xifres tabulars a la dreta. Camp de 110 px i acció a cada fila. Al mòbil, el producte passa a sobre dels controls.',
+                    '16 px entre el separador i el contingut. Desar només afecta la fila activa. Confirma abans de substituir un repartiment manual.',
+                    'ReceivedTotalForm',
+                    'Conserva Input, Label, Button i el Dialog d’avís. Reutilitza formatQuantity per presentar els totals i mantén els errors a la fila.',
+                    'Registra 8,5 kg de tomàquets. Canvia els enciams i cancel·la l’avís per recuperar el total desat.',
                 ],
                 [
-                    "Components",
-                    "Controls i estats",
-                    "Tria un estat per comparar els controls. Canvia de tema o d’amplada mentre edites per comprovar que el contingut es conserva.",
-                    "Etiqueta persistent de 14 px, text de 16 px i radi de 8 px. Controls de 44 px d’alt com a mínim. Separa els camps 16 px i els grups 24 px.",
-                    "El focus reforça la vora interior. Amb el teclat, el text dels botons i interruptors se subratlla. En cas d’error, explica la solució sota el camp i enfoca el primer error.",
-                    "FormInput · FormSelect",
-                    "Combina Label i InputError amb FormSelect per a llistes tancades. Per a text lliure, FormInput. La casella es desa amb el formulari. ActiveSwitch aplica el canvi al moment. Button reserva l’estil principal per a una sola acció.",
-                    "Prova «Error», corregeix els camps i desa. Compara l’espera temporal amb un formulari de només lectura. Usa Tab per revisar el focus.",
+                    'Components',
+                    'Controls i estats',
+                    'Tria un estat per comparar els controls. Canvia de tema o d’amplada mentre edites per comprovar que el contingut es conserva.',
+                    'Etiqueta persistent de 14 px, text de 16 px i radi de 8 px. Controls de 44 px d’alt com a mínim. Separa els camps 16 px i els grups 24 px.',
+                    'El focus reforça la vora interior. Amb el teclat, el text dels botons i interruptors se subratlla. En cas d’error, explica la solució sota el camp i enfoca el primer error.',
+                    'FormInput · FormSelect',
+                    'Combina Label i InputError amb FormSelect per a llistes tancades. Per a text lliure, FormInput. La casella es desa amb el formulari. ActiveSwitch aplica el canvi al moment. Button reserva l’estil principal per a una sola acció.',
+                    'Prova «Error», corregeix els camps i desa. Compara l’espera temporal amb un formulari de només lectura. Usa Tab per revisar el focus.',
                 ],
             ];
-            const theme = $("#theme");
+            const theme = $('#theme');
             function syncTheme() {
                 frame.contentDocument?.documentElement?.classList.toggle(
-                    "dark",
-                    document.documentElement.classList.contains("dark"),
+                    'dark',
+                    document.documentElement.classList.contains('dark'),
                 );
             }
             theme.onclick = () => {
-                const dark = document.documentElement.classList.toggle("dark");
-                theme.setAttribute("aria-pressed", dark);
+                const dark = document.documentElement.classList.toggle('dark');
+                theme.setAttribute('aria-pressed', dark);
                 syncTheme();
             };
             let active = 0;
-            const frame = $("iframe");
-            frame.addEventListener("load", syncTheme);
+            const frame = $('iframe');
+            frame.addEventListener('load', syncTheme);
             function fitDesktop() {
-                const preview = $(".preview");
-                const scale = preview.classList.contains("mobile")
+                const preview = $('.preview');
+                const scale = preview.classList.contains('mobile')
                     ? 1
                     : Math.min(1, preview.clientWidth / 800);
-                frame.style.width = scale < 1 ? "800px" : "100%";
+                frame.style.width = scale < 1 ? '800px' : '100%';
                 frame.style.zoom = scale;
             }
-            new ResizeObserver(fitDesktop).observe($(".preview"));
+            new ResizeObserver(fitDesktop).observe($('.preview'));
             function size(mobile) {
-                $(".preview").classList.toggle("mobile", mobile);
+                $('.preview').classList.toggle('mobile', mobile);
                 fitDesktop();
-                $("#desktop").setAttribute("aria-pressed", !mobile);
-                $("#mobile").setAttribute("aria-pressed", mobile);
+                $('#desktop').setAttribute('aria-pressed', !mobile);
+                $('#mobile').setAttribute('aria-pressed', mobile);
             }
             function select(i) {
                 active = i;
                 document
-                    .querySelectorAll("nav button")
-                    .forEach((b, j) => b.setAttribute("aria-pressed", i === j));
-                const [name, title, why, layout, actions, component, reuse, task] = patterns[i];
-                $("aside").innerHTML =
-                    `<div class="eyebrow">${i === 4 ? "Referència" : `Patró 0${i + 1} / 04`}</div><h2>${title}</h2><p>${why}</p><h3>Estructura i accions</h3><p>${layout}</p><p>${actions}</p><h3>Què reutilitzem?</h3><p><code>${component}</code></p><p>${reuse}</p><div class="try"><b>Prova-ho</b><p>${task}</p></div>`;
-                frame.title = name + " · " + title;
+                    .querySelectorAll('nav button')
+                    .forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+                const [
+                    name,
+                    title,
+                    why,
+                    layout,
+                    actions,
+                    component,
+                    reuse,
+                    task,
+                ] = patterns[i];
+                $('aside').innerHTML =
+                    `<div class="eyebrow">${i === 4 ? 'Referència' : `Patró 0${i + 1} / 04`}</div><h2>${title}</h2><p>${why}</p><h3>Estructura i accions</h3><p>${layout}</p><p>${actions}</p><h3>Què reutilitzem?</h3><p><code>${component}</code></p><p>${reuse}</p><div class="try"><b>Prova-ho</b><p>${task}</p></div>`;
+                frame.title = name + ' · ' + title;
                 frame.srcdoc =
                     '<!doctype html><html lang="ca"><head>' +
-                    $("#base").outerHTML +
-                    "</head><body>" +
-                    $("#example").innerHTML +
-                    "<script>(" +
+                    $('#base').outerHTML +
+                    '</head><body>' +
+                    $('#example').innerHTML +
+                    '<script>(' +
                     demo.toString() +
-                    ")(" +
+                    ')(' +
                     i +
-                    ")<\/script></body></html>";
+                    ')<\/script></body></html>';
             }
             patterns.forEach(([name], i) => {
-                const b = document.createElement("button");
+                const b = document.createElement('button');
                 b.innerHTML = icon(i === 4 ? 8 : i) + name;
                 b.onclick = () => select(i);
-                $("nav").append(b);
+                $('nav').append(b);
             });
-            ["desktop", "mobile", "reset", "invalid"].forEach((id, i) =>
-                $("#" + id).insertAdjacentHTML("afterbegin", icon(i + 4)),
+            ['desktop', 'mobile', 'reset', 'invalid'].forEach((id, i) =>
+                $('#' + id).insertAdjacentHTML('afterbegin', icon(i + 4)),
             );
-            $("#mobile").onclick = () => size(true);
-            $("#desktop").onclick = () => size(false);
-            $("#reset").onclick = () => select(active);
-            $("#invalid").onclick = () => frame.contentWindow.showErrors?.();
+            $('#mobile').onclick = () => size(true);
+            $('#desktop').onclick = () => size(false);
+            $('#reset').onclick = () => select(active);
+            $('#invalid').onclick = () => frame.contentWindow.showErrors?.();
             size(innerWidth < 680);
             select(0);
             function demo(index) {
                 const $ = (s) => document.querySelector(s);
-                const content = $("#content"),
-                    modal = $("dialog"),
-                    notice = $("#notice");
+                const content = $('#content'),
+                    modal = $('dialog'),
+                    notice = $('#notice');
                 const say = (text) => (notice.textContent = text);
-                const header = (path, title, context, status = "") =>
-                    `<div class="crumb">${path}</div><div class="flex title"><h1>${title}</h1>${status ? '<span class="status">' + status + "</span>" : ""}</div><p>${context}</p>`;
+                const header = (path, title, context, status = '') =>
+                    `<div class="crumb">${path}</div><div class="flex title"><h1>${title}</h1>${status ? '<span class="status">' + status + '</span>' : ''}</div><p>${context}</p>`;
                 const actions = (text) =>
                     `<div class="actions"><button type="button" class="cancel">Cancel·la</button><button class="primary">${text}</button></div>`;
-                const field = (id, label, hint = "", decimal = false) =>
-                    `<div><label for="${id}">${label}</label><input id="${id}" placeholder="${hint}" aria-describedby="${id}Error" ${decimal ? 'inputmode="decimal"' : ""}><span id="${id}Error" class="error"></span></div>`;
-                function error(input, message = "") {
-                    input.setAttribute("aria-invalid", Boolean(message));
-                    $("#" + input.id + "Error").textContent = message;
+                const field = (id, label, hint = '', decimal = false) =>
+                    `<div><label for="${id}">${label}</label><input id="${id}" placeholder="${hint}" aria-describedby="${id}Error" ${decimal ? 'inputmode="decimal"' : ''}><span id="${id}Error" class="error"></span></div>`;
+                function error(input, message = '') {
+                    input.setAttribute('aria-invalid', Boolean(message));
+                    $('#' + input.id + 'Error').textContent = message;
                 }
                 document.oninput = (e) => {
-                    say("");
-                    if (e.target.matches("select,input:not([type=radio],[type=checkbox])"))
+                    say('');
+                    if (
+                        e.target.matches(
+                            'select,input:not([type=radio],[type=checkbox])',
+                        )
+                    )
                         error(e.target);
                 };
                 function validate(pairs) {
-                    say("");
+                    say('');
                     let first;
                     for (const [input, msg] of pairs) {
-                        error(input, msg || "");
+                        error(input, msg || '');
                         if (msg) first ??= input;
                     }
                     first?.focus();
@@ -893,74 +916,83 @@
                 const quantity = (v) => /^\d{1,7}([.,]\d{1,3})?$/.test(v);
                 const nameError = (v) =>
                     !v.trim()
-                        ? "Escriu un nom."
+                        ? 'Escriu un nom.'
                         : v.trim().length > 255
-                          ? "Redueix el nom a 255 caràcters."
-                          : "";
+                          ? 'Redueix el nom a 255 caràcters.'
+                          : '';
                 function stock() {
                     content.innerHTML =
                         header(
-                            "Catàleg  /  Can Serra  /  Productes",
-                            "Nou producte d’estoc",
-                            "Productor · Can Serra",
+                            'Catàleg  /  Can Serra  /  Productes',
+                            'Nou producte d’estoc',
+                            'Productor · Can Serra',
                         ) +
-                        `<section><h2>Dades del producte</h2><form><div class="grid"><div class="full">${field("product", "Nom", "Mel de romaní")}</div>${field("unit", "Unitat", "Pot")}${field("price", "Preu per unitat (€)", "6,50", true)}<div class="full">${field("containers", "Envasos per unitat (opcional)", "1", true)}</div><label class="flex check full"><input type="checkbox">Venda per pes o volum variable</label></div>${actions("Crea el producte")}</form></section>`;
-                    const form = $("form");
-                    $(".cancel").onclick = () => {
+                        `<section><h2>Dades del producte</h2><form><div class="grid"><div class="full">${field('product', 'Nom', 'Mel de romaní')}</div>${field('unit', 'Unitat', 'Pot')}${field('price', 'Preu per unitat (€)', '6,50', true)}<div class="full">${field('containers', 'Envasos per unitat (opcional)', '1', true)}</div><label class="flex check full"><input type="checkbox">Venda per pes o volum variable</label></div>${actions('Crea el producte')}</form></section>`;
+                    const form = $('form');
+                    $('.cancel').onclick = () => {
                         stock();
-                        say("Creació cancel·lada.");
-                        $("#product").focus();
+                        say('Creació cancel·lada.');
+                        $('#product').focus();
                     };
                     form.onsubmit = (e) => {
                         e.preventDefault();
-                        const name = $("#product"),
-                            unit = $("#unit"),
-                            price = $("#price"),
-                            count = $("#containers");
+                        const name = $('#product'),
+                            unit = $('#unit'),
+                            price = $('#price'),
+                            count = $('#containers');
                         if (
                             !validate([
                                 [name, nameError(name.value)],
                                 [
                                     unit,
                                     !unit.value.trim()
-                                        ? "Indica la unitat."
+                                        ? 'Indica la unitat.'
                                         : unit.value.trim().length > 50
-                                          ? "Màxim de 50 caràcters."
-                                          : "",
+                                          ? 'Màxim de 50 caràcters.'
+                                          : '',
                                 ],
                                 [
                                     price,
-                                    !/^\d{1,7}([.,]\d{1,2})?$/.test(price.value.trim()) &&
-                                        "Escriu un preu positiu o zero, amb un màxim de dos decimals.",
+                                    !/^\d{1,7}([.,]\d{1,2})?$/.test(
+                                        price.value.trim(),
+                                    ) &&
+                                        'Escriu un preu positiu o zero, amb un màxim de dos decimals.',
                                 ],
                                 [
                                     count,
                                     count.value.trim() &&
                                         !quantity(count.value.trim()) &&
-                                        "Escriu una quantitat de 0 a 9.999.999,999 amb un màxim de tres decimals.",
+                                        'Escriu una quantitat de 0 a 9.999.999,999 amb un màxim de tres decimals.',
                                 ],
                             ])
                         )
                             return;
-                        const text = "S’ha creat «" + name.value.trim() + "» a Can Serra.";
+                        const text =
+                            'S’ha creat «' +
+                            name.value.trim() +
+                            '» a Can Serra.';
                         form.reset();
                         say(text);
-                        $("#product").focus();
+                        $('#product').focus();
                     };
                     window.showErrors = () => {
                         form.reset();
-                        $("#price").value = "6,555";
-                        $("#containers").value = "-1";
+                        $('#price').value = '6,555';
+                        $('#containers').value = '-1';
                         form.requestSubmit();
                     };
                 }
                 function availability() {
-                    const products = ["Tomàquet de penjar", "Enciam de roure", "Carbassó"];
+                    const products = [
+                        'Tomàquet de penjar',
+                        'Enciam de roure',
+                        'Carbassó',
+                    ];
                     content.innerHTML =
                         header(
-                            "Catàleg  /  Can Serra",
-                            "Disponibilitat",
-                            "Productes setmanals de Can Serra",
+                            'Catàleg  /  Can Serra',
+                            'Disponibilitat',
+                            'Productes setmanals de Can Serra',
                         ) +
                         `<section><h2>Recollida del 14 de gener</h2>${products
                             .map(
@@ -968,24 +1000,26 @@
                             <div class="flex row availability">
                                 <div><b>${p}</b></div>
                                 <label class="toggle">
-                                    <input type="checkbox" role="switch" aria-label="Disponibilitat de ${p} el 14 de gener" aria-describedby="error${i}" ${i === 1 ? "" : "checked"}>
-                                    <span>${i === 1 ? "No disponible" : "Disponible"}</span>
+                                    <input type="checkbox" role="switch" aria-label="Disponibilitat de ${p} el 14 de gener" aria-describedby="error${i}" ${i === 1 ? '' : 'checked'}>
+                                    <span>${i === 1 ? 'No disponible' : 'Disponible'}</span>
                                 </label>
                                 <span class="error" id="error${i}" role="alert"></span>
                             </div>`,
                             )
-                            .join("")}</section>`;
+                            .join('')}</section>`;
 
-                    const list = $("section");
-                    const opener = document.createElement("button");
-                    opener.textContent = "Obre en diàleg";
-                    opener.className = "modal-view";
+                    const list = $('section');
+                    const opener = document.createElement('button');
+                    opener.textContent = 'Obre en diàleg';
+                    opener.className = 'modal-view';
                     content.insertBefore(opener, list);
-                    list.querySelector("h2").id = "modalTitle";
+                    list.querySelector('h2').id = 'modalTitle';
                     opener.onclick = () => {
-                        modal.innerHTML = '<div class="actions"><button>Tanca</button></div>';
+                        modal.innerHTML =
+                            '<div class="actions"><button>Tanca</button></div>';
                         modal.prepend(list);
-                        modal.querySelector("button").onclick = () => modal.close();
+                        modal.querySelector('button').onclick = () =>
+                            modal.close();
                         modal.showModal();
                     };
                     modal.onclose = () => {
@@ -995,114 +1029,126 @@
                     };
                     function change(input, fail = false) {
                         if (input.disabled) return;
-                        const row = input.closest(".row");
+                        const row = input.closest('.row');
                         const label = input.nextElementSibling;
-                        const message = row.querySelector(".error");
+                        const message = row.querySelector('.error');
                         const restoreFocus = document.activeElement === input;
-                        say("");
-                        message.textContent = "";
+                        say('');
+                        message.textContent = '';
                         input.disabled = true;
-                        label.textContent = "Desant…";
+                        label.textContent = 'Desant…';
                         setTimeout(() => {
                             if (fail)
                                 message.textContent =
-                                    "No s’ha pogut desar la disponibilitat. Torna-ho a provar.";
+                                    'No s’ha pogut desar la disponibilitat. Torna-ho a provar.';
                             else input.checked = !input.checked;
                             input.disabled = false;
-                            label.textContent = input.checked ? "Disponible" : "No disponible";
-                            if (restoreFocus && document.activeElement === document.body)
+                            label.textContent = input.checked
+                                ? 'Disponible'
+                                : 'No disponible';
+                            if (
+                                restoreFocus &&
+                                document.activeElement === document.body
+                            )
                                 input.focus();
                             if (!fail)
-                                say(row.querySelector("b").textContent + " · " + label.textContent);
+                                say(
+                                    row.querySelector('b').textContent +
+                                        ' · ' +
+                                        label.textContent,
+                                );
                         }, 350);
                     }
-                    document.querySelectorAll(".toggle input").forEach((input) => {
-                        input.onchange = () => {
-                            input.checked = !input.checked;
-                            change(input);
-                        };
-                    });
-                    window.showErrors = () => change($(".toggle input"), true);
+                    document
+                        .querySelectorAll('.toggle input')
+                        .forEach((input) => {
+                            input.onchange = () => {
+                                input.checked = !input.checked;
+                                change(input);
+                            };
+                        });
+                    window.showErrors = () => change($('.toggle input'), true);
                 }
                 function household() {
-                    let current = "Can Puig";
+                    let current = 'Can Puig';
                     content.innerHTML =
                         header(
-                            "Gestió  /  Unitats de convivència",
-                            "",
-                            "Unitat de convivència",
-                            "Activa",
+                            'Gestió  /  Unitats de convivència',
+                            '',
+                            'Unitat de convivència',
+                            'Activa',
                         ) +
                         `<div class="facts"><div><small>Membres</small><b>3</b></div><div><small>Saldo disponible</small><b>42,80 €</b></div></div><section><h2>Dades de la unitat</h2><div id="editor"></div></section>`;
-                    const editor = $("#editor");
+                    const editor = $('#editor');
                     function read(focus) {
-                        $("h1").textContent = current;
+                        $('h1').textContent = current;
                         editor.innerHTML =
                             '<div class="flex between row"><div><small>Nom</small><div><b></b></div></div><button>Edita el nom</button></div>';
-                        $(".row b").textContent = current;
-                        $("button").onclick = edit;
-                        if (focus) $("button").focus();
+                        $('.row b').textContent = current;
+                        $('button').onclick = edit;
+                        if (focus) $('button').focus();
                     }
                     function edit() {
-                        say("");
+                        say('');
                         editor.innerHTML =
-                            "<form>" +
-                            field("name", "Nom de la unitat") +
-                            actions("Desa el nom") +
-                            "</form>";
-                        const input = $("#name");
+                            '<form>' +
+                            field('name', 'Nom de la unitat') +
+                            actions('Desa el nom') +
+                            '</form>';
+                        const input = $('#name');
                         input.value = current;
                         input.select();
                         input.focus();
-                        $(".cancel").onclick = () => read(true);
-                        $("form").onkeydown = (e) => {
-                            if (e.key === "Escape") read(true);
+                        $('.cancel').onclick = () => read(true);
+                        $('form').onkeydown = (e) => {
+                            if (e.key === 'Escape') read(true);
                         };
-                        $("form").onsubmit = (e) => {
+                        $('form').onsubmit = (e) => {
                             e.preventDefault();
-                            if (!validate([[input, nameError(input.value)]])) return;
+                            if (!validate([[input, nameError(input.value)]]))
+                                return;
                             current = input.value.trim();
                             read(true);
-                            say("S’ha desat el nom de la unitat.");
+                            say('S’ha desat el nom de la unitat.');
                         };
                     }
                     read(false);
                     window.showErrors = () => {
                         edit();
-                        $("#name").value = " ";
-                        $("form").requestSubmit();
+                        $('#name').value = ' ';
+                        $('form').requestSubmit();
                     };
                 }
                 function reception() {
                     const items = [
-                        ["Tomàquet de penjar", "kg", 9, ""],
-                        ["Enciam de roure", "u", 12, "10"],
-                        ["Carbassó", "kg", 6, ""],
-                        ["Pastanaga", "kg", 4, ""],
+                        ['Tomàquet de penjar', 'kg', 9, ''],
+                        ['Enciam de roure', 'u', 12, '10'],
+                        ['Carbassó', 'kg', 6, ''],
+                        ['Pastanaga', 'kg', 4, ''],
                     ];
                     content.innerHTML =
                         header(
-                            "Recepcions  /  Can Serra",
-                            "Recepció de productes",
-                            "Can Serra · Recollida del 14 de gener",
-                            "En curs",
+                            'Recepcions  /  Can Serra',
+                            'Recepció de productes',
+                            'Can Serra · Recollida del 14 de gener',
+                            'En curs',
                         ) +
-                        `<section><h2>Productes · 4</h2>${items.map(([name, unit, total, value], i) => `<form class="row line flex"><div><b>${name}</b><small>Previst · ${total} ${unit}</small><small class="saved">${value ? "Desat · " + value + " " + unit + " · Repartiment manual" : "Pendent"}</small></div><div class="qty">${field("qty" + i, "Rebut (" + unit + ")", "—", true)}</div><button class="primary" aria-label="Desa el total de ${name}">Desa</button></form>`).join("")}</section>`;
-                    document.querySelectorAll("form").forEach((form, i) => {
+                        `<section><h2>Productes · 4</h2>${items.map(([name, unit, total, value], i) => `<form class="row line flex"><div><b>${name}</b><small>Previst · ${total} ${unit}</small><small class="saved">${value ? 'Desat · ' + value + ' ' + unit + ' · Repartiment manual' : 'Pendent'}</small></div><div class="qty">${field('qty' + i, 'Rebut (' + unit + ')', '—', true)}</div><button class="primary" aria-label="Desa el total de ${name}">Desa</button></form>`).join('')}</section>`;
+                    document.querySelectorAll('form').forEach((form, i) => {
                         const [name, unit, total, value] = items[i];
-                        const input = form.querySelector("input"),
-                            state = form.querySelector(".saved");
+                        const input = form.querySelector('input'),
+                            state = form.querySelector('.saved');
                         let saved = value,
                             manual = i === 1;
                         input.value = saved;
                         function save() {
                             manual = false;
-                            saved = Number(input.value.trim().replace(",", "."))
+                            saved = Number(input.value.trim().replace(',', '.'))
                                 .toString()
-                                .replace(".", ",");
+                                .replace('.', ',');
                             input.value = saved;
-                            state.textContent = "Desat · " + saved + " " + unit;
-                            say(name + " · " + state.textContent);
+                            state.textContent = 'Desat · ' + saved + ' ' + unit;
+                            say(name + ' · ' + state.textContent);
                         }
                         form.onsubmit = (e) => {
                             e.preventDefault();
@@ -1111,7 +1157,7 @@
                                     [
                                         input,
                                         !quantity(input.value.trim()) &&
-                                            "Indica 0 o més, amb fins a tres decimals.",
+                                            'Indica 0 o més, amb fins a tres decimals.',
                                     ],
                                 ])
                             )
@@ -1119,15 +1165,15 @@
                             if (!manual) return save();
                             modal.innerHTML =
                                 '<h2 id="modalTitle">Substitueixes el repartiment manual?</h2><p>Si deses el total d’enciams, es recalcularà la part de Can Puig i Can Soler.</p>' +
-                                actions("Substitueix i desa");
+                                actions('Substitueix i desa');
                             modal.oncancel = () => {
                                 input.value = saved;
                             };
-                            $(".cancel").onclick = () => {
+                            $('.cancel').onclick = () => {
                                 input.value = saved;
                                 modal.close();
                             };
-                            $("dialog .primary").onclick = () => {
+                            $('dialog .primary').onclick = () => {
                                 modal.close();
                                 save();
                             };
@@ -1135,28 +1181,28 @@
                         };
                     });
                     window.showErrors = () => {
-                        if (modal.open) $(".cancel").click();
-                        $("#qty0").value = "-1";
-                        $("form").requestSubmit();
+                        if (modal.open) $('.cancel').click();
+                        $('#qty0').value = '-1';
+                        $('form').requestSubmit();
                     };
                 }
 
                 function controls() {
                     content.innerHTML =
                         header(
-                            "Guia visual  /  Components",
-                            "Controls i estats",
-                            "Exemple de fitxa de producte amb dades de mostra.",
+                            'Guia visual  /  Components',
+                            'Controls i estats',
+                            'Exemple de fitxa de producte amb dades de mostra.',
                         ) +
                         `
                     <div class="flex states" role="group" aria-label="Estat dels controls">
-                        ${["Normal", "Focus", "Error", "Desant", "Deshabilitat"].map((state, i) => `<button aria-pressed="${i === 0}">${state}</button>`).join("")}
+                        ${['Normal', 'Focus', 'Error', 'Desant', 'Deshabilitat'].map((state, i) => `<button aria-pressed="${i === 0}">${state}</button>`).join('')}
                     </div>
                     <section class="specimen">
                         <h2>Edició de producte</h2>
                         <form>
                             <div class="grid">
-                                ${field("sample", "Nom del producte", "Mel de romaní")}
+                                ${field('sample', 'Nom del producte', 'Mel de romaní')}
                                 <div><label for="producer">Productor</label>
                                     <select id="producer" aria-describedby="producerError">
                                         <option value="">Tria un productor</option>
@@ -1165,7 +1211,7 @@
                                 </div>
                                 <label class="flex check full"><input id="variable" type="checkbox">Venda per pes o volum variable</label>
                             </div>
-                            ${actions("Desa els canvis")}
+                            ${actions('Desa els canvis')}
                         </form>
                         <small role="status" id="explain"></small>
                     </section>
@@ -1173,13 +1219,15 @@
                         <div class="flex between row"><div><b>Disponibilitat</b><small>Recollida del 14 de gener</small></div>
                         <label class="toggle"><input id="instant" type="checkbox" role="switch" aria-label="Disponibilitat el 14 de gener" checked><span>Disponible</span></label></div>
                     </section>`;
-                    const form = $("form"),
-                        name = $("#sample"),
-                        producer = $("#producer"),
-                        variable = $("#variable"),
-                        instant = $("#instant");
-                    const states = [...document.querySelectorAll(".states button")];
-                    let saved = ["Mel de romaní", "Can Serra", false];
+                    const form = $('form'),
+                        name = $('#sample'),
+                        producer = $('#producer'),
+                        variable = $('#variable'),
+                        instant = $('#instant');
+                    const states = [
+                        ...document.querySelectorAll('.states button'),
+                    ];
+                    let saved = ['Mel de romaní', 'Can Serra', false];
                     let pending;
                     function restore() {
                         [name.value, producer.value, variable.checked] = saved;
@@ -1187,33 +1235,38 @@
                         error(producer);
                     }
                     function highlight(i) {
-                        states.forEach((b, j) => b.setAttribute("aria-pressed", i === j));
+                        states.forEach((b, j) =>
+                            b.setAttribute('aria-pressed', i === j),
+                        );
                     }
                     function state(i, submitting = false) {
                         clearTimeout(pending);
-                        say("");
+                        say('');
                         highlight(i);
                         const busy = i === 3,
                             locked = i === 4;
-                        form.setAttribute("aria-busy", busy);
-                        for (const control of form.elements) control.disabled = busy || locked;
+                        form.setAttribute('aria-busy', busy);
+                        for (const control of form.elements)
+                            control.disabled = busy || locked;
                         instant.disabled = (busy && !submitting) || locked;
-                        $(".primary").textContent = busy ? "Desant…" : "Desa els canvis";
-                        $("#explain").textContent = [
-                            "Els canvis es desen amb el botó principal.",
-                            "Prem Tab per passar al selector.",
-                            "Corregeix els camps indicats.",
+                        $('.primary').textContent = busy
+                            ? 'Desant…'
+                            : 'Desa els canvis';
+                        $('#explain').textContent = [
+                            'Els canvis es desen amb el botó principal.',
+                            'Prem Tab per passar al selector.',
+                            'Corregeix els camps indicats.',
                             submitting
-                                ? "S’estan desant les dades. Espera un moment."
-                                : "Vista de càrrega. Tria un altre estat per continuar.",
-                            "Només lectura. No tens permís per editar aquesta fitxa.",
+                                ? 'S’estan desant les dades. Espera un moment.'
+                                : 'Vista de càrrega. Tria un altre estat per continuar.',
+                            'Només lectura. No tens permís per editar aquesta fitxa.',
                         ][i];
                         if (i === 2) {
-                            name.value = "";
-                            producer.value = "";
+                            name.value = '';
+                            producer.value = '';
                             validate([
-                                [name, "Escriu un nom."],
-                                [producer, "Tria un productor de la llista."],
+                                [name, 'Escriu un nom.'],
+                                [producer, 'Tria un productor de la llista.'],
                             ]);
                             return;
                         }
@@ -1223,33 +1276,42 @@
                     states.forEach((b, i) => (b.onclick = () => state(i)));
                     instant.onchange = () => {
                         instant.nextElementSibling.textContent = instant.checked
-                            ? "Disponible"
-                            : "No disponible";
-                        say("Disponibilitat actualitzada.");
+                            ? 'Disponible'
+                            : 'No disponible';
+                        say('Disponibilitat actualitzada.');
                     };
-                    $(".cancel").onclick = () => {
+                    $('.cancel').onclick = () => {
                         state(0);
-                        say("S’han descartat els canvis del formulari.");
+                        say('S’han descartat els canvis del formulari.');
                     };
                     form.onsubmit = (e) => {
                         e.preventDefault();
                         if (
                             !validate([
                                 [name, nameError(name.value)],
-                                [producer, !producer.value && "Tria un productor de la llista."],
+                                [
+                                    producer,
+                                    !producer.value &&
+                                        'Tria un productor de la llista.',
+                                ],
                             ])
                         ) {
                             highlight(2);
-                            $("#explain").textContent = "Corregeix els camps indicats.";
+                            $('#explain').textContent =
+                                'Corregeix els camps indicats.';
                             return;
                         }
-                        const values = [name.value.trim(), producer.value, variable.checked];
+                        const values = [
+                            name.value.trim(),
+                            producer.value,
+                            variable.checked,
+                        ];
                         state(3, true);
                         pending = setTimeout(() => {
                             saved = values;
                             state(0);
-                            $("#explain").textContent = "Canvis desats.";
-                            $(".primary").focus();
+                            $('#explain').textContent = 'Canvis desats.';
+                            $('.primary').focus();
                         }, 900);
                     };
                     window.showErrors = () => state(2);
@@ -1258,8 +1320,11 @@
                 [stock, availability, household, reception, controls][index]();
                 const fit = () =>
                     (window.frameElement.style.height =
-                        Math.max(520, document.querySelector("article").offsetHeight + 72) + "px");
-                new ResizeObserver(fit).observe($("article"));
+                        Math.max(
+                            520,
+                            document.querySelector('article').offsetHeight + 72,
+                        ) + 'px');
+                new ResizeObserver(fit).observe($('article'));
                 fit();
             }
         </script>
