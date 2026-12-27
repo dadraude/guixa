@@ -171,3 +171,23 @@ A duplicate search in DRA/Coop ("detail page pattern", "household detail danger 
 | T61 | [DRA-380](https://linear.app/draude/issue/DRA-380) |
 
 A search before creation found no matching issue. No pending operation.
+
+## Signed-in forms
+
+Published 2026-12-27 after [approval](history/2026-12-27T21-56-39.161Z-no-task-bf3b7db3-9f02-49e2-b08e-3373b3e699cc.md) of
+[T62–T68](tasks.md#signed-in-forms-t62t68). Source at local commit `015c27600665cfd8adf98ae4aaab8aecd4b29b06`
+on `docs/guia-visual-formularis`. Each issue includes the task's acceptance criteria and repository paths.
+
+| Task | Published issue | Blocked by |
+| --- | --- | --- |
+| T62 | [DRA-402](https://linear.app/draude/issue/DRA-402) | None |
+| T63 | [DRA-403](https://linear.app/draude/issue/DRA-403) | DRA-402 |
+| T64 | [DRA-404](https://linear.app/draude/issue/DRA-404) | DRA-402 |
+| T65 | [DRA-405](https://linear.app/draude/issue/DRA-405) | DRA-404 |
+| T66 | [DRA-406](https://linear.app/draude/issue/DRA-406) | DRA-402 |
+| T67 | [DRA-407](https://linear.app/draude/issue/DRA-407) | DRA-402 |
+| T68 | [DRA-408](https://linear.app/draude/issue/DRA-408) | DRA-402, DRA-403, DRA-404, DRA-405, DRA-406, DRA-407 |
+
+Reviewed 204 issue titles in Coop before creation. No matching batch was found. Read-back confirmed
+all seven titles, DRA team, Coop project, Backlog status, no assignee, priority, label or parent, and
+the eleven native blocking relationships. Only T62 has no prerequisite. Publication does not start implementation.

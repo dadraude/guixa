@@ -1,6 +1,6 @@
 # 005 — Landing identity rollout: Tasks
 
-[Signed-in forms](#signed-in-forms-t62t68) · T62–T68 proposed for review.
+[Signed-in forms](#signed-in-forms-t62t68) · T62–T68 accepted and published 2026-12-27.
 
 **Status: Accepted (2026-11-13, PR #418).** Accepting it authorized no implementation or ticket publication; the ticket batch is drafted in [ticket-drafts.md](ticket-drafts.md). Source: [accepted spec](spec.md) R1–R13/S1–S12
 
@@ -1569,9 +1569,9 @@ No requirement or scenario of R31–R39 and S31–S38 is deferred.
 
 ## Signed-in forms (T62–T68)
 
-**Draft for review.** [Approved phase 3 plan](plan.md#signed-in-forms--phase-3-draft),
+**Accepted and published 2026-12-27** ([approval](history/2026-12-27T21-56-39.161Z-no-task-bf3b7db3-9f02-49e2-b08e-3373b3e699cc.md), [Linear mapping](linear-publication.md#signed-in-forms)). [Approved phase 3 plan](plan.md#signed-in-forms--phase-3-draft),
 [specification](spec.md#signed-in-forms--approved-visual-guidelines), [decision](history/2026-12-27T21-49-16.953Z-no-task-d18fedd9-4f49-4e19-b235-b55ddd981abe.md).
-No issue parent or publication yet. The [guide](../../docs/visual-design/formularis.html) is the
+Seven standalone issues in Backlog. Implementation has not been authorized. The [guide](../../docs/visual-design/formularis.html) is the
 visual reference. The public landing page, new routes, domain changes and palette changes are excluded.
 
 The existing Vue forms already submit to the application. Start by measuring their baseline and
