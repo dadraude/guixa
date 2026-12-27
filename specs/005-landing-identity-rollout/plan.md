@@ -1,5 +1,7 @@
 # 005 — Landing identity rollout: Catalogue role complete · Plan
 
+[Signed-in forms — Phase 3](#signed-in-forms--phase-3-draft) · R40–R46, S39–S43.
+
 **Status: Accepted (2026-11-13, PR #417; D1–D5 confirmed by the merge).** Covers delivery slice 1 only ([spec](spec.md) R1–R13, S1–S12).
 It authorizes no tasks, tickets or implementation. Slices 2–7 stay in [discovery](discovery.md). The visual direction
 is the accepted 001 plan, "Llenguatge visual de la portada a tota l'aplicació" (`specs/001-weekly-orders/plan.md:1130`);
@@ -1502,3 +1504,75 @@ Allocation check: R31 and R37 per page in T52, T53, T54, T55 (complete at T55); 
 ## Limits (slice 8)
 
 Covers 005 slice 8, R31–R39 and S31–S38, only. `Member/Baskets/Show`, every `Edit`/`Create` form, list pages and any new page («Household orders») stay out. Estimates, line counts and every item marked *unverified* were not run or measured; no test, build, generator or browser check was executed for this draft. The design canvas was not opened. Plan acceptance, the task breakdown, publication and implementation are separate user decisions; the formatter (`vp check --fix`) was not run on this file.
+
+<a id="signed-in-forms--phase-3-draft"></a>
+
+## Signed-in forms — Phase 3
+
+**Accepted 2026-12-27** ([decision](history/2026-12-27T21-49-16.953Z-no-task-d18fedd9-4f49-4e19-b235-b55ddd981abe.md)). This section covers [R40–R46 and S39–S43](spec.md#signed-in-forms--approved-visual-guidelines)
+at `5c0d55c1`. The [visual approval](history/2026-12-27T21-41-19.273Z-no-task-dd4afb03-962e-4b8c-8327-61fe5b363ac1.md) covers the
+[interactive guide](../../docs/visual-design/formularis.html) at `909db087`. Implementation, publication
+and expansion beyond the four pilots are separate decisions. The public landing page is outside the work.
+
+### Shared controls first (R44–R46, S43)
+
+1. Record baseline measurements and interactions for the four real Vue surfaces below. Include stock
+   **edit** as a regression case because it shares `StockProductFields` with creation. Record the locked
+   unit and variable flag after stock use. Keep the existing theme tokens in both appearances. The
+   prototype's palette, sample data, simulated requests and toolbar are confined to the guide.
+2. Start with a component fixture using the real `FormInput`, `FormSelect`, `InputError`, `Button`,
+   `ActiveSwitch` and labelled checkbox. Cover normal, hover, keyboard focus, invalid, invalid with
+   focus, pending and disabled states. Write failing assertions for measured gaps before changing styles.
+   Exercise a long select option in this fixture instead of adding a selector to a product form.
+3. Reuse the field rules in `resources/css/app.css`. The existing `.pilot-theme` field selectors already
+   draw an inset focus line and a broader focus rule covers other controls. Check the computed result
+   at both breakpoints before adding overrides. Keep the shared theme and primitive defaults intact.
+   Apply a proposed `.signed-in-form` class at each pilot's local form or section. Scope new rules to it
+   and existing `data-slot` hooks. Share layout classes only where two pilots use the same structure.
+   Use the same class on the portalled `DialogContent` and, where needed, via `FormSelect.contentClass`
+   on `SelectContent`. Ancestor selectors alone cannot reach these portals.
+4. Measure the R44 spacing and type scale, 44 px minimum targets, 2 px inner field focus and distinct
+   invalid focus. Underline visible button and switch text on keyboard focus. Retain a visible indicator
+   on icon-only controls such as the rename pencil and in forced colours. Preserve error and help IDs
+   together in `aria-describedby`. Keep errors associated with the relevant control and announce form
+   refusals. An inactive or pending control must explain its state without relying on colour.
+
+### Pilot order and boundaries
+
+Each pilot starts from the shared controls and can be reviewed and reverted independently. Paths below
+are relative to `resources/js/`. Keep controller contracts, authorization, translations of existing
+messages, domain validation, decimal handling and redirects intact.
+
+| Order and coverage | Proposed change | Evidence before expanding |
+| --- | --- | --- |
+| 1 · Stock creation · R40, S39 | In `pages/Manage/Stock/Create.vue`, scope the layout around `StockProductFields`. Keep the producer, return link, five fields and existing form action. Use one column on narrow screens and pair unit with price when they fit. Keep the variable-quantity choice pending until Create. Cancel uses the existing return destination without submitting. | Test invalid price and refusal, focus, preserved draft, one valid submission and cancellation. Compare create and edit payloads to baseline, including hidden checkbox values and locked edit fields. |
+| 2 · Availability · R41, S40 | In `pages/Catalogue/Producers/Availability.vue`, retain `cycle.canChange` and the existing `ProducerAvailabilityController.update.form` per row. Extend `ActiveSwitch` with optional translated state and accessible labels, preserving activation defaults. Keep the hidden `available` value as the inverse of confirmed availability. Scope pending, error and focus to producer, cycle and product together. | Extend `Availability.spec.ts` with two cycles containing the same product. Check Space, pointer, one request, refusal, retry, out-of-order results, sent cycle, inactive producer and empty list. Verify existing product activation still uses its own action. |
+| 3 · Household rename · R42, S41 | Style `pages/Manage/Households/HouseholdRename.vue` in the H1 slot specified by R32.3. Keep the pencil's accessible name and its focus return. Use the existing form's success and error callbacks. | Extend `HouseholdRename.spec.ts` for blank, long and corrected names, domain refusal, Enter, Escape and Cancel. Check no request on cancellation and no duplicate name editor. |
+| 4 · Reception · R43, S42 | In `components/reception/ReceivedTotalForm.vue` and its product row, align the quantity with its unit and Save action. Preserve the existing manual allocation warning, stored-total restoration and overwrite flag. Keep the page-level reception actions under R35. | Extend `ReceivedTotalForm.spec.ts` and exercise two products together. Check localized decimals, independent drafts, refusal, named households, cancellation, Escape, focus return and one explicit overwrite. |
+
+**Availability dialog boundary.** Use the direct switch on the current list. Exercise the same row
+in a scoped dialog fixture with its collection title, immediate-save explanation and Close action.
+Verify focus containment and return, including a completed toggle followed by Escape. A late response
+must update the owning row even if the overlay has closed. Introduce no comparison button or extra
+production entry point. The reception warning exercises the distinct confirmation flow on a real page.
+
+### Verification and rollout decision
+
+- Run the affected Vue suites per pilot, then the repository's `test`, `types:check` and `check`
+  scripts and the corresponding HTTP feature tests. Compare submitted requests and refusals with
+  the baseline. Use deterministic delayed and rejected responses for transient states.
+- Extend the existing visual fixtures and manifests under `resources/js/fixtures/` for the relevant
+  pages. Use the visual runner in measurement mode. Record dimensions, contrast, overflow, focus
+  order, active element, accessible names and error associations in both themes at 375 and 1280 px
+  and at 1024 px with 200% text. Include long translations and a live theme or width change with an
+  unsaved draft. Measure the popup and dialog in their rendered portal. Check R5–R9 and S43 against
+  the application. Retain existing R12, R20, R30 and R38 evidence obligations.
+- Use the existing `DemoSeeder` catalogue, households and reception data for manual review. Check
+  that an editable collection and manual allocation can be reached with the intended roles before
+  relying on them. If a persistent demo case is missing, add it with a `DemoSeederTest` assertion.
+  No seeder change is needed for this planning document.
+- Present each pilot's measurements, interaction results and any differences from the guide for
+  visual review. Stop expansion on a failing check. A local layout can be withdrawn by removing its
+  opt-in and reverting that pilot's markup. For availability, revert its switch binding together
+  with its row tests. Keep shared changes only while covered by unaffected consumers.
+  Inventory remaining signed-in forms after pilot review and propose their migration separately.

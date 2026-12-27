@@ -1,5 +1,7 @@
 # 005 — Landing identity rollout: Tasks
 
+[Signed-in forms](#signed-in-forms-t62t68) · T62–T68 accepted and published 2026-12-27.
+
 **Status: Accepted (2026-11-13, PR #418).** Accepting it authorized no implementation or ticket publication; the ticket batch is drafted in [ticket-drafts.md](ticket-drafts.md). Source: [accepted spec](spec.md) R1–R13/S1–S12
 
 **Slices 3-7 (T17–T45): Accepted (2026-11-16, PR #450).** Drafted from the accepted slice 3-7 spec and plan (PRs #447–#449). Acceptance authorized ticket publication (done: [linear-publication.md](linear-publication.md)) and starting C1 tasks T17 and T22; each later checkpoint waits for the user's approval of the previous one (R20). Slices 1 and 2 (T01–T16) keep their accepted status.
@@ -152,6 +154,13 @@ No Linear column: tickets are not published. "After" lists genuine prerequisites
 | T59 | <a id="t59"></a>[Show the slice 8 states in the demo seeder](#t59-show-the-slice-8-states-in-the-demo-seeder) | R39 (demo data); supports S31, S35, S36 | — |
 | T60 | <a id="t60"></a>[Record slice 8 acceptance and request visual approval](#t60-record-slice-8-acceptance-and-request-visual-approval) | R38 (evidence, approval request), R39 (closure); R31–R37 verified; S31–S38 confirmed | T52–T59 |
 | T61 | <a id="t61"></a>[Wrap long names in the confirmation dialogs and measure the main slice 8 gaps](#t61-wrap-long-names-in-the-confirmation-dialogs-and-measure-the-main-slice-8-gaps) | R5, R6, R7, R38 (corrections after T60); S32, S35, S36 | — |
+| T62 | <a id="t62"></a>[Verify shared form controls in both themes](#t62-verify-shared-form-controls-in-both-themes) | R44–R46, S43 | — |
+| T63 | <a id="t63"></a>[Create a stock product with the shared layout](#t63-create-a-stock-product-with-the-shared-layout) | R40, R44–R46, S39, S43 | T62 |
+| T64 | <a id="t64"></a>[Switch availability for one product and collection](#t64-switch-availability-for-one-product-and-collection) | R41, R45–R46, S40 (list), S43 | T62 |
+| T65 | <a id="t65"></a>[Verify availability switches in a dialog](#t65-verify-availability-switches-in-a-dialog) | R41, R44–R46, S40 (dialog), S43 | T64 |
+| T66 | <a id="t66"></a>[Refine household rename in the title](#t66-refine-household-rename-in-the-title) | R42, R44–R46, S41, S43 | T62 |
+| T67 | <a id="t67"></a>[Save received totals independently](#t67-save-received-totals-independently) | R43–R46, S42, S43 | T62 |
+| T68 | <a id="t68"></a>[Review the integrated form pilots](#t68-review-the-integrated-form-pilots) | R40–R46, S39–S43 | T62–T67 |
 
 **Current dependency frontier (nothing merged on this base): T01 and T02.** After T01 integrates: T03, T04, T07, T08
 (and T05/T06 once T03 integrates; confirmed hard dependency, Q&A 2026-11-13). T09 needs all of T02–T08.
@@ -1557,6 +1566,128 @@ PHP guards for C5: `tests/Feature/Dashboard/DashboardTest.php` (*path to confirm
 | S38 same money, same access | Every page task for its page (T52–T58), aggregated at T60 | Pest page guards, role matrix, page specs. Met |
 
 No requirement or scenario of R31–R39 and S31–S38 is deferred.
+
+## Signed-in forms (T62–T68)
+
+**Accepted and published 2026-12-27** ([approval](history/2026-12-27T21-56-39.161Z-no-task-bf3b7db3-9f02-49e2-b08e-3373b3e699cc.md), [Linear mapping](linear-publication.md#signed-in-forms)). [Approved phase 3 plan](plan.md#signed-in-forms--phase-3-draft),
+[specification](spec.md#signed-in-forms--approved-visual-guidelines), [decision](history/2026-12-27T21-49-16.953Z-no-task-d18fedd9-4f49-4e19-b235-b55ddd981abe.md).
+Seven standalone issues in Backlog. Implementation has not been authorized. The [guide](../../docs/visual-design/formularis.html) is the
+visual reference. The public landing page, new routes, domain changes and palette changes are excluded.
+
+The existing Vue forms already submit to the application. Start by measuring their baseline and
+exercising the actual shared controls in a rendered fixture. The guide alone cannot expose inherited
+focus and portal styles. T62 delivers that testable surface without changing global defaults. T63,
+T64, T66 and T67 consume it independently, in the suggested pilot order. T65 reuses T64's binding.
+T68 requires all pilots on one integrated revision.
+
+**Shared definition of done for T62–T67.** Each task owns R44–R46 and S43 for its surface. Measure
+normal, hover, keyboard focus, invalid, invalid with focus, pending and disabled where applicable.
+Use the real layout and controls, both themes at 375 and 1280 px and 200% text at 1024 px. Record
+R5–R9 contrast, 44 px targets, focus order and return, overflow, the R44 spacing and preserved drafts
+after width and theme changes. Use DOM measurements first. Run focused Vue and relevant HTTP tests,
+compare requests and permissions with baseline and present the visual result for review. Use existing
+demo data where possible. If a persistent case is missing, record the gap and scope its seeder and
+test together before claiming coverage. No feature flag or generated files planned. Estimates below
+are low-confidence authored line counts. All checks are planned. T68 owns integrated evidence.
+
+### T62 Verify shared form controls in both themes
+
+- **Outcome.** A tester can observe the real shared controls and portalled selector through a complete edit, error and correction cycle.
+- **Requirements/scenarios.** R44–R46, S43 (controls).
+- **Plan sections.** Shared controls first, steps 1–4.
+- **Files/surfaces reserved.** `resources/css/app.css` (opt-in rules only), planned `resources/js/fixtures/signed-in-forms.html`, `resources/js/fixtures/signed-in-forms.ts`, `resources/js/fixtures/signed-in-forms.visual.json`, `resources/js/components/FormControls.spec.ts`.
+- **Dependencies.** None. The existing controls and visual runner are available.
+- **Done when.**
+  - Given «Mel de romaní» and a required producer, when the tester clears both and submits, then the first invalid field receives focus, help and errors are associated, and selecting «Can Serra» by keyboard clears the selector error on correction. Escape closes its popup and restores focus.
+  - Given the fixture's scoped controls, when focus moves between field, checkbox, switch and button, then the field has a 2 px inner edge, text controls show keyboard focus and icon-only controls retain an indicator. Forced colours remain usable. A pending action prevents duplicate submits. An unscoped control retains its baseline.
+- **First checkpoint.** Measure a failing S43 state on the real fixture, correct the scoped rule and rerun that state and its unscoped control.
+- **Size.** 180–320 lines.
+- **Limits.** Fixture-only comparison is necessary for the closed-list selector because no pilot needs a new selector. No changes to global primitive defaults.
+- **Acceptance record.** Shared controls only. Page adoption belongs to T63–T67.
+
+### T63 Create a stock product with the shared layout
+
+- **Outcome.** Catalogue can create a product or return to its producer without losing context.
+- **Requirements/scenarios.** R40, R44–R46, S39, S43.
+- **Plan sections.** Pilot 1, stock creation.
+- **Files/surfaces reserved.** `resources/js/pages/Manage/Stock/Create.vue`, `resources/js/components/StockProductFields.vue`, `resources/css/app.css` (stock scope), planned `resources/js/pages/Manage/Stock/Create.spec.ts`, `resources/js/fixtures/signed-in-stock*`.
+- **Dependencies.** T62 provides the measured field and action styles.
+- **Done when.**
+  - Given Can Serra and a draft with price 6,555, when submitted, then the price error receives focus and name, unit, containers and variable flag remain. With 6,55 the existing request succeeds once and the product is readable after redirect. Changing the checkbox alone sends nothing.
+  - Given a narrow window, unit and price stack in reading order. Cancel returns without submission. Run `tests/Feature/Manage/StockProductsPageTest.php` and check edit keeps its locked unit, variable flag and hidden values.
+- **First checkpoint.** Reproduce the first invalid field focus gap on Create and verify corrected submission through the existing form.
+- **Size.** 120–240 lines.
+- **Limits.** No new field or edit-page redesign.
+- **Acceptance record.** S39 and stock evidence for T68.
+
+### T64 Switch availability for one product and collection
+
+- **Outcome.** Catalogue changes availability directly with a written status and independent pending and error feedback.
+- **Requirements/scenarios.** R41, R45–R46, S40 (list), S43.
+- **Plan sections.** Pilot 2, availability.
+- **Files/surfaces reserved.** `resources/js/pages/Catalogue/Producers/Availability.vue`, `resources/js/pages/Catalogue/Producers/Availability.spec.ts`, `resources/js/components/ActiveSwitch.vue`, planned `resources/js/components/ActiveSwitch.spec.ts`, `resources/js/components/AvailabilityRow.vue`, `resources/js/fixtures/signed-in-availability-list*`, `resources/css/app.css` (availability scope), `lang/ca.json`.
+- **Dependencies.** T62 provides measured switch states and scoped focus rules.
+- **Done when.**
+  - Given the same tomato in two editable cycles, when Space or a click changes one, then its producer, cycle and product identify exactly one update with the inverse confirmed `available` value. Only that row waits. Refusal keeps its value, announces a local error and permits retry. Reversed response order leaves each row at its own confirmed value after reload.
+  - Given a sent cycle, inactive producer or no open cycles, then the existing read-only or empty state remains. Optional switch labels preserve default activation names and requests in `ProductStatusForm`. Run `tests/Feature/Catalogue/ProducerAvailabilityTest.php`.
+- **First checkpoint.** Fail the two-cycle isolation test, then verify the correct request and displayed result for one switch.
+- **Size.** 200–340 lines.
+- **Limits.** Keep `cycle.canChange` and the existing update endpoint. No product activation or additional confirmation.
+- **Acceptance record.** List portion of S40. T65 owns dialog behaviour.
+
+### T65 Verify availability switches in a dialog
+
+- **Outcome.** A tester can exercise the same immediate-save row inside a keyboard-accessible dialog without adding an application entry point.
+- **Requirements/scenarios.** R41, R44–R46, S40 (dialog), S43.
+- **Plan sections.** Availability dialog boundary.
+- **Files/surfaces reserved.** Planned `resources/js/fixtures/signed-in-availability-dialog*`, `resources/js/components/AvailabilityDialog.spec.ts`.
+- **Dependencies.** T64 supplies the reusable row and confirmed-state binding.
+- **Done when.** Given a named collection, opening the dialog identifies it and explains immediate saving. Tab stays inside. Toggle, close with Escape and reopen. The confirmed value persists and focus returned to the opener on close. A delayed result after closure reaches the owner. A refused request can be retried. Measure the rendered portal in both themes.
+- **First checkpoint.** Make the close-during-save test expose a lost update, then verify the owning row after reopening.
+- **Size.** 90–180 lines.
+- **Limits.** Fixture and tests only because the current production list already supports direct changes. No second Save action.
+- **Acceptance record.** Completes S40 with T64.
+
+### T66 Refine household rename in the title
+
+- **Outcome.** A Manager can correct a name in place and return to the pencil without losing the household context.
+- **Requirements/scenarios.** R32.3, R42, R44–R46, S34, S41, S43.
+- **Plan sections.** Pilot 3, household rename.
+- **Files/surfaces reserved.** `resources/js/pages/Manage/Households/HouseholdRename.vue`, `resources/js/pages/Manage/Households/HouseholdRename.spec.ts`, `resources/js/fixtures/detail-pattern-landing-household.visual.json`, planned `resources/js/fixtures/signed-in-rename*`, `resources/css/app.css` (rename scope).
+- **Dependencies.** T62 provides the field, action and keyboard focus rules.
+- **Done when.** Given Can Puig, opening the pencil focuses the labelled field while preserving one H1. Blank input or domain refusal retains the draft and explains the error. Enter with «Can Rovira» updates the title once and returns focus. Cancel and Escape each restore the last saved value without a request. Verify long names and `tests/Feature/Membership/HouseholdPagesTest.php`.
+- **First checkpoint.** Exercise invalid focus with a long household name at 375 px, then correct and save using only the keyboard.
+- **Size.** 80–160 lines.
+- **Limits.** Retain T57 placement, accessible name, permission and update contract. No duplicate editor.
+- **Acceptance record.** S41 and rename evidence for T68.
+
+### T67 Save received totals independently
+
+- **Outcome.** A receiver can save one product while preserving another draft and protecting manual allocations.
+- **Requirements/scenarios.** R43–R46, S42, S43.
+- **Plan sections.** Pilot 4, reception.
+- **Files/surfaces reserved.** `resources/js/pages/Receptions/Show.vue`, `resources/js/components/reception/ReceivedTotalForm.vue`, `resources/js/components/reception/ReceivedTotalForm.spec.ts`, planned `resources/js/pages/Receptions/ReceivedRows.spec.ts`, `resources/js/fixtures/signed-in-reception*`, `resources/css/app.css` (reception scope), `lang/ca.json`.
+- **Dependencies.** T62 provides the measured fields, actions and dialog styling.
+- **Done when.**
+  - Given a tomato draft of 8,5 kg and lettuce with 10 units saved, when changing lettuce to 11 with manual allocations, then the warning names the affected households. Escape or Cancel restores 10 and returns focus. Explicit confirmation submits the overwrite flag once. The tomato draft remains 8,5 throughout.
+  - Given an ordinary save or refusal, progress and errors belong to the correct product. Check the page's shared processing state does not disable unrelated drafts. Verify localized display, unchanged submitted decimal, right alignment and stacking. Exercise the separate unordered-product form and read-only role with `tests/Feature/Ordering/ReceptionPageTest.php`.
+- **First checkpoint.** Demonstrate two-row pending isolation with a delayed save, then verify both drafts and the stored result.
+- **Size.** 180–330 lines.
+- **Limits.** Preserve allocation rules, the unordered-product action and page-level safeguards. No changes to distribution or validation.
+- **Acceptance record.** S42 and reception evidence for T68.
+
+### T68 Review the integrated form pilots
+
+- **Outcome.** A reviewer can decide whether to extend the patterns using one revision's results and an inventory of remaining signed-in forms.
+- **Requirements/scenarios.** R40–R46, S39–S43 and applicable R12, R20, R30, R38 evidence.
+- **Plan sections.** Verification and rollout decision.
+- **Files/surfaces reserved.** `specs/005-landing-identity-rollout/tasks.md`, `specs/005-landing-identity-rollout/history/*.md` (new entries only).
+- **Dependencies.** T62 for shared evidence, T63 for stock, T64 and T65 for availability, T66 for rename and T67 for reception. All must be integrated on the measured base.
+- **Done when.** Given a fixed integrated revision, rerun the common matrix and affected consumers, including stock edit and default activation. Record the SHA, measured values, per-scenario verdicts, gaps and owners. Run the repository test, type and check scripts, relevant HTTP suites and `tests/Feature/Database/DemoSeederTest.php`. Verify demo roles can reach editable availability and manual allocations. Retain independent review and CI results for the candidate. Present each pilot for visual review. Record only decisions actually received.
+- **First checkpoint.** Match every S39–S43 claim to a reproducible case on the same revision and expose missing evidence before requesting approval.
+- **Size.** 60–130 documentation lines plus evidence collection.
+- **Limits.** Evidence only. A failed check blocks expansion. Return corrections to the responsible pilot and remeasure. List remaining consumers for a separate decision without migrating them.
+- **Acceptance record.** Integrated evidence for all five scenarios. Approval remains pending until explicitly recorded.
 
 ## Coverage notes and settled decisions
 

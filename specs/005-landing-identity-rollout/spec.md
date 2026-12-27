@@ -1,5 +1,7 @@
 # 005 — Landing identity rollout: Catalogue role complete
 
+[Approved signed-in form guidelines](#signed-in-forms--approved-visual-guidelines) · R40–R46 and S39–S43.
+
 **Status: Slice 1 accepted (2026-11-13, merge of PR #416); slice 2 accepted 2026-11-15 (merge of PR #435; no open questions).** Slice 3-7 (the rest of the application, five checkpoints)
 accepted 2026-11-16 (PRs #447 and #448) as of that date; amended since (see history); its state is at its own status line. The [discovery](discovery.md) holds its
 selection and boundary. Slice selection
@@ -591,6 +593,97 @@ then it shows no tabs and is unchanged.
 amount, balance and quantity is the same to the cent, every role reaches the same routes with the same refusals, and a
 direct POST that worked before works the same.
 
+## Signed-in forms — Approved visual guidelines
+
+**Visual direction approved 2026-12-27** ([decision](history/2026-12-27T21-41-19.273Z-no-task-dd4afb03-962e-4b8c-8327-61fe5b363ac1.md),
+[interactive guide](../../docs/visual-design/formularis.html) at `909db087`). The four examples below
+define how to compose forms when a signed-in screen is in scope. Adoption on any screen requires a
+separate implementation decision. The public landing page is excluded entirely.
+
+The guide demonstrates structure, spacing and interaction. Its palette is provisional. Existing theme
+values, product rules, permissions, field sets, validation, submitted values and calculations remain
+in force (R10, R25). Existing page-specific placement and confirmation rules take precedence (R31–R37).
+The guide's sample data, simulated failures, theme and size controls and «Obre en diàleg» comparison
+button belong to the guide only. This approval leaves the evidence and release gates in R12, R20,
+R30 and R38 intact.
+
+### Choosing a composition
+
+- **R40 — Full page, stock product creation.** For a new record with related fields, give the page
+  one H1, a short producer context and a return path. Use `Heading`, `TextLink` and `StockProductFields`.
+  Put the name across the available width, pair unit with unit price when they fit, then show optional
+  containers per unit and the variable-quantity checkbox. Place Cancel and one primary Create action
+  together after a divider at the end of the form. Keep the same reading and tab order when stacked.
+- **R41 — Availability in context.** Use a direct switch per product and collection on the availability
+  list. When editing from another context calls for an overlay, present the same controls in a
+  `Dialog` with a `DialogTitle` identifying the collection and a short explanation of immediate saving.
+  Keep focus inside while open. Close or Escape returns focus to the opener and preserves completed
+  changes. No second Save or routine confirmation. Keep explicit confirmations for consequential
+  actions under R32 and R43.
+- **R42 — Inline household rename.** For one editable value, replace it in place with a labelled,
+  focused field and adjacent Save and Cancel actions. Reuse `HouseholdRename`. On the household page
+  the pencil stays next to the H1 under R32.3. The guide's separate name row illustrates the interaction
+  only. Enter submits, rejection retains the draft and explains the error, and success updates the
+  displayed name. Cancel or Escape restores the previous name without submitting. Return focus to the
+  pencil on success or cancellation.
+- **R43 — Operational reception.** Reuse `ReceivedTotalForm` for repeated entries. Keep product,
+  expected quantity, unit, received total, saved state and action together per row. Align tabular
+  quantities to the right. Allow about 110 px for the input at normal text size and grow it as needed.
+  On narrow screens put the product above the controls. Save affects only that row. Preserve the
+  warning before replacing manual allocations, identify the affected households and restore the
+  stored total on dismissal. Only explicit confirmation may overwrite the allocations.
+
+### Shared controls and states
+
+- **R44 — Hierarchy and spacing.** Use a single bounded section for each related group, with an H2
+  and at most one primary action per independent task. Avoid nested decorative panels. At default
+  text size use 24 px section padding (16 px on mobile), 16 px between fields, 24 px before the
+  action divider, 10 px between actions and 6 px from label to control. Use persistent 14 px labels,
+  16 px field text, 8 px field radius, a 1 px resting border and controls at least 44 px high.
+  Keep the R6 touch area even for small glyphs. Let labels, actions and columns wrap before they clip.
+- **R45 — Choose by save behaviour.** Use `FormInput` for free entry and `FormSelect` with `Label`
+  and `InputError` for a closed list (R24). Examples in placeholders supplement visible labels.
+  Use a checkbox for a choice submitted with the form. For a reversible, immediate binary change
+  adapt `ActiveSwitch` with the labels for that specific state and the per-row pending and error
+  handling of `ProductStatusForm`. Product activation and availability for one collection are
+  distinct operations. Pair a 44 × 24 px track with a written state, an accessible name identifying
+  the target, an exposed checked state and Space support. Retain the existing action and permission
+  checks. Use `Button` for primary, secondary and destructive actions according to R35–R37.
+- **R46 — Focus and feedback.** Hover may strengthen the border. Focus on an input or selector
+  reinforces its inner edge to 2 px without an outer halo or layout shift. Underline the focused
+  button or toggle label for keyboard navigation. Preserve a visible system indicator in forced
+  colours. Meet R5 and R6 in both themes. Distinguish invalid focus from resting error with an
+  inner line. Associate corrective text below each invalid field, retain entered values and move
+  focus to the first invalid field on a refused form. Keep form-level errors visible. Avoid errors
+  on every keystroke. During saving, indicate progress in place and prevent duplicate submission
+  only for the affected action. On failure retain the last confirmed switch state, show the error
+  at that row and allow retry. Disabled controls stay legible and explain unavailable actions when
+  the reason is not apparent.
+
+### Acceptance scenarios for forms
+
+**S39 — Create and correct (R40, R44–R46).** Given a stock product draft, submitting a price with
+three decimal places focuses its error and preserves the other fields. Correcting it and submitting
+sends the existing payload once. Toggling variable quantity alone sends nothing.
+
+**S40 — Toggle and recover (R41, R45–R46).** Given two products, change one by pointer or Space.
+Only its switch waits. Simulate refusal and verify the original value, local error and retry.
+In the dialog variant, save successfully and press Escape. The value persists and focus returns
+to the opener. Activation of the product itself is unchanged.
+
+**S41 — Rename without leaving the page (R42, R46).** Repeat S34 with an empty name, a corrected
+name and a cancelled draft. Verify local errors, the committed title and focus after each outcome.
+
+**S42 — Receive independently (R43, R46).** Given two rows with drafts, submit one with manual
+allocations. Dismiss the warning and verify its saved total and the untouched second draft. Repeat
+and confirm. Only the confirmed row submits the overwrite.
+
+**S43 — Compare components (R44–R46).** In light and dark at 375 and 1280 px and at 1024 px with
+200% text, check the normal, focused, invalid, saving and disabled states where applicable. Measure
+spacing, contrast, target sizes and overflow under R5–R9. Tab through controls, choose an option
+and dismiss the selector as in S20. Check that focus stays visible, errors remain readable, and
+changing width or appearance preserves drafts. Prototype checks do not replace application evidence.
+
 ## Non-goals
 
 Slice 8 lifts, for its four pages only, the slice 3-7 non-goals on new components and new copy, to the extent R31 to R37
@@ -632,6 +725,7 @@ templates (Laravel defaults, decided 2026-11-13); new copy beyond what a visual 
 | Money, access and security flows unchanged | 001 wallet and finance rules, 003 R14, R16 | R25, S19, S23-S25 |
 | Sign-in Tab order follows reading order; password show or hide reachable by keyboard | Q&A 2026-12-06 ([`3b150971`](history/2026-12-06T21-13-25.113Z-DRA-311-3b150971-877b-443f-847b-0a1cef836b34.md)) | R6, R25, S24 |
 | Dashboard behaviour stays with 004 | 004 spec, discovery non-goals | R28, S28 |
+| Signed-in form patterns and controls | [Visual approval](history/2026-12-27T21-41-19.273Z-no-task-dd4afb03-962e-4b8c-8327-61fe5b363ac1.md), [guide](../../docs/visual-design/formularis.html) | R40–R46, S39–S43 |
 
 ## Open questions
 
