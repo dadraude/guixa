@@ -452,10 +452,6 @@
                     padding: 4px 10px;
                     font-weight: 700;
                 }
-                .off {
-                    background: #edf0f5;
-                    color: #485971;
-                }
                 .row {
                     border-top: 1px solid #dce3ed;
                     padding: 16px 0;
@@ -479,24 +475,54 @@
                 dialog p {
                     margin: 8px 0 16px;
                 }
-                fieldset {
-                    border: 0;
-                    margin: 0;
-                    padding: 0;
+
+                .toggle {
+                    min-height: 44px;
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    margin-left: auto;
                 }
-                legend {
-                    font-weight: 700;
-                    margin-bottom: 8px;
+                .toggle input[type="checkbox"] {
+                    appearance: none;
+                    width: 44px;
+                    height: 24px;
+                    border: 2px solid #53657a;
+                    border-radius: 20px;
+                    cursor: pointer;
+                    position: relative;
                 }
-                .choice {
-                    padding: 12px;
-                    border: 1px solid #adbbcf;
-                    border-radius: 9px;
-                    margin-top: 8px;
+                .toggle input::before {
+                    content: "";
+                    position: absolute;
+                    top: 2px;
+                    left: 2px;
+                    width: 16px;
+                    height: 16px;
+                    border-radius: 50%;
+                    background: #53657a;
                 }
-                .choice:has(:checked) {
-                    background: #eff5ff;
-                    border-color: #1755ba;
+                .toggle input:checked {
+                    background: #1a55bd;
+                    border-color: #1a55bd;
+                }
+                .toggle input:checked::before {
+                    transform: translateX(20px);
+                    background: white;
+                }
+                .toggle input:disabled {
+                    opacity: 0.65;
+                    cursor: wait;
+                }
+                .toggle span {
+                    min-width: 7em;
+                }
+                .availability .error:not(:empty) {
+                    flex-basis: 100%;
+                }
+                .availability.row > div:first-child {
+                    min-width: 90px;
                 }
                 .facts {
                     display: flex;
@@ -561,7 +587,7 @@
             const $ = (s) => document.querySelector(s);
             const icons = [
                 "M5 3h10l4 4v14H5z M9 11h6M9 15h6",
-                "M3 5h18v14H3z M3 9h18M6 7h1",
+                "M8 6h8a6 6 0 0 1 0 12H8A6 6 0 0 1 8 6z M16 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6",
                 "M4 20l5-1L21 7l-4-4L5 15z M14 6l4 4",
                 "M3 4h18v16H3z M3 10h18M3 15h18M10 4v16",
                 "M3 4h18v13H3z M12 17v4M8 21h8",
@@ -585,14 +611,14 @@
                     "Escriu 6,555 al preu. Corregeix-lo a 6,55 i crea el producte.",
                 ],
                 [
-                    "Diàleg",
+                    "Interruptor",
                     "Canviar la disponibilitat",
-                    "Per prendre una decisió curta sobre un sol producte i una sola recollida. Val la pena el pas extra respecte al canvi directe actual?",
-                    "Diàleg de fins a 440 px. Producte i data abans de les opcions. El fons queda inactiu.",
-                    "Confirma al peu. Esc descarta i torna el focus a la fila. Si l’estat és el mateix, explica què falta.",
-                    "Dialog · DialogFooter",
-                    "Reutilitza DialogTitle i DialogDescription per al context i StatusIndicator a la fila. Mantén l’acció d’Availability per producte i cicle.",
-                    "Desa sense canviar l’estat. Després tria l’altra opció i comprova quina fila canvia.",
+                    "Per activar o desactivar una opció reversible amb un sol gest. El canvi s’aplica al producte i a la recollida de la fila.",
+                    "Interruptor de 44 × 24 px amb una zona de pulsació de 44 px d’alt i l’estat escrit al costat. La tecla Espai també el canvia.",
+                    "Mentre es desa, bloqueja només aquell interruptor. Si falla, conserva el valor anterior i mostra l’error a la fila. Reserva el diàleg per a conseqüències com substituir un repartiment manual.",
+                    "ActiveSwitch · InputError",
+                    "Adapta les etiquetes d’ActiveSwitch a la disponibilitat de cada recollida. Segueix ProductStatusForm per gestionar l’espera i l’error per fila. Si l’opció es desa amb el formulari, utilitza una casella.",
+                    "Activa l’enciam. Prem «Mostra errors» per simular una fallada al tomàquet i torna-ho a provar amb l’interruptor.",
                 ],
                 [
                     "Edició en línia",
@@ -770,40 +796,49 @@
                             "Disponibilitat",
                             "Productes setmanals de Can Serra",
                         ) +
-                        `<section><h2>Recollida del 14 de gener</h2>${products.map((p, i) => `<div class="flex row between"><div><b>${p}</b></div><span class="status ${i === 1 ? "off" : ""}">${i === 1 ? "No disponible" : "Disponible"}</span><button aria-label="Modifica la disponibilitat de ${p}">Modifica</button></div>`).join("")}</section>`;
-                    function open(button) {
+                        `<section><h2>Recollida del 14 de gener</h2>${products
+                            .map(
+                                (p, i) => `
+                            <div class="flex row availability">
+                                <div><b>${p}</b></div>
+                                <label class="toggle">
+                                    <input type="checkbox" role="switch" aria-label="Disponibilitat de ${p} el 14 de gener" aria-describedby="error${i}" ${i === 1 ? "" : "checked"}>
+                                    <span>${i === 1 ? "No disponible" : "Disponible"}</span>
+                                </label>
+                                <span class="error" id="error${i}" role="alert"></span>
+                            </div>`,
+                            )
+                            .join("")}</section>`;
+                    function change(input, fail = false) {
+                        if (input.disabled) return;
+                        const row = input.closest(".row");
+                        const label = input.nextElementSibling;
+                        const message = row.querySelector(".error");
+                        const restoreFocus = document.activeElement === input;
                         say("");
-                        const badge = button.previousElementSibling;
-                        const product = badge.previousElementSibling.textContent;
-                        modal.innerHTML = `<h2 id="modalTitle">Modifica la disponibilitat</h2><p id="context">${product} · Recollida del 14 de gener</p><form><fieldset aria-describedby="reason"><legend>Estat per a aquesta recollida</legend>${["Disponible", "No disponible"].map((v) => `<label class="flex choice"><input type="radio" name="state" value="${v}" ${v === badge.textContent ? "checked" : ""}>${v}</label>`).join("")}<span role="alert" class="error" id="reason"></span></fieldset>${actions("Desa el canvi")}</form>`;
-                        modal.setAttribute("aria-describedby", "context");
-                        modal.showModal();
-                        $(".cancel").onclick = () => modal.close();
-                        $("form").onchange = () => ($("#reason").textContent = "");
-                        $("form").onsubmit = (e) => {
-                            e.preventDefault();
-                            const value = $("input:checked").value;
-                            if (value === badge.textContent) {
-                                $("#reason").textContent =
-                                    "Tria un estat diferent o cancel·la el canvi.";
-                                $("input:checked").focus();
-                                return;
-                            }
-                            badge.textContent = value;
-                            badge.classList.toggle("off", value === "No disponible");
-                            modal.close();
-                            say(product + " · " + value);
-                        };
+                        message.textContent = "";
+                        input.disabled = true;
+                        label.textContent = "Desant…";
+                        setTimeout(() => {
+                            if (fail)
+                                message.textContent =
+                                    "No s’ha pogut desar la disponibilitat. Torna-ho a provar.";
+                            else input.checked = !input.checked;
+                            input.disabled = false;
+                            label.textContent = input.checked ? "Disponible" : "No disponible";
+                            if (restoreFocus && document.activeElement === document.body)
+                                input.focus();
+                            if (!fail)
+                                say(row.querySelector("b").textContent + " · " + label.textContent);
+                        }, 350);
                     }
-                    modal.onclose = () => modal.replaceChildren();
-                    document
-                        .querySelectorAll(".row button")
-                        .forEach((button) => (button.onclick = () => open(button)));
-                    window.showErrors = () => {
-                        if (!modal.open) $(".row button").click();
-                        $("form").reset();
-                        $("form").requestSubmit();
-                    };
+                    document.querySelectorAll(".toggle input").forEach((input) => {
+                        input.onchange = () => {
+                            input.checked = !input.checked;
+                            change(input);
+                        };
+                    });
+                    window.showErrors = () => change($(".toggle input"), true);
                 }
                 function household() {
                     let current = "Can Puig";
