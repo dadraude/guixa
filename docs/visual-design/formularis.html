@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="ca">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Guixa · Guia de formularis</title>
+        <style id="base">
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                color: #192c43;
+                background: #fff;
+                font:
+                    15px/1.48 "Nunito Variable",
+                    "Avenir Next",
+                    system-ui,
+                    sans-serif;
+                overflow-wrap: anywhere;
+                font-variant-numeric: tabular-nums;
+            }
+            h1,
+            h2,
+            h3,
+            p {
+                margin: 0;
+            }
+            h1 {
+                font-size: 1.75rem;
+                line-height: 1.2;
+                letter-spacing: -0.035em;
+            }
+            h2 {
+                font-size: 1.12rem;
+                letter-spacing: -0.02em;
+            }
+            p,
+            small {
+                color: #53657a;
+            }
+            button,
+            input {
+                font: inherit;
+                color: inherit;
+            }
+            button {
+                background: white;
+                border: 1px solid #bac6d3;
+                border-radius: 9px;
+                min-height: 40px;
+                padding: 8px 14px;
+                cursor: pointer;
+                font-size: 0.875rem;
+                font-weight: 650;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+            }
+            button:hover {
+                background: #edf3fc;
+            }
+            button:disabled {
+                opacity: 0.6;
+                cursor: wait;
+            }
+            :focus-visible {
+                outline: 3px solid #175cc9;
+                outline-offset: 3px;
+            }
+            .flex {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+            .between {
+                justify-content: space-between;
+            }
+            svg {
+                width: 19px;
+                height: 19px;
+                flex: none;
+            }
+        </style>
+        <style>
+            header {
+                border-bottom: 1px solid #dfe5ed;
+            }
+            header > div,
+            main {
+                max-width: 1392px;
+                margin: auto;
+                padding: 0 4%;
+            }
+            header > div {
+                min-height: 68px;
+            }
+            .logo {
+                font-size: 23px;
+                letter-spacing: -1px;
+                gap: 6px;
+            }
+            .logo svg {
+                width: 32px;
+                height: 32px;
+            }
+            .eyebrow {
+                font-size: 12px;
+                font-weight: 750;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: #50657d;
+            }
+            .tag {
+                background: #fff3d8;
+                color: #80520d;
+                border-radius: 6px;
+                padding: 5px 9px;
+                font-size: 13px;
+                font-weight: 650;
+            }
+            main {
+                padding-block: 30px;
+            }
+            main h1 {
+                font-size: clamp(1.7rem, 3vw, 2.25rem);
+                margin-bottom: 6px;
+            }
+            nav {
+                display: flex;
+                margin: 22px 0 24px;
+                border-bottom: 1px solid #d8e0ec;
+                gap: 24px;
+            }
+            nav button {
+                padding: 12px 3px;
+                border: 0;
+                border-bottom: 3px solid transparent;
+                border-radius: 0;
+                color: #506178;
+                font-size: 15px;
+            }
+            nav [aria-pressed="true"] {
+                color: #1454bf;
+                border-color: currentColor;
+            }
+            .layout {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) 288px;
+                gap: 32px;
+            }
+            .preview {
+                border: 1px solid #cfd9e5;
+                border-radius: 16px;
+                overflow: hidden;
+                align-self: start;
+                background: #e6edf6;
+            }
+            .tools {
+                background: white;
+                padding: 10px 14px;
+                border-bottom: 1px solid #d8e0ec;
+            }
+            .tools button {
+                min-height: 36px;
+                font-size: 13px;
+                padding: 6px 10px;
+                border-color: transparent;
+                background: transparent;
+            }
+            .tools button:hover {
+                color: #164fae;
+                background: #eaf1ff;
+            }
+            .switch {
+                background: #f0f3f8;
+                border-radius: 10px;
+                gap: 2px;
+                padding: 3px;
+            }
+            .switch [aria-pressed="true"] {
+                background: white;
+                box-shadow: 0 1px 4px #172e5226;
+                color: #124ea9;
+            }
+            iframe {
+                display: block;
+                width: 100%;
+                margin: auto;
+                border: 0;
+                height: 620px;
+                background: #f6f8fc;
+            }
+            .mobile iframe {
+                max-width: 375px;
+                box-shadow: 0 0 20px #334e731a;
+            }
+            aside {
+                padding: 6px 0;
+            }
+            aside h2 {
+                margin: 7px 0 8px;
+                font-size: 22px;
+            }
+            aside h3 {
+                margin: 20px 0 10px;
+                border-top: 1px solid #dce3ed;
+                padding-top: 18px;
+                font-size: 15px;
+            }
+            aside p {
+                font-size: 14px;
+            }
+            aside p + p {
+                margin-top: 10px;
+            }
+            code {
+                font:
+                    600 12px/1.6 ui-monospace,
+                    monospace;
+                color: #2459a0;
+                background: #edf4ff;
+                padding: 3px 5px;
+                border-radius: 4px;
+            }
+            .try {
+                background: #eef5ff;
+                padding: 16px;
+                border-radius: 12px;
+                margin-top: 20px;
+            }
+            .try p {
+                margin-top: 6px;
+                color: #324d73;
+            }
+            footer {
+                padding-top: 18px;
+                font-size: 13px;
+                color: #53657a;
+            }
+            @media (max-width: 960px) {
+                .layout {
+                    grid-template-columns: 100%;
+                }
+                aside {
+                    max-width: 660px;
+                }
+            }
+            @media (max-width: 680px) {
+                nav {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 3px;
+                    margin: 14px 0;
+                }
+                nav button {
+                    font-size: 13px;
+                    padding: 8px 0;
+                }
+                main {
+                    padding-block: 18px;
+                }
+                .tools {
+                    padding: 6px;
+                    gap: 4px;
+                }
+                .tools button {
+                    padding: 6px;
+                }
+                .eyebrow {
+                    font-size: 10px;
+                }
+                .logo {
+                    font-size: 19px;
+                }
+                header > div {
+                    gap: 4px;
+                }
+                .tag {
+                    font-size: 11px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <div class="flex between">
+                <div class="flex">
+                    <strong class="logo flex"
+                        ><svg viewBox="0 0 36 36" aria-hidden="true">
+                            <rect width="36" height="36" rx="11" fill="#215ac9" />
+                            <path
+                                d="M10 26Q21 25 26 9M18 22Q7 21 9 10Q19 11 18 22M20 17Q18 7 28 7Q28 16 20 17"
+                                stroke="white"
+                                fill="none"
+                                stroke-width="2"
+                                stroke-linejoin="round"
+                            /></svg
+                        >Guixa</strong
+                    ><span class="eyebrow"> / Guia visual</span>
+                </div>
+                <span class="tag">Proposta · 005</span>
+            </div>
+        </header>
+        <main>
+            <h1>Patrons de formulari</h1>
+            <p>Com organitzem els camps, on situem les accions i com ajudem a corregir errors.</p>
+            <nav aria-label="Patrons"></nav>
+            <div class="layout">
+                <section class="preview" aria-label="Exemple interactiu">
+                    <div class="tools flex between">
+                        <div class="switch flex">
+                            <button id="desktop">Escriptori</button
+                            ><button id="mobile">Mòbil</button>
+                        </div>
+                        <div class="flex">
+                            <button id="invalid">Mostra errors</button
+                            ><button id="reset">Reinicia</button>
+                        </div>
+                    </div>
+                    <iframe title="Exemple de formulari"></iframe>
+                </section>
+                <aside aria-live="polite"></aside>
+            </div>
+            <footer>
+                Simulació local · Les dades es reinicien en canviar de patró. Els colors són
+                provisionals.
+            </footer>
+        </main>
+        <template id="example">
+            <style>
+                body {
+                    background: #f5f7fb;
+                    padding: 28px 32px;
+                }
+                article {
+                    max-width: 740px;
+                    margin: auto;
+                }
+                .crumb {
+                    color: #546983;
+                    font-size: 14px;
+                    margin-bottom: 16px;
+                }
+                h1 + p,
+                .title + p {
+                    margin-top: 5px;
+                }
+                section,
+                dialog {
+                    background: white;
+                    border: 1px solid #d6deea;
+                    border-radius: 14px;
+                    box-shadow: 0 2px 4px #223a5a06;
+                    padding: 24px;
+                    margin-top: 20px;
+                }
+                section h2 {
+                    margin-bottom: 16px;
+                }
+                .grid {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 16px;
+                }
+                .full {
+                    grid-column: 1/-1;
+                }
+                label {
+                    display: block;
+                    font-weight: 650;
+                    font-size: 0.875rem;
+                }
+                input:not([type="checkbox"], [type="radio"]) {
+                    display: block;
+                    min-width: 0;
+                    width: 100%;
+                    border: 1px solid #7d8da2;
+                    background: white;
+                    border-radius: 8px;
+                    padding: 9px 12px;
+                    margin-top: 6px;
+                    font-size: 1rem;
+                    font-weight: 450;
+                    min-height: 44px;
+                }
+                input::placeholder {
+                    color: #677586;
+                }
+                input[type="checkbox"],
+                input[type="radio"] {
+                    accent-color: #1a56c0;
+                    width: 19px;
+                    height: 19px;
+                    margin: 0;
+                    flex: none;
+                }
+                .check {
+                    min-height: 44px;
+                    flex-wrap: nowrap;
+                }
+                .actions {
+                    display: flex;
+                    justify-content: flex-end;
+                    gap: 10px;
+                    flex-wrap: wrap;
+                    border-top: 1px solid #dce3ed;
+                    margin-top: 24px;
+                    padding-top: 18px;
+                }
+                button {
+                    min-height: 44px;
+                }
+                .primary {
+                    color: white;
+                    background: #1a55bd;
+                    border-color: #1a55bd;
+                }
+                .primary:hover {
+                    background: #103f99;
+                }
+                .error {
+                    color: #af2434;
+                    display: block;
+                    font-size: 0.84rem;
+                    margin-top: 4px;
+                    font-weight: 550;
+                }
+                .error:empty,
+                [hidden] {
+                    display: none;
+                }
+                input[aria-invalid="true"] {
+                    border-color: #b62336;
+                    box-shadow: 0 0 0 1px #b62336;
+                }
+                #notice:not(:empty) {
+                    padding: 12px 16px;
+                    background: #e0f3eb;
+                    color: #125541;
+                    border-radius: 9px;
+                    margin-top: 16px;
+                    font-weight: 650;
+                }
+                .status {
+                    color: #13604a;
+                    background: #ddf4e9;
+                    border-radius: 20px;
+                    font-size: 13px;
+                    padding: 4px 10px;
+                    font-weight: 700;
+                }
+                .off {
+                    background: #edf0f5;
+                    color: #485971;
+                }
+                .row {
+                    border-top: 1px solid #dce3ed;
+                    padding: 16px 0;
+                }
+                .row:last-child {
+                    padding-bottom: 0;
+                }
+                .row > div:first-child {
+                    flex: 1;
+                    min-width: 115px;
+                }
+                dialog {
+                    margin: auto;
+                    width: min(440px, calc(100% - 24px));
+                    color: inherit;
+                    box-shadow: 0 20px 70px #11244429;
+                }
+                dialog::backdrop {
+                    background: #13263e66;
+                }
+                dialog p {
+                    margin: 8px 0 16px;
+                }
+                fieldset {
+                    border: 0;
+                    margin: 0;
+                    padding: 0;
+                }
+                legend {
+                    font-weight: 700;
+                    margin-bottom: 8px;
+                }
+                .choice {
+                    padding: 12px;
+                    border: 1px solid #adbbcf;
+                    border-radius: 9px;
+                    margin-top: 8px;
+                }
+                .choice:has(:checked) {
+                    background: #eff5ff;
+                    border-color: #1755ba;
+                }
+                .facts {
+                    display: flex;
+                    gap: 32px;
+                    margin: 20px 0;
+                }
+                .facts b {
+                    display: block;
+                    font-size: 20px;
+                }
+                .qty {
+                    width: 110px;
+                }
+                .qty input {
+                    text-align: right;
+                }
+                .line {
+                    align-items: flex-start;
+                }
+                .line button {
+                    margin-top: 27px;
+                }
+                .line small {
+                    display: block;
+                }
+                @media (max-width: 580px) {
+                    body,
+                    section,
+                    dialog {
+                        padding: 16px;
+                    }
+                    .grid {
+                        grid-template-columns: 1fr;
+                    }
+                    h1 {
+                        font-size: 1.45rem;
+                    }
+                    .actions button {
+                        flex: auto;
+                    }
+                    .line > div:first-child {
+                        flex-basis: 100%;
+                    }
+                    .qty {
+                        flex: 1;
+                    }
+                    .facts {
+                        gap: 18px;
+                    }
+                    .line button {
+                        margin-left: auto;
+                    }
+                }
+            </style>
+            <article>
+                <div id="content"></div>
+                <div role="status" id="notice"></div>
+            </article>
+            <dialog aria-labelledby="modalTitle"></dialog>
+        </template>
+        <script>
+            const $ = (s) => document.querySelector(s);
+            const icons = [
+                "M5 3h10l4 4v14H5z M9 11h6M9 15h6",
+                "M3 5h18v14H3z M3 9h18M6 7h1",
+                "M4 20l5-1L21 7l-4-4L5 15z M14 6l4 4",
+                "M3 4h18v16H3z M3 10h18M3 15h18M10 4v16",
+                "M3 4h18v13H3z M12 17v4M8 21h8",
+                "M6 2h12v20H6z M11 19h2",
+                "M3 12a9 9 0 1 1 3 6M3 5v7h7",
+                "M12 3 2 21h20z M12 10v4M12 17v.2",
+            ];
+            const icon = (i) =>
+                '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+                icons[i] +
+                '"/></svg>';
+            const patterns = [
+                [
+                    "Pàgina completa",
+                    "Crear un producte",
+                    "Per donar d’alta un registre amb diversos camps relacionats. El productor queda visible mentre s’omplen les dades.",
+                    "Nom a tota l’amplada. Unitat i preu comparteixen fila i s’apilen al mòbil.",
+                    "24 px de marge interior, 16 px entre camps i 6 px entre etiqueta i control. El peu separa la creació de la cancel·lació.",
+                    "StockProductFields",
+                    "Conserva els cinc camps i els errors de FormInput. Reutilitza Heading i Button per al títol i el peu.",
+                    "Escriu 6,555 al preu. Corregeix-lo a 6,55 i crea el producte.",
+                ],
+                [
+                    "Diàleg",
+                    "Canviar la disponibilitat",
+                    "Per prendre una decisió curta sobre un sol producte i una sola recollida. Val la pena el pas extra respecte al canvi directe actual?",
+                    "Diàleg de fins a 440 px. Producte i data abans de les opcions. El fons queda inactiu.",
+                    "Confirma al peu. Esc descarta i torna el focus a la fila. Si l’estat és el mateix, explica què falta.",
+                    "Dialog · DialogFooter",
+                    "Reutilitza DialogTitle i DialogDescription per al context i StatusIndicator a la fila. Mantén l’acció d’Availability per producte i cicle.",
+                    "Desa sense canviar l’estat. Després tria l’altra opció i comprova quina fila canvia.",
+                ],
+                [
+                    "Edició en línia",
+                    "Canviar el nom",
+                    "Per corregir un sol valor sense perdre de vista la fitxa de la unitat de convivència.",
+                    "Mantén el títol i l’estat. Substitueix només el valor de la secció pel camp i situa-hi el focus.",
+                    "Accions a 10 px de distància. Retorn desa i Esc recupera el nom anterior. El missatge queda sota el camp.",
+                    "HouseholdRename",
+                    "Reutilitza FormInput, InputError i Button. Mantén el nom confirmat a la capçalera fins que es desi.",
+                    "Edita el nom, deixa-hi només espais i prem Retorn. Prova també de cancel·lar amb Esc.",
+                ],
+                [
+                    "Operatiu",
+                    "Rebre productes",
+                    "Per registrar totals un a un. La previsió, la unitat i el resultat han de ser visibles durant la recepció.",
+                    "Xifres tabulars a la dreta. Camp de 110 px i acció a cada fila. Al mòbil, el producte passa a sobre dels controls.",
+                    "16 px entre el separador i el contingut. Desar només afecta la fila activa. Confirma abans de substituir un repartiment manual.",
+                    "ReceivedTotalForm",
+                    "Conserva Input, Label, Button i el Dialog d’avís. Reutilitza formatQuantity per presentar els totals i mantén els errors a la fila.",
+                    "Registra 8,5 kg de tomàquets. Canvia els enciams i cancel·la l’avís per recuperar el total desat.",
+                ],
+            ];
+            let active = 0;
+            const frame = $("iframe");
+            function fitDesktop() {
+                const preview = $(".preview");
+                const scale = preview.classList.contains("mobile")
+                    ? 1
+                    : Math.min(1, preview.clientWidth / 800);
+                frame.style.width = scale < 1 ? "800px" : "100%";
+                frame.style.zoom = scale;
+            }
+            new ResizeObserver(fitDesktop).observe($(".preview"));
+            function size(mobile) {
+                $(".preview").classList.toggle("mobile", mobile);
+                fitDesktop();
+                $("#desktop").setAttribute("aria-pressed", !mobile);
+                $("#mobile").setAttribute("aria-pressed", mobile);
+            }
+            function select(i) {
+                active = i;
+                document
+                    .querySelectorAll("nav button")
+                    .forEach((b, j) => b.setAttribute("aria-pressed", i === j));
+                const [name, title, why, layout, actions, component, reuse, task] = patterns[i];
+                $("aside").innerHTML =
+                    `<div class="eyebrow">Patró 0${i + 1} / 04</div><h2>${title}</h2><p>${why}</p><h3>Estructura i accions</h3><p>${layout}</p><p>${actions}</p><h3>Què reutilitzem?</h3><p><code>${component}</code></p><p>${reuse}</p><div class="try"><b>Prova-ho</b><p>${task}</p></div>`;
+                frame.title = name + " · " + title;
+                frame.srcdoc =
+                    '<!doctype html><html lang="ca"><head>' +
+                    $("#base").outerHTML +
+                    "</head><body>" +
+                    $("#example").innerHTML +
+                    "<script>(" +
+                    demo.toString() +
+                    ")(" +
+                    i +
+                    ")<\/script></body></html>";
+            }
+            patterns.forEach(([name], i) => {
+                const b = document.createElement("button");
+                b.innerHTML = icon(i) + name;
+                b.onclick = () => select(i);
+                $("nav").append(b);
+            });
+            ["desktop", "mobile", "reset", "invalid"].forEach((id, i) =>
+                $("#" + id).insertAdjacentHTML("afterbegin", icon(i + 4)),
+            );
+            $("#mobile").onclick = () => size(true);
+            $("#desktop").onclick = () => size(false);
+            $("#reset").onclick = () => select(active);
+            $("#invalid").onclick = () => frame.contentWindow.showErrors?.();
+            size(innerWidth < 680);
+            select(0);
+            function demo(index) {
+                const $ = (s) => document.querySelector(s);
+                const content = $("#content"),
+                    modal = $("dialog"),
+                    notice = $("#notice");
+                const say = (text) => (notice.textContent = text);
+                const header = (path, title, context, status = "") =>
+                    `<div class="crumb">${path}</div><div class="flex title"><h1>${title}</h1>${status ? '<span class="status">' + status + "</span>" : ""}</div><p>${context}</p>`;
+                const actions = (text) =>
+                    `<div class="actions"><button type="button" class="cancel">Cancel·la</button><button class="primary">${text}</button></div>`;
+                const field = (id, label, hint = "", decimal = false) =>
+                    `<div><label for="${id}">${label}</label><input id="${id}" placeholder="${hint}" aria-describedby="${id}Error" ${decimal ? 'inputmode="decimal"' : ""}><span id="${id}Error" class="error"></span></div>`;
+                function error(input, message = "") {
+                    input.setAttribute("aria-invalid", Boolean(message));
+                    $("#" + input.id + "Error").textContent = message;
+                }
+                document.oninput = (e) => {
+                    say("");
+                    if (e.target.matches("input:not([type=radio],[type=checkbox])"))
+                        error(e.target);
+                };
+                function validate(pairs) {
+                    say("");
+                    let first;
+                    for (const [input, msg] of pairs) {
+                        error(input, msg || "");
+                        if (msg) first ??= input;
+                    }
+                    first?.focus();
+                    return !first;
+                }
+                const quantity = (v) => /^\d{1,7}([.,]\d{1,3})?$/.test(v);
+                const nameError = (v) =>
+                    !v.trim()
+                        ? "Escriu un nom."
+                        : v.trim().length > 255
+                          ? "Redueix el nom a 255 caràcters."
+                          : "";
+                function stock() {
+                    content.innerHTML =
+                        header(
+                            "Catàleg  /  Can Serra  /  Productes",
+                            "Nou producte d’estoc",
+                            "Productor · Can Serra",
+                        ) +
+                        `<section><h2>Dades del producte</h2><form><div class="grid"><div class="full">${field("product", "Nom", "Mel de romaní")}</div>${field("unit", "Unitat", "Pot")}${field("price", "Preu per unitat (€)", "6,50", true)}<div class="full">${field("containers", "Envasos per unitat (opcional)", "1", true)}</div><label class="flex check full"><input type="checkbox">Venda per pes o volum variable</label></div>${actions("Crea el producte")}</form></section>`;
+                    const form = $("form");
+                    $(".cancel").onclick = () => {
+                        stock();
+                        say("Creació cancel·lada.");
+                        $("#product").focus();
+                    };
+                    form.onsubmit = (e) => {
+                        e.preventDefault();
+                        const name = $("#product"),
+                            unit = $("#unit"),
+                            price = $("#price"),
+                            count = $("#containers");
+                        if (
+                            !validate([
+                                [name, nameError(name.value)],
+                                [
+                                    unit,
+                                    !unit.value.trim()
+                                        ? "Indica la unitat."
+                                        : unit.value.trim().length > 50
+                                          ? "Màxim de 50 caràcters."
+                                          : "",
+                                ],
+                                [
+                                    price,
+                                    !/^\d{1,7}([.,]\d{1,2})?$/.test(price.value.trim()) &&
+                                        "Escriu un preu positiu o zero, amb un màxim de dos decimals.",
+                                ],
+                                [
+                                    count,
+                                    count.value.trim() &&
+                                        !quantity(count.value.trim()) &&
+                                        "Escriu una quantitat de 0 a 9.999.999,999 amb un màxim de tres decimals.",
+                                ],
+                            ])
+                        )
+                            return;
+                        const text = "S’ha creat «" + name.value.trim() + "» a Can Serra.";
+                        form.reset();
+                        say(text);
+                        $("#product").focus();
+                    };
+                    window.showErrors = () => {
+                        form.reset();
+                        $("#price").value = "6,555";
+                        $("#containers").value = "-1";
+                        form.requestSubmit();
+                    };
+                }
+                function availability() {
+                    const products = ["Tomàquet de penjar", "Enciam de roure", "Carbassó"];
+                    content.innerHTML =
+                        header(
+                            "Catàleg  /  Can Serra",
+                            "Disponibilitat",
+                            "Productes setmanals de Can Serra",
+                        ) +
+                        `<section><h2>Recollida del 14 de gener</h2>${products.map((p, i) => `<div class="flex row between"><div><b>${p}</b></div><span class="status ${i === 1 ? "off" : ""}">${i === 1 ? "No disponible" : "Disponible"}</span><button aria-label="Modifica la disponibilitat de ${p}">Modifica</button></div>`).join("")}</section>`;
+                    function open(button) {
+                        say("");
+                        const badge = button.previousElementSibling;
+                        const product = badge.previousElementSibling.textContent;
+                        modal.innerHTML = `<h2 id="modalTitle">Modifica la disponibilitat</h2><p id="context">${product} · Recollida del 14 de gener</p><form><fieldset aria-describedby="reason"><legend>Estat per a aquesta recollida</legend>${["Disponible", "No disponible"].map((v) => `<label class="flex choice"><input type="radio" name="state" value="${v}" ${v === badge.textContent ? "checked" : ""}>${v}</label>`).join("")}<span role="alert" class="error" id="reason"></span></fieldset>${actions("Desa el canvi")}</form>`;
+                        modal.setAttribute("aria-describedby", "context");
+                        modal.showModal();
+                        $(".cancel").onclick = () => modal.close();
+                        $("form").onchange = () => ($("#reason").textContent = "");
+                        $("form").onsubmit = (e) => {
+                            e.preventDefault();
+                            const value = $("input:checked").value;
+                            if (value === badge.textContent) {
+                                $("#reason").textContent =
+                                    "Tria un estat diferent o cancel·la el canvi.";
+                                $("input:checked").focus();
+                                return;
+                            }
+                            badge.textContent = value;
+                            badge.classList.toggle("off", value === "No disponible");
+                            modal.close();
+                            say(product + " · " + value);
+                        };
+                    }
+                    modal.onclose = () => modal.replaceChildren();
+                    document
+                        .querySelectorAll(".row button")
+                        .forEach((button) => (button.onclick = () => open(button)));
+                    window.showErrors = () => {
+                        if (!modal.open) $(".row button").click();
+                        $("form").reset();
+                        $("form").requestSubmit();
+                    };
+                }
+                function household() {
+                    let current = "Can Puig";
+                    content.innerHTML =
+                        header(
+                            "Gestió  /  Unitats de convivència",
+                            "",
+                            "Unitat de convivència",
+                            "Activa",
+                        ) +
+                        `<div class="facts"><div><small>Membres</small><b>3</b></div><div><small>Saldo disponible</small><b>42,80 €</b></div></div><section><h2>Dades de la unitat</h2><div id="editor"></div></section>`;
+                    const editor = $("#editor");
+                    function read(focus) {
+                        $("h1").textContent = current;
+                        editor.innerHTML =
+                            '<div class="flex between row"><div><small>Nom</small><div><b></b></div></div><button>Edita el nom</button></div>';
+                        $(".row b").textContent = current;
+                        $("button").onclick = edit;
+                        if (focus) $("button").focus();
+                    }
+                    function edit() {
+                        say("");
+                        editor.innerHTML =
+                            "<form>" +
+                            field("name", "Nom de la unitat") +
+                            actions("Desa el nom") +
+                            "</form>";
+                        const input = $("#name");
+                        input.value = current;
+                        input.select();
+                        input.focus();
+                        $(".cancel").onclick = () => read(true);
+                        $("form").onkeydown = (e) => {
+                            if (e.key === "Escape") read(true);
+                        };
+                        $("form").onsubmit = (e) => {
+                            e.preventDefault();
+                            if (!validate([[input, nameError(input.value)]])) return;
+                            current = input.value.trim();
+                            read(true);
+                            say("S’ha desat el nom de la unitat.");
+                        };
+                    }
+                    read(false);
+                    window.showErrors = () => {
+                        edit();
+                        $("#name").value = " ";
+                        $("form").requestSubmit();
+                    };
+                }
+                function reception() {
+                    const items = [
+                        ["Tomàquet de penjar", "kg", 9, ""],
+                        ["Enciam de roure", "u", 12, "10"],
+                        ["Carbassó", "kg", 6, ""],
+                        ["Pastanaga", "kg", 4, ""],
+                    ];
+                    content.innerHTML =
+                        header(
+                            "Recepcions  /  Can Serra",
+                            "Recepció de productes",
+                            "Can Serra · Recollida del 14 de gener",
+                            "En curs",
+                        ) +
+                        `<section><h2>Productes · 4</h2>${items.map(([name, unit, total, value], i) => `<form class="row line flex"><div><b>${name}</b><small>Previst · ${total} ${unit}</small><small class="saved">${value ? "Desat · " + value + " " + unit + " · Repartiment manual" : "Pendent"}</small></div><div class="qty">${field("qty" + i, "Rebut (" + unit + ")", "—", true)}</div><button class="primary" aria-label="Desa el total de ${name}">Desa</button></form>`).join("")}</section>`;
+                    document.querySelectorAll("form").forEach((form, i) => {
+                        const [name, unit, total, value] = items[i];
+                        const input = form.querySelector("input"),
+                            state = form.querySelector(".saved");
+                        let saved = value,
+                            manual = i === 1;
+                        input.value = saved;
+                        function save() {
+                            manual = false;
+                            saved = Number(input.value.trim().replace(",", "."))
+                                .toString()
+                                .replace(".", ",");
+                            input.value = saved;
+                            state.textContent = "Desat · " + saved + " " + unit;
+                            say(name + " · " + state.textContent);
+                        }
+                        form.onsubmit = (e) => {
+                            e.preventDefault();
+                            if (
+                                !validate([
+                                    [
+                                        input,
+                                        !quantity(input.value.trim()) &&
+                                            "Indica 0 o més, amb fins a tres decimals.",
+                                    ],
+                                ])
+                            )
+                                return;
+                            if (!manual) return save();
+                            modal.innerHTML =
+                                '<h2 id="modalTitle">Substitueixes el repartiment manual?</h2><p>Si deses el total d’enciams, es recalcularà la part de Can Puig i Can Soler.</p>' +
+                                actions("Substitueix i desa");
+                            modal.oncancel = () => {
+                                input.value = saved;
+                            };
+                            $(".cancel").onclick = () => {
+                                input.value = saved;
+                                modal.close();
+                            };
+                            $("dialog .primary").onclick = () => {
+                                modal.close();
+                                save();
+                            };
+                            modal.showModal();
+                        };
+                    });
+                    window.showErrors = () => {
+                        if (modal.open) $(".cancel").click();
+                        $("#qty0").value = "-1";
+                        $("form").requestSubmit();
+                    };
+                }
+                [stock, availability, household, reception][index]();
+                const fit = () =>
+                    (window.frameElement.style.height =
+                        Math.max(520, document.querySelector("article").offsetHeight + 72) + "px");
+                new ResizeObserver(fit).observe($("article"));
+                fit();
+            }
+        </script>
+    </body>
+</html>
