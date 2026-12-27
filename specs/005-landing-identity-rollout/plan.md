@@ -1,6 +1,6 @@
 # 005 — Landing identity rollout: Catalogue role complete · Plan
 
-[Signed-in forms — Phase 3 draft](#signed-in-forms--phase-3-draft) · R40–R46, S39–S43.
+[Signed-in forms — Phase 3](#signed-in-forms--phase-3-draft) · R40–R46, S39–S43.
 
 **Status: Accepted (2026-11-13, PR #417; D1–D5 confirmed by the merge).** Covers delivery slice 1 only ([spec](spec.md) R1–R13, S1–S12).
 It authorizes no tasks, tickets or implementation. Slices 2–7 stay in [discovery](discovery.md). The visual direction
@@ -1505,9 +1505,11 @@ Allocation check: R31 and R37 per page in T52, T53, T54, T55 (complete at T55); 
 
 Covers 005 slice 8, R31–R39 and S31–S38, only. `Member/Baskets/Show`, every `Edit`/`Create` form, list pages and any new page («Household orders») stay out. Estimates, line counts and every item marked *unverified* were not run or measured; no test, build, generator or browser check was executed for this draft. The design canvas was not opened. Plan acceptance, the task breakdown, publication and implementation are separate user decisions; the formatter (`vp check --fix`) was not run on this file.
 
-## Signed-in forms — Phase 3 draft
+<a id="signed-in-forms--phase-3-draft"></a>
 
-**Proposed, pending review.** This section covers [R40–R46 and S39–S43](spec.md#signed-in-forms--approved-visual-guidelines)
+## Signed-in forms — Phase 3
+
+**Accepted 2026-12-27** ([decision](history/2026-12-27T21-49-16.953Z-no-task-d18fedd9-4f49-4e19-b235-b55ddd981abe.md)). This section covers [R40–R46 and S39–S43](spec.md#signed-in-forms--approved-visual-guidelines)
 at `5c0d55c1`. The [visual approval](history/2026-12-27T21-41-19.273Z-no-task-dd4afb03-962e-4b8c-8327-61fe5b363ac1.md) covers the
 [interactive guide](../../docs/visual-design/formularis.html) at `909db087`. Implementation, publication
 and expansion beyond the four pilots are separate decisions. The public landing page is outside the work.
