@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { Form, Head } from '@inertiajs/vue3';
+import { Head } from '@inertiajs/vue3';
 import { trans } from 'laravel-vue-i18n';
-import ProducerAvailabilityController from '@/actions/App/Http/Controllers/Catalogue/ProducerAvailabilityController';
 import ProducerController from '@/actions/App/Http/Controllers/Catalogue/ProducerController';
 import ProducerProductController from '@/actions/App/Http/Controllers/Catalogue/ProducerProductController';
+import AvailabilityRow from '@/components/AvailabilityRow.vue';
 import Heading from '@/components/Heading.vue';
 import TextLink from '@/components/TextLink.vue';
 import StatusIndicator from '@/components/StatusIndicator.vue';
-import { Button } from '@/components/ui/button';
+import { useProductStatusChanges } from '@/composables/useProductStatusChanges';
 import { formatPickupDate } from '@/lib/locale';
 
 type CycleAvailability = {
@@ -26,6 +26,9 @@ defineProps<{
     producer: { id: string; name: string; active: boolean };
     cycles: CycleAvailability[];
 }>();
+
+// One queue for the whole page: concurrent visits would cancel or overwrite each other.
+const changes = useProductStatusChanges();
 
 defineOptions({
     layout: {
@@ -76,7 +79,7 @@ defineOptions({
         <section
             v-for="cycle in cycles"
             :key="cycle.cycleId"
-            class="space-y-2"
+            class="signed-in-form space-y-2"
             :data-test="`cycle-${cycle.cycleId}`"
         >
             <h2 class="font-semibold">
@@ -96,59 +99,14 @@ defineOptions({
                 v-else
                 class="pilot-layout-panel pilot-cycle-products divide-y overflow-hidden"
             >
-                <li
+                <AvailabilityRow
                     v-for="product in cycle.products"
-                    :key="product.productId"
-                    class="pilot-list-row flex-col items-stretch sm:flex-row sm:items-center"
-                    :data-test="`product-${product.productId}`"
-                >
-                    <span class="min-w-0 font-medium wrap-anywhere">{{
-                        product.name
-                    }}</span>
-                    <span class="pilot-action-row max-w-full min-w-0">
-                        <span
-                            class="text-sm text-muted-foreground"
-                            data-test="availability"
-                        >
-                            {{
-                                product.available
-                                    ? trans('Available')
-                                    : trans('Unavailable')
-                            }}
-                        </span>
-                        <Form
-                            v-if="cycle.canChange"
-                            class="max-w-full min-w-0"
-                            v-bind="
-                                ProducerAvailabilityController.update.form({
-                                    producer: producer.id,
-                                    cycle: cycle.cycleId,
-                                    product: product.productId,
-                                })
-                            "
-                        >
-                            <input
-                                type="hidden"
-                                name="available"
-                                :value="product.available ? 0 : 1"
-                            />
-                            <Button
-                                type="submit"
-                                variant="outline"
-                                size="sm"
-                                class="h-auto min-h-11 max-w-full min-w-11 py-2 text-center break-words whitespace-normal"
-                                :data-test="`toggle-${product.productId}`"
-                                :aria-label="`${product.available ? trans('Mark unavailable') : trans('Mark available')}: ${product.name}`"
-                            >
-                                {{
-                                    product.available
-                                        ? trans('Mark unavailable')
-                                        : trans('Mark available')
-                                }}
-                            </Button>
-                        </Form>
-                    </span>
-                </li>
+                    :key="`${producer.id}/${cycle.cycleId}/${product.productId}`"
+                    :producer-id="producer.id"
+                    :cycle="cycle"
+                    :product="product"
+                    :changes="changes"
+                />
             </ul>
         </section>
     </div>

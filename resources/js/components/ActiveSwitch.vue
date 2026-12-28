@@ -6,6 +6,10 @@ const props = defineProps<{
     active: boolean;
     name: string;
     processing?: boolean;
+    /** For binary states other than activation; all three default to the activation wording. */
+    stateLabel?: string;
+    accessibleName?: string;
+    testId?: string;
 }>();
 
 function submitChange(event: Event) {
@@ -21,12 +25,17 @@ function submitChange(event: Event) {
             type="checkbox"
             :checked="active"
             :disabled="processing"
-            :aria-label="`${trans(active ? trans('Deactivate') : trans('Reactivate'))}: ${name}`"
-            :data-test="`${active ? 'deactivate' : 'reactivate'}-${id}`"
+            :aria-label="
+                accessibleName ??
+                `${trans(active ? trans('Deactivate') : trans('Reactivate'))}: ${name}`
+            "
+            :data-test="
+                testId ?? `${active ? 'deactivate' : 'reactivate'}-${id}`
+            "
             @change="submitChange"
         />
         <span>{{
-            trans(active ? trans('Active') : trans('Deactivated'))
+            stateLabel ?? trans(active ? trans('Active') : trans('Deactivated'))
         }}</span>
     </label>
 </template>

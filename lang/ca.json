@@ -485,6 +485,8 @@
     "Enter a valid quantity with at most three decimal places.": "Introdueix una quantitat vàlida amb un màxim de tres decimals.",
     "Could not save the count.": "No s’ha pogut desar el recompte.",
     "Could not change the status.": "No s’ha pogut canviar l’estat.",
+    "Saving…": "S’està desant…",
+    "Some changes were not saved.": "Alguns canvis no s’han desat.",
     "Orders for your products close this long before each pickup. A change only affects cycles where you start participating afterwards.": "Les comandes dels teus productes es tanquen aquest temps abans de cada recollida. El canvi només afecta els cicles en què comencis a participar després.",
     "Days before pickup (1 to 6)": "Dies abans de la recollida (d’1 a 6)",
     "Time": "Hora",

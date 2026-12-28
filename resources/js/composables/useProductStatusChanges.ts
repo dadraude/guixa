@@ -1,6 +1,7 @@
 import { router } from '@inertiajs/vue3';
 import { trans } from 'laravel-vue-i18n';
 import { nextTick, onBeforeUnmount, reactive } from 'vue';
+import { toast } from 'vue-sonner';
 import { focusCatalogueSearch } from '@/lib/catalogueFilters';
 
 type StatusChange = {
@@ -16,9 +17,15 @@ export function useProductStatusChanges() {
     const queue: StatusChange[] = [];
     const pending = reactive(new Set<string>());
     const errors = reactive(new Map<string, string>());
-    onBeforeUnmount(() => {
-        queue.length = 0;
-    });
+    onBeforeUnmount(discard);
+
+    // Only the first change has been sent. A toast, because the list and its row errors may be leaving the screen.
+    function discard() {
+        const dropped = queue.splice(0);
+        if (dropped.length > 1)
+            toast.error(trans('Some changes were not saved.'));
+        return dropped;
+    }
 
     function submit(id: string, action: string) {
         if (pending.has(id)) return;
@@ -33,8 +40,16 @@ export function useProductStatusChanges() {
         if (queue.length === 1) sendNext();
     }
 
+    function abandon() {
+        for (const { id } of discard()) {
+            pending.delete(id);
+            errors.set(id, trans('Could not change the status.'));
+        }
+    }
+
     function sendNext() {
         const { id, action, trigger } = queue[0];
+        let stopped = false;
         const fail = (message?: string) => {
             errors.set(id, message ?? trans('Could not change the status.'));
         };
@@ -44,12 +59,17 @@ export function useProductStatusChanges() {
             {
                 preserveScroll: true,
                 onError: (messages) => fail(messages.domain),
-                onCancel: () => fail(),
+                onCancel: () => {
+                    stopped = true;
+                    fail();
+                },
                 onNetworkError: () => {
                     fail();
                     return false;
                 },
                 onFinish: async () => {
+                    // Another visit took over: sending the next change now would cancel it.
+                    if (stopped) return abandon();
                     pending.delete(id);
                     await nextTick();
                     if (!queue.shift()) return;

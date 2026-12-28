@@ -20,10 +20,7 @@
             "panels": "#main-content",
             "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content li,#main-content .material-status,#main-content [data-test=\"availability\"]",
             "fonts": ["16px Nunito Variable"],
-            "focus": [
-                "#main-content .pilot-back-link[href$=\"/products\"]",
-                "#main-content [data-test^=\"toggle-\"]"
-            ],
+            "focus": ["#main-content .pilot-back-link[href$=\"/products\"]"],
             "states": [
                 {
                     "id": "default",
@@ -124,11 +121,17 @@
                                 "contrast": 4.5
                             },
                             {
-                                "selector": "#main-content button[data-test^=\"toggle-\"]",
+                                "selector": "#main-content .pilot-status-switch",
                                 "count": 3,
-                                "contrast": 4.5,
                                 "minWidth": 44,
-                                "minHeight": 44
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content input[data-test^=\"toggle-\"]",
+                                "count": 3,
+                                "minWidth": 44,
+                                "minHeight": 24
                             },
                             {
                                 "selector": "section[data-test=\"cycle-cycle-1\"] [data-test=\"product-p-1\"] [data-test=\"availability\"]",
@@ -141,14 +144,12 @@
                                 "text": "No disponible"
                             },
                             {
-                                "selector": "section[data-test=\"cycle-cycle-1\"] [data-test=\"toggle-p-1\"]",
-                                "count": 1,
-                                "text": "Marca com a no disponible"
+                                "selector": "section[data-test=\"cycle-cycle-1\"] [data-test=\"toggle-p-1\"]:checked",
+                                "count": 1
                             },
                             {
-                                "selector": "section[data-test=\"cycle-cycle-1\"] [data-test=\"toggle-p-2\"]",
-                                "count": 1,
-                                "text": "Marca com a disponible"
+                                "selector": "section[data-test=\"cycle-cycle-1\"] [data-test=\"toggle-p-2\"]:not(:checked)",
+                                "count": 1
                             },
                             {
                                 "selector": "section[data-test=\"cycle-cycle-2\"] [data-test=\"product-p-2\"] [data-test=\"availability\"]",
@@ -195,12 +196,26 @@
                             {
                                 "selector": "body",
                                 "attributes": {
-                                    "data-ev-page-border-ok": "true",
+                                    "data-ev-page-switch-ok": "true",
+                                    "data-ev-page-thumb-ok": "true",
                                     "data-ev-page-focus-ok": "true",
-                                    "data-ev-page-border-count": "3",
-                                    "data-ev-page-focus-count": "4",
+                                    "data-ev-page-switch-count": "3",
+                                    "data-ev-page-focus-count": "1",
                                     "data-ev-page-focus-targets": "4"
                                 }
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"cycle-cycle-1\"] [data-test=\"toggle-p-1\"]",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-test=\"cycle-cycle-1\"] [data-test=\"product-p-1\"] .pilot-status-switch span",
+                                        "styles": {
+                                            "text-decoration-line": "underline"
+                                        }
+                                    }
+                                ]
                             }
                         ]
                     }
@@ -219,10 +234,7 @@
             "panels": "#main-content",
             "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content li,#main-content .material-status,#main-content [data-test=\"availability\"]",
             "fonts": ["16px Nunito Variable"],
-            "focus": [
-                "#main-content .pilot-back-link[href$=\"/products\"]",
-                "#main-content [data-test^=\"toggle-\"]"
-            ],
+            "focus": ["#main-content .pilot-back-link[href$=\"/products\"]"],
             "states": [
                 {
                     "id": "default",
@@ -313,11 +325,17 @@
                                 "contrast": 4.5
                             },
                             {
-                                "selector": "#main-content button[data-test^=\"toggle-\"]",
+                                "selector": "#main-content .pilot-status-switch",
                                 "count": 3,
-                                "contrast": 4.5,
                                 "minWidth": 44,
-                                "minHeight": 44
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content input[data-test^=\"toggle-\"]",
+                                "count": 3,
+                                "minWidth": 44,
+                                "minHeight": 24
                             },
                             {
                                 "selector": "section[data-test=\"cycle-cycle-1\"] [data-test=\"product-p-1\"] [data-test=\"availability\"]",
@@ -330,14 +348,12 @@
                                 "text": "No disponible"
                             },
                             {
-                                "selector": "section[data-test=\"cycle-cycle-1\"] [data-test=\"toggle-p-1\"]",
-                                "count": 1,
-                                "text": "Marca com a no disponible"
+                                "selector": "section[data-test=\"cycle-cycle-1\"] [data-test=\"toggle-p-1\"]:checked",
+                                "count": 1
                             },
                             {
-                                "selector": "section[data-test=\"cycle-cycle-1\"] [data-test=\"toggle-p-2\"]",
-                                "count": 1,
-                                "text": "Marca com a disponible"
+                                "selector": "section[data-test=\"cycle-cycle-1\"] [data-test=\"toggle-p-2\"]:not(:checked)",
+                                "count": 1
                             },
                             {
                                 "selector": "section[data-test=\"cycle-cycle-2\"] [data-test=\"product-p-2\"] [data-test=\"availability\"]",
@@ -384,10 +400,11 @@
                             {
                                 "selector": "body",
                                 "attributes": {
-                                    "data-ev-page-border-ok": "true",
+                                    "data-ev-page-switch-ok": "true",
+                                    "data-ev-page-thumb-ok": "true",
                                     "data-ev-page-focus-ok": "true",
-                                    "data-ev-page-border-count": "3",
-                                    "data-ev-page-focus-count": "4",
+                                    "data-ev-page-switch-count": "3",
+                                    "data-ev-page-focus-count": "1",
                                     "data-ev-page-focus-targets": "4"
                                 }
                             }
@@ -408,10 +425,7 @@
             "panels": "#main-content",
             "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content li,#main-content .material-status,#main-content [data-test=\"availability\"]",
             "fonts": ["16px Nunito Variable"],
-            "focus": [
-                "#main-content .pilot-back-link[href$=\"/products\"]",
-                "#main-content [data-test^=\"toggle-\"]"
-            ],
+            "focus": ["#main-content .pilot-back-link[href$=\"/products\"]"],
             "states": [
                 {
                     "id": "deactivated",
@@ -507,11 +521,17 @@
                                 "contrast": 4.5
                             },
                             {
-                                "selector": "#main-content button[data-test^=\"toggle-\"]",
+                                "selector": "#main-content .pilot-status-switch",
                                 "count": 3,
-                                "contrast": 4.5,
                                 "minWidth": 44,
-                                "minHeight": 44
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content input[data-test^=\"toggle-\"]",
+                                "count": 3,
+                                "minWidth": 44,
+                                "minHeight": 24
                             },
                             {
                                 "selector": "section[data-test=\"cycle-cycle-1\"] [data-test=\"product-p-1\"] [data-test=\"availability\"]",
@@ -524,14 +544,12 @@
                                 "text": "No disponible"
                             },
                             {
-                                "selector": "section[data-test=\"cycle-cycle-1\"] [data-test=\"toggle-p-1\"]",
-                                "count": 1,
-                                "text": "Marca com a no disponible"
+                                "selector": "section[data-test=\"cycle-cycle-1\"] [data-test=\"toggle-p-1\"]:checked",
+                                "count": 1
                             },
                             {
-                                "selector": "section[data-test=\"cycle-cycle-1\"] [data-test=\"toggle-p-2\"]",
-                                "count": 1,
-                                "text": "Marca com a disponible"
+                                "selector": "section[data-test=\"cycle-cycle-1\"] [data-test=\"toggle-p-2\"]:not(:checked)",
+                                "count": 1
                             },
                             {
                                 "selector": "section[data-test=\"cycle-cycle-2\"] [data-test=\"product-p-2\"] [data-test=\"availability\"]",
@@ -565,7 +583,8 @@
                             {
                                 "selector": "body",
                                 "attributes": {
-                                    "data-ev-page-border-ok": "true",
+                                    "data-ev-page-switch-ok": "true",
+                                    "data-ev-page-thumb-ok": "true",
                                     "data-ev-page-focus-ok": "true",
                                     "data-ev-page-dot-ok": "true",
                                     "data-ev-page-dot-count": "1",
@@ -670,11 +689,8 @@
                                 "contrast": 4.5
                             },
                             {
-                                "selector": "#main-content button[data-test^=\"toggle-\"]",
-                                "count": 0,
-                                "contrast": 4.5,
-                                "minWidth": 44,
-                                "minHeight": 44
+                                "selector": "#main-content input[data-test^=\"toggle-\"]",
+                                "count": 0
                             },
                             {
                                 "selector": "#main-content [data-test=\"availability\"]",
@@ -875,7 +891,7 @@
                                 "count": 1
                             },
                             {
-                                "selector": "#main-content button[data-test^=\"toggle-\"]",
+                                "selector": "#main-content input[data-test^=\"toggle-\"]",
                                 "count": 0
                             }
                         ]
@@ -895,10 +911,7 @@
             "panels": "#main-content",
             "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content li,#main-content .material-status,#main-content [data-test=\"availability\"]",
             "fonts": ["16px Nunito Variable"],
-            "focus": [
-                "#main-content .pilot-back-link[href$=\"/products\"]",
-                "#main-content [data-test^=\"toggle-\"]"
-            ],
+            "focus": ["#main-content .pilot-back-link[href$=\"/products\"]"],
             "states": [
                 {
                     "id": "long-name",
@@ -999,11 +1012,17 @@
                                 "contrast": 4.5
                             },
                             {
-                                "selector": "#main-content button[data-test^=\"toggle-\"]",
+                                "selector": "#main-content .pilot-status-switch",
                                 "count": 2,
-                                "contrast": 4.5,
                                 "minWidth": 44,
-                                "minHeight": 44
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content input[data-test^=\"toggle-\"]",
+                                "count": 2,
+                                "minWidth": 44,
+                                "minHeight": 24
                             },
                             {
                                 "selector": "[data-test=\"producer-deactivated\"]",
@@ -1028,12 +1047,13 @@
                             {
                                 "selector": "body",
                                 "attributes": {
-                                    "data-ev-page-border-ok": "true",
+                                    "data-ev-page-switch-ok": "true",
+                                    "data-ev-page-thumb-ok": "true",
                                     "data-ev-page-focus-ok": "true",
                                     "data-ev-page-dot-ok": "true",
                                     "data-ev-page-dot-count": "1",
-                                    "data-ev-page-border-count": "2",
-                                    "data-ev-page-focus-count": "3",
+                                    "data-ev-page-switch-count": "2",
+                                    "data-ev-page-focus-count": "1",
                                     "data-ev-page-focus-targets": "3"
                                 }
                             }
@@ -1055,10 +1075,7 @@
             "panels": "#main-content",
             "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content li,#main-content .material-status,#main-content [data-test=\"availability\"]",
             "fonts": ["16px sans-serif"],
-            "focus": [
-                "#main-content .pilot-back-link[href$=\"/products\"]",
-                "#main-content [data-test^=\"toggle-\"]"
-            ],
+            "focus": ["#main-content .pilot-back-link[href$=\"/products\"]"],
             "systemFonts": true,
             "states": [
                 {
@@ -1135,11 +1152,17 @@
                                 "contrast": 4.5
                             },
                             {
-                                "selector": "#main-content button[data-test^=\"toggle-\"]",
+                                "selector": "#main-content .pilot-status-switch",
                                 "count": 2,
-                                "contrast": 4.5,
                                 "minWidth": 44,
-                                "minHeight": 44
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content input[data-test^=\"toggle-\"]",
+                                "count": 2,
+                                "minWidth": 44,
+                                "minHeight": 24
                             },
                             {
                                 "selector": "[data-test=\"producer-deactivated\"]",
@@ -1164,12 +1187,13 @@
                             {
                                 "selector": "body",
                                 "attributes": {
-                                    "data-ev-page-border-ok": "true",
+                                    "data-ev-page-switch-ok": "true",
+                                    "data-ev-page-thumb-ok": "true",
                                     "data-ev-page-focus-ok": "true",
                                     "data-ev-page-dot-ok": "true",
                                     "data-ev-page-dot-count": "1",
-                                    "data-ev-page-border-count": "2",
-                                    "data-ev-page-focus-count": "3",
+                                    "data-ev-page-switch-count": "2",
+                                    "data-ev-page-focus-count": "1",
                                     "data-ev-page-focus-targets": "3"
                                 }
                             }
@@ -1243,22 +1267,28 @@
                                 "contrast": 4.5
                             },
                             {
-                                "selector": "#main-content button[data-test^=\"toggle-\"]",
+                                "selector": "#main-content .pilot-status-switch",
                                 "count": 3,
                                 "minWidth": 44,
                                 "minHeight": 44
+                            },
+                            {
+                                "selector": "#main-content input[data-test^=\"toggle-\"]",
+                                "count": 3,
+                                "minWidth": 44,
+                                "minHeight": 24
                             },
                             {
                                 "selector": "body",
                                 "attributes": {
                                     "data-ev-toggle-before": "Disponible",
                                     "data-ev-toggle-after": "No disponible",
-                                    "data-ev-toggle-label": "Marca com a disponible",
+                                    "data-ev-toggle-checked": "false",
                                     "data-ev-toggle-back": "Disponible",
                                     "data-ev-toggle-match": "true",
                                     "data-ev-toggle-focus": "toggle-p-1",
                                     "data-requests": "2",
-                                    "data-ev-toggle-requests": "post /catalogue/producers/producer-1/cycles/cycle-1/products/p-1/availability?_method=PUT available=0 ; post /catalogue/producers/producer-1/cycles/cycle-1/products/p-1/availability?_method=PUT available=1"
+                                    "data-ev-toggle-requests": "post /catalogue/producers/producer-1/cycles/cycle-1/products/p-1/availability?_method=PUT&available=0 available=0 ; post /catalogue/producers/producer-1/cycles/cycle-1/products/p-1/availability?_method=PUT&available=1 available=1"
                                 }
                             }
                         ]
@@ -1314,22 +1344,28 @@
                                 "contrast": 4.5
                             },
                             {
-                                "selector": "#main-content button[data-test^=\"toggle-\"]",
+                                "selector": "#main-content .pilot-status-switch",
                                 "count": 3,
                                 "minWidth": 44,
                                 "minHeight": 44
+                            },
+                            {
+                                "selector": "#main-content input[data-test^=\"toggle-\"]",
+                                "count": 3,
+                                "minWidth": 44,
+                                "minHeight": 24
                             },
                             {
                                 "selector": "body",
                                 "attributes": {
                                     "data-ev-toggle-before": "Disponible",
                                     "data-ev-toggle-after": "No disponible",
-                                    "data-ev-toggle-label": "Marca com a disponible",
+                                    "data-ev-toggle-checked": "false",
                                     "data-ev-toggle-back": "Disponible",
                                     "data-ev-toggle-match": "true",
                                     "data-ev-toggle-focus": "toggle-p-1",
                                     "data-requests": "2",
-                                    "data-ev-toggle-requests": "post /catalogue/producers/producer-1/cycles/cycle-1/products/p-1/availability?_method=PUT available=0 ; post /catalogue/producers/producer-1/cycles/cycle-1/products/p-1/availability?_method=PUT available=1"
+                                    "data-ev-toggle-requests": "post /catalogue/producers/producer-1/cycles/cycle-1/products/p-1/availability?_method=PUT&available=0 available=0 ; post /catalogue/producers/producer-1/cycles/cycle-1/products/p-1/availability?_method=PUT&available=1 available=1"
                                 }
                             }
                         ]
@@ -1349,10 +1385,7 @@
             "panels": "#main-content",
             "content": "#main-content h1:not(.sr-only),#main-content h2,#main-content p,#main-content a,#main-content button,#main-content li,#main-content .material-status,#main-content [data-test=\"availability\"]",
             "fonts": ["16px Nunito Variable"],
-            "focus": [
-                "#main-content .pilot-back-link[href$=\"/products\"]",
-                "#main-content [data-test^=\"toggle-\"]"
-            ],
+            "focus": ["#main-content .pilot-back-link[href$=\"/products\"]"],
             "states": [
                 {
                     "id": "system-light",
@@ -1426,18 +1459,25 @@
                                 "contrast": 4.5
                             },
                             {
-                                "selector": "#main-content button[data-test^=\"toggle-\"]",
+                                "selector": "#main-content .pilot-status-switch",
                                 "count": 3,
-                                "contrast": 4.5,
                                 "minWidth": 44,
-                                "minHeight": 44
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content input[data-test^=\"toggle-\"]",
+                                "count": 3,
+                                "minWidth": 44,
+                                "minHeight": 24
                             },
                             {
                                 "selector": "body",
                                 "attributes": {
                                     "data-now-shell-primary": "rgb(40, 101, 133)",
                                     "data-now-shell-bg": "rgb(250, 241, 220)",
-                                    "data-ev-page-border-ok": "true",
+                                    "data-ev-page-switch-ok": "true",
+                                    "data-ev-page-thumb-ok": "true",
                                     "data-ev-page-focus-ok": "true"
                                 }
                             }
@@ -1516,18 +1556,25 @@
                                 "contrast": 4.5
                             },
                             {
-                                "selector": "#main-content button[data-test^=\"toggle-\"]",
+                                "selector": "#main-content .pilot-status-switch",
                                 "count": 3,
-                                "contrast": 4.5,
                                 "minWidth": 44,
-                                "minHeight": 44
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content input[data-test^=\"toggle-\"]",
+                                "count": 3,
+                                "minWidth": 44,
+                                "minHeight": 24
                             },
                             {
                                 "selector": "body",
                                 "attributes": {
                                     "data-now-shell-primary": "rgb(143, 197, 223)",
                                     "data-now-shell-bg": "rgb(28, 32, 31)",
-                                    "data-ev-page-border-ok": "true",
+                                    "data-ev-page-switch-ok": "true",
+                                    "data-ev-page-thumb-ok": "true",
                                     "data-ev-page-focus-ok": "true"
                                 }
                             }
@@ -1606,18 +1653,25 @@
                                 "contrast": 4.5
                             },
                             {
-                                "selector": "#main-content button[data-test^=\"toggle-\"]",
+                                "selector": "#main-content .pilot-status-switch",
                                 "count": 3,
-                                "contrast": 4.5,
                                 "minWidth": 44,
-                                "minHeight": 44
+                                "minHeight": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "#main-content input[data-test^=\"toggle-\"]",
+                                "count": 3,
+                                "minWidth": 44,
+                                "minHeight": 24
                             },
                             {
                                 "selector": "body",
                                 "attributes": {
                                     "data-now-shell-primary": "rgb(40, 101, 133)",
                                     "data-now-shell-bg": "rgb(250, 241, 220)",
-                                    "data-ev-page-border-ok": "true",
+                                    "data-ev-page-switch-ok": "true",
+                                    "data-ev-page-thumb-ok": "true",
                                     "data-ev-page-focus-ok": "true"
                                 }
                             }

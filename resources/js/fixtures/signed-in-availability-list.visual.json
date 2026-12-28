@@ -1,0 +1,538 @@
+{
+    "baseUrl": "http://127.0.0.1:5280",
+    "rootFontPx": 16,
+    "darkSelector": "html.dark",
+    "matrix": {
+        "widths": [375, 1024, 1280],
+        "modes": ["light", "dark"],
+        "text": [100, 200]
+    },
+    "views": [
+        {
+            "id": "list",
+            "path": "/resources/js/fixtures/signed-in-availability-list.html",
+            "root": "#main-content",
+            "panels": "#main-content",
+            "content": "#main-content h1,#main-content h2,#main-content li > span,#main-content label,#main-content p,#main-content a,#main-content [role=alert]",
+            "fonts": ["16px Nunito Variable"],
+            "states": [
+                {
+                    "id": "default",
+                    "query": {},
+                    "ready": "body[data-visual-ready]",
+                    "settled": ["#main-content"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "#main-content .pilot-status-switch input",
+                                "count": 4
+                            },
+                            {
+                                "selector": "#main-content section.signed-in-form",
+                                "count": 2
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "long",
+                    "query": {
+                        "state": "long"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": ["#main-content"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 200
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                }
+            ],
+            "assertions": [
+                {
+                    "selector": "#main-content .pilot-status-switch",
+                    "minHeight": 44,
+                    "minWidth": 44,
+                    "contrast": 4.5
+                },
+                {
+                    "selector": "#main-content .pilot-status-switch input",
+                    "minWidth": 44,
+                    "minHeight": 24
+                },
+                {
+                    "selector": "#main-content h2, #main-content li > span.font-medium",
+                    "contrast": 4.5
+                }
+            ],
+            "focus": [
+                "#main-content a.pilot-back-link, #main-content a[href$=\"/products\"]"
+            ]
+        },
+        {
+            "id": "focus",
+            "path": "/resources/js/fixtures/signed-in-availability-list.html",
+            "root": "#main-content",
+            "panels": "#main-content",
+            "content": "#main-content h1,#main-content h2,#main-content li > span,#main-content label,#main-content p,#main-content a,#main-content [role=alert]",
+            "fonts": ["16px Nunito Variable"],
+            "states": [
+                {
+                    "id": "focus-light",
+                    "query": {},
+                    "ready": "body[data-visual-ready]",
+                    "settled": ["#main-content"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"cycle-cycle-1\"] [data-test=\"toggle-p-1\"]",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-test=\"cycle-cycle-1\"] [data-test=\"product-p-1\"] .pilot-status-switch span",
+                                        "styles": {
+                                            "text-decoration-line": "underline"
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "focus-dark",
+                    "query": {},
+                    "ready": "body[data-visual-ready]",
+                    "settled": ["#main-content"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"cycle-cycle-1\"] [data-test=\"toggle-p-1\"]",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-test=\"cycle-cycle-1\"] [data-test=\"product-p-1\"] .pilot-status-switch span",
+                                        "styles": {
+                                            "text-decoration-line": "underline"
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ],
+            "assertions": [
+                {
+                    "selector": "#main-content .pilot-status-switch",
+                    "minHeight": 44,
+                    "minWidth": 44,
+                    "contrast": 4.5
+                },
+                {
+                    "selector": "#main-content .pilot-status-switch input",
+                    "minWidth": 44,
+                    "minHeight": 24
+                },
+                {
+                    "selector": "#main-content h2, #main-content li > span.font-medium",
+                    "contrast": 4.5
+                }
+            ],
+            "focus": [
+                "#main-content a.pilot-back-link, #main-content a[href$=\"/products\"]"
+            ]
+        },
+        {
+            "id": "toggle",
+            "path": "/resources/js/fixtures/signed-in-availability-list.html",
+            "root": "#main-content",
+            "panels": "#main-content",
+            "content": "#main-content h1,#main-content h2,#main-content li > span,#main-content label,#main-content p,#main-content a,#main-content [role=alert]",
+            "fonts": ["16px Nunito Variable"],
+            "states": [
+                {
+                    "id": "space",
+                    "query": {},
+                    "ready": "body[data-visual-ready]",
+                    "settled": ["#main-content"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"cycle-cycle-1\"] [data-test=\"toggle-p-1\"]"
+                            },
+                            {
+                                "press": "Space",
+                                "layout": {
+                                    "root": "#main-content",
+                                    "panels": "#main-content",
+                                    "content": "#main-content h1,#main-content h2,#main-content li > span,#main-content label,#main-content [role=alert]"
+                                },
+                                "assertions": [
+                                    {
+                                        "selector": "[data-test=\"cycle-cycle-1\"] [data-test=\"toggle-p-1\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-test=\"cycle-cycle-1\"] [data-test=\"toggle-p-1\"]:not(:checked)",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-test=\"cycle-cycle-1\"] [data-test=\"product-p-1\"] [data-test=\"availability\"]",
+                                        "text": "No disponible"
+                                    },
+                                    {
+                                        "selector": "[data-test=\"cycle-cycle-2\"] [data-test=\"toggle-p-1\"]:checked",
+                                        "count": 1
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "pending",
+                    "query": {
+                        "state": "pending"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": ["#main-content"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"cycle-cycle-1\"] [data-test=\"toggle-p-1\"]"
+                            },
+                            {
+                                "press": "Space",
+                                "layout": {
+                                    "root": "#main-content",
+                                    "panels": "#main-content",
+                                    "content": "#main-content h1,#main-content h2,#main-content li > span,#main-content label,#main-content [role=alert]"
+                                },
+                                "assertions": [
+                                    {
+                                        "selector": "[data-test=\"cycle-cycle-1\"] [data-test=\"product-p-1\"] .pilot-status-switch",
+                                        "minHeight": 44,
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "[data-test=\"cycle-cycle-1\"] [data-test=\"toggle-p-1\"]:disabled",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-test=\"cycle-cycle-1\"] [data-test=\"toggle-p-1\"]:checked",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-test=\"cycle-cycle-1\"] [data-test=\"product-p-1\"] [data-test=\"availability\"]",
+                                        "text": "S’està desant…"
+                                    },
+                                    {
+                                        "selector": "[data-test=\"cycle-cycle-1\"] [data-test=\"product-p-1\"] form",
+                                        "attributes": {
+                                            "aria-busy": "true"
+                                        }
+                                    },
+                                    {
+                                        "selector": "[data-test=\"cycle-cycle-2\"] [data-test=\"toggle-p-1\"]:disabled",
+                                        "count": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "refused",
+                    "query": {
+                        "state": "refused"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": ["#main-content"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"cycle-cycle-1\"] [data-test=\"toggle-p-1\"]"
+                            },
+                            {
+                                "press": "Space",
+                                "layout": {
+                                    "root": "#main-content",
+                                    "panels": "#main-content",
+                                    "content": "#main-content h1,#main-content h2,#main-content li > span,#main-content label,#main-content [role=alert]"
+                                },
+                                "assertions": [
+                                    {
+                                        "selector": "[data-test=\"cycle-cycle-1\"] [data-test=\"toggle-p-1\"]:focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-test=\"cycle-cycle-1\"] [data-test=\"toggle-p-1\"]:checked",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-test=\"cycle-cycle-1\"] [data-test=\"toggle-p-1\"]:disabled",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "[data-test=\"cycle-cycle-1\"] [data-test=\"product-p-1\"] [role=alert]",
+                                        "count": 1,
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "[data-test=\"cycle-cycle-2\"] [role=alert]",
+                                        "count": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ],
+            "assertions": [
+                {
+                    "selector": "#main-content .pilot-status-switch",
+                    "minHeight": 44,
+                    "minWidth": 44,
+                    "contrast": 4.5
+                },
+                {
+                    "selector": "#main-content .pilot-status-switch input",
+                    "minWidth": 44,
+                    "minHeight": 24
+                },
+                {
+                    "selector": "#main-content h2, #main-content li > span.font-medium",
+                    "contrast": 4.5
+                }
+            ],
+            "focus": [
+                "#main-content a.pilot-back-link, #main-content a[href$=\"/products\"]"
+            ]
+        },
+        {
+            "id": "read-only",
+            "path": "/resources/js/fixtures/signed-in-availability-list.html",
+            "root": "#main-content",
+            "panels": "#main-content",
+            "content": "#main-content h1,#main-content h2,#main-content li > span,#main-content label,#main-content p,#main-content a,#main-content [role=alert]",
+            "fonts": ["16px Nunito Variable"],
+            "states": [
+                {
+                    "id": "sent",
+                    "query": {
+                        "state": "sent"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": ["#main-content"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "#main-content input",
+                                "count": 0
+                            },
+                            {
+                                "selector": "#main-content [data-test=\"availability\"]",
+                                "count": 4,
+                                "contrast": 4.5
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "inactive",
+                    "query": {
+                        "state": "inactive"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": ["#main-content"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[data-test=\"producer-deactivated\"]",
+                                "count": 1
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "empty",
+                    "query": {
+                        "state": "empty"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": ["#main-content"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "[data-test=\"no-cycles\"]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "#main-content input",
+                                "count": 0
+                            }
+                        ]
+                    }
+                }
+            ],
+            "assertions": [],
+            "focus": [
+                "#main-content a.pilot-back-link, #main-content a[href$=\"/products\"]"
+            ]
+        }
+    ]
+}

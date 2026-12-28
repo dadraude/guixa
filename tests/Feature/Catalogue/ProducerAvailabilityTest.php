@@ -84,6 +84,18 @@ it('lets Catalogue mark Q\'s product unavailable in C so a member cannot newly o
     expect(DB::table('product_unavailabilities')->count())->toBe(0);
 });
 
+it('changes only the named cycle when the value travels in the query, as the switch queue sends it (S40)', function () {
+    [$q, $tomato, $cycleId] = availabilityScenario();
+    $otherCycle = (string) Str::uuid7();
+    DB::table('cycles')->insert(['id' => $otherCycle, 'pickup_date' => now()->addDays(37)->toDateString()]);
+    DB::table('cycle_producers')->insert(['cycle_id' => $otherCycle, 'producer_id' => $q->id, 'participating' => true]);
+
+    $this->actingAs(accountWith(Role::Catalogue))->post(availabilityUri($q, $otherCycle, $tomato).'?_method=PUT&available=0')
+        ->assertSessionHasNoErrors()->assertRedirect();
+
+    expect(DB::table('product_unavailabilities')->pluck('cycle_id')->all())->toBe([$otherCycle]);
+});
+
 it('lets the manager mark availability too (R3)', function () {
     [$q, $tomato, $cycleId] = availabilityScenario();
 
