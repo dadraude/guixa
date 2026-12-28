@@ -149,10 +149,10 @@ it('accepts a comma as the decimal separator and a free price', function () {
         ->post(stockCreatePath($producer), ['name' => 'Sample', 'unit' => 'piece', 'price' => '0', 'variable' => true])
         ->assertRedirect(stockProductsPage($producer));
     $this->actingAs(accountWith(Role::Manager))
-        ->post(stockCreatePath($producer), ['name' => 'Oil', 'unit' => 'l', 'price' => '9,5', 'variable' => true])
+        ->post(stockCreatePath($producer), ['name' => 'Oil', 'unit' => 'l', 'price' => '6,55', 'variable' => true])
         ->assertRedirect(stockProductsPage($producer));
 
-    expect(ProductModel::query()->orderBy('name')->pluck('price_cents')->all())->toBe([950, 0]);
+    expect(ProductModel::query()->orderBy('name')->pluck('price_cents')->all())->toBe([655, 0]);
 });
 
 it('shows the domain error when the price is negative (R25)', function () {
@@ -167,14 +167,14 @@ it('shows the domain error when the price is negative (R25)', function () {
     expect(ProductModel::query()->count())->toBe(0);
 });
 
-it('rejects a malformed price before reaching the use case', function () {
+it('rejects a malformed price before reaching the use case', function (string $price) {
     $producer = stockProducer();
     $createPath = stockCreatePath($producer);
     $this->actingAs(accountWith(Role::Manager))
         ->from($createPath.'/create')
-        ->post($createPath, ['name' => 'Honey', 'unit' => 'jar', 'price' => 'abc', 'variable' => false])
+        ->post($createPath, ['name' => 'Honey', 'unit' => 'jar', 'price' => $price, 'variable' => false])
         ->assertSessionHasErrors('price');
-});
+})->with(['abc', '6,555']);
 
 it('shows the edit form of a stock product', function () {
     $product = honey();

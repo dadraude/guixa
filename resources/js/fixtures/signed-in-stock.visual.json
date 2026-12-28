@@ -1,0 +1,725 @@
+{
+    "baseUrl": "http://127.0.0.1:5278",
+    "rootFontPx": 16,
+    "darkSelector": "html.dark",
+    "maxTabs": 60,
+    "matrix": {
+        "widths": [375, 1024, 1280],
+        "modes": ["light", "dark"],
+        "text": [100, 200]
+    },
+    "views": [
+        {
+            "id": "stock-create",
+            "path": "/resources/js/fixtures/signed-in-stock.html",
+            "root": ".material-app-column",
+            "panels": "#main-content",
+            "content": "#main-content h1:not(.sr-only), #main-content p, #main-content a, #main-content button, #main-content label, #main-content input:not([type=hidden])",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "Focus order and indicators are reached and measured by the keys steps.",
+            "states": [
+                {
+                    "id": "default",
+                    "ready": "body[data-visual-ready]",
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".signed-in-stock input[data-slot=input]",
+                                "count": 4,
+                                "minHeight": 44,
+                                "fontSizeRem": 1,
+                                "borderContrast": 3,
+                                "contrast": 4.5,
+                                "styles": {
+                                    "border-top-width": "1px"
+                                }
+                            },
+                            {
+                                "selector": ".signed-in-stock [data-slot=button]",
+                                "count": 2,
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": ".signed-in-stock label[for=variable]",
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".signed-in-stock .form-field label",
+                                "count": 4,
+                                "fontSizeRem": 0.875
+                            },
+                            {
+                                "selector": ".signed-in-stock .form-field",
+                                "rowGapRem": 0.375
+                            },
+                            {
+                                "selector": ".signed-in-stock",
+                                "gapRem": 1
+                            },
+                            {
+                                "selector": ".signed-in-stock-actions",
+                                "gapRem": 0.625,
+                                "styles": {
+                                    "border-top-width": "1px"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only), #main-content p:not(:empty), .signed-in-stock label",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-layout": "true",
+                                    "data-ev-before-divider": "1.5"
+                                }
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-requests": ""
+                                }
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "#name",
+                                "assertions": [
+                                    {
+                                        "selector": "#name:focus",
+                                        "count": 1,
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "#unit:focus",
+                                        "count": 1
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "#price:focus",
+                                        "count": 1,
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "#containers_per_unit:focus",
+                                        "count": 1
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "#variable:focus",
+                                        "count": 1,
+                                        "styles": {
+                                            "outline-style": "none"
+                                        }
+                                    },
+                                    {
+                                        "selector": "#variable:focus + label",
+                                        "count": 1,
+                                        "styles": {
+                                            "text-decoration-line": "underline"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-test=cancel-stock-product]:focus",
+                                        "count": 1,
+                                        "styles": {
+                                            "text-decoration-line": "underline"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-test=save-stock-product]:focus",
+                                        "count": 1,
+                                        "styles": {
+                                            "text-decoration-line": "underline"
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "invalid",
+                    "ready": "body[data-visual-ready]",
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".signed-in-stock input[data-slot=input]",
+                                "count": 4,
+                                "minHeight": 44,
+                                "fontSizeRem": 1,
+                                "borderContrast": 3,
+                                "contrast": 4.5,
+                                "styles": {
+                                    "border-top-width": "1px"
+                                }
+                            },
+                            {
+                                "selector": ".signed-in-stock [data-slot=button]",
+                                "count": 2,
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": ".signed-in-stock label[for=variable]",
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".signed-in-stock .form-field label",
+                                "count": 4,
+                                "fontSizeRem": 0.875
+                            },
+                            {
+                                "selector": ".signed-in-stock .form-field",
+                                "rowGapRem": 0.375
+                            },
+                            {
+                                "selector": ".signed-in-stock",
+                                "gapRem": 1
+                            },
+                            {
+                                "selector": ".signed-in-stock-actions",
+                                "gapRem": 0.625,
+                                "styles": {
+                                    "border-top-width": "1px"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only), #main-content p:not(:empty), .signed-in-stock label",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-layout": "true",
+                                    "data-ev-before-divider": "1.5"
+                                }
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-requests": "post /catalogue/producers/producer-1/products/stock",
+                                    "data-ev-focus": "price",
+                                    "data-ev-draft": "Mel de romaní|pot|6,555|2|true"
+                                }
+                            },
+                            {
+                                "selector": "#price",
+                                "attributes": {
+                                    "aria-invalid": "true",
+                                    "aria-describedby": "price-error"
+                                }
+                            },
+                            {
+                                "selector": "#price-error p",
+                                "count": 1,
+                                "contrast": 4.5
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "#price",
+                                "assertions": [
+                                    {
+                                        "selector": "#price:focus",
+                                        "count": 1,
+                                        "styles": {
+                                            "outline-style": "none"
+                                        },
+                                        "focusContrast": 3
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "query": {
+                        "state": "invalid"
+                    }
+                },
+                {
+                    "id": "corrected",
+                    "ready": "body[data-visual-ready]",
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".signed-in-stock input[data-slot=input]",
+                                "count": 4,
+                                "minHeight": 44,
+                                "fontSizeRem": 1,
+                                "borderContrast": 3,
+                                "contrast": 4.5,
+                                "styles": {
+                                    "border-top-width": "1px"
+                                }
+                            },
+                            {
+                                "selector": ".signed-in-stock [data-slot=button]",
+                                "count": 2,
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": ".signed-in-stock label[for=variable]",
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".signed-in-stock .form-field label",
+                                "count": 4,
+                                "fontSizeRem": 0.875
+                            },
+                            {
+                                "selector": ".signed-in-stock .form-field",
+                                "rowGapRem": 0.375
+                            },
+                            {
+                                "selector": ".signed-in-stock",
+                                "gapRem": 1
+                            },
+                            {
+                                "selector": ".signed-in-stock-actions",
+                                "gapRem": 0.625,
+                                "styles": {
+                                    "border-top-width": "1px"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only), #main-content p:not(:empty), .signed-in-stock label",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-requests": "post /catalogue/producers/producer-1/products/stock ; post /catalogue/producers/producer-1/products/stock"
+                                }
+                            },
+                            {
+                                "selector": "#price-error",
+                                "count": 0
+                            }
+                        ]
+                    },
+                    "query": {
+                        "state": "corrected"
+                    }
+                },
+                {
+                    "id": "busy",
+                    "ready": "body[data-visual-ready]",
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".signed-in-stock input[data-slot=input]",
+                                "count": 4,
+                                "minHeight": 44,
+                                "fontSizeRem": 1,
+                                "borderContrast": 3,
+                                "contrast": 4.5,
+                                "styles": {
+                                    "border-top-width": "1px"
+                                }
+                            },
+                            {
+                                "selector": ".signed-in-stock [data-slot=button]",
+                                "count": 2,
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": ".signed-in-stock label[for=variable]",
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".signed-in-stock .form-field label",
+                                "count": 4,
+                                "fontSizeRem": 0.875
+                            },
+                            {
+                                "selector": ".signed-in-stock .form-field",
+                                "rowGapRem": 0.375
+                            },
+                            {
+                                "selector": ".signed-in-stock",
+                                "gapRem": 1
+                            },
+                            {
+                                "selector": ".signed-in-stock-actions",
+                                "gapRem": 0.625,
+                                "styles": {
+                                    "border-top-width": "1px"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only), #main-content p:not(:empty), .signed-in-stock label",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-requests": "post /catalogue/producers/producer-1/products/stock"
+                                }
+                            },
+                            {
+                                "selector": "[data-test=save-stock-product]",
+                                "attributes": {
+                                    "disabled": ""
+                                },
+                                "styles": {
+                                    "opacity": "0.82"
+                                }
+                            },
+                            {
+                                "selector": "[data-test=save-stock-product] [role=status]",
+                                "count": 1
+                            }
+                        ]
+                    },
+                    "query": {
+                        "state": "busy"
+                    },
+                    "settled": ["#main-content h1"]
+                },
+                {
+                    "id": "cancel",
+                    "ready": "body[data-visual-ready]",
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".signed-in-stock input[data-slot=input]",
+                                "count": 4,
+                                "minHeight": 44,
+                                "fontSizeRem": 1,
+                                "borderContrast": 3,
+                                "contrast": 4.5,
+                                "styles": {
+                                    "border-top-width": "1px"
+                                }
+                            },
+                            {
+                                "selector": ".signed-in-stock [data-slot=button]",
+                                "count": 2,
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": ".signed-in-stock label[for=variable]",
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".signed-in-stock .form-field label",
+                                "count": 4,
+                                "fontSizeRem": 0.875
+                            },
+                            {
+                                "selector": ".signed-in-stock .form-field",
+                                "rowGapRem": 0.375
+                            },
+                            {
+                                "selector": ".signed-in-stock",
+                                "gapRem": 1
+                            },
+                            {
+                                "selector": ".signed-in-stock-actions",
+                                "gapRem": 0.625,
+                                "styles": {
+                                    "border-top-width": "1px"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only), #main-content p:not(:empty), .signed-in-stock label",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-before-cancel": "0",
+                                    "data-ev-requests": "get /catalogue/producers/producer-1/products"
+                                }
+                            }
+                        ]
+                    },
+                    "query": {
+                        "state": "cancel"
+                    }
+                },
+                {
+                    "id": "long-name",
+                    "ready": "body[data-visual-ready]",
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".signed-in-stock input[data-slot=input]",
+                                "count": 4,
+                                "minHeight": 44,
+                                "fontSizeRem": 1,
+                                "borderContrast": 3,
+                                "contrast": 4.5,
+                                "styles": {
+                                    "border-top-width": "1px"
+                                }
+                            },
+                            {
+                                "selector": ".signed-in-stock [data-slot=button]",
+                                "count": 2,
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": ".signed-in-stock label[for=variable]",
+                                "minHeight": 44
+                            },
+                            {
+                                "selector": ".signed-in-stock .form-field label",
+                                "count": 4,
+                                "fontSizeRem": 0.875
+                            },
+                            {
+                                "selector": ".signed-in-stock .form-field",
+                                "rowGapRem": 0.375
+                            },
+                            {
+                                "selector": ".signed-in-stock",
+                                "gapRem": 1
+                            },
+                            {
+                                "selector": ".signed-in-stock-actions",
+                                "gapRem": 0.625,
+                                "styles": {
+                                    "border-top-width": "1px"
+                                }
+                            },
+                            {
+                                "selector": "#main-content h1:not(.sr-only), #main-content p:not(:empty), .signed-in-stock label",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-layout": "true",
+                                    "data-ev-before-divider": "1.5"
+                                }
+                            }
+                        ]
+                    },
+                    "query": {
+                        "state": "long-name"
+                    }
+                },
+                {
+                    "id": "spacing-mobile",
+                    "ready": "body[data-visual-ready]",
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ],
+                    "query": {
+                        "state": "spacing-mobile"
+                    },
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".signed-in-stock",
+                                "count": 1,
+                                "styles": {
+                                    "padding-top": "16px",
+                                    "padding-right": "16px",
+                                    "padding-bottom": "16px",
+                                    "padding-left": "16px"
+                                }
+                            },
+                            {
+                                "selector": ".signed-in-stock h2",
+                                "count": 1,
+                                "text": "Dades del producte",
+                                "contrast": 4.5
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "spacing-desktop",
+                    "ready": "body[data-visual-ready]",
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ],
+                    "query": {
+                        "state": "spacing-desktop"
+                    },
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": ".signed-in-stock",
+                                "count": 1,
+                                "styles": {
+                                    "padding-top": "24px",
+                                    "padding-right": "24px",
+                                    "padding-bottom": "24px",
+                                    "padding-left": "24px"
+                                }
+                            },
+                            {
+                                "selector": ".signed-in-stock h2",
+                                "count": 1,
+                                "text": "Dades del producte",
+                                "contrast": 4.5
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}

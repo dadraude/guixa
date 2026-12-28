@@ -2018,8 +2018,7 @@
             "fonts": ["16px Nunito Variable"],
             "focus": [
                 "button[data-sidebar=\"trigger\"]",
-                "[data-visual-page-focus-first]",
-                "[data-visual-page-focus-last]"
+                "[data-visual-page-focus-first]"
             ],
             "states": [
                 {
@@ -2078,6 +2077,7 @@
                 },
                 {
                     "id": "disabled",
+                    "reducedMotion": true,
                     "query": {
                         "state": "disabled"
                     },

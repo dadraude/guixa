@@ -3355,3 +3355,37 @@ html:has(.coop-manager-shell)
         outline-offset: 1px;
     }
 }
+
+/*
+ * 005 T63: stock creation (R40, R44). One column; unit and price pair when the column beside the sidebar has room,
+ * including with enlarged text. The panel padding comes from the shared layout.
+ */
+.pilot-theme .signed-in-stock {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem;
+}
+
+.signed-in-stock > [role='alert'],
+.signed-in-stock > .pilot-editor-check,
+.signed-in-stock > .form-field:has(#containers_per_unit),
+.signed-in-stock-actions {
+    grid-column: 1 / -1;
+}
+
+.signed-in-stock-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.625rem;
+    margin-top: 0.5rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+}
+
+@container app-column (min-width: 48rem) {
+    .pilot-theme .signed-in-stock {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

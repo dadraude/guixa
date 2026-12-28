@@ -1,17 +1,26 @@
 <script setup lang="ts">
 import { trans } from 'laravel-vue-i18n';
+import { computed } from 'vue';
 import FormInput from '@/components/FormInput.vue';
 import InputError from '@/components/InputError.vue';
 import { Label } from '@/components/ui/label';
 
-defineProps<{
+const props = defineProps<{
     product?: Pick<
         App.Http.StockProductRow,
         'name' | 'unit' | 'price' | 'variable' | 'containersPerUnit'
     >;
     errors: Partial<Record<string, string>>;
     lockStockUnit?: boolean;
+    containersBeforeVariable?: boolean;
 }>();
+
+// Stock creation follows R40; every other form keeps the checkbox first.
+const closingFields = computed(() =>
+    props.containersBeforeVariable
+        ? (['containers', 'variable'] as const)
+        : (['variable', 'containers'] as const),
+);
 </script>
 
 <template>
@@ -60,35 +69,39 @@ defineProps<{
         :error="errors.price"
     />
 
-    <div class="pilot-editor-check flex items-center gap-2">
-        <input
-            type="hidden"
-            name="variable"
-            :value="lockStockUnit && product?.variable ? '1' : '0'"
+    <template v-for="field in closingFields" :key="field">
+        <FormInput
+            v-if="field === 'containers'"
+            id="containers_per_unit"
+            name="containers_per_unit"
+            inputmode="decimal"
+            :default-value="product?.containersPerUnit ?? ''"
+            placeholder="2"
+            :label="trans('Containers per unit (optional)')"
+            :error="errors.containers_per_unit"
         />
-        <input
-            id="variable"
-            type="checkbox"
-            name="variable"
-            value="1"
-            :checked="product?.variable ?? false"
-            :disabled="lockStockUnit"
-            :aria-describedby="
-                lockStockUnit ? 'stock-unit-lock-hint' : undefined
-            "
-        />
-        <Label for="variable">{{
-            trans('Sold by variable quantity (weight or volume)')
-        }}</Label>
-    </div>
 
-    <FormInput
-        id="containers_per_unit"
-        name="containers_per_unit"
-        inputmode="decimal"
-        :default-value="product?.containersPerUnit ?? ''"
-        placeholder="2"
-        :label="trans('Containers per unit (optional)')"
-        :error="errors.containers_per_unit"
-    />
+        <div v-else class="pilot-editor-check flex items-center gap-2">
+            <input
+                type="hidden"
+                name="variable"
+                :value="lockStockUnit && product?.variable ? '1' : '0'"
+            />
+            <input
+                id="variable"
+                data-slot="checkbox"
+                type="checkbox"
+                name="variable"
+                value="1"
+                :checked="product?.variable ?? false"
+                :disabled="lockStockUnit"
+                :aria-describedby="
+                    lockStockUnit ? 'stock-unit-lock-hint' : undefined
+                "
+            />
+            <Label for="variable">{{
+                trans('Sold by variable quantity (weight or volume)')
+            }}</Label>
+        </div>
+    </template>
 </template>

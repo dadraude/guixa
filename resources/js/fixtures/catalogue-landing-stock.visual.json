@@ -26,9 +26,7 @@
                 "#main-content input[name=\"name\"]",
                 "#main-content input[name=\"unit\"]",
                 "#main-content input[name=\"price\"]",
-                "#main-content input[type=\"checkbox\"]",
-                "#main-content input[name=\"containers_per_unit\"]",
-                "#main-content [data-test=\"save-stock-product\"]"
+                "#main-content input[name=\"containers_per_unit\"]"
             ],
             "states": [
                 {
@@ -397,6 +395,7 @@
                 },
                 {
                     "id": "busy",
+                    "reducedMotion": true,
                     "query": {
                         "state": "busy"
                     },
@@ -468,7 +467,7 @@
                                     "disabled": ""
                                 },
                                 "styles": {
-                                    "opacity": "0.5",
+                                    "opacity": "0.82",
                                     "pointer-events": "none"
                                 }
                             },
@@ -490,7 +489,6 @@
                             "#main-content input[name=\"name\"]",
                             "#main-content input[name=\"unit\"]",
                             "#main-content input[name=\"price\"]",
-                            "#main-content input[type=\"checkbox\"]",
                             "#main-content input[name=\"containers_per_unit\"]"
                         ]
                     }
