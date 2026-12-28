@@ -154,8 +154,10 @@ final class DemoSeeder extends Seeder
         $cake = app(CreateProduct::class)($manager, $catalog['producers'][1], 'Coca de sucre', 'peça', 450, false, null);
         app(DeactivateProduct::class)($manager, $cake);
         $this->createStock($manager, $catalog['producers'][0]);
-        $dates = $this->pickupDates(4);
+        $dates = $this->pickupDates(5);
         $cancelledCycleDate = array_pop($dates);
+        // Dated before the latest cycle, which stays the reference for the next opening.
+        [$secondCollectionDate] = array_splice($dates, 2, 1);
         $cycles = [];
 
         // The latest cycle records a varied choice (R4a): the baker leaves the croissants out, and the cheese maker, a producer
@@ -201,12 +203,27 @@ final class DemoSeeder extends Seeder
         $this->createManagerStates($manager, $members[0]['householdId']);
         $this->enableTwoFactor($members[0]['householdId']);
         $this->createSliceEightStates($manager, $members, $catalog, $cycles[1], $cancelledCycleDate);
+        $this->openSecondCollection($manager, $secondCollectionDate, $catalog['producers'][0]);
+    }
+
+    /**
+     * A second unsent cycle, so the same tomato has its own availability in two collections. It has no orders and is closed
+     * at once, so members get no second ordering opportunity and the dashboard no second send.
+     */
+    private function openSecondCollection(Actor $manager, DateTimeImmutable $date, string $producerId): void
+    {
+        $weekday = app(CooperativeSettings::class)->pickupWeekday();
+        $cycleId = app(OpenCycle::class)(
+            $manager, $date->format('Y-m-d'), [$producerId],
+            $weekday === null ? (int) $date->format('N') : null, $weekday === null,
+        );
+        app(CloseProducerNow::class)($manager, $cycleId, $producerId);
     }
 
     /**
      * Created after the cycles, like the other states, so no live cycle, weekly basket or other dashboard count changes: the
      * invitation belongs to a new pending member, the cancelled basket is an independent one, and the cancelled cycle takes the
-     * fourth free pickup date. The reception is unbalanced by one unit of a hand allocation (way B), because a received total
+     * last (fifth) free pickup date. The reception is unbalanced by one unit of a hand allocation (way B), because a received total
      * always shares out in full and so never leaves a difference. That does change one order line (4 to 5) and shows the
      * dashboard blocker «Allocation differs from what was received.» for the second cycle; this is intended, it is the state.
      *

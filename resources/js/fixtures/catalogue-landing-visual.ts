@@ -549,14 +549,16 @@ http.setClient({
             data: JSON.stringify(body),
             headers: { 'x-inertia': 'true' },
         });
-        // Availability toggle: the Form of the page posts the wayfinder action; the product flips.
+        // Availability toggle: the page posts the wayfinder URL with the value in its query; the product flips.
         if (path.endsWith('/availability') && method !== 'get') {
             const body =
                 config.data instanceof FormData
                     ? Object.fromEntries(config.data.entries())
                     : ((config.data ?? {}) as Record<string, unknown>);
+            const available =
+                url.searchParams.get('available') ?? String(body.available);
             availabilityRequests.push(
-                `${method} ${path}${url.search} available=${String(body.available)}`,
+                `${method} ${path}${url.search} available=${available}`,
             );
             const productId = path.split('/').at(-2);
             for (const cycle of availability.cycles as ReturnType<
@@ -567,7 +569,7 @@ http.setClient({
                         path.includes(`/cycles/${cycle.cycleId}/`) &&
                         product.productId === productId
                     )
-                        product.available = String(body.available) === '1';
+                        product.available = available === '1';
             return reply({
                 ...page,
                 props: { ...page.props, cycles: availability.cycles },
@@ -1355,10 +1357,12 @@ void createInertiaApp({
         await sleep(150);
         document.body.setAttribute('data-ev-toggle-after', text(row('p-1')));
         document.body.setAttribute(
-            'data-ev-toggle-label',
-            document
-                .querySelector('[data-test="toggle-p-1"]')
-                ?.textContent?.trim() ?? 'none',
+            'data-ev-toggle-checked',
+            String(
+                document.querySelector<HTMLInputElement>(
+                    '[data-test="toggle-p-1"]',
+                )?.checked,
+            ),
         );
         document
             .querySelector<HTMLElement>('[data-test="toggle-p-1"]')
@@ -1372,7 +1376,7 @@ void createInertiaApp({
             'data-ev-toggle-requests',
             availabilityRequests.join(' ; '),
         );
-        // The same request as before: the unchanged Form posts what the wayfinder action defines.
+        // The wayfinder action of the unchanged endpoint, with the value added to its query.
         const expected = ProducerAvailabilityController.update.form({
             producer: 'producer-1',
             cycle: 'cycle-1',
@@ -1384,7 +1388,7 @@ void createInertiaApp({
             [0, 1]
                 .map(
                     (value) =>
-                        `${expected.method} ${target.pathname}${target.search} available=${value}`,
+                        `${expected.method} ${target.pathname}${target.search}&available=${value} available=${value}`,
                 )
                 .join(' ; '),
         );

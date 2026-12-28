@@ -42,7 +42,7 @@ it('seeds a usable cooperative with accounts, orders, reception and pickups', fu
     $this->assertDatabaseCount('households', 5);
     $this->assertDatabaseCount('producers', 6);
     $this->assertDatabaseCount('products', 18);
-    $this->assertDatabaseCount('cycles', 4);
+    $this->assertDatabaseCount('cycles', 5);
     $this->assertDatabaseCount('orders', 12);
     expect(DB::table('order_lines')->count())->toBeGreaterThan(50);
     expect(DB::table('cycles')->whereNotNull('settled_at')->count())->toBe(1);
@@ -243,6 +243,20 @@ it('seeds the Catalogue states', function () {
     foreach (['/catalogue/producers', "/catalogue/producers/{$producer}/products", "/catalogue/producers/{$producer}/availability", '/catalogue/return-items'] as $path) {
         $this->get($path)->assertOk();
     }
+});
+
+it('seeds the same tomato in two editable cycles with its own availability in each (T64, S40)', function () {
+    $this->seed(DemoSeeder::class);
+    $this->withoutVite();
+    $tomato = DB::table('products')->where('name', 'Tomàquets')->sole();
+
+    $this->actingAs(User::query()->where('email', 'biel@demo.guixa.test')->firstOrFail());
+    $cycles = $this->get("/catalogue/producers/{$tomato->producer_id}/availability")->assertOk()->viewData('page')['props']['cycles'];
+
+    expect(collect($cycles)->map(fn (array $cycle) => [
+        $cycle['canChange'],
+        collect($cycle['products'])->firstWhere('productId', $tomato->id)['available'],
+    ])->all())->toBe([[true, true], [true, false]]);
 });
 
 it('seeds the Producer states', function () {
@@ -464,7 +478,7 @@ it('can be repeated without duplicating data or resetting demo edits', function 
     expect(DB::table('users')->whereNotNull('two_factor_secret')->pluck('two_factor_secret')->all())->toBe([$secret]);
 
     expect(array_map(fn (string $table) => DB::table($table)->count(), $tables))->toBe($counts)
-        ->and(DB::table('cycle_producer_offers')->distinct()->count('cycle_id'))->toBe(4);
+        ->and(DB::table('cycle_producer_offers')->distinct()->count('cycle_id'))->toBe(5);
     expect($manager->fresh()->email)->toBe('changed-manager@example.test');
     expect($user->fresh()->name)->toBe('Updated demo member');
     expect(Hash::check('changed-password', $user->fresh()->password))->toBeTrue();
@@ -490,8 +504,8 @@ it('preserves existing data and uses free dates in the configured pickup weekday
     }
     expect(DB::table('cooperative_settings')->value('pickup_weekday'))->toBe(2);
     $demo = DB::table('cycles')->whereNotIn('id', $existingCycles);
-    expect((clone $demo)->whereNull('cancelled_at')->orderBy('pickup_date')->pluck('pickup_date')->all())->toBe(['2026-11-10', '2026-11-17', '2026-11-24'])
-        ->and((clone $demo)->whereNotNull('cancelled_at')->pluck('pickup_date')->all())->toBe(['2026-12-08']);
+    expect((clone $demo)->whereNull('cancelled_at')->orderBy('pickup_date')->pluck('pickup_date')->all())->toBe(['2026-11-10', '2026-11-17', '2026-11-24', '2026-12-08'])
+        ->and((clone $demo)->whereNotNull('cancelled_at')->pluck('pickup_date')->all())->toBe(['2026-12-15']);
 });
 
 it('refuses to create demo credentials outside local and testing environments', function () {
