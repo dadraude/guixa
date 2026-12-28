@@ -1689,6 +1689,19 @@ are low-confidence authored line counts. All checks are planned. T68 owns integr
 - **Limits.** Evidence only. A failed check blocks expansion. Return corrections to the responsible pilot and remeasure. List remaining consumers for a separate decision without migrating them.
 - **Acceptance record.** Integrated evidence for all five scenarios. Approval remains pending until explicitly recorded.
 
+#### T68 evidence on `4c3ed37b`
+
+Details, measured values, gaps, owners and the remaining forms are in the
+[evidence entry](history/2026-12-28T21-39-23.294Z-DRA-408-5e4b2da3-55e7-45af-b466-ab13b5740f88.md).
+
+- Repository `check`, `types:check`, `test` (739) and `composer test` (2149) passed; CI `tests` succeeded.
+- `signed-in-*` manifests: 174 of 174 passed. Consumer manifests: 1735 of 1905 passed, **170 failed**, identically on
+  base `2b098984` (run with shifted fixture ports). Owner: user decision. They stay failed, so the "failed check blocks expansion" limit is for the user to apply.
+- S39, S40, S41 passed by automated evidence. S42 passed with a gap (no committed case for the total after Escape or
+  focus after Cancel). S43 is **partial** (forced colours, live width change and parts of the tab walk unmeasured).
+- Demo: editable availability proved by test; manual allocations reachable by seeder evidence. No seeder change.
+- Visual approval: **pending for every pilot**; none received.
+
 ## Coverage notes and settled decisions
 
 1. **Plan allocation gaps filled.** The plan's slicing table omits R4 for T02–T08, R7 and R9 for T05, R5/R6/R8
