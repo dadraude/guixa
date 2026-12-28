@@ -1,6 +1,7 @@
 import '@/../css/app.css';
 import '../../../public/theme-colors.css';
 import { createInertiaApp, http } from '@inertiajs/vue3';
+import type { DefineComponent } from 'vue';
 import { initializeTheme } from '@/composables/useAppearance';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { installTranslations } from '@/lib/i18n';
@@ -116,7 +117,7 @@ script.textContent = JSON.stringify(page);
 document.body.append(script);
 
 void createInertiaApp({
-    resolve: () => Availability,
+    resolve: () => Availability as unknown as DefineComponent,
     layout: () => AppLayout,
     withApp: (app) => installTranslations(app, 'ca'),
 }).then(() => {
