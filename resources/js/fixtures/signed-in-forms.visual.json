@@ -1,0 +1,2490 @@
+{
+    "baseUrl": "http://127.0.0.1:5262",
+    "rootFontPx": 16,
+    "darkSelector": "html.dark",
+    "matrix": {
+        "widths": [375, 1024, 1280],
+        "modes": ["light", "dark"],
+        "text": [100, 200]
+    },
+    "views": [
+        {
+            "id": "controls",
+            "path": "/resources/js/fixtures/signed-in-forms.html",
+            "root": "[data-visual-root]",
+            "panels": ".visual-panel",
+            "content": "h1,h2,label,input:not([aria-hidden=true]),button,p",
+            "fonts": ["16px Nunito Variable"],
+            "assertions": [
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "minHeight": 44,
+                    "styles": {
+                        "border-top-width": "1px"
+                    }
+                },
+                {
+                    "selector": ".signed-in-form [data-slot=button]",
+                    "minHeight": 44,
+                    "minWidth": 44
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "fontSizeRem": 1
+                },
+                {
+                    "selector": ".signed-in-form .form-field label",
+                    "fontSizeRem": 0.875
+                },
+                {
+                    "selector": ".signed-in-form .form-field",
+                    "rowGapRem": 0.375
+                },
+                {
+                    "selector": ".signed-in-form .pilot-status-switch",
+                    "minHeight": 44
+                },
+                {
+                    "selector": "h2, label, p",
+                    "contrast": 4.5
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "borderContrast": 3
+                },
+                {
+                    "selector": "#variable, #wrapped, #bare",
+                    "styles": {
+                        "border-top-style": "solid"
+                    }
+                }
+            ],
+            "states": [
+                {
+                    "id": "normal",
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                },
+                {
+                    "id": "long",
+                    "query": {
+                        "state": "long"
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                }
+            ],
+            "focus": [
+                "#name",
+                "#producer",
+                "[data-test=clear-producer]",
+                "#baseline"
+            ]
+        },
+        {
+            "id": "focus-light",
+            "path": "/resources/js/fixtures/signed-in-forms.html",
+            "root": "[data-visual-root]",
+            "panels": ".visual-panel",
+            "content": "h1,h2,label,input:not([aria-hidden=true]),button,p",
+            "fonts": ["16px Nunito Variable"],
+            "assertions": [
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "minHeight": 44,
+                    "styles": {
+                        "border-top-width": "1px"
+                    }
+                },
+                {
+                    "selector": ".signed-in-form [data-slot=button]",
+                    "minHeight": 44,
+                    "minWidth": 44
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "fontSizeRem": 1
+                },
+                {
+                    "selector": ".signed-in-form .form-field label",
+                    "fontSizeRem": 0.875
+                },
+                {
+                    "selector": ".signed-in-form .form-field",
+                    "rowGapRem": 0.375
+                },
+                {
+                    "selector": ".signed-in-form .pilot-status-switch",
+                    "minHeight": 44
+                },
+                {
+                    "selector": "h2, label, p",
+                    "contrast": 4.5
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "borderContrast": 3
+                }
+            ],
+            "states": [
+                {
+                    "id": "focus-light",
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ]
+                }
+            ],
+            "focus": [],
+            "noFocusReason": "Focus is reached and measured by the keys steps.",
+            "keys": [
+                {
+                    "tabTo": "#name",
+                    "assertions": [
+                        {
+                            "selector": "#name",
+                            "styles": {
+                                "outline-style": "none",
+                                "border-top-color": "rgb(40, 101, 133)",
+                                "box-shadow": "rgb(40, 101, 133) 0px 0px 0px 1px inset"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "tabTo": "#producer",
+                    "assertions": [
+                        {
+                            "selector": "#producer",
+                            "styles": {
+                                "outline-style": "none",
+                                "border-top-color": "rgb(40, 101, 133)",
+                                "box-shadow": "rgb(40, 101, 133) 0px 0px 0px 1px inset"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "invalid-focus-light",
+            "path": "/resources/js/fixtures/signed-in-forms.html",
+            "root": "[data-visual-root]",
+            "panels": ".visual-panel",
+            "content": "h1,h2,label,input:not([aria-hidden=true]),button,p",
+            "fonts": ["16px Nunito Variable"],
+            "assertions": [
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "minHeight": 44,
+                    "styles": {
+                        "border-top-width": "1px"
+                    }
+                },
+                {
+                    "selector": ".signed-in-form [data-slot=button]",
+                    "minHeight": 44,
+                    "minWidth": 44
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "fontSizeRem": 1
+                },
+                {
+                    "selector": ".signed-in-form .form-field label",
+                    "fontSizeRem": 0.875
+                },
+                {
+                    "selector": ".signed-in-form .form-field",
+                    "rowGapRem": 0.375
+                },
+                {
+                    "selector": ".signed-in-form .pilot-status-switch",
+                    "minHeight": 44
+                },
+                {
+                    "selector": "h2, label, p",
+                    "contrast": 4.5
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "borderContrast": 3
+                }
+            ],
+            "states": [
+                {
+                    "id": "invalid-focus-light",
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ],
+                    "query": {
+                        "state": "invalid"
+                    },
+                    "ready": "#producer-error"
+                }
+            ],
+            "focus": [],
+            "noFocusReason": "Focus is reached and measured by the keys steps.",
+            "keys": [
+                {
+                    "tabTo": "#name",
+                    "assertions": [
+                        {
+                            "selector": "#name",
+                            "attributes": {
+                                "aria-invalid": "true"
+                            },
+                            "styles": {
+                                "outline-style": "none",
+                                "border-top-color": "rgb(163, 58, 47)",
+                                "box-shadow": "rgb(163, 58, 47) 0px 0px 0px 1px inset"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "tabTo": "#producer",
+                    "assertions": [
+                        {
+                            "selector": "#producer",
+                            "attributes": {
+                                "aria-invalid": "true"
+                            },
+                            "styles": {
+                                "outline-style": "none",
+                                "border-top-color": "rgb(163, 58, 47)",
+                                "box-shadow": "rgb(163, 58, 47) 0px 0px 0px 1px inset"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "focus-dark",
+            "path": "/resources/js/fixtures/signed-in-forms.html",
+            "root": "[data-visual-root]",
+            "panels": ".visual-panel",
+            "content": "h1,h2,label,input:not([aria-hidden=true]),button,p",
+            "fonts": ["16px Nunito Variable"],
+            "assertions": [
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "minHeight": 44,
+                    "styles": {
+                        "border-top-width": "1px"
+                    }
+                },
+                {
+                    "selector": ".signed-in-form [data-slot=button]",
+                    "minHeight": 44,
+                    "minWidth": 44
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "fontSizeRem": 1
+                },
+                {
+                    "selector": ".signed-in-form .form-field label",
+                    "fontSizeRem": 0.875
+                },
+                {
+                    "selector": ".signed-in-form .form-field",
+                    "rowGapRem": 0.375
+                },
+                {
+                    "selector": ".signed-in-form .pilot-status-switch",
+                    "minHeight": 44
+                },
+                {
+                    "selector": "h2, label, p",
+                    "contrast": 4.5
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "borderContrast": 3
+                }
+            ],
+            "states": [
+                {
+                    "id": "focus-dark",
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                }
+            ],
+            "focus": [],
+            "noFocusReason": "Focus is reached and measured by the keys steps.",
+            "keys": [
+                {
+                    "tabTo": "#name",
+                    "assertions": [
+                        {
+                            "selector": "#name",
+                            "styles": {
+                                "outline-style": "none",
+                                "border-top-color": "rgb(143, 197, 223)",
+                                "box-shadow": "rgb(143, 197, 223) 0px 0px 0px 1px inset"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "tabTo": "#producer",
+                    "assertions": [
+                        {
+                            "selector": "#producer",
+                            "styles": {
+                                "outline-style": "none",
+                                "border-top-color": "rgb(143, 197, 223)",
+                                "box-shadow": "rgb(143, 197, 223) 0px 0px 0px 1px inset"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "invalid-focus-dark",
+            "path": "/resources/js/fixtures/signed-in-forms.html",
+            "root": "[data-visual-root]",
+            "panels": ".visual-panel",
+            "content": "h1,h2,label,input:not([aria-hidden=true]),button,p",
+            "fonts": ["16px Nunito Variable"],
+            "assertions": [
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "minHeight": 44,
+                    "styles": {
+                        "border-top-width": "1px"
+                    }
+                },
+                {
+                    "selector": ".signed-in-form [data-slot=button]",
+                    "minHeight": 44,
+                    "minWidth": 44
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "fontSizeRem": 1
+                },
+                {
+                    "selector": ".signed-in-form .form-field label",
+                    "fontSizeRem": 0.875
+                },
+                {
+                    "selector": ".signed-in-form .form-field",
+                    "rowGapRem": 0.375
+                },
+                {
+                    "selector": ".signed-in-form .pilot-status-switch",
+                    "minHeight": 44
+                },
+                {
+                    "selector": "h2, label, p",
+                    "contrast": 4.5
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "borderContrast": 3
+                }
+            ],
+            "states": [
+                {
+                    "id": "invalid-focus-dark",
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ],
+                    "query": {
+                        "state": "invalid"
+                    },
+                    "ready": "#producer-error"
+                }
+            ],
+            "focus": [],
+            "noFocusReason": "Focus is reached and measured by the keys steps.",
+            "keys": [
+                {
+                    "tabTo": "#name",
+                    "assertions": [
+                        {
+                            "selector": "#name",
+                            "attributes": {
+                                "aria-invalid": "true"
+                            },
+                            "styles": {
+                                "outline-style": "none",
+                                "border-top-color": "rgb(240, 161, 153)",
+                                "box-shadow": "rgb(240, 161, 153) 0px 0px 0px 1px inset"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "tabTo": "#producer",
+                    "assertions": [
+                        {
+                            "selector": "#producer",
+                            "attributes": {
+                                "aria-invalid": "true"
+                            },
+                            "styles": {
+                                "outline-style": "none",
+                                "border-top-color": "rgb(240, 161, 153)",
+                                "box-shadow": "rgb(240, 161, 153) 0px 0px 0px 1px inset"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "invalid",
+            "path": "/resources/js/fixtures/signed-in-forms.html",
+            "root": "[data-visual-root]",
+            "panels": ".visual-panel",
+            "content": "h1,h2,label,input:not([aria-hidden=true]),button,p",
+            "fonts": ["16px Nunito Variable"],
+            "assertions": [
+                {
+                    "selector": ".signed-in-form [data-slot=button]",
+                    "minHeight": 44,
+                    "minWidth": 44
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "fontSizeRem": 1
+                },
+                {
+                    "selector": ".signed-in-form .form-field label",
+                    "fontSizeRem": 0.875
+                },
+                {
+                    "selector": ".signed-in-form .form-field",
+                    "rowGapRem": 0.375
+                },
+                {
+                    "selector": ".signed-in-form .pilot-status-switch",
+                    "minHeight": 44
+                },
+                {
+                    "selector": "[role=alert] p",
+                    "count": 2,
+                    "contrast": 4.5
+                },
+                {
+                    "selector": "#name",
+                    "attributes": {
+                        "aria-describedby": "name-help name-error"
+                    }
+                },
+                {
+                    "selector": "#producer",
+                    "attributes": {
+                        "aria-describedby": "producer-help producer-error",
+                        "aria-invalid": "true"
+                    }
+                }
+            ],
+            "states": [
+                {
+                    "id": "invalid",
+                    "query": {
+                        "state": "invalid"
+                    },
+                    "ready": "#producer-error",
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                }
+            ],
+            "focus": [],
+            "noFocusReason": "Covered by invalid focus views."
+        },
+        {
+            "id": "keyboard-walk",
+            "path": "/resources/js/fixtures/signed-in-forms.html",
+            "root": "[data-visual-root]",
+            "panels": ".visual-panel",
+            "content": "h1,h2,label,input:not([aria-hidden=true]),button,p",
+            "fonts": ["16px Nunito Variable"],
+            "assertions": [
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "minHeight": 44,
+                    "styles": {
+                        "border-top-width": "1px"
+                    }
+                },
+                {
+                    "selector": ".signed-in-form [data-slot=button]",
+                    "minHeight": 44,
+                    "minWidth": 44
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "fontSizeRem": 1
+                },
+                {
+                    "selector": ".signed-in-form .form-field label",
+                    "fontSizeRem": 0.875
+                },
+                {
+                    "selector": ".signed-in-form .form-field",
+                    "rowGapRem": 0.375
+                },
+                {
+                    "selector": ".signed-in-form .pilot-status-switch",
+                    "minHeight": 44
+                },
+                {
+                    "selector": "h2, label, p",
+                    "contrast": 4.5
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "borderContrast": 3
+                }
+            ],
+            "states": [
+                {
+                    "id": "keyboard-walk",
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                }
+            ],
+            "focus": [],
+            "noFocusReason": "Focus is reached and measured by the keys steps.",
+            "keys": [
+                {
+                    "tabTo": "[data-test=clear-producer]",
+                    "assertions": [
+                        {
+                            "selector": "[data-test=clear-producer]",
+                            "styles": {
+                                "outline-style": "solid",
+                                "outline-width": "2px"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "tabTo": "#variable",
+                    "assertions": [
+                        {
+                            "selector": "label[for=variable]",
+                            "styles": {
+                                "text-decoration-line": "underline"
+                            }
+                        },
+                        {
+                            "selector": "#variable",
+                            "styles": {
+                                "outline-style": "none",
+                                "box-shadow": "none"
+                            }
+                        },
+                        {
+                            "selector": "label:has(> #wrapped)",
+                            "styles": {
+                                "text-decoration-line": "none"
+                            }
+                        },
+                        {
+                            "selector": "label[for=seasonal]",
+                            "styles": {
+                                "text-decoration-line": "none"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "tabTo": "#wrapped",
+                    "assertions": [
+                        {
+                            "selector": "label:has(> #wrapped)",
+                            "styles": {
+                                "text-decoration-line": "underline"
+                            }
+                        },
+                        {
+                            "selector": "#wrapped",
+                            "styles": {
+                                "outline-style": "none",
+                                "box-shadow": "none"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "tabTo": "#bare",
+                    "assertions": [
+                        {
+                            "selector": "#bare",
+                            "styles": {
+                                "outline-style": "solid",
+                                "outline-width": "2px"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "tabTo": "[data-test=save]",
+                    "assertions": [
+                        {
+                            "selector": "[data-test=save]",
+                            "styles": {
+                                "text-decoration-line": "underline"
+                            }
+                        },
+                        {
+                            "selector": "[data-test=save]",
+                            "styles": {
+                                "outline-style": "none",
+                                "box-shadow": "none"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "press": "Tab",
+                    "assertions": [
+                        {
+                            "selector": "[data-test=cancel]:focus-visible",
+                            "text": "Cancel",
+                            "styles": {
+                                "outline-style": "none",
+                                "box-shadow": "none",
+                                "text-decoration-line": "underline"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "tabTo": "[data-test=deactivate-mel]",
+                    "assertions": [
+                        {
+                            "selector": ".pilot-status-switch span",
+                            "styles": {
+                                "text-decoration-line": "underline"
+                            }
+                        },
+                        {
+                            "selector": ".pilot-status-switch input",
+                            "styles": {
+                                "outline-style": "none",
+                                "box-shadow": "none"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "tabTo": "#baseline",
+                    "assertions": [
+                        {
+                            "selector": "#baseline",
+                            "styles": {
+                                "outline-style": "solid",
+                                "outline-width": "2px",
+                                "outline-offset": "2px",
+                                "box-shadow": "none"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "press": "Tab",
+                    "assertions": [
+                        {
+                            "selector": ".unscoped button:focus-visible",
+                            "styles": {
+                                "outline-style": "solid",
+                                "outline-width": "2px",
+                                "text-decoration-line": "none"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "pending",
+            "path": "/resources/js/fixtures/signed-in-forms.html",
+            "root": "[data-visual-root]",
+            "panels": ".visual-panel",
+            "content": "h1,h2,label,input:not([aria-hidden=true]),button,p",
+            "fonts": ["16px Nunito Variable"],
+            "assertions": [
+                {
+                    "selector": ".signed-in-form [data-slot=button]",
+                    "minHeight": 44,
+                    "minWidth": 44
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "fontSizeRem": 1
+                },
+                {
+                    "selector": ".signed-in-form .form-field label",
+                    "fontSizeRem": 0.875
+                },
+                {
+                    "selector": ".signed-in-form .form-field",
+                    "rowGapRem": 0.375
+                },
+                {
+                    "selector": ".signed-in-form .pilot-status-switch",
+                    "minHeight": 44
+                },
+                {
+                    "selector": "[data-test=save]",
+                    "attributes": {
+                        "disabled": ""
+                    },
+                    "text": "Saving…"
+                },
+                {
+                    "selector": ".pilot-status-switch input",
+                    "attributes": {
+                        "disabled": ""
+                    }
+                }
+            ],
+            "states": [
+                {
+                    "id": "pending",
+                    "query": {
+                        "state": "pending"
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                }
+            ],
+            "focus": [],
+            "noFocusReason": "Controls are unavailable."
+        },
+        {
+            "id": "popup",
+            "path": "/resources/js/fixtures/signed-in-forms.html",
+            "root": "[data-visual-root]",
+            "panels": ".visual-panel",
+            "content": "h1,h2,label,input:not([aria-hidden=true]),button,p",
+            "fonts": ["16px Nunito Variable"],
+            "assertions": [],
+            "focus": [],
+            "noFocusReason": "Focus is reached and measured by the keys steps.",
+            "states": [
+                {
+                    "id": "popup",
+                    "query": {
+                        "state": "long"
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                }
+            ],
+            "keys": [
+                {
+                    "tabTo": "#producer"
+                },
+                {
+                    "press": "Enter",
+                    "assertions": [
+                        {
+                            "selector": "[data-slot=select-content].signed-in-form",
+                            "count": 1
+                        },
+                        {
+                            "selector": "[data-slot=select-content].signed-in-form [data-slot=select-item]",
+                            "minHeight": 44,
+                            "count": 3
+                        },
+                        {
+                            "selector": "[data-slot=select-content].signed-in-form [data-slot=select-item]",
+                            "fontSizeRem": 1
+                        },
+                        {
+                            "selector": "[data-slot=select-content].signed-in-form [data-slot=select-item]:focus",
+                            "styles": {
+                                "outline-style": "solid",
+                                "outline-width": "2px"
+                            },
+                            "focusContrast": 3
+                        },
+                        {
+                            "selector": "[data-slot=select-content].signed-in-form [data-slot=select-item][data-disabled]",
+                            "styles": {
+                                "opacity": "0.82"
+                            }
+                        }
+                    ],
+                    "layout": {
+                        "root": "[data-slot=select-content].signed-in-form",
+                        "panels": "[data-slot=select-content].signed-in-form",
+                        "content": "[data-slot=select-item]"
+                    }
+                },
+                {
+                    "press": "Escape",
+                    "assertions": [
+                        {
+                            "selector": "[data-slot=select-content].signed-in-form",
+                            "count": 0
+                        },
+                        {
+                            "selector": "#producer:focus-visible",
+                            "count": 1
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "disabled-light",
+            "path": "/resources/js/fixtures/signed-in-forms.html",
+            "root": "[data-visual-root]",
+            "panels": ".visual-panel",
+            "content": "h1,h2,label,input:not([aria-hidden=true]),button,p",
+            "fonts": ["16px Nunito Variable"],
+            "assertions": [
+                {
+                    "selector": ".signed-in-form [data-slot=button]",
+                    "minHeight": 44,
+                    "minWidth": 44
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "fontSizeRem": 1
+                },
+                {
+                    "selector": ".signed-in-form .form-field label",
+                    "fontSizeRem": 0.875
+                },
+                {
+                    "selector": ".signed-in-form .form-field",
+                    "rowGapRem": 0.375
+                },
+                {
+                    "selector": ".signed-in-form .pilot-status-switch",
+                    "minHeight": 44
+                },
+                {
+                    "selector": ".signed-in-form [data-slot=button]",
+                    "styles": {
+                        "opacity": "0.82"
+                    }
+                },
+                {
+                    "selector": "#name",
+                    "attributes": {
+                        "disabled": ""
+                    },
+                    "styles": {
+                        "opacity": "1"
+                    }
+                },
+                {
+                    "selector": "#producer",
+                    "styles": {
+                        "opacity": "1"
+                    }
+                },
+                {
+                    "selector": "#variable, #wrapped, #bare",
+                    "styles": {
+                        "opacity": "1"
+                    }
+                },
+                {
+                    "selector": "label[for=variable], label:has(> #wrapped)",
+                    "styles": {
+                        "opacity": "1"
+                    },
+                    "contrast": 4.5
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "styles": {
+                        "background-color": "rgb(243, 233, 208)",
+                        "color": "rgb(91, 88, 80)"
+                    }
+                },
+                {
+                    "selector": "#variable, #wrapped, #bare",
+                    "styles": {
+                        "border-top-style": "dashed"
+                    }
+                },
+                {
+                    "selector": "#variable, #bare",
+                    "styles": {
+                        "background-color": "rgb(243, 233, 208)"
+                    }
+                },
+                {
+                    "selector": "#wrapped",
+                    "styles": {
+                        "background-color": "rgb(40, 101, 133)"
+                    }
+                },
+                {
+                    "selector": "#wrapped",
+                    "styles": {
+                        "background-clip": "padding-box"
+                    }
+                }
+            ],
+            "states": [
+                {
+                    "id": "disabled-light",
+                    "query": {
+                        "state": "disabled"
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ]
+                }
+            ],
+            "focus": [],
+            "noFocusReason": "Controls are unavailable."
+        },
+        {
+            "id": "disabled-dark",
+            "path": "/resources/js/fixtures/signed-in-forms.html",
+            "root": "[data-visual-root]",
+            "panels": ".visual-panel",
+            "content": "h1,h2,label,input:not([aria-hidden=true]),button,p",
+            "fonts": ["16px Nunito Variable"],
+            "assertions": [
+                {
+                    "selector": ".signed-in-form [data-slot=button]",
+                    "minHeight": 44,
+                    "minWidth": 44
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "fontSizeRem": 1
+                },
+                {
+                    "selector": ".signed-in-form .form-field label",
+                    "fontSizeRem": 0.875
+                },
+                {
+                    "selector": ".signed-in-form .form-field",
+                    "rowGapRem": 0.375
+                },
+                {
+                    "selector": ".signed-in-form .pilot-status-switch",
+                    "minHeight": 44
+                },
+                {
+                    "selector": ".signed-in-form [data-slot=button]",
+                    "styles": {
+                        "opacity": "0.82"
+                    }
+                },
+                {
+                    "selector": "#name",
+                    "attributes": {
+                        "disabled": ""
+                    },
+                    "styles": {
+                        "opacity": "1"
+                    }
+                },
+                {
+                    "selector": "#producer",
+                    "styles": {
+                        "opacity": "1"
+                    }
+                },
+                {
+                    "selector": "#variable, #wrapped, #bare",
+                    "styles": {
+                        "opacity": "1"
+                    }
+                },
+                {
+                    "selector": "label[for=variable], label:has(> #wrapped)",
+                    "styles": {
+                        "opacity": "1"
+                    },
+                    "contrast": 4.5
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "styles": {
+                        "background-color": "rgb(42, 49, 48)",
+                        "color": "rgb(191, 196, 189)"
+                    }
+                },
+                {
+                    "selector": "#variable, #wrapped, #bare",
+                    "styles": {
+                        "border-top-style": "dashed"
+                    }
+                },
+                {
+                    "selector": "#variable, #bare",
+                    "styles": {
+                        "background-color": "rgb(42, 49, 48)"
+                    }
+                },
+                {
+                    "selector": "#wrapped",
+                    "styles": {
+                        "background-color": "rgb(143, 197, 223)"
+                    }
+                },
+                {
+                    "selector": "#wrapped",
+                    "styles": {
+                        "background-clip": "padding-box"
+                    }
+                }
+            ],
+            "states": [
+                {
+                    "id": "disabled-dark",
+                    "query": {
+                        "state": "disabled"
+                    },
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                }
+            ],
+            "focus": [],
+            "noFocusReason": "Controls are unavailable."
+        },
+        {
+            "id": "dialog-controls",
+            "path": "/resources/js/fixtures/signed-in-forms.html",
+            "root": "[data-slot=dialog-content]",
+            "panels": "[data-slot=dialog-content] form",
+            "content": "h2,label,input:not([aria-hidden=true]),button:not([data-slot=dialog-close]),p",
+            "fonts": ["16px Nunito Variable"],
+            "assertions": [
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "minHeight": 44,
+                    "styles": {
+                        "border-top-width": "1px"
+                    }
+                },
+                {
+                    "selector": ".signed-in-form [data-slot=button], .signed-in-form [data-test=cancel], .signed-in-form [data-test=add]",
+                    "minHeight": 44,
+                    "minWidth": 44
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "fontSizeRem": 1
+                },
+                {
+                    "selector": ".signed-in-form .form-field label",
+                    "fontSizeRem": 0.875
+                },
+                {
+                    "selector": ".signed-in-form .form-field",
+                    "rowGapRem": 0.375
+                },
+                {
+                    "selector": ".signed-in-form .pilot-status-switch",
+                    "minHeight": 44
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "borderContrast": 3
+                },
+                {
+                    "selector": "[data-slot=dialog-content] label, [data-slot=dialog-content] p",
+                    "contrast": 4.5
+                },
+                {
+                    "selector": "#variable, #wrapped, #bare",
+                    "styles": {
+                        "border-top-style": "solid"
+                    }
+                }
+            ],
+            "states": [
+                {
+                    "id": "dialog-controls",
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                }
+            ],
+            "focus": [
+                "#name",
+                "#producer",
+                "[data-test=clear-producer]",
+                "#bare"
+            ],
+            "query": {
+                "surface": "dialog"
+            }
+        },
+        {
+            "id": "dialog-focus-light",
+            "path": "/resources/js/fixtures/signed-in-forms.html",
+            "root": "[data-slot=dialog-content]",
+            "panels": "[data-slot=dialog-content] form",
+            "content": "h2,label,input:not([aria-hidden=true]),button:not([data-slot=dialog-close]),p",
+            "fonts": ["16px Nunito Variable"],
+            "assertions": [
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "minHeight": 44,
+                    "styles": {
+                        "border-top-width": "1px"
+                    }
+                },
+                {
+                    "selector": ".signed-in-form [data-slot=button], .signed-in-form [data-test=cancel], .signed-in-form [data-test=add]",
+                    "minHeight": 44,
+                    "minWidth": 44
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "fontSizeRem": 1
+                },
+                {
+                    "selector": ".signed-in-form .form-field label",
+                    "fontSizeRem": 0.875
+                },
+                {
+                    "selector": ".signed-in-form .form-field",
+                    "rowGapRem": 0.375
+                },
+                {
+                    "selector": ".signed-in-form .pilot-status-switch",
+                    "minHeight": 44
+                },
+                {
+                    "selector": "h2, label, p",
+                    "contrast": 4.5
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "borderContrast": 3
+                }
+            ],
+            "states": [
+                {
+                    "id": "dialog-focus-light",
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ]
+                }
+            ],
+            "focus": [],
+            "noFocusReason": "Focus is reached and measured by the keys steps.",
+            "keys": [
+                {
+                    "tabTo": "#name",
+                    "assertions": [
+                        {
+                            "selector": "#name",
+                            "styles": {
+                                "outline-style": "none",
+                                "border-top-color": "rgb(40, 101, 133)",
+                                "box-shadow": "rgb(40, 101, 133) 0px 0px 0px 1px inset"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "tabTo": "#producer",
+                    "assertions": [
+                        {
+                            "selector": "#producer",
+                            "styles": {
+                                "outline-style": "none",
+                                "border-top-color": "rgb(40, 101, 133)",
+                                "box-shadow": "rgb(40, 101, 133) 0px 0px 0px 1px inset"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "query": {
+                "surface": "dialog"
+            }
+        },
+        {
+            "id": "dialog-invalid-focus-light",
+            "path": "/resources/js/fixtures/signed-in-forms.html",
+            "root": "[data-slot=dialog-content]",
+            "panels": "[data-slot=dialog-content] form",
+            "content": "h2,label,input:not([aria-hidden=true]),button:not([data-slot=dialog-close]),p",
+            "fonts": ["16px Nunito Variable"],
+            "assertions": [
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "minHeight": 44,
+                    "styles": {
+                        "border-top-width": "1px"
+                    }
+                },
+                {
+                    "selector": ".signed-in-form [data-slot=button], .signed-in-form [data-test=cancel], .signed-in-form [data-test=add]",
+                    "minHeight": 44,
+                    "minWidth": 44
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "fontSizeRem": 1
+                },
+                {
+                    "selector": ".signed-in-form .form-field label",
+                    "fontSizeRem": 0.875
+                },
+                {
+                    "selector": ".signed-in-form .form-field",
+                    "rowGapRem": 0.375
+                },
+                {
+                    "selector": ".signed-in-form .pilot-status-switch",
+                    "minHeight": 44
+                },
+                {
+                    "selector": "h2, label, p",
+                    "contrast": 4.5
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "borderContrast": 3
+                }
+            ],
+            "states": [
+                {
+                    "id": "dialog-invalid-focus-light",
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ],
+                    "query": {
+                        "state": "invalid"
+                    },
+                    "ready": "#producer-error"
+                }
+            ],
+            "focus": [],
+            "noFocusReason": "Focus is reached and measured by the keys steps.",
+            "keys": [
+                {
+                    "tabTo": "#name",
+                    "assertions": [
+                        {
+                            "selector": "#name",
+                            "attributes": {
+                                "aria-invalid": "true"
+                            },
+                            "styles": {
+                                "outline-style": "none",
+                                "border-top-color": "rgb(163, 58, 47)",
+                                "box-shadow": "rgb(163, 58, 47) 0px 0px 0px 1px inset"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "tabTo": "#producer",
+                    "assertions": [
+                        {
+                            "selector": "#producer",
+                            "attributes": {
+                                "aria-invalid": "true"
+                            },
+                            "styles": {
+                                "outline-style": "none",
+                                "border-top-color": "rgb(163, 58, 47)",
+                                "box-shadow": "rgb(163, 58, 47) 0px 0px 0px 1px inset"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "query": {
+                "surface": "dialog"
+            }
+        },
+        {
+            "id": "dialog-focus-dark",
+            "path": "/resources/js/fixtures/signed-in-forms.html",
+            "root": "[data-slot=dialog-content]",
+            "panels": "[data-slot=dialog-content] form",
+            "content": "h2,label,input:not([aria-hidden=true]),button:not([data-slot=dialog-close]),p",
+            "fonts": ["16px Nunito Variable"],
+            "assertions": [
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "minHeight": 44,
+                    "styles": {
+                        "border-top-width": "1px"
+                    }
+                },
+                {
+                    "selector": ".signed-in-form [data-slot=button], .signed-in-form [data-test=cancel], .signed-in-form [data-test=add]",
+                    "minHeight": 44,
+                    "minWidth": 44
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "fontSizeRem": 1
+                },
+                {
+                    "selector": ".signed-in-form .form-field label",
+                    "fontSizeRem": 0.875
+                },
+                {
+                    "selector": ".signed-in-form .form-field",
+                    "rowGapRem": 0.375
+                },
+                {
+                    "selector": ".signed-in-form .pilot-status-switch",
+                    "minHeight": 44
+                },
+                {
+                    "selector": "h2, label, p",
+                    "contrast": 4.5
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "borderContrast": 3
+                }
+            ],
+            "states": [
+                {
+                    "id": "dialog-focus-dark",
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                }
+            ],
+            "focus": [],
+            "noFocusReason": "Focus is reached and measured by the keys steps.",
+            "keys": [
+                {
+                    "tabTo": "#name",
+                    "assertions": [
+                        {
+                            "selector": "#name",
+                            "styles": {
+                                "outline-style": "none",
+                                "border-top-color": "rgb(143, 197, 223)",
+                                "box-shadow": "rgb(143, 197, 223) 0px 0px 0px 1px inset"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "tabTo": "#producer",
+                    "assertions": [
+                        {
+                            "selector": "#producer",
+                            "styles": {
+                                "outline-style": "none",
+                                "border-top-color": "rgb(143, 197, 223)",
+                                "box-shadow": "rgb(143, 197, 223) 0px 0px 0px 1px inset"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "query": {
+                "surface": "dialog"
+            }
+        },
+        {
+            "id": "dialog-invalid-focus-dark",
+            "path": "/resources/js/fixtures/signed-in-forms.html",
+            "root": "[data-slot=dialog-content]",
+            "panels": "[data-slot=dialog-content] form",
+            "content": "h2,label,input:not([aria-hidden=true]),button:not([data-slot=dialog-close]),p",
+            "fonts": ["16px Nunito Variable"],
+            "assertions": [
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "minHeight": 44,
+                    "styles": {
+                        "border-top-width": "1px"
+                    }
+                },
+                {
+                    "selector": ".signed-in-form [data-slot=button], .signed-in-form [data-test=cancel], .signed-in-form [data-test=add]",
+                    "minHeight": 44,
+                    "minWidth": 44
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "fontSizeRem": 1
+                },
+                {
+                    "selector": ".signed-in-form .form-field label",
+                    "fontSizeRem": 0.875
+                },
+                {
+                    "selector": ".signed-in-form .form-field",
+                    "rowGapRem": 0.375
+                },
+                {
+                    "selector": ".signed-in-form .pilot-status-switch",
+                    "minHeight": 44
+                },
+                {
+                    "selector": "h2, label, p",
+                    "contrast": 4.5
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "borderContrast": 3
+                }
+            ],
+            "states": [
+                {
+                    "id": "dialog-invalid-focus-dark",
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ],
+                    "query": {
+                        "state": "invalid"
+                    },
+                    "ready": "#producer-error"
+                }
+            ],
+            "focus": [],
+            "noFocusReason": "Focus is reached and measured by the keys steps.",
+            "keys": [
+                {
+                    "tabTo": "#name",
+                    "assertions": [
+                        {
+                            "selector": "#name",
+                            "attributes": {
+                                "aria-invalid": "true"
+                            },
+                            "styles": {
+                                "outline-style": "none",
+                                "border-top-color": "rgb(240, 161, 153)",
+                                "box-shadow": "rgb(240, 161, 153) 0px 0px 0px 1px inset"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "tabTo": "#producer",
+                    "assertions": [
+                        {
+                            "selector": "#producer",
+                            "attributes": {
+                                "aria-invalid": "true"
+                            },
+                            "styles": {
+                                "outline-style": "none",
+                                "border-top-color": "rgb(240, 161, 153)",
+                                "box-shadow": "rgb(240, 161, 153) 0px 0px 0px 1px inset"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "query": {
+                "surface": "dialog"
+            }
+        },
+        {
+            "id": "dialog-keyboard-walk",
+            "path": "/resources/js/fixtures/signed-in-forms.html",
+            "root": "[data-slot=dialog-content]",
+            "panels": "[data-slot=dialog-content] form",
+            "content": "h2,label,input:not([aria-hidden=true]),button:not([data-slot=dialog-close]),p",
+            "fonts": ["16px Nunito Variable"],
+            "assertions": [
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "minHeight": 44,
+                    "styles": {
+                        "border-top-width": "1px"
+                    }
+                },
+                {
+                    "selector": ".signed-in-form [data-slot=button], .signed-in-form [data-test=cancel], .signed-in-form [data-test=add]",
+                    "minHeight": 44,
+                    "minWidth": 44
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "fontSizeRem": 1
+                },
+                {
+                    "selector": ".signed-in-form .form-field label",
+                    "fontSizeRem": 0.875
+                },
+                {
+                    "selector": ".signed-in-form .form-field",
+                    "rowGapRem": 0.375
+                },
+                {
+                    "selector": ".signed-in-form .pilot-status-switch",
+                    "minHeight": 44
+                },
+                {
+                    "selector": "h2, label, p",
+                    "contrast": 4.5
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "borderContrast": 3
+                }
+            ],
+            "states": [
+                {
+                    "id": "dialog-keyboard-walk",
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                }
+            ],
+            "focus": [],
+            "noFocusReason": "Focus is reached and measured by the keys steps.",
+            "keys": [
+                {
+                    "tabTo": "[data-test=clear-producer]",
+                    "assertions": [
+                        {
+                            "selector": "[data-test=clear-producer]",
+                            "styles": {
+                                "outline-style": "solid",
+                                "outline-width": "2px"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "tabTo": "#variable",
+                    "assertions": [
+                        {
+                            "selector": "label[for=variable]",
+                            "styles": {
+                                "text-decoration-line": "underline"
+                            }
+                        },
+                        {
+                            "selector": "#variable",
+                            "styles": {
+                                "outline-style": "none",
+                                "box-shadow": "none"
+                            }
+                        },
+                        {
+                            "selector": "label:has(> #wrapped)",
+                            "styles": {
+                                "text-decoration-line": "none"
+                            }
+                        },
+                        {
+                            "selector": "label[for=seasonal]",
+                            "styles": {
+                                "text-decoration-line": "none"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "tabTo": "#wrapped",
+                    "assertions": [
+                        {
+                            "selector": "label:has(> #wrapped)",
+                            "styles": {
+                                "text-decoration-line": "underline"
+                            }
+                        },
+                        {
+                            "selector": "#wrapped",
+                            "styles": {
+                                "outline-style": "none",
+                                "box-shadow": "none"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "tabTo": "#bare",
+                    "assertions": [
+                        {
+                            "selector": "#bare",
+                            "styles": {
+                                "outline-style": "solid",
+                                "outline-width": "2px"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "tabTo": "[data-test=save]",
+                    "assertions": [
+                        {
+                            "selector": "[data-test=save]",
+                            "styles": {
+                                "text-decoration-line": "underline"
+                            }
+                        },
+                        {
+                            "selector": "[data-test=save]",
+                            "styles": {
+                                "outline-style": "none",
+                                "box-shadow": "none"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "press": "Tab",
+                    "assertions": [
+                        {
+                            "selector": "[data-test=cancel]:focus-visible",
+                            "text": "Cancel",
+                            "styles": {
+                                "outline-style": "none",
+                                "box-shadow": "none",
+                                "text-decoration-line": "underline"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "press": "Tab",
+                    "assertions": [
+                        {
+                            "selector": "[data-test=add]:focus-visible",
+                            "text": "Add another",
+                            "styles": {
+                                "outline-style": "none",
+                                "box-shadow": "none",
+                                "text-decoration-line": "underline"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "tabTo": "[data-test=deactivate-mel]",
+                    "assertions": [
+                        {
+                            "selector": ".pilot-status-switch span",
+                            "styles": {
+                                "text-decoration-line": "underline"
+                            }
+                        },
+                        {
+                            "selector": ".pilot-status-switch input",
+                            "styles": {
+                                "outline-style": "none",
+                                "box-shadow": "none"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "tabTo": "[data-slot=dialog-close]:not([data-variant])",
+                    "assertions": [
+                        {
+                            "selector": "[data-slot=dialog-close]:focus-visible:not([data-variant])",
+                            "count": 1,
+                            "styles": {
+                                "outline-style": "solid",
+                                "outline-width": "2px"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "query": {
+                "surface": "dialog"
+            }
+        },
+        {
+            "id": "dialog-popup",
+            "path": "/resources/js/fixtures/signed-in-forms.html",
+            "root": "[data-slot=dialog-content]",
+            "panels": "[data-slot=dialog-content] form",
+            "content": "h2,label,input:not([aria-hidden=true]),button:not([data-slot=dialog-close]),p",
+            "fonts": ["16px Nunito Variable"],
+            "assertions": [],
+            "focus": [],
+            "noFocusReason": "Focus is reached and measured by the keys steps.",
+            "states": [
+                {
+                    "id": "dialog-popup",
+                    "query": {
+                        "state": "long"
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                }
+            ],
+            "keys": [
+                {
+                    "tabTo": "#producer"
+                },
+                {
+                    "press": "Enter",
+                    "assertions": [
+                        {
+                            "selector": "[data-slot=select-content].signed-in-form",
+                            "count": 1
+                        },
+                        {
+                            "selector": "[data-slot=select-content].signed-in-form [data-slot=select-item]",
+                            "minHeight": 44,
+                            "count": 3
+                        },
+                        {
+                            "selector": "[data-slot=select-content].signed-in-form [data-slot=select-item]",
+                            "fontSizeRem": 1
+                        },
+                        {
+                            "selector": "[data-slot=select-content].signed-in-form [data-slot=select-item]:focus",
+                            "styles": {
+                                "outline-style": "solid",
+                                "outline-width": "2px"
+                            },
+                            "focusContrast": 3
+                        },
+                        {
+                            "selector": "[data-slot=select-content].signed-in-form [data-slot=select-item][data-disabled]",
+                            "styles": {
+                                "opacity": "0.82"
+                            }
+                        }
+                    ],
+                    "layout": {
+                        "root": "[data-slot=select-content].signed-in-form",
+                        "panels": "[data-slot=select-content].signed-in-form",
+                        "content": "[data-slot=select-item]"
+                    }
+                },
+                {
+                    "press": "Escape",
+                    "assertions": [
+                        {
+                            "selector": "[data-slot=select-content].signed-in-form",
+                            "count": 0
+                        },
+                        {
+                            "selector": "#producer:focus-visible",
+                            "count": 1
+                        }
+                    ]
+                }
+            ],
+            "query": {
+                "surface": "dialog"
+            }
+        },
+        {
+            "id": "dialog-disabled-light",
+            "path": "/resources/js/fixtures/signed-in-forms.html",
+            "root": "[data-slot=dialog-content]",
+            "panels": "[data-slot=dialog-content] form",
+            "content": "h2,label,input:not([aria-hidden=true]),button:not([data-slot=dialog-close]),p",
+            "fonts": ["16px Nunito Variable"],
+            "assertions": [
+                {
+                    "selector": ".signed-in-form [data-slot=button], .signed-in-form [data-test=cancel], .signed-in-form [data-test=add]",
+                    "minHeight": 44,
+                    "minWidth": 44
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "fontSizeRem": 1
+                },
+                {
+                    "selector": ".signed-in-form .form-field label",
+                    "fontSizeRem": 0.875
+                },
+                {
+                    "selector": ".signed-in-form .form-field",
+                    "rowGapRem": 0.375
+                },
+                {
+                    "selector": ".signed-in-form .pilot-status-switch",
+                    "minHeight": 44
+                },
+                {
+                    "selector": ".signed-in-form [data-slot=button], .signed-in-form [data-test=cancel], .signed-in-form [data-test=add]",
+                    "styles": {
+                        "opacity": "0.82"
+                    }
+                },
+                {
+                    "selector": "#name",
+                    "attributes": {
+                        "disabled": ""
+                    },
+                    "styles": {
+                        "opacity": "1"
+                    }
+                },
+                {
+                    "selector": "#producer",
+                    "styles": {
+                        "opacity": "1"
+                    }
+                },
+                {
+                    "selector": "#variable, #wrapped, #bare",
+                    "styles": {
+                        "opacity": "1"
+                    }
+                },
+                {
+                    "selector": "label[for=variable], label:has(> #wrapped)",
+                    "styles": {
+                        "opacity": "1"
+                    },
+                    "contrast": 4.5
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "styles": {
+                        "background-color": "rgb(243, 233, 208)",
+                        "color": "rgb(91, 88, 80)"
+                    }
+                },
+                {
+                    "selector": "#variable, #wrapped, #bare",
+                    "styles": {
+                        "border-top-style": "dashed"
+                    }
+                },
+                {
+                    "selector": "#variable, #bare",
+                    "styles": {
+                        "background-color": "rgb(243, 233, 208)"
+                    }
+                },
+                {
+                    "selector": "#wrapped",
+                    "styles": {
+                        "background-color": "rgb(40, 101, 133)"
+                    }
+                },
+                {
+                    "selector": "#wrapped",
+                    "styles": {
+                        "background-clip": "padding-box"
+                    }
+                }
+            ],
+            "states": [
+                {
+                    "id": "dialog-disabled-light",
+                    "query": {
+                        "state": "disabled"
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ]
+                }
+            ],
+            "focus": [],
+            "noFocusReason": "Controls are unavailable.",
+            "query": {
+                "surface": "dialog"
+            }
+        },
+        {
+            "id": "dialog-disabled-dark",
+            "path": "/resources/js/fixtures/signed-in-forms.html",
+            "root": "[data-slot=dialog-content]",
+            "panels": "[data-slot=dialog-content] form",
+            "content": "h2,label,input:not([aria-hidden=true]),button:not([data-slot=dialog-close]),p",
+            "fonts": ["16px Nunito Variable"],
+            "assertions": [
+                {
+                    "selector": ".signed-in-form [data-slot=button], .signed-in-form [data-test=cancel], .signed-in-form [data-test=add]",
+                    "minHeight": 44,
+                    "minWidth": 44
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "fontSizeRem": 1
+                },
+                {
+                    "selector": ".signed-in-form .form-field label",
+                    "fontSizeRem": 0.875
+                },
+                {
+                    "selector": ".signed-in-form .form-field",
+                    "rowGapRem": 0.375
+                },
+                {
+                    "selector": ".signed-in-form .pilot-status-switch",
+                    "minHeight": 44
+                },
+                {
+                    "selector": ".signed-in-form [data-slot=button], .signed-in-form [data-test=cancel], .signed-in-form [data-test=add]",
+                    "styles": {
+                        "opacity": "0.82"
+                    }
+                },
+                {
+                    "selector": "#name",
+                    "attributes": {
+                        "disabled": ""
+                    },
+                    "styles": {
+                        "opacity": "1"
+                    }
+                },
+                {
+                    "selector": "#producer",
+                    "styles": {
+                        "opacity": "1"
+                    }
+                },
+                {
+                    "selector": "#variable, #wrapped, #bare",
+                    "styles": {
+                        "opacity": "1"
+                    }
+                },
+                {
+                    "selector": "label[for=variable], label:has(> #wrapped)",
+                    "styles": {
+                        "opacity": "1"
+                    },
+                    "contrast": 4.5
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "styles": {
+                        "background-color": "rgb(42, 49, 48)",
+                        "color": "rgb(191, 196, 189)"
+                    }
+                },
+                {
+                    "selector": "#variable, #wrapped, #bare",
+                    "styles": {
+                        "border-top-style": "dashed"
+                    }
+                },
+                {
+                    "selector": "#variable, #bare",
+                    "styles": {
+                        "background-color": "rgb(42, 49, 48)"
+                    }
+                },
+                {
+                    "selector": "#wrapped",
+                    "styles": {
+                        "background-color": "rgb(143, 197, 223)"
+                    }
+                },
+                {
+                    "selector": "#wrapped",
+                    "styles": {
+                        "background-clip": "padding-box"
+                    }
+                }
+            ],
+            "states": [
+                {
+                    "id": "dialog-disabled-dark",
+                    "query": {
+                        "state": "disabled"
+                    },
+                    "cases": [
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                }
+            ],
+            "focus": [],
+            "noFocusReason": "Controls are unavailable.",
+            "query": {
+                "surface": "dialog"
+            }
+        },
+        {
+            "id": "dialog-invalid",
+            "path": "/resources/js/fixtures/signed-in-forms.html",
+            "root": "[data-slot=dialog-content]",
+            "panels": "[data-slot=dialog-content] form",
+            "content": "h2,label,input:not([aria-hidden=true]),button:not([data-slot=dialog-close]),p",
+            "fonts": ["16px Nunito Variable"],
+            "assertions": [
+                {
+                    "selector": ".signed-in-form [data-slot=button], .signed-in-form [data-test=cancel], .signed-in-form [data-test=add]",
+                    "minHeight": 44,
+                    "minWidth": 44
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "fontSizeRem": 1
+                },
+                {
+                    "selector": ".signed-in-form .form-field label",
+                    "fontSizeRem": 0.875
+                },
+                {
+                    "selector": ".signed-in-form .form-field",
+                    "rowGapRem": 0.375
+                },
+                {
+                    "selector": ".signed-in-form .pilot-status-switch",
+                    "minHeight": 44
+                },
+                {
+                    "selector": "[role=alert] p",
+                    "count": 2,
+                    "contrast": 4.5
+                },
+                {
+                    "selector": "#name",
+                    "attributes": {
+                        "aria-describedby": "name-help name-error"
+                    }
+                },
+                {
+                    "selector": "#producer",
+                    "attributes": {
+                        "aria-describedby": "producer-help producer-error",
+                        "aria-invalid": "true"
+                    }
+                }
+            ],
+            "states": [
+                {
+                    "id": "dialog-invalid",
+                    "query": {
+                        "state": "invalid"
+                    },
+                    "ready": "#producer-error",
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                }
+            ],
+            "focus": [],
+            "noFocusReason": "Covered by invalid focus views.",
+            "query": {
+                "surface": "dialog"
+            }
+        },
+        {
+            "id": "dialog-pending",
+            "path": "/resources/js/fixtures/signed-in-forms.html",
+            "root": "[data-slot=dialog-content]",
+            "panels": "[data-slot=dialog-content] form",
+            "content": "h2,label,input:not([aria-hidden=true]),button:not([data-slot=dialog-close]),p",
+            "fonts": ["16px Nunito Variable"],
+            "assertions": [
+                {
+                    "selector": ".signed-in-form [data-slot=button], .signed-in-form [data-test=cancel], .signed-in-form [data-test=add]",
+                    "minHeight": 44,
+                    "minWidth": 44
+                },
+                {
+                    "selector": ".signed-in-form input[data-slot=input], .signed-in-form button[data-slot=select-trigger]",
+                    "fontSizeRem": 1
+                },
+                {
+                    "selector": ".signed-in-form .form-field label",
+                    "fontSizeRem": 0.875
+                },
+                {
+                    "selector": ".signed-in-form .form-field",
+                    "rowGapRem": 0.375
+                },
+                {
+                    "selector": ".signed-in-form .pilot-status-switch",
+                    "minHeight": 44
+                },
+                {
+                    "selector": "[data-test=save]",
+                    "attributes": {
+                        "disabled": ""
+                    },
+                    "text": "Saving…"
+                },
+                {
+                    "selector": ".pilot-status-switch input",
+                    "attributes": {
+                        "disabled": ""
+                    }
+                }
+            ],
+            "states": [
+                {
+                    "id": "dialog-pending",
+                    "query": {
+                        "state": "pending"
+                    },
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ]
+                }
+            ],
+            "focus": [],
+            "noFocusReason": "Controls are unavailable.",
+            "query": {
+                "surface": "dialog"
+            }
+        }
+    ],
+    "height": 2000
+}

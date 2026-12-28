@@ -3194,3 +3194,164 @@ html:has(.coop-manager-shell)
     height: auto;
     white-space: normal;
 }
+
+/*
+ * 005 T62: signed-in form controls (R44-R46). Opt-in: `.signed-in-form` goes on a local form or section, or on a
+ * portalled surface through its class prop. A DialogContent carries `.pilot-theme` on that same element, hence both
+ * shapes in every rule; a SelectContent has no `.pilot-theme`, so its options have rules of their own.
+ *
+ * An `as-child` wrapper such as DialogClose replaces the button's data-slot with its own. Those are told apart from
+ * the dialog's close cross, or any other bare trigger, by what only Button sets: a variant or the default primary fill.
+ */
+.signed-in-form .form-field {
+    gap: 0.375rem;
+}
+
+:is(.pilot-theme .signed-in-form, .pilot-theme.signed-in-form)
+    :is(input[data-slot='input'], button[data-slot='select-trigger']) {
+    font-size: 1rem;
+}
+
+:is(.pilot-theme .signed-in-form, .pilot-theme.signed-in-form)
+    [data-slot]:is(
+        [data-slot='button'],
+        :is([data-slot$='-trigger'], [data-slot$='-close']):not(
+                [data-slot='select-trigger']
+            ):is([data-variant], .bg-primary)
+    ) {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+}
+
+/* The border and a 1px inset line make a 2px inner edge; no outer halo and no layout shift. */
+:is(.pilot-theme .signed-in-form, .pilot-theme.signed-in-form)
+    :is(
+        input[data-slot='input'],
+        button[data-slot='select-trigger']
+    ):focus-visible {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+:is(.pilot-theme .signed-in-form, .pilot-theme.signed-in-form)
+    :is(
+        input[data-slot='input'],
+        button[data-slot='select-trigger']
+    )[aria-invalid='true']:focus-visible {
+    border-color: var(--destructive);
+    box-shadow: inset 0 0 0 1px var(--destructive);
+}
+
+:is(.pilot-theme .signed-in-form, .pilot-theme.signed-in-form)
+    :is(
+        [data-slot]:is(
+                [data-slot='button'],
+                :is([data-slot$='-trigger'], [data-slot$='-close']):not(
+                        [data-slot='select-trigger']
+                    ):is([data-variant], .bg-primary)
+            ):not([data-size^='icon']):focus-visible,
+        [data-slot='checkbox']:focus-visible + label,
+        [data-slot='checkbox']:focus-visible + input + label,
+        label:has(> [data-slot='checkbox']:focus-visible),
+        .pilot-status-switch:has(input:focus-visible) span
+    ) {
+    text-decoration: underline 2px;
+    text-underline-offset: 4px;
+}
+
+/*
+ * Text controls show keyboard focus with the underline alone. Icon-only buttons and checkboxes without a text label
+ * keep their outline.
+ */
+:is(.pilot-theme .signed-in-form, .pilot-theme.signed-in-form)
+    :is(
+        [data-slot]:is(
+                [data-slot='button'],
+                :is([data-slot$='-trigger'], [data-slot$='-close']):not(
+                        [data-slot='select-trigger']
+                    ):is([data-variant], .bg-primary)
+            ):not([data-size^='icon']),
+        [data-slot='checkbox']:has(+ label, + input + label),
+        label > [data-slot='checkbox']:has(+ span, + input + span),
+        .pilot-status-switch input[type='checkbox']
+    ):focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
+/* Unavailable controls stay legible instead of fading to half opacity. */
+:is(.pilot-theme .signed-in-form, .pilot-theme.signed-in-form)
+    [data-slot]:is(
+        [data-slot='button'],
+        :is([data-slot$='-trigger'], [data-slot$='-close']):not(
+                [data-slot='select-trigger']
+            ):is([data-variant], .bg-primary)
+    ):disabled {
+    opacity: 0.82;
+}
+
+:is(.pilot-theme .signed-in-form, .pilot-theme.signed-in-form)
+    :is(input[data-slot='input'], button[data-slot='select-trigger']):disabled {
+    background: var(--muted);
+    color: var(--muted-foreground);
+    opacity: 1;
+}
+
+:is(.pilot-theme .signed-in-form, .pilot-theme.signed-in-form)
+    [data-slot='checkbox']:disabled {
+    /* Dashed border is the non-colour disabled cue; padding-box keeps the checked fill from hiding the gaps. */
+    border-style: dashed;
+    background-clip: padding-box;
+    opacity: 1;
+}
+
+:is(.pilot-theme .signed-in-form, .pilot-theme.signed-in-form)
+    [data-slot='checkbox'][data-state='unchecked']:disabled {
+    background: var(--muted);
+}
+
+:is(.pilot-theme .signed-in-form, .pilot-theme.signed-in-form)
+    :is(
+        [data-slot='checkbox']:disabled + label,
+        [data-slot='checkbox']:disabled + input + label,
+        label:has(> [data-slot='checkbox']:disabled)
+    ) {
+    color: var(--muted-foreground);
+    opacity: 1;
+}
+
+.signed-in-form[data-slot='select-content'] [data-slot='select-item'] {
+    font-size: 1rem;
+}
+
+/* The highlight fill alone is near 1:1 against the popup. */
+.signed-in-form[data-slot='select-content'] [data-slot='select-item']:focus {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+}
+
+.signed-in-form[data-slot='select-content']
+    [data-slot='select-item'][data-disabled] {
+    opacity: 0.82;
+}
+
+/* Forced colours drop box shadows and may hide an underline, so these controls get a system outline. */
+@media (forced-colors: active) {
+    :is(.pilot-theme .signed-in-form, .pilot-theme.signed-in-form)
+        :is(
+            input[data-slot='input'],
+            button[data-slot='select-trigger'],
+            [data-slot]:is(
+                    [data-slot='button'],
+                    :is([data-slot$='-trigger'], [data-slot$='-close']):not(
+                            [data-slot='select-trigger']
+                        ):is([data-variant], .bg-primary)
+                ):not([data-size^='icon']),
+            [data-slot='checkbox'],
+            .pilot-status-switch input[type='checkbox']
+        ):focus-visible {
+        outline: 2px solid Highlight;
+        outline-offset: 1px;
+    }
+}
