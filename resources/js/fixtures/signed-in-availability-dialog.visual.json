@@ -1,0 +1,551 @@
+{
+    "baseUrl": "http://127.0.0.1:5280",
+    "rootFontPx": 16,
+    "darkSelector": "html.dark",
+    "matrix": {
+        "widths": [375, 1024, 1280],
+        "modes": ["light", "dark"],
+        "text": [100, 200]
+    },
+    "views": [
+        {
+            "id": "dialog",
+            "path": "/resources/js/fixtures/signed-in-availability-dialog.html",
+            "root": "#main-content",
+            "panels": "#main-content",
+            "content": "#main-content button",
+            "fonts": ["16px Nunito Variable"],
+            "focus": ["[data-test=\"open-availability\"]"],
+            "states": [
+                {
+                    "id": "keyboard",
+                    "query": {},
+                    "ready": "body[data-visual-ready]",
+                    "settled": ["#main-content"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"open-availability\"]"
+                            },
+                            {
+                                "press": "Enter",
+                                "layout": {
+                                    "root": "[data-slot=\"dialog-content\"]",
+                                    "panels": "[data-slot=\"dialog-content\"] [data-slot=\"dialog-header\"],[data-slot=\"dialog-content\"] ul",
+                                    "content": "[data-slot=\"dialog-content\"] h2,[data-slot=\"dialog-content\"] p,[data-slot=\"dialog-content\"] li > span,[data-slot=\"dialog-content\"] label,[data-slot=\"dialog-content\"] [role=alert]"
+                                },
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] :focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] h2",
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] p",
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] li > span.font-medium",
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] .pilot-status-switch",
+                                        "minHeight": 44,
+                                        "minWidth": 44,
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] .pilot-status-switch input",
+                                        "minWidth": 44,
+                                        "minHeight": 24
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] [data-slot=\"dialog-close\"]",
+                                        "minWidth": 44,
+                                        "minHeight": 44
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "[data-slot=\"dialog-content\"] [data-test=\"toggle-p-1\"]",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] [data-test=\"toggle-p-1\"] + span",
+                                        "styles": {
+                                            "text-decoration-line": "underline"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] :focus",
+                                        "count": 1
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] :focus",
+                                        "count": 1
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] :focus",
+                                        "count": 1
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "ShiftTab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] :focus",
+                                        "count": 1
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "[data-slot=\"dialog-content\"] [data-test=\"toggle-p-1\"]"
+                            },
+                            {
+                                "press": "Space",
+                                "layout": {
+                                    "root": "[data-slot=\"dialog-content\"]",
+                                    "panels": "[data-slot=\"dialog-content\"] [data-slot=\"dialog-header\"],[data-slot=\"dialog-content\"] ul",
+                                    "content": "[data-slot=\"dialog-content\"] h2,[data-slot=\"dialog-content\"] p,[data-slot=\"dialog-content\"] li > span,[data-slot=\"dialog-content\"] label,[data-slot=\"dialog-content\"] [role=alert]"
+                                },
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] [data-test=\"toggle-p-1\"]:focus:not(:checked)",
+                                        "count": 1
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Escape",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "[data-test=\"open-availability\"]:focus",
+                                        "count": 1
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Enter",
+                                "layout": {
+                                    "root": "[data-slot=\"dialog-content\"]",
+                                    "panels": "[data-slot=\"dialog-content\"] [data-slot=\"dialog-header\"],[data-slot=\"dialog-content\"] ul",
+                                    "content": "[data-slot=\"dialog-content\"] h2,[data-slot=\"dialog-content\"] p,[data-slot=\"dialog-content\"] li > span,[data-slot=\"dialog-content\"] label,[data-slot=\"dialog-content\"] [role=alert]"
+                                },
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] [data-test=\"toggle-p-1\"]:not(:checked)",
+                                        "count": 1
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "[data-slot=\"dialog-content\"] [data-slot=\"dialog-close\"]"
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "[data-test=\"open-availability\"]:focus",
+                                        "count": 1
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "long",
+                    "query": {
+                        "state": "long"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": ["#main-content"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"open-availability\"]"
+                            },
+                            {
+                                "press": "Enter",
+                                "layout": {
+                                    "root": "[data-slot=\"dialog-content\"]",
+                                    "panels": "[data-slot=\"dialog-content\"] [data-slot=\"dialog-header\"],[data-slot=\"dialog-content\"] ul",
+                                    "content": "[data-slot=\"dialog-content\"] h2,[data-slot=\"dialog-content\"] p,[data-slot=\"dialog-content\"] li > span,[data-slot=\"dialog-content\"] label,[data-slot=\"dialog-content\"] [role=alert]"
+                                },
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] :focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] h2",
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] p",
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] li > span.font-medium",
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] .pilot-status-switch",
+                                        "minHeight": 44,
+                                        "minWidth": 44,
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] .pilot-status-switch input",
+                                        "minWidth": 44,
+                                        "minHeight": 24
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] [data-slot=\"dialog-close\"]",
+                                        "minWidth": 44,
+                                        "minHeight": 44
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "pending",
+                    "query": {
+                        "state": "pending"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": ["#main-content"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"open-availability\"]"
+                            },
+                            {
+                                "press": "Enter",
+                                "layout": {
+                                    "root": "[data-slot=\"dialog-content\"]",
+                                    "panels": "[data-slot=\"dialog-content\"] [data-slot=\"dialog-header\"],[data-slot=\"dialog-content\"] ul",
+                                    "content": "[data-slot=\"dialog-content\"] h2,[data-slot=\"dialog-content\"] p,[data-slot=\"dialog-content\"] li > span,[data-slot=\"dialog-content\"] label,[data-slot=\"dialog-content\"] [role=alert]"
+                                },
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] :focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] h2",
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] p",
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] li > span.font-medium",
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] .pilot-status-switch",
+                                        "minHeight": 44,
+                                        "minWidth": 44,
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] .pilot-status-switch input",
+                                        "minWidth": 44,
+                                        "minHeight": 24
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] [data-slot=\"dialog-close\"]",
+                                        "minWidth": 44,
+                                        "minHeight": 44
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "[data-slot=\"dialog-content\"] [data-test=\"toggle-p-1\"]"
+                            },
+                            {
+                                "press": "Space",
+                                "layout": {
+                                    "root": "[data-slot=\"dialog-content\"]",
+                                    "panels": "[data-slot=\"dialog-content\"] [data-slot=\"dialog-header\"],[data-slot=\"dialog-content\"] ul",
+                                    "content": "[data-slot=\"dialog-content\"] h2,[data-slot=\"dialog-content\"] p,[data-slot=\"dialog-content\"] li > span,[data-slot=\"dialog-content\"] label,[data-slot=\"dialog-content\"] [role=alert]"
+                                },
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] [data-test=\"toggle-p-1\"]:disabled:checked",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] [data-test=\"product-p-1\"] [data-test=\"availability\"]",
+                                        "text": "S’està desant…"
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] [data-test=\"product-p-1\"] .pilot-status-switch",
+                                        "minHeight": 44,
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] [data-test=\"toggle-p-2\"]:disabled",
+                                        "count": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Escape",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "[data-test=\"open-availability\"]:focus",
+                                        "count": 1
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] [data-test=\"toggle-p-1\"]:disabled",
+                                        "count": 1
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "refused",
+                    "query": {
+                        "state": "refused"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "settled": ["#main-content"],
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "keys": [
+                            {
+                                "tabTo": "[data-test=\"open-availability\"]"
+                            },
+                            {
+                                "press": "Enter",
+                                "layout": {
+                                    "root": "[data-slot=\"dialog-content\"]",
+                                    "panels": "[data-slot=\"dialog-content\"] [data-slot=\"dialog-header\"],[data-slot=\"dialog-content\"] ul",
+                                    "content": "[data-slot=\"dialog-content\"] h2,[data-slot=\"dialog-content\"] p,[data-slot=\"dialog-content\"] li > span,[data-slot=\"dialog-content\"] label,[data-slot=\"dialog-content\"] [role=alert]"
+                                },
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] :focus",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] h2",
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] p",
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] li > span.font-medium",
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] .pilot-status-switch",
+                                        "minHeight": 44,
+                                        "minWidth": 44,
+                                        "contrast": 4.5
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] .pilot-status-switch input",
+                                        "minWidth": 44,
+                                        "minHeight": 24
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] [data-slot=\"dialog-close\"]",
+                                        "minWidth": 44,
+                                        "minHeight": 44
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "[data-slot=\"dialog-content\"] [data-test=\"toggle-p-1\"]"
+                            },
+                            {
+                                "press": "Space",
+                                "layout": {
+                                    "root": "[data-slot=\"dialog-content\"]",
+                                    "panels": "[data-slot=\"dialog-content\"] [data-slot=\"dialog-header\"],[data-slot=\"dialog-content\"] ul",
+                                    "content": "[data-slot=\"dialog-content\"] h2,[data-slot=\"dialog-content\"] p,[data-slot=\"dialog-content\"] li > span,[data-slot=\"dialog-content\"] label,[data-slot=\"dialog-content\"] [role=alert]"
+                                },
+                                "assertions": [
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] [data-test=\"toggle-p-1\"]:focus:checked:not(:disabled)",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] [role=alert]",
+                                        "count": 1,
+                                        "contrast": 4.5
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Space",
+                                "layout": {
+                                    "root": "[data-slot=\"dialog-content\"]",
+                                    "panels": "[data-slot=\"dialog-content\"] [data-slot=\"dialog-header\"],[data-slot=\"dialog-content\"] ul",
+                                    "content": "[data-slot=\"dialog-content\"] h2,[data-slot=\"dialog-content\"] p,[data-slot=\"dialog-content\"] li > span,[data-slot=\"dialog-content\"] label,[data-slot=\"dialog-content\"] [role=alert]"
+                                },
+                                "assertions": [
+                                    {
+                                        "selector": "body[data-sent*=\" \"]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] [data-test=\"toggle-p-1\"]:focus:checked",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "[data-slot=\"dialog-content\"] [role=alert]",
+                                        "count": 1
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}
