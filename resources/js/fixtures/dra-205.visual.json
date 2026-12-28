@@ -1630,9 +1630,33 @@
                         "root": "[role=\"dialog\"]",
                         "panels": "[data-slot=\"dialog-header\"],[data-slot=\"dialog-title\"],[data-slot=\"dialog-description\"],[data-slot=\"dialog-footer\"],form",
                         "content": "h1,h2,h3,p,label:not(.sr-only),input,textarea,button:not([data-slot=\"dialog-close\"]),[data-slot=\"dialog-title\"],[data-slot=\"dialog-description\"],.pilot-separator-label",
-                        "focus": [
-                            "[data-visual-overlay-focus-first]",
-                            "[data-visual-overlay-focus-last]"
+                        "focus": [],
+                        "noFocusReason": "Text buttons show keyboard focus with an underline, asserted by the keys steps.",
+                        "keys": [
+                            {
+                                "tabTo": "[data-visual-overlay-focus-first]",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-visual-overlay-focus-first]:focus",
+                                        "count": 1,
+                                        "styles": {
+                                            "text-decoration-line": "underline"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "tabTo": "[data-visual-overlay-focus-last]",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-visual-overlay-focus-last]:focus",
+                                        "count": 1,
+                                        "styles": {
+                                            "text-decoration-line": "underline"
+                                        }
+                                    }
+                                ]
+                            }
                         ]
                     },
                     "settled": ["[role=\"dialog\"]"]

@@ -1,0 +1,398 @@
+{
+    "baseUrl": "http://127.0.0.1:5287",
+    "rootFontPx": 16,
+    "darkSelector": "html.dark",
+    "maxTabs": 60,
+    "matrix": {
+        "widths": [375, 1024, 1280],
+        "modes": ["light", "dark"],
+        "text": [100, 200]
+    },
+    "views": [
+        {
+            "id": "reception",
+            "path": "/resources/js/fixtures/signed-in-reception.html",
+            "root": ".material-app-column",
+            "panels": "#main-content",
+            "content": "#main-content h1, #main-content h2, #main-content p, #main-content label, #main-content button, #main-content input:not([type=hidden])",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "Focus order and indicators are reached and measured by the keys steps.",
+            "states": [
+                {
+                    "id": "normal",
+                    "query": {
+                        "state": "normal"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "#main-content h2",
+                                "count": 2
+                            },
+                            {
+                                "selector": "[data-test^=received-form-] input",
+                                "count": 2,
+                                "minHeight": 44,
+                                "fontSizeRem": 1,
+                                "contrast": 4.5,
+                                "styles": {
+                                    "text-align": "right"
+                                },
+                                "minWidth": 110
+                            },
+                            {
+                                "selector": "[data-test^=received-form-] label",
+                                "count": 2,
+                                "fontSizeRem": 0.875,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "[data-test^=received-form-] button",
+                                "count": 2,
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "[data-test^=received-form-] .form-field",
+                                "rowGapRem": 0.375
+                            },
+                            {
+                                "selector": "[data-test^=received-form-]",
+                                "count": 2,
+                                "gapRem": 0.625
+                            },
+                            {
+                                "selector": "[data-test^=received-form-] button",
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "[data-test^=received-form-] input",
+                                "borderContrast": 3,
+                                "minWidth": 110
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-tomato": "8,5",
+                                    "data-ev-lettuce": "11",
+                                    "data-ev-focus": "received-tomato"
+                                }
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-test=save-received-tomato]:focus",
+                                        "count": 1,
+                                        "styles": {
+                                            "text-decoration-line": "underline"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "ShiftTab",
+                                "assertions": [
+                                    {
+                                        "selector": "#received-tomato:focus",
+                                        "count": 1,
+                                        "styles": {
+                                            "outline-style": "none"
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "busy",
+                    "query": {
+                        "state": "busy"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "#main-content h2",
+                                "count": 2
+                            },
+                            {
+                                "selector": "[data-test^=received-form-] input",
+                                "count": 2,
+                                "minHeight": 44,
+                                "fontSizeRem": 1,
+                                "contrast": 4.5,
+                                "styles": {
+                                    "text-align": "right"
+                                },
+                                "minWidth": 110
+                            },
+                            {
+                                "selector": "[data-test^=received-form-] label",
+                                "count": 2,
+                                "fontSizeRem": 0.875,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "[data-test^=received-form-] button",
+                                "count": 2,
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "[data-test^=received-form-] .form-field",
+                                "rowGapRem": 0.375
+                            },
+                            {
+                                "selector": "[data-test^=received-form-]",
+                                "count": 2,
+                                "gapRem": 0.625
+                            },
+                            {
+                                "selector": "[data-test=save-received-tomato]:disabled [role=status]",
+                                "count": 1
+                            },
+                            {
+                                "selector": "[data-test=save-received-lettuce]:not(:disabled)",
+                                "count": 1
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-tomato": "8,5",
+                                    "data-ev-lettuce": "11",
+                                    "data-ev-requests": "put /receptions/cycle-1/producer-1/products/tomato/received"
+                                }
+                            }
+                        ]
+                    },
+                    "settled": ["#main-content h1"]
+                },
+                {
+                    "id": "refused",
+                    "query": {
+                        "state": "refused"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "#main-content h2",
+                                "count": 2
+                            },
+                            {
+                                "selector": "[data-test^=received-form-] input",
+                                "count": 2,
+                                "minHeight": 44,
+                                "fontSizeRem": 1,
+                                "contrast": 4.5,
+                                "styles": {
+                                    "text-align": "right"
+                                },
+                                "minWidth": 110
+                            },
+                            {
+                                "selector": "[data-test^=received-form-] label",
+                                "count": 2,
+                                "fontSizeRem": 0.875,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "[data-test^=received-form-] button",
+                                "count": 2,
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": "[data-test^=received-form-] .form-field",
+                                "rowGapRem": 0.375
+                            },
+                            {
+                                "selector": "[data-test^=received-form-]",
+                                "count": 2,
+                                "gapRem": 0.625
+                            },
+                            {
+                                "selector": "#received-tomato",
+                                "attributes": {
+                                    "aria-invalid": "true",
+                                    "aria-describedby": "received-tomato-error"
+                                },
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "#received-tomato-error p",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "[data-test=domain-error] p",
+                                "text": ""
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-tomato": "-1",
+                                    "data-ev-lettuce": "11",
+                                    "data-ev-focus": "received-tomato",
+                                    "data-ev-requests": "put /receptions/cycle-1/producer-1/products/tomato/received"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "dialog",
+                    "query": {
+                        "state": "dialog"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "root": "[role=dialog]",
+                        "panels": "[role=dialog]",
+                        "content": "[role=dialog] h2, [role=dialog] p, [role=dialog] button",
+                        "assertions": [
+                            {
+                                "selector": "[role=dialog] button",
+                                "count": 2,
+                                "minHeight": 44,
+                                "minWidth": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-tomato": "8,5",
+                                    "data-ev-lettuce": "11"
+                                }
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "press": "Escape",
+                                "assertions": [
+                                    {
+                                        "selector": "[role=dialog]",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "[data-test=save-received-lettuce]:focus",
+                                        "count": 1
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}

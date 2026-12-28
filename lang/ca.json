@@ -484,6 +484,7 @@
     "Status and history": "Estat i historial",
     "Enter a valid quantity with at most three decimal places.": "Introdueix una quantitat vàlida amb un màxim de tres decimals.",
     "Could not save the count.": "No s’ha pogut desar el recompte.",
+    "Could not save the received total.": "No s’ha pogut desar el total rebut.",
     "Could not change the status.": "No s’ha pogut canviar l’estat.",
     "Saving…": "S’està desant…",
     "Some changes were not saved.": "Alguns canvis no s’han desat.",

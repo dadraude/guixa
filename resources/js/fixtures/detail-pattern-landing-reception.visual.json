@@ -103,8 +103,21 @@
                         "focus": [
                             "#main-content .detail-header a",
                             "#main-content [data-test=\"validate-form\"] button",
-                            "#main-content [data-test=\"save-received-tomato\"]",
                             "#main-content [data-test=\"add-product\"] button[type=submit]"
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "#main-content [data-test=\"save-received-tomato\"]",
+                                "assertions": [
+                                    {
+                                        "selector": "#main-content [data-test=\"save-received-tomato\"]:focus",
+                                        "count": 1,
+                                        "styles": {
+                                            "text-decoration-line": "underline"
+                                        }
+                                    }
+                                ]
+                            }
                         ]
                     },
                     "cases": [
@@ -226,9 +239,22 @@
                                 "contrast": 4.5
                             }
                         ],
-                        "focus": [
-                            "#main-content [data-test=\"save-received-tomato\"]"
-                        ]
+                        "focus": [],
+                        "keys": [
+                            {
+                                "tabTo": "#main-content [data-test=\"save-received-tomato\"]",
+                                "assertions": [
+                                    {
+                                        "selector": "#main-content [data-test=\"save-received-tomato\"]:focus",
+                                        "count": 1,
+                                        "styles": {
+                                            "text-decoration-line": "underline"
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "noFocusReason": "Text buttons show keyboard focus with an underline, asserted by the keys steps."
                     },
                     "cases": [
                         {
@@ -648,9 +674,22 @@
                                 "contrast": 4.5
                             }
                         ],
-                        "focus": [
-                            "#main-content [data-test=\"save-received-tomato\"]"
-                        ]
+                        "focus": [],
+                        "keys": [
+                            {
+                                "tabTo": "#main-content [data-test=\"save-received-tomato\"]",
+                                "assertions": [
+                                    {
+                                        "selector": "#main-content [data-test=\"save-received-tomato\"]:focus",
+                                        "count": 1,
+                                        "styles": {
+                                            "text-decoration-line": "underline"
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "noFocusReason": "Text buttons show keyboard focus with an underline, asserted by the keys steps."
                     },
                     "cases": [
                         {
