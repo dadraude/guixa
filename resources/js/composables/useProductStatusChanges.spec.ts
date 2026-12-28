@@ -16,6 +16,8 @@ const page = (url: string) => ({
     version: '1',
     props: { errors: {} },
     flash: {},
+    rescuedProps: [],
+    rememberedState: {},
 });
 
 beforeAll(async () => {
