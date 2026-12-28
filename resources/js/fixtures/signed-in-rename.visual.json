@@ -1,0 +1,757 @@
+{
+    "baseUrl": "http://127.0.0.1:5279",
+    "rootFontPx": 16,
+    "darkSelector": "html.dark",
+    "maxTabs": 60,
+    "matrix": {
+        "widths": [375, 1024, 1280],
+        "modes": ["light", "dark"],
+        "text": [100, 200]
+    },
+    "views": [
+        {
+            "id": "household-rename",
+            "path": "/resources/js/fixtures/signed-in-rename.html",
+            "root": ".material-app-column",
+            "panels": "#main-content",
+            "content": "#main-content .detail-header-title:not(:has(form)) h1, #main-content p, #main-content a, #main-content button, #main-content label, #main-content input:not([type=hidden])",
+            "fonts": ["16px Nunito Variable"],
+            "focus": [],
+            "noFocusReason": "Focus order and indicators are reached and measured by the keys steps.",
+            "states": [
+                {
+                    "id": "refused",
+                    "query": {
+                        "state": "refused"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "light",
+                            "text": 200
+                        },
+                        {
+                            "width": 1024,
+                            "mode": "dark",
+                            "text": 200
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "#main-content h1",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".household-rename-form input#rename",
+                                "count": 1,
+                                "minHeight": 44,
+                                "fontSizeRem": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".household-rename-form label[for=rename]",
+                                "count": 1,
+                                "text": "Nom",
+                                "fontSizeRem": 0.875,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".household-rename-form button",
+                                "count": 2,
+                                "minHeight": 44,
+                                "minWidth": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".household-rename-form .form-field",
+                                "rowGapRem": 0.375
+                            },
+                            {
+                                "selector": ".household-rename-form",
+                                "count": 1,
+                                "gapRem": 1
+                            },
+                            {
+                                "selector": ".household-rename-actions",
+                                "gapRem": 0.625
+                            },
+                            {
+                                "selector": "#rename",
+                                "attributes": {
+                                    "aria-invalid": "true",
+                                    "aria-describedby": "rename-error"
+                                },
+                                "borderContrast": 3
+                            },
+                            {
+                                "selector": "#rename-error p",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-focus": "rename",
+                                    "data-ev-draft": "\"   \"",
+                                    "data-ev-requests": "post /manage/households/household-1 "
+                                }
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": ".household-rename-form button[type=submit]:focus",
+                                        "count": 1,
+                                        "styles": {
+                                            "text-decoration-line": "underline"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": ".household-rename-form button[type=button]:focus",
+                                        "count": 1,
+                                        "styles": {
+                                            "text-decoration-line": "underline"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "ShiftTab"
+                            },
+                            {
+                                "press": "ShiftTab",
+                                "assertions": [
+                                    {
+                                        "selector": "#rename:focus",
+                                        "count": 1,
+                                        "focusContrast": 3,
+                                        "styles": {
+                                            "outline-style": "none"
+                                        }
+                                    },
+                                    {
+                                        "selector": "#rename",
+                                        "attributes": {
+                                            "aria-invalid": "true"
+                                        }
+                                    }
+                                ],
+                                "layout": {
+                                    "root": "#main-content",
+                                    "panels": ".household-rename-form",
+                                    "content": ".household-rename-form label,.household-rename-form input,.household-rename-form button,.household-rename-form p"
+                                }
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "#rename:focus",
+                                        "count": 1,
+                                        "focusContrast": 3,
+                                        "styles": {
+                                            "outline-style": "none"
+                                        }
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-requests": "post /manage/households/household-1  ; post /manage/households/household-1 "
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Escape",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-test=rename-household]:focus",
+                                        "count": 1,
+                                        "focusContrast": 3,
+                                        "minHeight": 44,
+                                        "minWidth": 44
+                                    },
+                                    {
+                                        "selector": ".household-rename-form",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "#main-content h1:not(.sr-only)",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "#main-content h1",
+                                        "count": 1,
+                                        "text": "Cooperativa agrícola de la Vall de les Hortes i del Ganxet tradicional de la plana"
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-requests": "post /manage/households/household-1  ; post /manage/households/household-1 "
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "panels": ".household-rename-form"
+                    }
+                },
+                {
+                    "id": "saved",
+                    "query": {
+                        "state": "saved"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "#main-content h1",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".household-rename-form input#rename",
+                                "count": 1,
+                                "minHeight": 44,
+                                "fontSizeRem": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".household-rename-form label[for=rename]",
+                                "count": 1,
+                                "text": "Nom",
+                                "fontSizeRem": 0.875,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".household-rename-form button",
+                                "count": 2,
+                                "minHeight": 44,
+                                "minWidth": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".household-rename-form .form-field",
+                                "rowGapRem": 0.375
+                            },
+                            {
+                                "selector": ".household-rename-form",
+                                "count": 1,
+                                "gapRem": 1
+                            },
+                            {
+                                "selector": ".household-rename-actions",
+                                "gapRem": 0.625
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "#rename"
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-test=rename-household]:focus",
+                                        "count": 1,
+                                        "focusContrast": 3,
+                                        "minHeight": 44,
+                                        "minWidth": 44
+                                    },
+                                    {
+                                        "selector": ".household-rename-form",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "#main-content h1:not(.sr-only)",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "#main-content h1",
+                                        "count": 1,
+                                        "text": "Can Rovira"
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-requests": "post /manage/households/household-1  ; post /manage/households/household-1 Can Rovira"
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "panels": ".household-rename-form"
+                    }
+                },
+                {
+                    "id": "domain",
+                    "query": {
+                        "state": "domain"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "#main-content h1",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".household-rename-form input#rename",
+                                "count": 1,
+                                "minHeight": 44,
+                                "fontSizeRem": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".household-rename-form label[for=rename]",
+                                "count": 1,
+                                "text": "Nom",
+                                "fontSizeRem": 0.875,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".household-rename-form button",
+                                "count": 2,
+                                "minHeight": 44,
+                                "minWidth": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".household-rename-form .form-field",
+                                "rowGapRem": 0.375
+                            },
+                            {
+                                "selector": ".household-rename-form",
+                                "count": 1,
+                                "gapRem": 1
+                            },
+                            {
+                                "selector": ".household-rename-actions",
+                                "gapRem": 0.625
+                            },
+                            {
+                                "selector": ".household-rename-form [role=alert] p",
+                                "count": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-focus": "rename",
+                                    "data-ev-draft": "\"Can Rovira\""
+                                }
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": ".household-rename-form button[type=submit]:focus",
+                                        "count": 1
+                                    }
+                                ]
+                            }
+                        ],
+                        "panels": ".household-rename-form"
+                    }
+                },
+                {
+                    "id": "blank",
+                    "query": {
+                        "state": "blank"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "#main-content h1",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".household-rename-form input#rename",
+                                "count": 1,
+                                "minHeight": 44,
+                                "fontSizeRem": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".household-rename-form label[for=rename]",
+                                "count": 1,
+                                "text": "Nom",
+                                "fontSizeRem": 0.875,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".household-rename-form button",
+                                "count": 2,
+                                "minHeight": 44,
+                                "minWidth": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".household-rename-form .form-field",
+                                "rowGapRem": 0.375
+                            },
+                            {
+                                "selector": ".household-rename-form",
+                                "count": 1,
+                                "gapRem": 1
+                            },
+                            {
+                                "selector": ".household-rename-actions",
+                                "gapRem": 0.625
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-requests": ""
+                                }
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "#rename"
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "#rename:focus",
+                                        "count": 1,
+                                        "focusContrast": 3,
+                                        "styles": {
+                                            "outline-style": "none"
+                                        }
+                                    },
+                                    {
+                                        "selector": "#rename:invalid",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-requests": ""
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "panels": ".household-rename-form"
+                    }
+                },
+                {
+                    "id": "cancel",
+                    "query": {
+                        "state": "cancel"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 1280,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "#main-content h1",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".household-rename-form input#rename",
+                                "count": 1,
+                                "minHeight": 44,
+                                "fontSizeRem": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".household-rename-form label[for=rename]",
+                                "count": 1,
+                                "text": "Nom",
+                                "fontSizeRem": 0.875,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".household-rename-form button",
+                                "count": 2,
+                                "minHeight": 44,
+                                "minWidth": 44,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".household-rename-form .form-field",
+                                "rowGapRem": 0.375
+                            },
+                            {
+                                "selector": ".household-rename-form",
+                                "count": 1,
+                                "gapRem": 1
+                            },
+                            {
+                                "selector": ".household-rename-actions",
+                                "gapRem": 0.625
+                            },
+                            {
+                                "selector": "body",
+                                "attributes": {
+                                    "data-ev-requests": ""
+                                }
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "#rename"
+                            },
+                            {
+                                "tabTo": "#rename"
+                            },
+                            {
+                                "press": "Tab"
+                            },
+                            {
+                                "press": "Tab",
+                                "assertions": [
+                                    {
+                                        "selector": ".household-rename-form button[type=button]:focus",
+                                        "count": 1
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-test=rename-household]:focus",
+                                        "count": 1,
+                                        "focusContrast": 3,
+                                        "minHeight": 44,
+                                        "minWidth": 44
+                                    },
+                                    {
+                                        "selector": ".household-rename-form",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "#main-content h1:not(.sr-only)",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "#main-content h1",
+                                        "count": 1,
+                                        "text": "Cooperativa agrícola de la Vall de les Hortes i del Ganxet tradicional de la plana"
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-requests": ""
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": "#rename:focus",
+                                        "count": 1,
+                                        "focusContrast": 3,
+                                        "styles": {
+                                            "outline-style": "none"
+                                        }
+                                    },
+                                    {
+                                        "selector": "#main-content h1",
+                                        "count": 1
+                                    }
+                                ]
+                            },
+                            {
+                                "press": "Escape",
+                                "assertions": [
+                                    {
+                                        "selector": "[data-test=rename-household]:focus",
+                                        "count": 1,
+                                        "focusContrast": 3,
+                                        "minHeight": 44,
+                                        "minWidth": 44
+                                    },
+                                    {
+                                        "selector": ".household-rename-form",
+                                        "count": 0
+                                    },
+                                    {
+                                        "selector": "#main-content h1:not(.sr-only)",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": "#main-content h1",
+                                        "count": 1,
+                                        "text": "Cooperativa agrícola de la Vall de les Hortes i del Ganxet tradicional de la plana"
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-requests": ""
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "panels": ".household-rename-form"
+                    }
+                },
+                {
+                    "id": "busy",
+                    "query": {
+                        "state": "busy"
+                    },
+                    "ready": "body[data-visual-ready]",
+                    "cases": [
+                        {
+                            "width": 375,
+                            "mode": "light",
+                            "text": 100
+                        },
+                        {
+                            "width": 375,
+                            "mode": "dark",
+                            "text": 100
+                        }
+                    ],
+                    "checks": {
+                        "assertions": [
+                            {
+                                "selector": "#main-content h1",
+                                "count": 1
+                            },
+                            {
+                                "selector": ".household-rename-form input#rename",
+                                "count": 1,
+                                "minHeight": 44,
+                                "fontSizeRem": 1,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".household-rename-form label[for=rename]",
+                                "count": 1,
+                                "text": "Nom",
+                                "fontSizeRem": 0.875,
+                                "contrast": 4.5
+                            },
+                            {
+                                "selector": ".household-rename-form button",
+                                "count": 2,
+                                "minHeight": 44,
+                                "minWidth": 44
+                            },
+                            {
+                                "selector": ".household-rename-form .form-field",
+                                "rowGapRem": 0.375
+                            },
+                            {
+                                "selector": ".household-rename-form",
+                                "count": 1,
+                                "gapRem": 1
+                            },
+                            {
+                                "selector": ".household-rename-actions",
+                                "gapRem": 0.625
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "#rename"
+                            },
+                            {
+                                "press": "Enter",
+                                "assertions": [
+                                    {
+                                        "selector": ".household-rename-form button[type=submit]:disabled [role=status]",
+                                        "count": 1
+                                    },
+                                    {
+                                        "selector": ".household-rename-form button[type=submit]",
+                                        "minHeight": 44
+                                    },
+                                    {
+                                        "selector": "body",
+                                        "attributes": {
+                                            "data-ev-requests": "post /manage/households/household-1 Can Rovira"
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "panels": ".household-rename-form"
+                    }
+                }
+            ]
+        }
+    ]
+}

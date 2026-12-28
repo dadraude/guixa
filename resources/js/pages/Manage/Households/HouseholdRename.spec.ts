@@ -14,6 +14,7 @@ import HouseholdRename from './HouseholdRename.vue';
 const formState = vi.hoisted(() => ({
     errors: {} as Record<string, string>,
     submits: 0,
+    processing: false,
 }));
 
 vi.mock('@inertiajs/vue3', async () => {
@@ -36,7 +37,7 @@ vi.mock('@inertiajs/vue3', async () => {
                         },
                         slots.default?.({
                             errors: formState.errors,
-                            processing: false,
+                            processing: formState.processing,
                         }),
                     ),
         }),
@@ -68,6 +69,7 @@ const pencil = () =>
 beforeEach(() => {
     formState.errors = {};
     formState.submits = 0;
+    formState.processing = false;
 });
 afterEach(() => {
     document.body.innerHTML = '';
@@ -155,6 +157,30 @@ describe('HouseholdRename', () => {
         expect(wrapper.get('form').text()).toContain('The name is required');
         expect(wrapper.get('form').text()).toContain('That name is taken');
         expect(wrapper.get('input').attributes('aria-invalid')).toBe('true');
+        wrapper.unmount();
+    });
+
+    it('A refused rename keeps the draft and moves focus to the field', async () => {
+        const wrapper = await mountEditing();
+        const input = wrapper.get<HTMLInputElement>('input');
+        await input.setValue('Can Rovira');
+        input.element.blur();
+
+        await wrapper.get('form').trigger('error');
+        await nextTick();
+
+        expect(input.element.value).toBe('Can Rovira');
+        expect(document.activeElement).toBe(input.element);
+        wrapper.unmount();
+    });
+
+    it('A pending rename shows progress in the button and cannot be sent again', async () => {
+        formState.processing = true;
+        const wrapper = await mountEditing();
+        const submit = wrapper.get<HTMLButtonElement>('button[type="submit"]');
+
+        expect(submit.find('[role="status"]').exists()).toBe(true);
+        expect(submit.element.disabled).toBe(true);
         wrapper.unmount();
     });
 });

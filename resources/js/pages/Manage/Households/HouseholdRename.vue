@@ -8,6 +8,7 @@ import HouseholdController from '@/actions/App/Http/Controllers/Manage/Household
 import FormInput from '@/components/FormInput.vue';
 import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
+import { Spinner } from '@/components/ui/spinner';
 
 const props = defineProps<{
     household: Pick<App.Http.HouseholdRow, 'id' | 'name'>;
@@ -17,10 +18,15 @@ const editing = ref(false);
 const root = ref<HTMLElement | null>(null);
 const pencil = ref<ComponentPublicInstance | null>(null);
 
-const open = async () => {
-    editing.value = true;
+// Waits for the field to render, on opening and again once a refusal has marked it invalid.
+const focusField = async () => {
     await nextTick();
     root.value?.querySelector('input')?.focus();
+};
+
+const open = async () => {
+    editing.value = true;
+    await focusField();
 };
 
 // The field is gone after leaving, so focus goes back to the control that opened it.
@@ -36,9 +42,10 @@ const leave = async () => {
         <Form
             v-if="editing"
             v-bind="HouseholdController.update.form(props.household.id)"
-            class="household-rename-form"
+            class="household-rename-form signed-in-form"
             v-slot="{ errors, processing }"
             @success="leave"
+            @error="focusField"
             @keydown.esc="leave"
         >
             <FormInput
@@ -51,6 +58,10 @@ const leave = async () => {
             />
             <div class="household-rename-actions">
                 <Button type="submit" class="min-h-11" :disabled="processing">
+                    <Spinner
+                        v-if="processing"
+                        class="motion-reduce:animate-none"
+                    />
                     {{ trans('Rename') }}
                 </Button>
                 <Button
