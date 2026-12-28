@@ -658,7 +658,13 @@ R30 and R38 intact.
   on every keystroke. During saving, indicate progress in place and prevent duplicate submission
   only for the affected action. On failure retain the last confirmed switch state, show the error
   at that row and allow retry. Disabled controls stay legible and explain unavailable actions when
-  the reason is not apparent.
+  the reason is not apparent. On the availability list, a producer's product
+  list and the Catalogue and Manager producer lists, several changes are saved one after another: each
+  changed switch stays pending until its own save ends and untouched ones stay usable. In-app navigation
+  (following a link or submitting another form) is never blocked, unlike reloading or closing the tab,
+  which this does not cover. Changes not yet sent are then dropped and a toast says that some changes
+  were not saved. Rows still on screen keep their last confirmed state and show the error. A change
+  already sent may still have been saved.
 
 ### Acceptance scenarios for forms
 
