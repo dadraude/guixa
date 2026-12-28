@@ -406,10 +406,7 @@
             "panels": "#main-content .pilot-layout-panel, #main-content form, #main-content section, #main-content .manager-stock-rows, #main-content .manager-stock-table, #main-content .pilot-list, #main-content .pilot-layout-notice",
             "content": "#main-content h1,#main-content h2,#main-content h3,#main-content p,#main-content label,#main-content input,#main-content a,#main-content button,#main-content th,#main-content td",
             "fonts": ["16px Nunito Variable"],
-            "focus": [
-                "[data-visual-page-focus-first]",
-                "[data-visual-page-focus-last]"
-            ],
+            "focus": ["[data-visual-page-focus-first]"],
             "states": [
                 {
                     "id": "populated",
