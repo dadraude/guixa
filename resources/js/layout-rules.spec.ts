@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vite-plus/test';
 // Each slice appends its pages, shell layouts and presentation components.
 export const checkedFiles = [
     'pages/Dashboard.vue',
+    'pages/News.vue',
     'pages/Wallet/Statement.vue',
     'pages/Member/Baskets/Index.vue',
     'pages/Member/Baskets/Show.vue',
