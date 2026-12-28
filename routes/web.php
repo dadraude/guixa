@@ -46,6 +46,7 @@ use App\Http\Controllers\Manage\StockMovementController;
 use App\Http\Controllers\Manage\StockProductController;
 use App\Http\Controllers\Member\BasketCollectionController as MemberBasketCollectionController;
 use App\Http\Controllers\Member\BasketController as MemberBasketController;
+use App\Http\Controllers\NewsController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\Producer\CutoffController;
 use App\Http\Controllers\Producer\CycleController as ProducerCycleController;
@@ -62,6 +63,7 @@ Route::get('/', [OrderController::class, 'index'])->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', [DashboardController::class, 'show'])->name('dashboard');
+    Route::get('news', [NewsController::class, 'index'])->name('news');
 });
 
 Route::middleware(['auth', 'verified', 'role:member'])->prefix('baskets')->name('baskets.')->whereUuid('basket')->group(function () {

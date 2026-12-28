@@ -385,6 +385,11 @@ readonly pickupDate: string,
 readonly products: App.Http.ReceptionProductRow[],
 readonly unorderedOptions: App.Http.ReceptionOptionRow[],
 };
+export type ReleaseNewsRow = {
+readonly version: string,
+readonly date: string | null,
+readonly text: string,
+};
 export type ReturnItemRow = {
 readonly id: string,
 readonly name: string,
