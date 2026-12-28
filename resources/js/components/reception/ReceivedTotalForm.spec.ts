@@ -122,4 +122,13 @@ describe('received total form', () => {
 
         expect(wrapper.emitted('save')).toEqual([['14', true]]);
     });
+
+    it('cannot be confirmed while blocked, even with the warning already open (R43)', async () => {
+        const wrapper = form(true);
+        await type(wrapper, '14');
+
+        await wrapper.setProps({ blocked: true });
+
+        expect(button('Replace them').disabled).toBe(true);
+    });
 });

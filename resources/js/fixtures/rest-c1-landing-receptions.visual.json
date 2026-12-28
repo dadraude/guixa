@@ -21,7 +21,6 @@
             "fonts": ["16px Nunito Variable"],
             "focus": [
                 "#main-content button[data-slot=\"select-trigger\"]",
-                "#main-content [data-test=\"save-received-tomato\"]",
                 "#main-content [data-test=\"add-product\"] button[type=submit]"
             ],
             "states": [
@@ -74,6 +73,20 @@
                                     "data-ev-panel-padding-rem": "1",
                                     "data-ev-panel-gap-rem": "0.75"
                                 }
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "#main-content [data-test=\"save-received-tomato\"]",
+                                "assertions": [
+                                    {
+                                        "selector": "#main-content [data-test=\"save-received-tomato\"]:focus",
+                                        "count": 1,
+                                        "styles": {
+                                            "text-decoration-line": "underline"
+                                        }
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -144,6 +157,20 @@
                                     "data-ev-panel-padding-rem": "1",
                                     "data-ev-panel-gap-rem": "0.75"
                                 }
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "#main-content [data-test=\"save-received-tomato\"]",
+                                "assertions": [
+                                    {
+                                        "selector": "#main-content [data-test=\"save-received-tomato\"]:focus",
+                                        "count": 1,
+                                        "styles": {
+                                            "text-decoration-line": "underline"
+                                        }
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -285,6 +312,20 @@
                                 "count": 1,
                                 "contrast": 4.5
                             }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "#main-content [data-test=\"save-received-tomato\"]",
+                                "assertions": [
+                                    {
+                                        "selector": "#main-content [data-test=\"save-received-tomato\"]:focus",
+                                        "count": 1,
+                                        "styles": {
+                                            "text-decoration-line": "underline"
+                                        }
+                                    }
+                                ]
+                            }
                         ]
                     },
                     "cases": [
@@ -352,6 +393,20 @@
                                 "count": 1,
                                 "contrast": 4.5
                             }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "#main-content [data-test=\"save-received-tomato\"]",
+                                "assertions": [
+                                    {
+                                        "selector": "#main-content [data-test=\"save-received-tomato\"]:focus",
+                                        "count": 1,
+                                        "styles": {
+                                            "text-decoration-line": "underline"
+                                        }
+                                    }
+                                ]
+                            }
                         ]
                     },
                     "cases": [
@@ -373,7 +428,7 @@
                         "state": "busy"
                     },
                     "ready": "body[data-visual-ready]",
-                    "settled": [".reference-style"],
+                    "settled": ["#main-content h1"],
                     "checks": {
                         "assertions": [
                             {
@@ -480,6 +535,20 @@
                                 "attributes": {
                                     "data-ev-error": null
                                 }
+                            }
+                        ],
+                        "keys": [
+                            {
+                                "tabTo": "#main-content [data-test=\"save-received-tomato\"]",
+                                "assertions": [
+                                    {
+                                        "selector": "#main-content [data-test=\"save-received-tomato\"]:focus",
+                                        "count": 1,
+                                        "styles": {
+                                            "text-decoration-line": "underline"
+                                        }
+                                    }
+                                ]
                             }
                         ]
                     },

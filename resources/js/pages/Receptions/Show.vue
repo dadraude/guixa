@@ -22,6 +22,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
+import { useReceptionSaves } from '@/composables/useReceptionSaves';
 
 const props = defineProps<{
     reception: App.Http.ReceptionRow;
@@ -49,49 +50,61 @@ defineOptions({
 });
 
 const page = usePage();
+// One queue for the whole page: concurrent visits would cancel each other.
+const saves = useReceptionSaves();
+// An allocation refusal stays the page's error, even after a queued total replaces the page props.
 const domainError = computed(
-    () => (page.props.errors as Record<string, string>).domain,
+    () =>
+        (page.props.errors as Record<string, string>).domain ??
+        saves.errors.get('allocation'),
 );
-const processing = ref(false);
-
-const send = (url: string, data: Record<string, string | boolean>) =>
-    router.put(url, data, {
-        preserveScroll: true,
-        onStart: () => (processing.value = true),
-        onFinish: () => (processing.value = false),
-    });
+// Only the last total sent takes focus back: an earlier one ends with the queue still running.
+const lastTotal = ref<string>();
+// Allocation controls are disabled while saving, so at most one allocation is ever queued.
+const allocating = ref<string>();
+const isAllocating = (productId: string) =>
+    saves.pending.has('allocation') && allocating.value === productId;
+const clearAllocationError = () => saves.errors.delete('allocation');
+const reopening = ref(false);
+const processing = computed(() => saves.saving.value || reopening.value);
 
 const setReceived = (
     productId: string,
     received: string,
     overwriteManual: boolean,
-) =>
-    send(
-        ReceptionReceivedController.update.url({
+) => {
+    clearAllocationError();
+    lastTotal.value = productId;
+    saves.submit({
+        key: productId,
+        url: ReceptionReceivedController.update.url({
             cycle: props.reception.cycleId,
             producer: props.reception.producerId,
             product: productId,
         }),
-        {
-            received,
-            overwrite_manual: overwriteManual,
-        },
-    );
+        data: { received, overwrite_manual: overwriteManual },
+        errorBag: `received-${productId}`,
+        failure: trans('Could not save the received total.'),
+    });
+};
 
 const setAllocation = (
     productId: string,
     householdId: string,
     quantity: string,
-) =>
-    send(
-        ReceptionAllocationController.update.url({
+) => {
+    allocating.value = productId;
+    saves.submit({
+        key: 'allocation',
+        url: ReceptionAllocationController.update.url({
             cycle: props.reception.cycleId,
             producer: props.reception.producerId,
             product: productId,
             household: householdId,
         }),
-        { quantity },
-    );
+        data: { quantity },
+    });
+};
 
 const routeParams = computed(() => ({
     cycle: props.reception.cycleId,
@@ -110,8 +123,8 @@ const reopenReception = () =>
     router.visit(reopen.value.action, {
         method: reopen.value.method,
         preserveScroll: true,
-        onStart: () => (processing.value = true),
-        onFinish: () => (processing.value = false),
+        onStart: () => (reopening.value = true),
+        onFinish: () => (reopening.value = false),
     });
 const breadcrumbs = computed(() => [
     { title: trans('Receptions'), href: ReceptionCycleController.index() },
@@ -209,6 +222,7 @@ const addProduct = computed(() =>
                     <Form
                         v-if="can.validate"
                         v-bind="validateReception"
+                        @success="clearAllocationError"
                         :options="{ preserveScroll: true }"
                         v-slot="{ processing: validating }"
                         data-test="validate-form"
@@ -220,6 +234,7 @@ const addProduct = computed(() =>
                     <template v-else>
                         <Form
                             v-bind="distribute"
+                            @success="clearAllocationError"
                             :options="{ preserveScroll: true }"
                             v-slot="{ processing: distributing }"
                             data-test="distribute-form"
@@ -359,6 +374,7 @@ const addProduct = computed(() =>
                 v-if="can.edit && product.nobodyOrdered"
                 v-bind="addProduct"
                 :options="{ preserveScroll: true }"
+                @success="clearAllocationError"
                 class="flex flex-wrap items-end gap-2"
                 :data-test="`unordered-total-${product.productId}`"
                 v-slot="{ processing: saving }"
@@ -399,7 +415,11 @@ const addProduct = computed(() =>
             <ReceivedTotalForm
                 v-else-if="can.edit"
                 :product="product"
-                :processing="processing"
+                :processing="saves.pending.has(product.productId)"
+                :blocked="isAllocating(product.productId)"
+                :restores-focus="lastTotal === product.productId"
+                :interrupted="saves.interrupted.has(product.productId)"
+                :error="saves.errors.get(product.productId)"
                 @save="
                     (received, overwriteManual) =>
                         setReceived(
@@ -449,6 +469,7 @@ const addProduct = computed(() =>
             <Form
                 v-bind="addProduct"
                 :options="{ preserveScroll: true }"
+                @success="clearAllocationError"
                 class="flex flex-wrap items-end gap-2"
                 data-test="add-product"
                 v-slot="{ errors, processing }"

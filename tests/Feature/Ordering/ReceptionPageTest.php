@@ -377,3 +377,15 @@ it('sends only the active households, by name, to the reception page (R16)', fun
             ->where('households', fn ($options) => ! collect($options)->pluck('id')->contains($inactive)));
     }
 });
+
+it('nests a refused total under the error bag of its row (R43, R46)', function () {
+    [$cycleId, $producerId, $loaf, , , $manager] = receptionFixture();
+    $uri = "/receptions/{$cycleId}/{$producerId}";
+    $bag = ['X-Inertia-Error-Bag' => "received-{$loaf}"];
+
+    $this->actingAs($manager)->from($uri)->put("{$uri}/products/{$loaf}/received", ['received' => '-1'], $bag)->assertRedirect($uri);
+
+    $this->actingAs($manager)->get($uri, $bag)->assertInertia(fn (Assert $page) => $page
+        ->has("errors.received-{$loaf}.domain")
+        ->missing('errors.domain'));
+});
