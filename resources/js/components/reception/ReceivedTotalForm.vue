@@ -42,7 +42,9 @@ watch(
 );
 
 const form = ref<HTMLFormElement>();
-const errorId = computed(() => `received-${props.product.productId}-error`);
+const errorId = computed(
+    () => 'received-' + props.product.productId + '-error',
+);
 
 // The disabled button drops focus to the body; take it back unless the receiver has moved on,
 // or is still in the field after sending with Enter.

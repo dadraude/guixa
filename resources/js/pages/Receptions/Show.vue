@@ -83,7 +83,7 @@ const setReceived = (
             product: productId,
         }),
         data: { received, overwrite_manual: overwriteManual },
-        errorBag: `received-${productId}`,
+        errorBag: 'received-' + productId,
         failure: trans('Could not save the received total.'),
     });
 };
