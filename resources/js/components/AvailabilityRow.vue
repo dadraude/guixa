@@ -67,6 +67,7 @@ function submit() {
                         :state-label="pending ? trans('Saving…') : state"
                         :accessible-name="accessibleName"
                         :test-id="`toggle-${product.productId}`"
+                        class="sm:flex-row-reverse"
                     />
                 </span>
             </form>
@@ -81,6 +82,7 @@ function submit() {
                 v-if="changes.errors.has(key)"
                 :message="changes.errors.get(key)"
                 role="alert"
+                class="sm:order-first"
             />
         </span>
     </li>

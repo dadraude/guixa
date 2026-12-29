@@ -120,6 +120,14 @@ describe('Producer availability in the Catàleg area', () => {
         ).toMatchObject({ name: 'available', value: '0' });
     });
 
+    it('puts the label before the switch on wide screens, so switches line up across rows', async () => {
+        const page = await render(twoCycles());
+
+        expect(
+            row(page, 'cycle-1').get('.pilot-status-switch').classes(),
+        ).toContain('sm:flex-row-reverse');
+    });
+
     it('keeps the confirmed value and announces a local error on refusal, then retries (R46)', async () => {
         const page = await render(twoCycles());
 
