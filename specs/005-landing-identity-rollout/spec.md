@@ -631,7 +631,19 @@ R30 and R38 intact.
   quantities to the right. Allow about 110 px for the input at normal text size and grow it as needed.
   On narrow screens put the product above the controls. Save affects only that row. Preserve the
   warning before replacing manual allocations, identify the affected households and restore the
-  stored total on dismissal. Only explicit confirmation may overwrite the allocations.
+  stored total on dismissal. Only explicit confirmation may overwrite the allocations. Totals of
+  ordered products and allocation saves are sent one after another. The total of a product nobody
+  ordered is a separate form outside that queue. An ordered product's total Save shows progress and
+  stays disabled until its own save ends, while other ordered products' totals can still be saved.
+  Allocation actions are all disabled while any queued save is in progress, and an ordered product's total
+  Save and overwrite confirmation are disabled while one of its allocations is saving. A refused or failed
+  ordered total shows its error on its product. In-app navigation is not blocked: as in R46, unsent
+  totals are dropped with the toast and the affected products show the error. An interrupted or
+  unanswered allocation save shows no message of its own. An allocation refused by a domain rule shows
+  its error at page level until a later queued save or a successful page form. Focus return applies
+  only to ordered totals: it goes to the Save of the last total sent, or to the field of a refused or
+  failed total, unless the receiver is elsewhere. A total sent with Enter keeps focus in its field, and
+  an interrupted save moves no focus.
 
 ### Shared controls and states
 
