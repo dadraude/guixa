@@ -180,8 +180,8 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource-variable/nunito':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.1
+        version: 6.0.1
       '@inertiajs/vite':
         specifier: ^3.12.0
         version: 3.12.0(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@25.9.13)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(jiti@2.7.0)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3)))
@@ -350,8 +350,8 @@ packages:
   '@fontsource-variable/jetbrains-mono@5.3.1':
     resolution: {integrity: sha512-vMT6GZLekHGSS+WxmiIcIiA7rStudDPKVMNezDVonS/8cVB12vyF0bhGAHWWBJuTq4c8VYf36/N+eMLhlPsQBg==}
 
-  '@fontsource-variable/nunito@5.3.1':
-    resolution: {integrity: sha512-u19JtI1Qw2Hn0875WF1a3ggiLj+hy5pgS+/JDuYOh/YpzK9cOa4M+DyIWXveA23BMaPKXzacelgz7RSswOXjPQ==}
+  '@fontsource-variable/nunito@6.0.1':
+    resolution: {integrity: sha512-F6mASrzArPyGJWAeMdOsan5cLml6bpAsDKNBCK8MwHkbB9B1f4xfJRLDh4DRL1QDTxSU1tplFIFa3bYIpcvYpg==}
 
   '@inertiajs/core@3.12.0':
     resolution: {integrity: sha512-lYJ/6LBHZaLfkUfClIlu01uYtBvaJcwopypMTiqTndlO29nK2WhCW4CaFPlpA2CsXz7xm0ZqwSAVdQC2v7fJYw==}
@@ -2154,7 +2154,7 @@ snapshots:
 
   '@fontsource-variable/jetbrains-mono@5.3.1': {}
 
-  '@fontsource-variable/nunito@5.3.1': {}
+  '@fontsource-variable/nunito@6.0.1': {}
 
   '@inertiajs/core@3.12.0':
     dependencies:
